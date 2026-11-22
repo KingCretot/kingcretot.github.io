@@ -240,3 +240,10 @@ PROJECTS["bristol"] = PROJECTS["bailey"] = [p + (_simon_desc(p[4]),) for p in _S
 STU_DATES["celine"] = [(1,"2026-10-27","Tue","In person"),(2,"2026-11-03","Tue","In person"),(3,"2026-12-01","Tue","In person"),
                        (4,"2026-12-08","Tue","In person"),(5,"2026-12-15","Tue","In person"),(6,"2026-12-29","Tue","In person"),
                        (7,"2027-01-05","Tue","In person")]
+
+# ── Nov 22, 2026: Ce'Line HALT and SHIFT (halt rule: Lesson 1 Show What You Know still 75, needs 85; no Lesson 2 score).
+# Tue Dec 1 becomes a welcome-back catch-up ("Welcome Back: Finish Lessons 1 and 2", c2 in data/catchup.json).
+# Lessons 3–7 each move one lesson later: L3 Dec 8, L4 Dec 15 (last before Christmas), L5 Dec 29, L6 Jan 5, L7 Tue Jan 12, 2027.
+STU_DATES["celine"] = [(1,"2026-10-27","Tue","In person"),(2,"2026-11-03","Tue","In person"),(3,"2026-12-08","Tue","In person"),
+                       (4,"2026-12-15","Tue","In person"),(5,"2026-12-29","Tue","In person"),(6,"2027-01-05","Tue","In person"),
+                       (7,"2027-01-12","Tue","In person")]
