@@ -191,19 +191,21 @@ def teacher_page(who, L, m):
 CATCHUP = json.load(open(f"{HERE}/data/catchup.json")) if os.path.exists(f"{HERE}/data/catchup.json") else {}
 
 def catchup_card(who, C):
-    head = f'<div class="dt">{E(dlabel(C["date"], True))} · {"💻 Zoom" if C["mode"]=="Zoom" else "🏫 In person"}</div><div class="ln">{E(C.get("ln", "Catch-up · no new lesson"))}</div>'
+    fmt = (f'❌ Canceled: {C["cancel"]}' if C.get("cancel") else ("💻 Zoom" if C["mode"]=="Zoom" else "🏫 In person"))
+    head = f'<div class="dt">{E(dlabel(C["date"], True))} · {E(fmt)}</div><div class="ln">{E(C.get("ln", "Catch-up · no new lesson"))}</div>'
     btns = "".join(f'<a class="{k}" href="{h}">{E(t)}</a>' for t, h, k in C["buttons"])
     also = "".join(f'<li>🔗 <a href="{a["url"]}" target="_blank">{E(a["label"])}</a><br><span>{a["how"]}</span></li>' for a in C["also"])
     tasks = "".join(f'<label class="task"><input type="checkbox" id="t-{who}-{'0' if CATCHUP[who].index(C)==0 else C['id']}-{i}"> {tk}</label>' for i, tk in enumerate(C["tasks"]))
-    return (f'<div class="card catchup" data-lesson="bb-{who}-C{CATCHUP[who].index(C)+1}" data-date="{C["date"]}" style="border-top-color:#C9A84C">{head}<h3>{E(C["title"])}</h3><div class="gl">🎯 {E(C["goal"])}</div>'
+    return (f'<div class="card catchup" data-lesson="bb-{who}-C{CATCHUP[who].index(C)+1}" data-date="{C["date"]}" style="border-top-color:{'#DB2F30' if C.get('cancel') else '#C9A84C'}">{head}<h3>{E(C["title"])}</h3><div class="gl">🎯 {E(C["goal"])}</div>'
             f'<p class="desc">{C["desc"]}</p><div class="btns">' + (f'<a class="b4" href="class-{C["id"]}.html">🧑‍🏫 Class lesson (teacher leads it)</a>' if C.get("teach") else '') + f'{btns}<a class="b3" href="catchup-{C["id"]}.html">🔒 Teacher plan &amp; key</a></div>'
-            + (f'<div class="also"><b>Also do:</b><ul>{also}</ul></div>' if also else "") + f'<div class="tasks"><b>✅ Before the next lesson:</b>{tasks}</div></div>')
+            + (f'<div class="also"><b>Also do:</b><ul>{also}</ul></div>' if also else "") + f'<div class="tasks"><b>✅ {C.get("tasks_head", "Before the next lesson:")}</b>{tasks}</div></div>')
 
 def catchup_teacher(who, C):
     T = C["teacher"]
     plan = "".join(f'<tr><td style="white-space:nowrap"><b>{E(t)}</b></td><td><b>{E(b)}</b><br>{E(d)}</td></tr>' for t, b, d in T["plan"])
     key = "".join(f'<tr><td>{E(q)}</td><td>{E(a)}</td></tr>' for q, a in T["key"])
     body = (TOP + '<div class="stage" style="padding-bottom:40px"><div id="tbody" style="display:none">'
+        + (f'<div class="tip" style="border-left-color:#DB2F30">❌ {C["cancel_note"]}</div>' if C.get("cancel_note") else "") +
         f'<h1 style="color:#0A1F3D;margin:0">Teacher Plan · {NAMES[who]} · {E(C["title"])}</h1>'
         f'<p style="margin:4px 0 14px">{E(dlabel(C["date"]))} · {"Zoom" if C["mode"]=="Zoom" else "In person"} · 60 minutes · Name: {NAMES[who]} · Date: {mdy(C["date"])}</p>'
         f'<div class="tip">🎯 <b>Objective:</b> {E(T["objective"])}</div>'

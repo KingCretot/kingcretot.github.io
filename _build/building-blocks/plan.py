@@ -247,3 +247,56 @@ STU_DATES["celine"] = [(1,"2026-10-27","Tue","In person"),(2,"2026-11-03","Tue",
 STU_DATES["celine"] = [(1,"2026-10-27","Tue","In person"),(2,"2026-11-03","Tue","In person"),(3,"2026-12-08","Tue","In person"),
                        (4,"2026-12-15","Tue","In person"),(5,"2026-12-29","Tue","In person"),(6,"2027-01-05","Tue","In person"),
                        (7,"2027-01-12","Tue","In person")]
+
+# ── Nov 29, 2026: Bristol and Bailey HALT and SHIFT (halt rule, first lesson back after the Brazil break).
+# Bailey: Lesson 8 Show What You Know 70 (Nov 18, needs 90) and no Lesson 8 Practice score. Bristol: Lesson 8 is
+# mastered, but none of the break-week-2 work came in (Pathways Week 12 Reading, Times Table Trail L8 on the
+# Gratitude list; the Lesson 7 Packet is paper). They share one schedule, so both get a welcome-back catch-up on
+# Thu Dec 3 (c3 in data/catchup.json) and Lesson 9 and every later lesson move one slot later:
+# L9 Mon 12/7 (Zoom), L10 Tue 12/8, L11 Thu 12/10, L13 Mon 12/14 (Zoom), L14 Tue 12/15, L15 Thu 12/17 (last before
+# the winter break), L16 Mon 1/4 (Zoom, welcome back), L17 Tue 1/5, L18 Thu 1/7 ... the course now ends Thu Feb 4, 2027.
+# The weeks line up with the original Mon/Tue/Thu design again (three lessons a week), so the week headers are
+# renumbered without a gap: Week 4 = L9–L11, Week 5 = L13–L15, Week 6 = L16–L18 (welcome back), and so on.
+_D_SLOTS = ["2026-12-07","2026-12-08","2026-12-10","2026-12-14","2026-12-15","2026-12-17",
+            "2027-01-04","2027-01-05","2027-01-07","2027-01-11","2027-01-12","2027-01-14","2027-01-18","2027-01-19",
+            "2027-01-21","2027-01-25","2027-01-26","2027-01-28","2027-02-01","2027-02-02","2027-02-04"]
+_D_ORDER = [9, 10, 11] + list(range(13, 31))
+_D_NEW = {n: _slot(s) for n, s in zip(_D_ORDER, _D_SLOTS)}
+_D_WEEKS = [(1, [1, 2]), (2, [3, 4, 5]), (3, [6, 7, 8]), (4, [9, 10, 11]), (5, [13, 14, 15]),
+            (6, [16, 17, 18]), (7, [19, 20, 21]), (8, [22, 23, 24]), (9, [25, 26, 27]), (10, [28, 29, 30])]
+_ORIG_T = {
+ "bristol": {4: ("Word Problem Detective", "Week 7 math to mastery", "#E67E22"),
+             8: ("Super Sentences", "Complete sentences, capitals, end marks", "#0047BA")},
+ "bailey": {4: ("Division Undoes Multiplication", "Division facts and fact families", "#E67E22"),
+            8: ("Main Idea and Details", "Main idea & details", "#0047BA")},
+}
+for _w in ("bristol", "bailey"):
+    STU_DATES[_w] = [(r[0], *_D_NEW[r[0]]) if r[0] in _D_NEW else r for r in STU_DATES[_w]]
+    STU_WEEKS[_w] = _D_WEEKS
+    _old = dict(TOPICS[_w])
+    _t6, _t7 = _old[6], _old[7]
+    TOPICS[_w] = {1: _old[1], 2: _old[2], 3: _old[3],
+                  4: (*_ORIG_T[_w][4], _old[4][3]),
+                  5: _t6,
+                  6: (f"Welcome Back: {_t7[0]}", f"{_t7[1]} + welcome-back review", _t7[2], _t7[3]),
+                  7: (*_ORIG_T[_w][8], _old[8][3]),
+                  8: _old[9], 9: _old[10], 10: _old[11]}
+_SIMON5 = [
+ (3, "gratitude.html", "The Simon Family Gratitude Project", "Mon, Nov 16 – Wed, Dec 2", "the welcome-back lesson · Thu, Dec 3"),
+ (5, "holiday.html", "The Simon Family Holiday Gazette", "Sun, Dec 20 – Sun, Jan 3", "Lesson 16 · Mon, Jan 4 (Zoom)"),
+]
+PROJECTS["bristol"] = PROJECTS["bailey"] = [p + (_simon_desc(p[4]),) for p in _SIMON5]
+
+# ── Nov 29, 2026: Ethan HALT and SHIFT (halt rule: none of the break work came in — Decimal Depot L7 and
+# Fraction Falls L3 have no score — and his Nov 23 Lesson 2 retake (70) repeated the Nov 12 remainder misses).
+# Wed Dec 2 becomes a welcome-back catch-up (c3 in data/catchup.json): Feast Report, remainders and the check,
+# and the Fraction Falls L3 groundwork for Lesson 3. Lessons 3–7 each move one week later:
+# L3 Dec 9, L4 Dec 16 (last before the winter break), L5 Jan 6, L6 Jan 13, L7 Wed Jan 20, 2027.
+STU_DATES["ethan"] = [(1,"2026-10-21","Wed","In person"),(2,"2026-11-04","Wed","In person"),(3,"2026-12-09","Wed","In person"),
+                      (4,"2026-12-16","Wed","In person"),(5,"2027-01-06","Wed","In person"),
+                      (6,"2027-01-13","Wed","In person"),(7,"2027-01-20","Wed","In person")]
+PROJECTS["ethan"] = [
+ (7, "ethan-november.html", "The Ferguson Family Feast Planner", "Thu, Nov 12 – Tue, Dec 1", "the welcome-back lesson · Wed, Dec 2"),
+ (9, "ethan-holiday.html", "The Ferguson Family Winter Games", "Thu, Dec 17 – Tue, Jan 5", "Lesson 5 · Wed, Jan 6"),
+]
+PROJECTS["ethan"] = [p + (_ethan_desc(p[4]),) for p in PROJECTS["ethan"]]

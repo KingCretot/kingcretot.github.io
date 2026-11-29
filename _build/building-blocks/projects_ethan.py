@@ -162,8 +162,8 @@ f_who = [("Skyler", "Mom · Co-Planner and Price Checker"), ("Matt", "Dad · Hea
 
 f_intro = f"""
 <h1>🍽️ The Ferguson Family Feast Planner</h1>
-<div class="sub">Thursday, November 12 – Tuesday, December 1 · Ethan presents it at <b>Lesson 3 on Wednesday, December 2 (in person)</b></div>
-<div class="box gold"><p><b>What it is:</b> Ethan is the <b>Head Planner</b> for one special family meal: your Thanksgiving dinner on Thursday, November 26, or another special family dinner during the break. He plans the menu with the family, finds <b>real store prices</b>, rounds them to the nearest dollar and keeps to a budget (rounding, multiplying and adding), makes a recipe big enough for everyone (multiplying and dividing), shares the leftovers fairly (division with remainders), runs a taste-test, and interviews Mom and Dad to compare their two viewpoints. He finishes with a <b>Feast Report poster</b> and presents it in 3 to 5 minutes at Lesson 3.</p>
+<div class="sub">Thursday, November 12 – Tuesday, December 1 · Ethan presents it at <b>the welcome-back lesson on Wednesday, December 2 (in person)</b></div>
+<div class="box gold"><p><b>What it is:</b> Ethan is the <b>Head Planner</b> for one special family meal: your Thanksgiving dinner on Thursday, November 26, or another special family dinner during the break. He plans the menu with the family, finds <b>real store prices</b>, rounds them to the nearest dollar and keeps to a budget (rounding, multiplying and adding), makes a recipe big enough for everyone (multiplying and dividing), shares the leftovers fairly (division with remainders), runs a taste-test, and interviews Mom and Dad to compare their two viewpoints. He finishes with a <b>Feast Report poster</b> and presents it in 3 to 5 minutes at the welcome-back lesson.</p>
 <p><b>Time:</b> 10 to 25 minutes a day for Ethan. Each day's time is shown in blue. A few days are off.</p>
 <p><b>Why it helps:</b> every part uses the two big skills from Lessons 1 and 2: multiplying big numbers and long division. The Feast Math Warm-Up (page 4) reviews both, so they stay sharp over the break.</p>
 <p><b>Thu Nov 12–Tue Nov 17: finish Lesson 2's task list first; the project's daily part is short those days</b> (10 minutes or less).</p>
@@ -183,7 +183,7 @@ f_intro = f"""
 
 f_guide = f"""
 <h1>🍽️ The Ferguson Family Feast Planner</h1>
-<div class="sub">Thu, Nov 12 – Tue, Dec 1 · Ethan presents it at <b>Lesson 3, Wed, Dec 2 (in person)</b></div>
+<div class="sub">Thu, Nov 12 – Tue, Dec 1 · Ethan presents it at <b>the welcome-back lesson, Wed, Dec 2 (in person)</b></div>
 <div class="box gold"><p><b>What it is:</b> Ethan is Head Planner for one special family meal (Thanksgiving dinner on Thu, Nov 26, or another family dinner during the break). He plans the menu, finds real prices, rounds them to the nearest dollar and keeps to a budget, makes a recipe bigger, shares leftovers fairly, runs a taste-test, interviews Mom and Dad, and makes a Feast Report poster.</p>
 <p><b>Time:</b> 10 to 25 minutes a day for Ethan (shown on each day). Page 4 reviews Lessons 1 and 2 (multiplying big numbers and long division). <b>Thu Nov 12–Tue Nov 17: finish Lesson 2's task list first; the project's daily part is short those days.</b></p></div>
 <h3>Who is in it</h3><div class="who" style="grid-template-columns:repeat(5,1fr)">{''.join(f'<div><b>{n}</b><br>{r}</div>' for n, r in f_who)}</div>
@@ -224,7 +224,7 @@ f_rows = [
  ("Mon, Nov 30", "No family part today.", "Make the poster from your plan on page 11. Use the checklist." + mins(20)),
  ("Tue, Dec 1", "<b>Practice show.</b> The family sits and listens. After Ethan presents, each person says one thing they liked.",
   "Practice presenting the poster in 3 to 5 minutes. Look at the family, not only at the poster. Pack the poster and pages 1 to 11." + mins(15)),
- ("Wed, Dec 2", "Lesson 3 is in person. Send the poster and the worksheets with Ethan.", "Present your Feast Report poster to Jonathan (3 to 5 minutes). Then Lesson 3 begins."),
+ ("Wed, Dec 2", "Welcome-back lesson, in person. Send the poster and the worksheets with Ethan.", "Present your Feast Report poster to Jonathan (3 to 5 minutes). Lesson 3 is next week, Wed, Dec 9."),
 ]
 
 def f_sheets():
@@ -298,14 +298,14 @@ def f_sheets():
     # p10 stories
     s += story_page("Ethan + Joyce + Clyde", "Little Storytellers", "Ask Joyce, then Clyde: <i>What was your favorite part of the feast? What happened?</i>")
     # p11 poster plan
-    s += (f'<div class="pg">{ph("Ethan", "Feast Report: Poster Plan")}<p class="dir">Plan your poster here. You will present it in 3 to 5 minutes at Lesson 3.</p>'
+    s += (f'<div class="pg">{ph("Ethan", "Feast Report: Poster Plan")}<p class="dir">Plan your poster here. You will present it in 3 to 5 minutes at the welcome-back lesson.</p>'
           '<p class="q">Main idea sentence (what your whole poster is about):</p>' + lines(2) +
           '<p class="q">Detail 1 · The budget (total cost, budget, over or under):</p>' + lines(2) +
           '<p class="q">Detail 2 · The recipe I made bigger (show one step of the math):</p>' + lines(2) +
           '<p class="q">Detail 3 · The taste-test winner:</p>' + lines(1) +
           '<p class="q">Detail 4 · Two viewpoints (one sentence about Mom\'s and Dad\'s views):</p>' + lines(2) +
           '<p class="q">Poster checklist</p>' + cklist(["Title: The Ferguson Family Feast", "The menu, with Joyce\'s art", "Price Hunt total and budget", "One math example, step by step", "Taste-test winner", "Your Two Viewpoints paragraph", "2 Word Bank words", "Your name"]) +
-          '<p class="q">Bring to Lesson 3 (Wed, Dec 2): ☐ the poster &nbsp; ☐ worksheet pages 1 to 11</p></div>')
+          '<p class="q">Bring on Wed, Dec 2: ☐ the poster &nbsp; ☐ worksheet pages 1 to 11</p></div>')
     return s
 
 f_key = ('<p class="dir">Feast Math Warm-Up (worksheet page 4). Price Hunt, Scale It Up, Fair Share and the taste-test use your family\'s own numbers, so check those by redoing the math together.</p>'
