@@ -22,6 +22,7 @@ const COURSES = [
   { id: 'pathways-g23', name: 'Pathways — Grades 2–3' },
   { id: 'pathways-g45', name: 'Pathways — Grades 4–5' },
   { id: 'pathways-g6', name: 'Pathways — Grade 6' },
+  { id: 'fastprep-g6', name: 'FAST Prep — Grade 6' },
   { id: 'readfound', name: 'Reading Foundations' },
   { id: 'readpower', name: 'Reading Power' },
   { id: 'mathfound-g23', name: 'Math Foundations — Grades 2–3' },
@@ -74,6 +75,7 @@ const lessonName = (k) => {
   }
   m = /^mathfoundations-([a-z]+?)(mountain|falls|lane|depot|trail)?-l(\d+)$/.exec(k);  // Math Foundations: mathfoundations-fractionfalls-l4
   if (m) return cap(m[1]) + (m[2] ? ' ' + cap(m[2]) : '') + ' L' + m[3];
+  m = /^FAST Prep G6 — (Lesson \d+)(?::\s*(.*))?$/.exec(k); if (m) return m[1] + (m[2] ? ': ' + m[2] : '');  // FAST Prep: drop the course name
   m = /L(\d+)$/.exec(k); if (m && /^(bb-|practice-|[a-z]+-L)/.test(k)) return 'Lesson ' + Number(m[1]);
   return k.replace(/^practice-/, 'Practice ').replace(/^bb-[a-z]+-/, '');
 };
