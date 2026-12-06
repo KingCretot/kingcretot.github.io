@@ -300,3 +300,34 @@ PROJECTS["ethan"] = [
  (9, "ethan-holiday.html", "The Ferguson Family Winter Games", "Thu, Dec 17 – Tue, Jan 5", "Lesson 5 · Wed, Jan 6"),
 ]
 PROJECTS["ethan"] = [p + (_ethan_desc(p[4]),) for p in PROJECTS["ethan"]]
+
+# ── Dec 6, 2026: Bristol and Bailey HALT and SHIFT, two slots (Jonathan's decision, week plans printed Dec 6).
+# Bailey: Lesson 8 Show What You Know 70 on Nov 18 and again on Dec 3 (needs 90); Lesson 8 Practice 67, 83, 67 (Dec 4–5).
+# Bristol: Lesson 8 is mastered (88 on Dec 3), but Pathways Week 12 Reading is 44 and Week 13 Reading is 32 on her own.
+# They share one schedule. Mon Dec 7 (Zoom, c4) and Tue Dec 8 (in person, c5) are catch-up lessons in data/catchup.json.
+# Lesson 9 moves to Thu Dec 10 (in person) and every later lesson moves two slots later:
+# L9 Thu 12/10, L10 Mon 12/14 (Zoom), L11 Tue 12/15, L13 Thu 12/17 (last before the winter break),
+# L14 Mon 1/4 (Zoom, welcome back), L15 Tue 1/5, L16 Thu 1/7 ... the course now ends Tue Feb 9, 2027.
+# Bailey's Lesson 9 on Thursday depends on a 90 on the Lesson 8 check she retakes on Tue Dec 8.
+# The two-slot move turns the weekly pattern around (Learn it on Thu, Practice it on Mon Zoom, Prove it on Tue), so the
+# task lists, Zoom / in-person notes and break wording of Lessons 10–18 still follow the old days. Lesson 9 is rewritten
+# for Thursday in person. Lessons 10–18 are held (PENDING below): their cards show the date and title only until they
+# are rewritten after the Tue Dec 8 result is known. When they are: the Lesson 9 Practice, the Lesson 9 Packet and the
+# Lesson 9 reading lesson now sit on the Lesson 9 weekend list, so take them off the Lesson 10 list.
+_E_SLOTS = _D_SLOTS[2:] + ["2027-02-08", "2027-02-09"]
+_E_NEW = {n: _slot(s) for n, s in zip(_D_ORDER, _E_SLOTS)}
+for _w in ("bristol", "bailey"):
+    STU_DATES[_w] = [(r[0], *_E_NEW[r[0]]) if r[0] in _E_NEW else r for r in STU_DATES[_w]]
+_SIMON6 = [
+ (3, "gratitude.html", "The Simon Family Gratitude Project", "Mon, Nov 16 – Wed, Dec 2", "the welcome-back lesson · Thu, Dec 3"),
+ (5, "holiday.html", "The Simon Family Holiday Gazette", "Sun, Dec 20 – Sun, Jan 3", "Lesson 14 · Mon, Jan 4 (Zoom)"),
+]
+PROJECTS["bristol"] = PROJECTS["bailey"] = [p + (_simon_desc(p[4]),) for p in _SIMON6]
+# The winter break now falls inside Week 5 (after Lesson 13), so the Holiday Gazette card follows Lesson 13, not the week.
+PROJECT_AFTER_LESSON = {"bristol": {"holiday.html": 13}, "bailey": {"holiday.html": 13}}
+PENDING = {"bristol": set(range(10, 19)), "bailey": set(range(10, 19))}
+PENDING_NOTE = "The plan for this lesson is being updated. It will be posted after the lesson on Tue, Dec 8. The date may change."
+# Lesson 14 (Mon Jan 4, Zoom) is now the first lesson back, so Week 6 (Lessons 16–18) is no longer the welcome-back week.
+for _w in ("bristol", "bailey"):
+    _t = TOPICS[_w][6]
+    TOPICS[_w][6] = (_t[0].replace("Welcome Back: ", ""), _t[1].replace(" + welcome-back review", ""), _t[2], _t[3])

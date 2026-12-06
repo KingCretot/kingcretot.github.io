@@ -292,7 +292,7 @@ H_WORDS = [("festive", "cheerful and full of celebration"), ("tradition", "somet
 
 h_intro = f"""
 <h1>📰 The Simon Family Holiday Gazette</h1>
-<div class="sub">Sunday, December 20 – Sunday, January 3 · The girls present it at <b>Lesson 16 on Monday, January 4 (Zoom)</b></div>
+<div class="sub">Sunday, December 20 – Sunday, January 3 · The girls present it at <b>Lesson 14 on Monday, January 4 (Zoom)</b></div>
 <div class="box gold"><p><b>What it is:</b> The family makes its own holiday newspaper. Bailey is the <b>Editor</b>. Bristol is the <b>Reporter and Pet Columnist</b>. Mom and Dad are interviewed, the family bakes together, River and Cam get their own diary page, everyone does kind acts and sets a goal for 2027, and it all goes into one gazette the girls show on Zoom on January 4.</p>
 <p><b>Time:</b> about 20–30 minutes on work days. Christmas Eve, Christmas Day and the day after are <b>off</b> except for the Kindness Log. New Year's Eve and New Year's Day are fully <b>off</b>.</p></div>
 <h3>Who is in it</h3>
@@ -329,7 +329,7 @@ h_rows = [
  ("Sat, Jan 2", "<b>Put the gazette together.</b> Stack worksheet pages 2 to 6 in order: Front Page, Kitchen Corner, Pet Page, Kindness Log and Report, Hello 2027. Staple them. (Page 1, the interview notes, is not part of the gazette.)",
   "Color your pictures. Check every sentence: capital letter, period.", "Read every page as the Editor. Fix spelling. Write the gazette's name and the date on the front."),
  ("Sun, Jan 3", "<b>Practice show</b> for the family.", "Read River's Diary and show your Tray Math (2–3 minutes).", "Read the front-page story and the Kindness Report (about 5 minutes)."),
- ("Mon, Jan 4", "Lesson 16 is on Zoom. Have the gazette next to the computer before the lesson starts.", "Hold your pages up to the camera and read them.", "Hold your pages up to the camera and present."),
+ ("Mon, Jan 4", "Lesson 14 is on Zoom. Have the gazette next to the computer before the lesson starts.", "Hold your pages up to the camera and read them.", "Hold your pages up to the camera and present."),
 ]
 
 def h_sheets():

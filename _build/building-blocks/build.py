@@ -231,6 +231,7 @@ def catchup_class(who, C, Ls):
         slides.append(sl)
     src["teach"]["slides"] = slides
     src["title"] = C["title"]; src["goal"] = C["goal"]
+    if T.get("win"): src["win"] = T["win"]
     m = dict(meta(who, T["from"])); m["date"] = C["date"]
     out = lesson_page(who, src, m, None, teach=True)
     return out.replace(f'"label": "Lesson {T["from"]}"', '"label": "Catch-up"').replace(f'"label":"Lesson {T["from"]}"', '"label":"Catch-up"')
@@ -264,6 +265,21 @@ def bonus_card(who, B):
             f'<a class="b1 go-lesson" href="lesson-{i}.html">▶ After-class lesson</a><a class="b2" href="practice-{i}.html">📝 Practice</a><a class="b2" href="packet-{i}.html">🖨 Field Notes packet</a>'
             f'<a class="b3" href="teacher-{i}.html">🔒 Teacher plan &amp; key</a></div><div class="tasks"><b>✅ Before the next lesson:</b>{tasks}</div></div>')
 
+def _project_section(who, pf, ptitle, pdates, pshow, pdesc):
+    return (f'<section class="wk" style="--acc:#C9A84C"><div class="wkh"><span class="wn">Break</span><h2>{E(ptitle)}</h2><span class="ff">{E(pdates)} · show it at {E(pshow)}</span></div>'
+            f'<div class="grid"><div class="card" style="border-top-color:#C9A84C"><div class="dt">{E(pdates)}</div><div class="ln">Family project · no lessons</div><h3>{E(ptitle)}</h3>'
+            f'<p class="desc">{E(pdesc)}</p>'
+            f'<div class="btns"><a class="b1" href="../projects/{pf}">📋 Open the project plan and worksheets</a></div>' + _breakwork(who, pf) + '</div></div></section>')
+
+def _project_after(who, n, w, t):
+    """A break project that falls inside a week (after lesson n): close the week, show the project, reopen the week."""
+    out = ""
+    for pw, pf, ptitle, pdates, pshow, pdesc in PROJECTS.get(who, []):
+        if PROJECT_AFTER_LESSON.get(who, {}).get(pf) == n:
+            out += ('</div></section>' + _project_section(who, pf, ptitle, pdates, pshow, pdesc) +
+                    f'<section class="wk" style="--acc:{t[2]}"><div class="wkh"><span class="wn">Week {w}, after the break</span><h2>{E(t[0])}</h2><span class="ff">Focus: {E(t[1])}</span></div><div class="grid">')
+    return out
+
 def course_page(who, Ls):
     nm = NAMES[who]
     secs = ""
@@ -282,6 +298,10 @@ def course_page(who, Ls):
             if not L:
                 secs += f'<div class="card soon">{head}<h3>{E(t[0])}</h3><p class="desc">This lesson is being built. It will be here before {E(dlabel(m["date"], True))}.</p></div>'
                 continue
+            if n in PENDING.get(who, ()):
+                secs += f'<div class="card soon">{head}<h3>{E(L["title"])}</h3><div class="gl">🎯 {E(L["goal"])}</div><p class="desc">{E(PENDING_NOTE)}</p></div>'
+                secs += _project_after(who, n, w, t)
+                continue
             also = "".join((f'<li class="opt"><span class="optpill">OPTIONAL · SELF-PACED</span><br>🔗 <a href="{a["url"]}" target="_blank">{E(a["label"][len("OPTIONAL · "):])}</a><br><span>{a["how"]}</span></li>' if a["label"].startswith("OPTIONAL · ") else f'<li>🔗 <a href="{a["url"]}" target="_blank">{E(a["label"])}</a><br><span>{a["how"]}</span></li>') for a in L.get("also", []))
             tasks = "".join(f'<label class="task"><input type="checkbox" id="t-{who}-{n}-{i}"> {tk}</label>' for i, tk in enumerate(L["tasks"]))
             wide = who in SINGLE
@@ -291,19 +311,19 @@ def course_page(who, Ls):
             c2 = (f'<div class="also"><b>Also do:</b><ul>{also}</ul></div>' if also else "")
             c3 = f'<div class="tasks"><b>✅ Before the next lesson:</b>{tasks}</div>'
             inner = (f'<div class="wcol">{c1}</div><div class="wcol">{c2}</div><div class="wcol">{c3}</div>' if wide else c1 + c2 + c3)
+            for C in CATCHUP.get(who, []):
+                if C.get("before") == n: secs += catchup_card(who, C)
             secs += (f'<div class="card{" wide" if wide else ""}" data-lesson="bb-{who}-L{n:02d}" data-label="Lesson {n}" data-date="{m["date"]}"' + (f' data-prev="bb-{who}-L{prev:02d}"' if prev else "") + '>'
                      + inner + '</div>')
             for B in BONUS.get(who, []):
                 if B["after"] == n: secs += bonus_card(who, B)
             for C in CATCHUP.get(who, []):
                 if C["after"] == n: secs += catchup_card(who, C)
+            secs += _project_after(who, n, w, t)
         secs += '</div></section>'
         for pw, pf, ptitle, pdates, pshow, pdesc in PROJECTS.get(who, []):
-            if pw == w:
-                secs += (f'<section class="wk" style="--acc:#C9A84C"><div class="wkh"><span class="wn">Break</span><h2>{E(ptitle)}</h2><span class="ff">{E(pdates)} · show it at {E(pshow)}</span></div>'
-                         f'<div class="grid"><div class="card" style="border-top-color:#C9A84C"><div class="dt">{E(pdates)}</div><div class="ln">Family project · no lessons</div><h3>{E(ptitle)}</h3>'
-                         f'<p class="desc">{E(pdesc)}</p>'
-                         f'<div class="btns"><a class="b1" href="../projects/{pf}">📋 Open the project plan and worksheets</a></div>' + _breakwork(who, pf) + '</div></div></section>')
+            if pw == w and pf not in PROJECT_AFTER_LESSON.get(who, {}):
+                secs += _project_section(who, pf, ptitle, pdates, pshow, pdesc)
     css = """<style>
 .hero{max-width:1100px;margin:0 auto;padding:22px 16px 6px}.hero h1{font-size:40px;color:#0A1F3D;margin:0}.hero p{margin:6px 0;font-size:18px}
 .note{background:#fff;border:3px solid #EEE4CF;border-radius:20px;padding:12px 16px;margin:12px 0;font-size:16px}
