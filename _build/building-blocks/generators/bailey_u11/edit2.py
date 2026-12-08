@@ -1,0 +1,47 @@
+import re
+def sub(fn, pairs):
+    s = open(fn).read()
+    for a, b in pairs:
+        assert a in s, (fn, a[:70])
+        s = s.replace(a, b)
+    open(fn, "w").write(s)
+sub("l30.py", [
+ ('''{"word": "budget", "pos": "noun", "emoji": "💰", "meaning": "A plan for how much money you can spend.", "example": "Mom's <b>budget</b> for the party is $300."}''',
+  '''{"word": "scale up", "pos": "verb", "emoji": "📈", "meaning": "To make every amount bigger by the same number of times.", "example": "Grandma will <b>scale up</b> her recipe: 10 times as much of everything."}'''),
+ ('RECEIPT = ("<b>Receipt: party supplies, bought in bulk</b><br>"\n           "(1) Napkins: 4 packs, 832 napkins in all. "\n           "(2) Balloons: 12 bags, 1,260 balloons in all. "\n           "(3) Party tent: $630 for 3 days, the same price each day. "\n           "(4) Every pack of napkins holds the same quantity, and so does every bag of balloons. "\n           "(5) Since you bought in bulk, you saved $20 today.")',
+  'RECEIPT = ("<b>Packing slip</b> (taped to the big box on the porch)<br>"\n           "(1) Napkins: 4 packs, 832 napkins in all. "\n           "(2) Paper cups: 12 sleeves, 1,260 cups in all. "\n           "(3) Folding chairs: $480 for 4 days, the same price each day. "\n           "(4) Every pack of napkins holds the same quantity, and so does every sleeve of cups. "\n           "(5) Since you ordered in bulk, shipping was free.")'),
+ ('"say": "\\"Reasoning, defend and inspect are today\'s working words. Budget, quantity and bulk are in today\'s reading.\\""', '"say": "\\"Reasoning, defend and inspect are today\'s working words. Scale up, quantity and bulk are in today\'s reading.\\""'),
+ ('"text": "Grandma is scaling her recipe up for the family reunion. Read the card out loud. Watch the numbers."', '"text": "Grandma will <b>scale up</b> her recipe for the family reunion. Read the card out loud. Watch the numbers."'),
+ ('F("Use long division: <b>936 ÷ 9</b> = ____", ["104"], "9 ÷ 9 = 1; 9 does not fit into 3, so write 0; 36 ÷ 9 = 4. <b>104</b>. Check: 104 × 9 = 936.", "After the hundreds, bring down the 3. Does 9 fit into 3? What do you write?", "The middle digit is 0.", None, LD(ld(936, 9, blank=True)))',
+  'F("Use long division: <b>612 ÷ 3</b> = ____", ["204"], "6 ÷ 3 = 2; 3 does not fit into 1, so write 0; 12 ÷ 3 = 4. <b>204</b>. Check: 204 × 3 = 612.", "After the hundreds, bring down the 1. Does 3 fit into 1? What do you write?", "The middle digit is 0.", None, LD(ld(612, 3, blank=True)))'),
+ ('"ask": "\\"What was your estimate for 936 ÷ 9?\\"",\n            "listen": "70,000 and 104, with the estimate 900 ÷ 9 = 100. If she types 14,', '"ask": "\\"What was your estimate for 612 ÷ 3?\\"",\n            "listen": "70,000 and 204, with the estimate 600 ÷ 3 = 200. If she types 24,'),
+ ('70 × 1,000 and 936 ÷ 9.', '70 × 1,000 and 612 ÷ 3.'),
+ ('"title": "The party receipt", "text": "Mom bought the supplies in bulk. Read the receipt out loud."', '"title": "The packing slip", "text": "Mom ordered the reunion supplies in bulk. A big box came today. Read the packing slip out loud."'),
+ ('{"text": "A receipt gives totals.', '{"text": "A packing slip gives totals.'),
+ ('F("How many balloons are in <b>one bag</b>? ____", ["105", "105 balloons"]', 'F("How many cups are in <b>one sleeve</b>? ____", ["105", "105 cups"]'),
+ ('M("Which line <b>proves</b> that you divide the balloons by 12?",\n     ["(1) Napkins: 4 packs, 832 napkins in all.", "(2) Balloons: 12 bags, 1,260 balloons in all.", "(3) Party tent: $630 for 3 days, the same price each day.", "(5) Since you bought in bulk, you saved $20 today."], 1,\n     "Line 2 gives the 12 bags and the 1,260 balloons.",\n     ["Line 1 is about napkins.", None, "Line 3 is about the tent.", "Line 5 is about the money saved."]',
+  'M("Which line <b>proves</b> that you divide the cups by 12?",\n     ["(1) Napkins: 4 packs, 832 napkins in all.", "(2) Paper cups: 12 sleeves, 1,260 cups in all.", "(3) Folding chairs: $480 for 4 days, the same price each day.", "(5) Since you ordered in bulk, shipping was free."], 1,\n     "Line 2 gives the 12 sleeves and the 1,260 cups.",\n     ["Line 1 is about napkins.", None, "Line 3 is about the chairs.", "Line 5 is about shipping."]'),
+ ('F("How many dollars does the tent cost for <b>one day</b>? ____", ["210", "210 dollars"], "630 ÷ 3 = <b>210</b>. 6 hundreds ÷ 3 = 2, 3 tens ÷ 3 = 1, 0 ones ÷ 3 = 0. Check: 210 × 3 = 630.", "Estimate: 600 ÷ 3 = 200. Did you bring down the last 0 and write a digit for it?")',
+  'F("How many dollars do the chairs cost for <b>one day</b>? ____", ["120", "120 dollars"], "480 ÷ 4 = <b>120</b>. 4 hundreds ÷ 4 = 1, 8 tens ÷ 4 = 2, 0 ones ÷ 4 = 0. Check: 120 × 4 = 480.", "Estimate: 400 ÷ 4 = 100. Did you bring down the last 0 and write a digit for it?")'),
+ ('"ask": "On the tent: \\"Where is the zero this time? Explain it.\\" (At the end: 0 ones ÷ 3 = 0, and the 0 holds the ones place so the 2 stays in the hundreds.)",\n            "listen": "208, 105 and 210,', '"ask": "On the chairs: \\"Where is the zero this time? Explain it.\\" (At the end: 0 ones ÷ 4 = 0, and the 0 holds the ones place so the 1 stays in the hundreds.)",\n            "listen": "208, 105 and 120,'),
+ ('"block": "Text 2: the party receipt", "do": "Class slides 10–11. Napkins (208), balloons (105) and the tent ($210):', '"block": "Text 2: the packing slip", "do": "Class slides 10–11. Napkins (208), cups (105) and the chairs ($120):'),
+ ('{"text": "432 ÷ 4 = 108", "b": 0, "why": "400 ÷ 4 = 100, and 108 × 4 = 432.", "hint": "What is 400 ÷ 4?"}', '{"text": "306 ÷ 3 = 102", "b": 0, "why": "300 ÷ 3 = 100, and 102 × 3 = 306.", "hint": "What is 300 ÷ 3?"}'),
+ ('"prompts": ["Pick one: <b>721 ÷ 7</b>,', '"prompts": ["Pick one: <b>606 ÷ 6</b>,'),
+ ('the right quotient (103, 210 or 204)', 'the right quotient (101, 210 or 204)'),
+ ('M("<i>Recipe note: (1) Grandma started baking at five in the morning. (2) She made cornbread for 927 people at the fair. (3) One pan serves 9 people.</i>', 'M("<i>Recipe note: (1) Grandma started baking at five in the morning. (2) She made cornbread for 1,648 people at the fair. (3) One pan serves 16 people.</i>'),
+ ('"Sentence 2 gives 927 people and sentence 3 gives 9 people for each pan. 927 ÷ 9 = 103."', '"Sentence 2 gives 1,648 people and sentence 3 gives 16 people for each pan. 1,648 ÷ 16 = 103."'),
+ ('F("Dad\'s budget for dog food is <b>$642</b> for <b>6 months</b>, the same amount each month. How many dollars is that each month? ____", ["107", "107 dollars"], "642 ÷ 6 = <b>107</b>. Estimate: 600 ÷ 6 = 100. Check: 107 × 6 = 642.", "6 ÷ 6 = 1. Bring down the 4: does 6 fit into 4?")',
+  'F("Dad\'s budget for dog food is <b>$624</b> for <b>3 months</b>, the same amount each month. How many dollars is that each month? ____", ["208", "208 dollars"], "624 ÷ 3 = <b>208</b>. Estimate: 600 ÷ 3 = 200. Check: 208 × 3 = 624.", "6 ÷ 3 = 2. Bring down the 2: does 3 fit into 2?")'),
+ ('"title": "Dividing 618 by 6", "text": "Put the steps in order for <b>618 ÷ 6</b>.",\n  "steps": ["Estimate: 600 ÷ 6 = 100.", "Divide the hundreds: 6 ÷ 6 = 1.", "Bring down the 1.", "6 does not fit into 1, so write 0 in the tens place.", "Bring down the 8 to make 18.", "Divide: 18 ÷ 6 = 3. The quotient is 103.", "Check: 103 × 6 = 618."]',
+  '"title": "Dividing 816 by 4", "text": "Put the steps in order for <b>816 ÷ 4</b>.",\n  "steps": ["Estimate: 800 ÷ 4 = 200.", "Divide the hundreds: 8 ÷ 4 = 2.", "Bring down the 1.", "4 does not fit into 1, so write 0 in the tens place.", "Bring down the 6 to make 16.", "Divide: 16 ÷ 4 = 4. The quotient is 204.", "Check: 204 × 4 = 816."]'),
+ ('"hint": "The estimate comes first and the check comes last. The 0 is written before the 8 comes down."', '"hint": "The estimate comes first and the check comes last. The 0 is written before the 6 comes down."'),
+ ('F("Use long division: <b>395 ÷ 6</b> = ____ &nbsp; (use R for the remainder)", ["65 R 5", "65R5", "65 r 5", "65 remainder 5", "65 rem 5", "65 r5"], "395 ÷ 6 = 65 R 5. Check: 65 × 6 + 5 = 395.", "Go one step at a time: divide, multiply, subtract, bring down.", "Start: 6 does not fit in 3, so start with 39.", "like 12 R 3", LD(ld(395, 6, blank=True)))',
+  'F("Use long division: <b>457 ÷ 6</b> = ____ &nbsp; (use R for the remainder)", ["76 R 1", "76R1", "76 r 1", "76 remainder 1", "76 rem 1", "76 r1"], "457 ÷ 6 = 76 R 1. Check: 76 × 6 + 1 = 457.", "Go one step at a time: divide, multiply, subtract, bring down.", "Start: 6 does not fit in 4, so start with 45.", "like 12 R 3", LD(ld(457, 6, blank=True)))'),
+ ('["a plan for how much money you can spend", "important enough', '["to make every amount bigger by the same number of times", "important enough'),
+ ('budget → a plan for how much money you can spend;', 'scale up → to make every amount bigger by the same number of times;'),
+ ('With Grandma\'s party punch recipe (scaled up 10 times) and a bulk receipt,', 'With Grandma\'s party punch recipe (scaled up 10 times) and a packing slip for a bulk order,'),
+ ('(a recipe scaled up 10 times and a bulk receipt)', '(a recipe scaled up 10 times and a packing slip for a bulk order)'),
+ ('using the party receipt again;', 'using the packing slip again;'),
+ ('you proved zeros with a recipe and a receipt.', 'you proved zeros with a recipe and a packing slip.'),
+ ('Today you <b>prove</b> it all with a recipe and a receipt,', 'Today you <b>prove</b> it all with a recipe and a packing slip,'),
+])

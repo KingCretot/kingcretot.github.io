@@ -1,0 +1,167 @@
+import re
+def sub(fn, pairs):
+    s = open(fn).read()
+    for a, b in pairs:
+        assert a in s, (fn, a[:70])
+        s = s.replace(a, b)
+    open(fn, "w").write(s)
+sub("l28.py", [
+ ('F("Estimate first, then divide: <b>168 ÷ 21</b> = ____", ["8"], "Think 160 ÷ 20 = 8. Check: 21 × 8 = 168.", "Round both numbers: about 160 ÷ 20. Then check your digit by multiplying.", "Try 21 × 8.")',
+  'F("Estimate first, then divide: <b>126 ÷ 21</b> = ____", ["6"], "Think 120 ÷ 20 = 6. Check: 21 × 6 = 126.", "Round both numbers: about 120 ÷ 20. Then check your digit by multiplying.", "Try 21 × 6.")'),
+ ('100, 10 and 8. On the last one she should estimate with 160 ÷ 20', '100, 10 and 6. On the last one she should estimate with 120 ÷ 20'),
+ ('one two-digit-divisor problem (168 ÷ 21)', 'one two-digit-divisor problem (126 ÷ 21)'),
+ ('"<i>Or slippery</i> restates the hard word. That is a synonym clue."', '"<i>Or shy</i> restates the hard word. That is a synonym clue."'),
+])
+TRIP_OLD = re.search(r'TRIP = \(.*?\n        "\(6\).*?"\)\n', open("l29.py").read(), re.S).group(0)
+TRIP_NEW = '''TRIP = ("<b>Food Pantry Notice</b> (Mom brought it home for the fridge)<br>"
+        "(1) Thank you! Our neighborhood collected 2,448 cans this month. "
+        "(2) The cans will be packed into 8 crates, with the same number of cans in each crate. "
+        "(3) Each pantry shelf holds 12 cans. "
+        "(4) We also raised $1,260, and it will be <b>shared</b> equally by 6 food pantries. "
+        "(5) While the grown-ups load the truck, the kids will count cans. "
+        "(6) Since the pantry opens at noon, we will start packing at nine.")
+'''
+sub("l29.py", [
+ (TRIP_OLD, TRIP_NEW),
+ ('''{"word": "compatible numbers", "pos": "noun", "emoji": "🤝", "meaning": "Friendly numbers that are close to the real ones and easy to divide in your head.", "example": "For 824 ÷ 4, the <b>compatible numbers</b> are 800 ÷ 4."}''',
+  '''{"word": "ballpark", "pos": "adjective", "emoji": "⚾", "meaning": "Close enough to be useful, but not exact. A ballpark number is a rough estimate.", "example": "A <b>ballpark</b> answer for 824 ÷ 4 is 200."}'''),
+ ('''{"word": "itinerary", "pos": "noun", "emoji": "🗺️", "meaning": "A plan for a trip that tells where you will go and when.", "example": "Dad wrote the <b>itinerary</b> for our road trip on the fridge."}''',
+  '''{"word": "donation", "pos": "noun", "emoji": "🥫", "meaning": "Something you give to help other people, like food, clothes or money.", "example": "Our <b>donation</b> to the food pantry was two bags of cans."}'''),
+ ('"text": "On Thursday you saw that a 0 holds an empty place so the other digits stay where they belong. Today that same 0 shows up in <b>long division</b>, right in the quotient. Leave it out, and 206 turns into 26."',
+  '"text": "On Thursday you saw that a 0 holds an empty place so the other digits stay where they belong. Today that same 0 shows up in <b>long division</b>, right in the quotient. You met it once in December. Now the numbers are bigger, and you learn to catch a missing zero with an estimate. Leave it out, and 206 turns into 26."'),
+ ('"visual": {"kind": "emoji", "text": "0️⃣➗🚙"}', '"visual": {"kind": "emoji", "text": "0️⃣➗🥫"}'),
+ ('"say": "\\"Same zero as Thursday. Today it has a job inside long division, and it is the digit people forget most.\\""', '"say": "\\"Same zero as Thursday, and the same zero you met in December with 618 ÷ 6. Today the problems are bigger, and you get a new tool: the estimate that catches a missing zero.\\""'),
+ ('"say": "\\"Compatible numbers and magnitude are today\'s estimating tools. Plausible is the question you ask at the end: does my answer make sense?\\""', '"say": "\\"You know compatible numbers from two weeks ago. They give you a ballpark answer, and the ballpark tells you the magnitude. Plausible is the question you ask at the end: does my answer make sense?\\""'),
+ ('"text": "Before you divide <b>824 ÷ 4</b>, find its <b>magnitude</b>. Use compatible numbers."', '"text": "Before you divide <b>824 ÷ 4</b>, find its <b>magnitude</b>. Use compatible numbers to get a ballpark answer."'),
+ # 742 -> 763
+ ('F("Use long division: <b>742 ÷ 7</b> = ____", ["106"], "Estimate: 700 ÷ 7 = 100. Then 7 ÷ 7 = 1; 7 does not fit into 4, so write 0; 42 ÷ 7 = 6. <b>106</b>. Check: 106 × 7 = 742.", "After the hundreds, bring down the 4. Does 7 fit into 4? What do you write?", "The quotient has three digits. The middle one is 0.", None, LD(ld(742, 7, blank=True)))',
+  'F("Use long division: <b>763 ÷ 7</b> = ____", ["109"], "Estimate: 700 ÷ 7 = 100. Then 7 ÷ 7 = 1; 7 does not fit into 6, so write 0; 63 ÷ 7 = 9. <b>109</b>. Check: 109 × 7 = 763.", "After the hundreds, bring down the 6. Does 7 fit into 6? What do you write?", "The quotient has three digits. The middle one is 0.", None, LD(ld(763, 7, blank=True)))'),
+ ('M("In <b>742 ÷ 7 = 106</b>, why must you write the 0?"', 'M("In <b>763 ÷ 7 = 109</b>, why must you write the 0?"'),
+ ('"Because 7 does not fit into 4 tens, so the quotient has 0 tens, and the 0 holds that place.", "Because 106 looks better than 16."], 2,\n     "There are 4 tens and 7 does not fit,',
+  '"Because 7 does not fit into 6 tens, so the quotient has 0 tens, and the 0 holds that place.", "Because 109 looks better than 19."], 2,\n     "There are 6 tens and 7 does not fit,'),
+ ('"742 has no 0 in it. Look at what happens when you bring down the 4.", None, "It is not about looks. 16 × 7 = 112, not 742."', '"763 has no 0 in it. Look at what happens when you bring down the 6.", None, "It is not about looks. 19 × 7 = 133, not 763."'),
+ ('"listen": "106 (check 742) and 102 (check 918).', '"listen": "109 (check 763) and 102 (check 918).'),
+ ('742 ÷ 7 and 918 ÷ 9 on paper', '763 ÷ 7 and 918 ÷ 9 on paper'),
+ # 840/4 -> 690/3
+ ('"visual": LD(ld(840, 4)),', '"visual": LD(ld(690, 3)),'),
+ ('{"text": "<b>840 ÷ 4.</b> 8 hundreds ÷ 4 = 2. 4 tens ÷ 4 = 1. Then bring down the 0: 0 ÷ 4 = <b>0</b>. Write it! 840 ÷ 4 = <b>210</b>, not 21."}', '{"text": "<b>690 ÷ 3.</b> 6 hundreds ÷ 3 = 2. 9 tens ÷ 3 = 3. Then bring down the 0: 0 ÷ 3 = <b>0</b>. Write it! 690 ÷ 3 = <b>230</b>, not 23."}'),
+ ('"do": "She puts 210 on her mat, then removes the trailing 0 and reads the new number.",\n            "ask": "\\"840 ÷ 4: is 21 plausible? What is 800 ÷ 4?\\"",\n            "listen": "\\"No. 800 ÷ 4 is 200,',
+  '"do": "She puts 230 on her mat, then removes the trailing 0 and reads the new number.",\n            "ask": "\\"690 ÷ 3: is 23 plausible? What is 600 ÷ 3?\\"",\n            "listen": "\\"No. 600 ÷ 3 is 200,'),
+ ('F("<b>630 ÷ 3</b> = ____", ["210"], "6 hundreds ÷ 3 = 2. 3 tens ÷ 3 = 1. 0 ones ÷ 3 = 0. <b>210</b>. Check: 210 × 3 = 630.", "Estimate: 600 ÷ 3 = 200. Did you bring down the last digit and write a digit for it?")',
+  'F("<b>880 ÷ 4</b> = ____", ["220"], "8 hundreds ÷ 4 = 2. 8 tens ÷ 4 = 2. 0 ones ÷ 4 = 0. <b>220</b>. Check: 220 × 4 = 880.", "Estimate: 800 ÷ 4 = 200. Did you bring down the last digit and write a digit for it?")'),
+ ('"listen": "210; 400; 102.', '"listen": "220; 400; 102.'),
+ ('840 ÷ 4 = 210, 4,200 ÷ 6 = 700, and the warning 150 ÷ 6 = 25; then 630 ÷ 3, 3,600 ÷ 9', '690 ÷ 3 = 230, 4,200 ÷ 6 = 700, and the warning 150 ÷ 6 = 25; then 880 ÷ 4, 3,600 ÷ 9'),
+ ('Stopping before the last 0 of the dividend (840 ÷ 4 = 21). Ask: \\"Did every digit of the dividend come down? What is 0 ÷ 4?\\"', 'Stopping before the last 0 of the dividend (690 ÷ 3 = 23). Ask: \\"Did every digit of the dividend come down? What is 0 ÷ 3?\\"'),
+ ('or at the end (840 ÷ 4 = 210), including', 'or at the end (690 ÷ 3 = 230), including'),
+ ('and at the end (840 ÷ 4 = 210). She estimates', 'and at the end (690 ÷ 3 = 230). She estimates'),
+ # sort
+ ('{"text": "612 ÷ 6 = 12", "b": 1, "why": "600 ÷ 6 = 100, so 12 is far too small. It should be 102.", "hint": "What is 600 ÷ 6?"}', '{"text": "408 ÷ 4 = 12", "b": 1, "why": "400 ÷ 4 = 100, so 12 is far too small. It should be 102.", "hint": "What is 400 ÷ 4?"}'),
+ ('{"text": "824 ÷ 8 = 103", "b": 0, "why": "800 ÷ 8 = 100, and 103 is close to 100.", "hint": "What is 800 ÷ 8?"}', '{"text": "864 ÷ 8 = 108", "b": 0, "why": "800 ÷ 8 = 100, and 108 is close to 100.", "hint": "What is 800 ÷ 8?"}'),
+ ('"say": "Praise the estimate, not just the box: \\"600 ÷ 6 is 100. Yes, so 12 cannot be right.\\""', '"say": "Praise the estimate, not just the box: \\"400 ÷ 4 is 100. Yes, so 12 cannot be right.\\""'),
+ # Zoe 927 -> 954
+ ('WRONG927 = "    13\\n   ____\\n9 ) 927\\n   -9\\n   --\\n    027\\n    -27\\n    ---\\n      0"', 'WRONG927 = "    16\\n   ____\\n9 ) 954\\n   -9\\n   --\\n    054\\n    -54\\n    ---\\n      0"'),
+ ('"text": "Zoe divided 927 by 9 and got 13. Look at her work."', '"text": "Zoe divided 954 by 9 and got 16. Look at her work."'),
+ ('"Nothing. 13 is correct."], 1,\n     "After the 2 came down, 9 did not fit into 2. That needs a 0 in the tens place before the 7 comes down."', '"Nothing. 16 is correct."], 1,\n     "After the 5 came down, 9 did not fit into 5. That needs a 0 in the tens place before the 4 comes down."'),
+ ('"Estimate: 900 ÷ 9 = 100. 13 is far too small."', '"Estimate: 900 ÷ 9 = 100. 16 is far too small."'),
+ ('F("Fix it. <b>927 ÷ 9</b> = ____", ["103"], "9 ÷ 9 = 1; 9 does not fit into 2, so write 0; 27 ÷ 9 = 3. <b>103</b>. Check: 103 × 9 = 927."', 'F("Fix it. <b>954 ÷ 9</b> = ____", ["106"], "9 ÷ 9 = 1; 9 does not fit into 5, so write 0; 54 ÷ 9 = 6. <b>106</b>. Check: 106 × 9 = 954."'),
+ ('LD(ld(927, 9, blank=True)))])[0]],', 'LD(ld(954, 9, blank=True)))])[0]],'),
+ ('or \\"Check: 13 × 9 is 117, not 927.\\"', 'or \\"Check: 16 × 9 is 144, not 954.\\"'),
+ ("then Zoe's 927 ÷ 9 = 13, found and fixed", "then Zoe's 954 ÷ 9 = 16, found and fixed"),
+ # exit
+ ('F("<b>535 ÷ 5</b> = ____", ["107"], "5 ÷ 5 = 1; 5 does not fit into 3, so write 0; 35 ÷ 5 = 7. <b>107</b>. Check: 107 × 5 = 535."', 'F("<b>530 ÷ 5</b> = ____", ["106"], "5 ÷ 5 = 1; 5 does not fit into 3, so write 0; 30 ÷ 5 = 6. <b>106</b>. Check: 106 × 5 = 530."'),
+ ('"listen": "107; about 600; 400.', '"listen": "106; about 600; 400.'),
+ ('Class slide 18. 535 ÷ 5,', 'Class slide 18. 530 ÷ 5,'),
+ # after-class
+ ('"text": "Here is <b>963 ÷ 9</b>, finished. Read each line and say the step.",\n  "visual": LD(ld(963, 9)),', '"text": "Here is <b>872 ÷ 8</b>, finished. Read each line and say the step.",\n  "visual": LD(ld(872, 8)),'),
+ ('{"text": "Estimate first: 900 ÷ 9 = 100. The quotient is about 100, so it has three digits."},\n   {"text": "9 does not fit into 6, so the tens digit is <b>0</b>. Then 63 ÷ 9 = 7. 963 ÷ 9 = <b>107</b>."},\n   {"text": "<b>Check:</b> 107 × 9 = 963 ✔"}]',
+  '{"text": "Estimate first: 800 ÷ 8 = 100. The quotient is about 100, so it has three digits."},\n   {"text": "8 does not fit into 7, so the tens digit is <b>0</b>. Then 72 ÷ 8 = 9. 872 ÷ 8 = <b>109</b>."},\n   {"text": "<b>Check:</b> 109 × 8 = 872 ✔"}]'),
+ ('{"text": "412 ÷ 4", "b": 0,', '{"text": "416 ÷ 4", "b": 0,'),
+ ('F("Use long division: <b>436 ÷ 4</b> = ____", ["109"], "4 ÷ 4 = 1; 4 does not fit into 3, so write 0; 36 ÷ 4 = 9. <b>109</b>. Check: 109 × 4 = 436.", "After the hundreds, bring down the 3. Does 4 fit into 3? What do you write?", "The middle digit is 0.", None, LD(ld(436, 4, blank=True)))',
+  'F("Use long division: <b>836 ÷ 4</b> = ____", ["209"], "8 ÷ 4 = 2; 4 does not fit into 3, so write 0; 36 ÷ 4 = 9. <b>209</b>. Check: 209 × 4 = 836.", "After the hundreds, bring down the 3. Does 4 fit into 3? What do you write?", "The middle digit is 0.", None, LD(ld(836, 4, blank=True)))'),
+ ('F("Use long division: <b>721 ÷ 7</b> = ____", ["103"], "7 ÷ 7 = 1; 7 does not fit into 2, so write 0; 21 ÷ 7 = 3. <b>103</b>. Check: 103 × 7 = 721.", "After the hundreds, bring down the 2. Does 7 fit into 2? What do you write?", "The middle digit is 0.", None, LD(ld(721, 7, blank=True)))',
+  'F("Use long division: <b>735 ÷ 7</b> = ____", ["105"], "7 ÷ 7 = 1; 7 does not fit into 3, so write 0; 35 ÷ 7 = 5. <b>105</b>. Check: 105 × 7 = 735.", "After the hundreds, bring down the 3. Does 7 fit into 3? What do you write?", "The middle digit is 0.", None, LD(ld(735, 7, blank=True)))'),
+ # check sets
+ ('s1 = [mid(654, 6),', 's1 = [mid(921, 3),'),
+ ('M("Maya wrote <b>636 ÷ 6 = 16</b>. What did she overlook?", ["Nothing. 16 is correct.", "The remainder. The answer is 16 R 3.", "The 0 at the end. The answer is 160.", "The 0 in the tens place. The answer is 106."], 3,\n       "6 does not fit into 3 tens, so the tens digit is 0: 106. Check: 106 × 6 = 636.",\n       ["Estimate: 600 ÷ 6 = 100. 16 is far too small.", "636 ÷ 6 comes out even. The trouble is a missing digit.", "Check: 160 × 6 = 960, not 636.", None])',
+  'M("Maya wrote <b>540 ÷ 5 = 18</b>. What did she overlook?", ["Nothing. 18 is correct.", "The remainder. The answer is 18 R 3.", "The 0 at the end. The answer is 180.", "The 0 in the tens place. The answer is 108."], 3,\n       "5 does not fit into 4 tens, so the tens digit is 0: 108. Check: 108 × 5 = 540.",\n       ["Estimate: 500 ÷ 5 = 100. 18 is far too small.", "540 ÷ 5 comes out even. The trouble is a missing digit.", "Check: 180 × 5 = 900, not 540.", None])'),
+ ('<i>Mom\'s note: (1) Gas for the whole trip cost $624. (2) We drove for 6 days and spent the same on gas each day. (3) The dogs slept most of the way.</i><br>You say gas cost $104 each day.', '<i>Mom\'s note: (1) Gas for the whole trip cost $828. (2) We drove for 4 days and spent the same on gas each day. (3) The dogs slept most of the way.</i><br>You say gas cost $207 each day.'),
+ ('"Sentence 1 gives $624 and sentence 2 gives 6 equal days. 624 ÷ 6 = 104."', '"Sentence 1 gives $828 and sentence 2 gives 4 equal days. 828 ÷ 4 = 207."'),
+ ('"compatible"], 2, "<i>Plausible</i> means it makes sense and could be true.",\n       ["Crucial means extremely important.", "Trailing means coming at the end.", None, "Compatible numbers are friendly numbers for estimating."]', '"ballpark"], 2, "<i>Plausible</i> means it makes sense and could be true.",\n       ["Crucial means extremely important.", "Trailing means coming at the end.", None, "Ballpark means close, but not exact."]'),
+ ('s2 = [mid(816, 8),', 's2 = [mid(312, 3),'),
+ ('["magnitude", "trailing zero", "compatible number", "itinerary"], 1, "A <i>trailing zero</i> comes at the end, like the 0 in 840.",\n       ["Magnitude is the size of a number.", None, "Compatible numbers are friendly numbers for estimating.", "An itinerary is a plan for a trip."]',
+  '["magnitude", "trailing zero", "ballpark", "donation"], 1, "A <i>trailing zero</i> comes at the end, like the 0 in 690.",\n       ["Magnitude is the size of a number.", None, "Ballpark means close, but not exact.", "A donation is something you give to help others."]'),
+ # practice
+ ('M("Lena wrote <b>520 ÷ 5 = 14</b>. What did she overlook?", ["The 0 in the tens place. The answer is 104.", "The 0 at the end. The answer is 140.", "Nothing. 14 is correct.", "The remainder. The answer is 14 R 5."], 0,\n    "5 ÷ 5 = 1; 5 does not fit into 2, so the tens digit is 0; 20 ÷ 5 = 4. 104. Check: 104 × 5 = 520.",\n    [None, "Check: 140 × 5 = 700, not 520.", "Estimate: 500 ÷ 5 = 100. 14 is far too small.",',
+  'M("Lena wrote <b>510 ÷ 5 = 12</b>. What did she overlook?", ["The 0 in the tens place. The answer is 102.", "The 0 at the end. The answer is 120.", "Nothing. 12 is correct.", "The remainder. The answer is 12 R 5."], 0,\n    "5 ÷ 5 = 1; 5 does not fit into 1, so the tens digit is 0; 10 ÷ 5 = 2. 102. Check: 102 × 5 = 510.",\n    [None, "Check: 120 × 5 = 600, not 510.", "Estimate: 500 ÷ 5 = 100. 12 is far too small.",'),
+ ('<i>Receipt: (1) 8 bags of dog food. (2) Total: $832. (3) Thank you for shopping with us.</i><br>Dad says each bag cost $12.', '<i>Receipt: (1) 6 bags of dog food. (2) Total: $630. (3) Thank you for shopping with us.</i><br>Dad says each bag cost $15.'),
+ ('"12 is an even number.", "800 ÷ 8 = 100, so each bag costs about $100.", "Line 1 says there are 8 bags."], 2,\n    "Lines 1 and 2 give 832 ÷ 8. Compatible numbers: 800 ÷ 8 = 100. The real answer is $104."', '"15 is an odd number.", "600 ÷ 6 = 100, so each bag costs about $100.", "Line 1 says there are 6 bags."], 2,\n    "Lines 1 and 2 give 630 ÷ 6. Compatible numbers: 600 ÷ 6 = 100. The real answer is $105."'),
+ # packet
+ ('"friendly numbers that are easy to divide", "to miss something you did not notice"]', '"close enough to be useful, but not exact", "to miss something you did not notice"]'),
+ ('["likely to be true; it makes sense", "a plan for a trip",', '["likely to be true; it makes sense", "something you give to help others",'),
+ ('5. 714 ÷ 7 is about ______ ÷ 7 = ______. &nbsp;&nbsp; Circle: &nbsp; 12 &nbsp;&nbsp; 102 &nbsp;&nbsp; 1,002', '5. 808 ÷ 8 is about ______ ÷ 8 = ______. &nbsp;&nbsp; Circle: &nbsp; 11 &nbsp;&nbsp; 101 &nbsp;&nbsp; 1,001'),
+ ('"700 ÷ 7 = 100; circle 102 (check 102 × 7 = 714)"', '"800 ÷ 8 = 100; circle 101 (check 101 × 8 = 808)"'),
+ ('I am driving 1,236 miles to see my sister.', 'I am driving 1,236 miles to see an old friend.'),
+ ('trailing zero → a zero at the very end of a number; compatible numbers → friendly numbers that are easy to divide; magnitude', 'trailing zero → a zero at the very end of a number; ballpark → close enough to be useful, but not exact; magnitude'),
+ ('itinerary → a plan for a trip; crucial', 'donation → something you give to help others; crucial'),
+ # text-related wording
+ ('"title": "The road trip itinerary", "text": "Dad wrote a plan for the summer trip. Read it out loud. Watch the numbers."', '"title": "The food pantry notice", "text": "Mom helps at the food pantry. She brought this notice home. Read it out loud. Watch the numbers."'),
+ ('{"text": "First, the big picture: what is this itinerary <b>mostly</b> about?"}, {"text": "How the family will split up the miles, the gas and the hotel money for the trip."}', '{"text": "First, the big picture: what is this notice <b>mostly</b> about?"}, {"text": "What the neighborhood collected, and how the cans and the money will be split into equal parts."}'),
+ ('"ask": "\\"What is the itinerary mostly about? Which sentence starts with <i>While</i>? Which one starts with <i>Since</i>?\\"",\n            "listen": "Splitting the trip into equal parts.', '"ask": "\\"What is the notice mostly about? Which spelling word did you see? Which sentence starts with <i>While</i>? Which one starts with <i>Since</i>?\\"",\n            "listen": "Splitting the cans and the money into equal parts. <i>Shared</i>.'),
+ ('F("How many miles will the family drive <b>each day</b>? Estimate, solve on paper, then say it. ____", ["306", "306 miles"]', 'F("How many cans go in <b>each crate</b>? Estimate, solve on paper, then say it. ____", ["306", "306 cans"]'),
+ ('["(1) This summer we are driving to the mountains and back, 2,448 miles in all.", "(2) We will drive on 8 days and go the same number of miles each day.", "(3) The truck goes 12 miles on one gallon of gas.", "(6) Since River and Cam need to stretch, we will stop at a park every afternoon."], 1,\n     "Sentence 2 gives the 8 days and says each day is the same number of miles. Equal parts means divide.",\n     ["Sentence 1 gives the total miles, the number you divide. It does not tell how many parts.", None, "Sentence 3 is about gas, not about days.", "Sentence 6 is about stops for the dogs."]',
+  '["(1) Thank you! Our neighborhood collected 2,448 cans this month.", "(2) The cans will be packed into 8 crates, with the same number of cans in each crate.", "(3) Each pantry shelf holds 12 cans.", "(6) Since the pantry opens at noon, we will start packing at nine."], 1,\n     "Sentence 2 gives the 8 crates and says each crate gets the same number. Equal parts means divide.",\n     ["Sentence 1 gives the total, the number you divide. It does not tell how many parts.", None, "Sentence 3 is about shelves, not crates.", "Sentence 6 is about what time the work starts."]'),
+ ('M("Nora says, “You will drive 36 miles each day.” Which fact shows that 36 is <b>not plausible</b>?",\n     ["36 is an even number.", "2,400 ÷ 8 = 300, so the answer must be about 300.", "36 has two digits, and 8 has one.", "36 miles is too far to drive in a day."]',
+  'M("Nora says, “Each crate gets 36 cans.” Which fact shows that 36 is <b>not plausible</b>?",\n     ["36 is an even number.", "2,400 ÷ 8 = 300, so the answer must be about 300.", "36 has two digits, and 8 has one.", "36 cans are too heavy for one crate."]'),
+ ('"36 miles is a very short drive. And the question is about the math."', '"The notice says nothing about weight. Estimate with the numbers it gives."'),
+ ('F("How many dollars does <b>one hotel night</b> cost? ____", ["210", "210 dollars"]', 'F("How many dollars does <b>each food pantry</b> get? ____", ["210", "210 dollars"]'),
+ ('M("Which sentence <b>proves</b> your hotel answer?",\n     ["(2) We will drive on 8 days and go the same number of miles each day.", "(3) The truck goes 12 miles on one gallon of gas.", "(5) While I drive, Bailey will read the map and count the miles.", "(4) Mom has saved $1,260 for 6 nights in hotels, and every night costs the same."], 3,\n     "Sentence 4 gives the $1,260, the 6 nights, and says every night costs the same.",\n     ["Sentence 2 is about miles each day.", "Sentence 3 is about gas.", "Sentence 5 tells who does what in the truck.", None]',
+  'M("Which sentence <b>proves</b> your answer about the money?",\n     ["(2) The cans will be packed into 8 crates, with the same number of cans in each crate.", "(3) Each pantry shelf holds 12 cans.", "(5) While the grown-ups load the truck, the kids will count cans.", "(4) We also raised $1,260, and it will be shared equally by 6 food pantries."], 3,\n     "Sentence 4 gives the $1,260 and the 6 food pantries, and says the money is shared equally.",\n     ["Sentence 2 is about cans in crates.", "Sentence 3 is about shelves.", "Sentence 5 tells who does which job.", None]'),
+ ('"ask": "Bonus if there is time: \\"How many gallons of gas for the whole trip? Which two sentences do you need?\\" (Sentences 1 and 3: 2,448 ÷ 12 = 204 gallons.)",\n            "listen": "306 miles and $210, each with its estimate first. She points to a sentence in the itinerary as the proof;',
+  '"ask": "Bonus if there is time: \\"How many shelves will all the cans fill? Which two sentences do you need?\\" (Sentences 1 and 3: 2,448 ÷ 12 = 204 shelves.)",\n            "listen": "306 cans and $210, each with its estimate first. She points to a sentence in the notice as the proof;'),
+ ('"block": "The road trip itinerary (reading proof)", "do": "Class slides 16–17. Main idea first; miles each day (306) and the cost of one hotel night ($210),', '"block": "The food pantry notice (reading proof)", "do": "Class slides 16–17. Main idea first; cans in each crate (306) and the money for each food pantry ($210),'),
+ ('Ask: \\"Which sentence in Dad\'s itinerary tells you that?\\"', 'Ask: \\"Which sentence in the notice tells you that?\\"'),
+ ('In a real-world text (a road trip itinerary) she says', 'In a real-world text (a food pantry notice) she says'),
+ ("using Dad's itinerary again;", "using the food pantry notice again;"),
+ ("She proves answers with sentences from Dad's road trip itinerary.", "She proves answers with sentences from a food pantry notice."),
+ ('"Tell them about something small but <b>crucial</b> in your book."', '"Tell them about something small but <b>crucial</b> in your book."'),
+])
+sub("l30.py", [
+ ('''{"word": "budget", "pos": "noun", "emoji": "💰", "meaning": "A plan for how much money you can spend.", "example": "Mom's <b>budget</b> for the party is $300."}''',
+  '''{"word": "scale up", "pos": "verb", "emoji": "📈", "meaning": "To make every amount bigger by the same number of times.", "example": "Grandma will <b>scale up</b> her recipe: 10 times as much of everything."}'''),
+ ('RECEIPT = ("<b>Receipt: party supplies, bought in bulk</b><br>"\n           "(1) Napkins: 4 packs, 832 napkins in all. "\n           "(2) Balloons: 12 bags, 1,260 balloons in all. "\n           "(3) Party tent: $630 for 3 days, the same price each day. "\n           "(4) Every pack of napkins holds the same quantity, and so does every bag of balloons. "\n           "(5) Since you bought in bulk, you saved $20 today.")',
+  'RECEIPT = ("<b>Packing slip</b> (taped to the big box on the porch)<br>"\n           "(1) Napkins: 4 packs, 832 napkins in all. "\n           "(2) Paper cups: 12 sleeves, 1,260 cups in all. "\n           "(3) Folding chairs: $480 for 4 days, the same price each day. "\n           "(4) Every pack of napkins holds the same quantity, and so does every sleeve of cups. "\n           "(5) Since you ordered in bulk, shipping was free.")'),
+ ('"say": "\\"Reasoning, defend and inspect are today\'s working words. Budget, quantity and bulk are in today\'s reading.\\""', '"say": "\\"Reasoning, defend and inspect are today\'s working words. Scale up, quantity and bulk are in today\'s reading.\\""'),
+ ('"text": "Grandma is scaling her recipe up for the family reunion. Read the card out loud. Watch the numbers."', '"text": "Grandma will <b>scale up</b> her recipe for the family reunion. Read the card out loud. Watch the numbers."'),
+ ('F("Use long division: <b>936 ÷ 9</b> = ____", ["104"], "9 ÷ 9 = 1; 9 does not fit into 3, so write 0; 36 ÷ 9 = 4. <b>104</b>. Check: 104 × 9 = 936.", "After the hundreds, bring down the 3. Does 9 fit into 3? What do you write?", "The middle digit is 0.", None, LD(ld(936, 9, blank=True)))',
+  'F("Use long division: <b>612 ÷ 3</b> = ____", ["204"], "6 ÷ 3 = 2; 3 does not fit into 1, so write 0; 12 ÷ 3 = 4. <b>204</b>. Check: 204 × 3 = 612.", "After the hundreds, bring down the 1. Does 3 fit into 1? What do you write?", "The middle digit is 0.", None, LD(ld(612, 3, blank=True)))'),
+ ('"ask": "\\"What was your estimate for 936 ÷ 9?\\"",\n            "listen": "70,000 and 104, with the estimate 900 ÷ 9 = 100. If she types 14,', '"ask": "\\"What was your estimate for 612 ÷ 3?\\"",\n            "listen": "70,000 and 204, with the estimate 600 ÷ 3 = 200. If she types 24,'),
+ ('70 × 1,000 and 936 ÷ 9.', '70 × 1,000 and 612 ÷ 3.'),
+ ('"title": "The party receipt", "text": "Mom bought the supplies in bulk. Read the receipt out loud."', '"title": "The packing slip", "text": "Mom ordered the reunion supplies in bulk. A big box came today. Read the packing slip out loud."'),
+ ('{"text": "A receipt gives totals.', '{"text": "A packing slip gives totals.'),
+ ('F("How many balloons are in <b>one bag</b>? ____", ["105", "105 balloons"]', 'F("How many cups are in <b>one sleeve</b>? ____", ["105", "105 cups"]'),
+ ('M("Which line <b>proves</b> that you divide the balloons by 12?",\n     ["(1) Napkins: 4 packs, 832 napkins in all.", "(2) Balloons: 12 bags, 1,260 balloons in all.", "(3) Party tent: $630 for 3 days, the same price each day.", "(5) Since you bought in bulk, you saved $20 today."], 1,\n     "Line 2 gives the 12 bags and the 1,260 balloons.",\n     ["Line 1 is about napkins.", None, "Line 3 is about the tent.", "Line 5 is about the money saved."]',
+  'M("Which line <b>proves</b> that you divide the cups by 12?",\n     ["(1) Napkins: 4 packs, 832 napkins in all.", "(2) Paper cups: 12 sleeves, 1,260 cups in all.", "(3) Folding chairs: $480 for 4 days, the same price each day.", "(5) Since you ordered in bulk, shipping was free."], 1,\n     "Line 2 gives the 12 sleeves and the 1,260 cups.",\n     ["Line 1 is about napkins.", None, "Line 3 is about the chairs.", "Line 5 is about shipping."]'),
+ ('F("How many dollars does the tent cost for <b>one day</b>? ____", ["210", "210 dollars"], "630 ÷ 3 = <b>210</b>. 6 hundreds ÷ 3 = 2, 3 tens ÷ 3 = 1, 0 ones ÷ 3 = 0. Check: 210 × 3 = 630.", "Estimate: 600 ÷ 3 = 200. Did you bring down the last 0 and write a digit for it?")',
+  'F("How many dollars do the chairs cost for <b>one day</b>? ____", ["120", "120 dollars"], "480 ÷ 4 = <b>120</b>. 4 hundreds ÷ 4 = 1, 8 tens ÷ 4 = 2, 0 ones ÷ 4 = 0. Check: 120 × 4 = 480.", "Estimate: 400 ÷ 4 = 100. Did you bring down the last 0 and write a digit for it?")'),
+ ('"ask": "On the tent: \\"Where is the zero this time? Explain it.\\" (At the end: 0 ones ÷ 3 = 0, and the 0 holds the ones place so the 2 stays in the hundreds.)",\n            "listen": "208, 105 and 210,', '"ask": "On the chairs: \\"Where is the zero this time? Explain it.\\" (At the end: 0 ones ÷ 4 = 0, and the 0 holds the ones place so the 1 stays in the hundreds.)",\n            "listen": "208, 105 and 120,'),
+ ('"block": "Text 2: the party receipt", "do": "Class slides 10–11. Napkins (208), balloons (105) and the tent ($210):', '"block": "Text 2: the packing slip", "do": "Class slides 10–11. Napkins (208), cups (105) and the chairs ($120):'),
+ ('{"text": "432 ÷ 4 = 108", "b": 0, "why": "400 ÷ 4 = 100, and 108 × 4 = 432.", "hint": "What is 400 ÷ 4?"}', '{"text": "306 ÷ 3 = 102", "b": 0, "why": "300 ÷ 3 = 100, and 102 × 3 = 306.", "hint": "What is 300 ÷ 3?"}'),
+ ('"prompts": ["Pick one: <b>721 ÷ 7</b>,', '"prompts": ["Pick one: <b>606 ÷ 6</b>,'),
+ ('the right quotient (103, 210 or 204)', 'the right quotient (101, 210 or 204)'),
+ ('M("<i>Recipe note: (1) Grandma started baking at five in the morning. (2) She made cornbread for 927 people at the fair. (3) One pan serves 9 people.</i>', 'M("<i>Recipe note: (1) Grandma started baking at five in the morning. (2) She made cornbread for 1,648 people at the fair. (3) One pan serves 16 people.</i>'),
+ ('"Sentence 2 gives 927 people and sentence 3 gives 9 people for each pan. 927 ÷ 9 = 103."', '"Sentence 2 gives 1,648 people and sentence 3 gives 16 people for each pan. 1,648 ÷ 16 = 103."'),
+ ('F("Dad\'s budget for dog food is <b>$642</b> for <b>6 months</b>, the same amount each month. How many dollars is that each month? ____", ["107", "107 dollars"], "642 ÷ 6 = <b>107</b>. Estimate: 600 ÷ 6 = 100. Check: 107 × 6 = 642.", "6 ÷ 6 = 1. Bring down the 4: does 6 fit into 4?")',
+  'F("Dad\'s budget for dog food is <b>$624</b> for <b>3 months</b>, the same amount each month. How many dollars is that each month? ____", ["208", "208 dollars"], "624 ÷ 3 = <b>208</b>. Estimate: 600 ÷ 3 = 200. Check: 208 × 3 = 624.", "6 ÷ 3 = 2. Bring down the 2: does 3 fit into 2?")'),
+ ('"title": "Dividing 618 by 6", "text": "Put the steps in order for <b>618 ÷ 6</b>.",\n  "steps": ["Estimate: 600 ÷ 6 = 100.", "Divide the hundreds: 6 ÷ 6 = 1.", "Bring down the 1.", "6 does not fit into 1, so write 0 in the tens place.", "Bring down the 8 to make 18.", "Divide: 18 ÷ 6 = 3. The quotient is 103.", "Check: 103 × 6 = 618."]',
+  '"title": "Dividing 816 by 4", "text": "Put the steps in order for <b>816 ÷ 4</b>.",\n  "steps": ["Estimate: 800 ÷ 4 = 200.", "Divide the hundreds: 8 ÷ 4 = 2.", "Bring down the 1.", "4 does not fit into 1, so write 0 in the tens place.", "Bring down the 6 to make 16.", "Divide: 16 ÷ 4 = 4. The quotient is 204.", "Check: 204 × 4 = 816."]'),
+ ('"hint": "The estimate comes first and the check comes last. The 0 is written before the 8 comes down."', '"hint": "The estimate comes first and the check comes last. The 0 is written before the 6 comes down."'),
+ ('F("Use long division: <b>395 ÷ 6</b> = ____ &nbsp; (use R for the remainder)", ["65 R 5", "65R5", "65 r 5", "65 remainder 5", "65 rem 5", "65 r5"], "395 ÷ 6 = 65 R 5. Check: 65 × 6 + 5 = 395.", "Go one step at a time: divide, multiply, subtract, bring down.", "Start: 6 does not fit in 3, so start with 39.", "like 12 R 3", LD(ld(395, 6, blank=True)))',
+  'F("Use long division: <b>457 ÷ 6</b> = ____ &nbsp; (use R for the remainder)", ["76 R 1", "76R1", "76 r 1", "76 remainder 1", "76 rem 1", "76 r1"], "457 ÷ 6 = 76 R 1. Check: 76 × 6 + 1 = 457.", "Go one step at a time: divide, multiply, subtract, bring down.", "Start: 6 does not fit in 4, so start with 45.", "like 12 R 3", LD(ld(457, 6, blank=True)))'),
+ ('["a plan for how much money you can spend", "important enough', '["to make every amount bigger by the same number of times", "important enough'),
+ ('budget → a plan for how much money you can spend;', 'scale up → to make every amount bigger by the same number of times;'),
+ ('With Grandma\'s party punch recipe (scaled up 10 times) and a bulk receipt,', 'With Grandma\'s party punch recipe (scaled up 10 times) and a packing slip for a bulk order,'),
+ ('(a recipe scaled up 10 times and a bulk receipt)', '(a recipe scaled up 10 times and a packing slip for a bulk order)'),
+ ('using the party receipt again;', 'using the packing slip again;'),
+ ('You proved zeros with a recipe and a receipt.', 'You proved zeros with a recipe and a packing slip.'),
+ ('Today you <b>prove</b> it all with a recipe and a receipt,', 'Today you <b>prove</b> it all with a recipe and a packing slip,'),
+])

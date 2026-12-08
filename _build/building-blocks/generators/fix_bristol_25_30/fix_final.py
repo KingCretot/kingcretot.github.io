@@ -1,0 +1,10 @@
+from lib import F
+f = F(28)
+f.rep('card.desc', '(one word, like sharing)', '(one or two words, like sharing)')
+f.save()
+f = F(29)
+f.rep('practice.questions[0].why', 'Bristol got mad on her own.', 'Bristol got mad at first.')
+f.save()
+f = F(30)
+print(f.tree('', [(r'A topic is one word\.', 'A topic is one or two words.')]))
+f.save()

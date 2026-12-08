@@ -48,7 +48,7 @@ TOPICS = {
   8: ("Main Idea and Details", "Main idea & details", "#0047BA", [("Reading Power: Main Idea & Details", RP+"KCE_RP_U6L1_MainIdea.html"),("Reading Power: Key Details", RP+"KCE_RP_U7L1_KeyDetails.html")]),
   9: ("Word Power: Context Clues", "Reading vocabulary", "#16A085", [("Reading Power: Context Clues", RP+"KCE_RP_U4L1_ContextClues.html"),("Reading Power: Multiple-Meaning Words", RP+"KCE_RP_U4L4_MultiMeaning.html")]),
   10: ("Two-Digit Divisors", "Long division, 2-digit divisors", "#D35400", [("Pathways Week 7 Math: Deja's Food Drive", PW+"grade4-5/week7/math.html"),("Pathways Week 7A: The Bake Sale Split", PW+"grade4-5/week7a/lesson.html")]),
-  11: ("Fraction x Fraction", "Fraction x fraction + final check", "#DB2F30", [("Fraction Falls, Lesson 5: Fraction Times Fraction", MF+"World%202%20-%20Fraction%20Falls/MathFoundations_FractionFalls_Lesson5.html"),("Pathways Week 8 Math: Sophia's Garden Plot", PW+"grade4-5/week8/math.html")]),
+  11: ("Zeros and Place Value", "Place value, × and ÷ by 10, 100 and 1,000, zeros in the quotient", "#DB2F30", []),  # Dec 8, 2026: was Fraction x Fraction (approved Jan-Mar plan)
  },
 }
 MASTERY = {"bristol": 85, "bailey": 90}
