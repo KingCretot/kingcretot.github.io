@@ -326,6 +326,14 @@ PROJECTS["bristol"] = PROJECTS["bailey"] = [p + (_simon_desc(p[4]),) for p in _S
 # The winter break now falls inside Week 5 (after Lesson 13), so the Holiday Gazette card follows Lesson 13, not the week.
 PROJECT_AFTER_LESSON = {"bristol": {"holiday.html": 13}, "bailey": {"holiday.html": 13}}
 PENDING = {"bristol": set(range(10, 19)), "bailey": set(range(10, 19))}
+# ── Dec 8, 2026: Lessons 10–18 rewritten for the new days (bb_dec8_rewrite.py), so nothing is held any more.
+# Each lesson started from its Nov 8 version (same Thu / Mon Zoom / Tue pattern) and was adjusted for the break:
+# Lesson 13 (Thu Dec 17) is the last lesson before the winter break and carries the break list; Lesson 14 (Mon Jan 4,
+# Zoom) is the welcome-back lesson with the Holiday Gazette; Lessons 16 and 17 are ordinary lessons again.
+# For the Lesson 19+ build: the Lesson 18 Practice and Packet sit on the weekend after Lesson 19 (already on the
+# Lesson 18 list); Bailey's Long Division Lane capstone (Lesson 8) left the winter stay-sharp list and needs a home
+# after Lesson 18.
+PENDING = {"bristol": set(), "bailey": set()}
 PENDING_NOTE = "The plan for this lesson is being updated. It will be posted after the lesson on Tue, Dec 8. The date may change."
 # Lesson 14 (Mon Jan 4, Zoom) is now the first lesson back, so Week 6 (Lessons 16–18) is no longer the welcome-back week.
 for _w in ("bristol", "bailey"):
