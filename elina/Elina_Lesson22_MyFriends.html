@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Elina's English — Lesson 22: My Friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#012a3d;--pool1:#00637a;--pool2:#00a7b5;--pool3:#5be0d8;--ink:#012a38;--gold:#ffcc4d;--coral:#ff6f6f;--violet:#6b4fc8;--green:#16a34a;--soft:#f2fbfb;--line:#d6eef0;}
+*{box-sizing:border-box;}html,body{margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 10% 15%,rgba(255,255,255,.18) 0,transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,255,255,.14) 0,transparent 45%),linear-gradient(160deg,var(--deep) 0%,var(--pool1) 42%,var(--pool2) 75%,var(--pool3) 100%);background-attachment:fixed;overflow-x:hidden;}
+h1,h2,h3{font-family:'Poppins',sans-serif;}
+#app{max-width:980px;margin:0 auto;padding:12px 14px 100px;}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(1,42,56,.5);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:16px;padding:8px 12px;margin-bottom:12px;position:relative;z-index:5;color:#fff;}
+.hud .who{font-weight:700;font-size:15px;white-space:nowrap;}.hud .who span{font-size:24px;vertical-align:middle;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1;min-width:120px;}
+.dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.35);cursor:pointer;padding:0;}
+.dot.active{background:var(--gold);transform:scale(1.35);}.dot.done{background:var(--pool3);}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.pill.on{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.score{display:flex;align-items:center;gap:6px;background:rgba(255,204,77,.18);border:1px solid var(--gold);border-radius:999px;padding:3px 4px 3px 10px;font-weight:800;font-size:15px;}
+.score button{width:32px;height:32px;border-radius:50%;border:none;background:var(--gold);color:var(--ink);font-weight:900;font-size:16px;cursor:pointer;line-height:1;}
+.timer-pill{font-variant-numeric:tabular-nums;}
+.slide{display:none;animation:pop .35s ease;}.slide.active{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.card{background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(1,42,56,.28);padding:22px 24px 20px;}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.kicker{display:inline-block;background:var(--soft);color:var(--pool1);font-weight:800;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;padding:5px 12px;border-radius:999px;}
+.mins{font-size:12px;font-weight:800;color:#7a8f95;background:#f4f7f7;border-radius:999px;padding:4px 10px;}
+h2.t{font-size:27px;margin:6px 0 2px;color:var(--deep);line-height:1.2;}
+.fr{display:block;color:var(--violet);font-style:italic;font-size:.9em;margin-top:2px;}
+span.fr.inl{display:inline;margin-left:6px;}
+body.no-fr .fr{display:none!important;}
+.lead{font-size:18px;margin:10px 0 12px;line-height:1.45;}
+.big-goal{background:linear-gradient(135deg,#fff7dd,#ffeeb3);border:3px solid var(--gold);border-radius:18px;padding:14px 18px;margin:12px 0;font-size:21px;font-weight:700;font-family:'Poppins';}
+.big-goal small{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#a07800;margin-bottom:4px;}
+.bibi{display:flex;gap:12px;align-items:flex-start;background:#eef9fa;border-radius:16px;padding:12px 14px;margin:10px 0;}
+.bibi .b{font-size:40px;line-height:1;flex:none;}.bibi p{margin:0;font-size:17px;line-height:1.5;}
+.btn{font-family:'Poppins';font-weight:700;font-size:16px;border:none;border-radius:14px;padding:11px 18px;cursor:pointer;background:var(--pool1);color:#fff;}
+.btn.gold{background:var(--gold);color:var(--ink);}.btn.ghost{background:#fff;color:var(--pool1);border:2px solid var(--pool1);}.btn.red{background:var(--coral);}
+.btn:active{transform:scale(.97);}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}.center{justify-content:center;}
+.spk{border:none;background:var(--soft);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px;flex:none;}
+details.tutor{margin-top:14px;border:2px dashed #b9c9cc;border-radius:14px;background:#fafcfc;}
+details.tutor summary{cursor:pointer;padding:9px 14px;font-weight:700;color:#4a6670;font-size:14px;list-style:none;}
+details.tutor summary::before{content:"🧑‍🏫 ";}details.tutor[open] summary{border-bottom:1px dashed #b9c9cc;}
+details.tutor .in{padding:10px 16px 12px;font-size:14.5px;line-height:1.55;}
+details.tutor .in b{color:var(--pool1);}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0;}
+.qcard{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:18px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:flex-start;}
+.qcard .tx{flex:1;}.qcard .s{display:block;font-size:14px;font-weight:500;color:#4a6670;margin-top:5px;}
+.qcard.asked{background:#e7f8ee;border-color:var(--green);}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.starter{background:#fff7dd;border:1.5px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;font-weight:600;}
+.starter .fr{font-size:13px;}
+.askback{background:#f1ecff;border:2px solid var(--violet);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;}
+/* wheel */
+.wheel-wrap{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.wheel{width:250px;height:250px;border-radius:50%;border:6px solid var(--gold);position:relative;transition:transform 3s cubic-bezier(.17,.67,.21,1);background:conic-gradient(#ffe7a3 0 60deg,#c9f1f3 60deg 120deg,#ffd6cc 120deg 180deg,#e4dcff 180deg 240deg,#d7f5da 240deg 300deg,#ffe1f0 300deg 360deg);}
+.wheel span{position:absolute;left:50%;top:50%;font-size:34px;transform-origin:0 0;}
+.pointer{font-size:38px;}
+.wq{flex:1;min-width:260px;background:var(--soft);border-radius:18px;padding:16px;font-size:22px;font-weight:700;font-family:'Poppins';min-height:120px;}
+.wq .s{display:block;font-size:15px;font-family:'Inter';font-weight:500;color:#4a6670;margin-top:8px;}
+/* story */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0;}
+.panel{border-radius:18px;padding:12px;text-align:center;cursor:pointer;position:relative;min-height:190px;border:3px solid transparent;}
+.panel.night{background:linear-gradient(180deg,#14305a,#2b5288);color:#fff;}.panel.night .fr{color:#d9ccff;}
+.panel.day{background:linear-gradient(180deg,#fff2c4,#ffd98a);}
+.panel.dusk{background:linear-gradient(180deg,#ffb38a,#7b4fa0);color:#fff;}.panel.dusk .fr{color:#ffe9ff;}
+.panel.playing{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,204,77,.5);}
+.panel .tag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:2px 8px;}
+.panel .sc{font-size:44px;line-height:1.1;margin:18px 0 8px;}.panel p{margin:0;font-size:16.5px;font-weight:700;line-height:1.35;}
+.mcq{background:var(--soft);border-radius:16px;padding:12px 14px;margin:10px 0;}
+.mcq .q{font-size:19px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.opt{font-family:'Poppins';font-weight:700;font-size:17px;padding:10px 16px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;text-align:center;}
+.opt .fr{font-size:13px;}
+.opt.ok{border-color:var(--green);background:#e7f8ee;}.opt.no{border-color:var(--coral);background:#fff0f0;opacity:.75;}
+.why{display:none;margin-top:8px;font-size:15.5px;padding:8px 12px;border-radius:10px;}
+.why.show{display:block;}.why.good{background:#e7f8ee;}.why.bad{background:#fff4e5;}
+/* words */
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+.pic{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;user-select:none;position:relative;}
+.pic .e{font-size:46px;line-height:1.1;}.pic .w{font-weight:700;font-size:16px;margin-top:4px;font-family:'Poppins';}.pic .fr{font-size:13px;}
+.pic.hide .w,.pic.hide .fr{visibility:hidden;}.pic.picked{border-color:var(--gold);background:#fff7dd;}.pic.used{opacity:.3;pointer-events:none;}
+.flash{width:260px;height:230px;margin:10px auto;border-radius:24px;background:#012a3d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid var(--gold);font-family:'Poppins';font-size:20px;text-align:center;}
+.flash .e{font-size:96px;line-height:1;}
+/* chain */
+.chainbox{background:#fffdf3;border:3px solid var(--gold);border-radius:18px;padding:14px 16px;margin:10px 0;font-family:'Poppins';font-size:21px;font-weight:600;min-height:70px;line-height:1.6;}
+.chainbox .c{color:var(--pool1);font-weight:800;}
+.lvlbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;}
+.lv{padding:6px 12px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;background:#fff;}
+.lv.on{background:var(--gold);border-color:var(--gold);}.lv.done{background:#e7f8ee;border-color:var(--green);}
+/* sort */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
+.zone{border-radius:16px;padding:10px;min-height:100px;cursor:pointer;border:3px dashed transparent;}
+.zone h4{margin:0 0 4px;font-size:17px;font-family:'Poppins';}.zone .fr{font-size:13px;}
+.zone.m{background:#fff4cf;}.zone.a{background:#dff5ff;}.zone.e{background:#ffe2d6;}.zone.n{background:#1d2f57;color:#fff;}.zone.n .fr{color:#d9ccff;}
+.zone.target{border-color:var(--pool1);}
+.chip{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px;margin:3px;font-size:14px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.card-now{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0;}
+.card-now .big{width:200px;padding:12px;border-radius:20px;background:#012a3d;color:#fff;text-align:center;border:4px solid var(--gold);font-family:'Poppins';}
+.card-now .big .e{font-size:64px;}.card-now .big .fr{color:#d9ccff;}
+/* fix bibi */
+.mixed{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.mx{width:150px;border-radius:18px;border:3px solid var(--line);background:#fff;padding:10px;text-align:center;cursor:pointer;}
+.mx .e{font-size:44px;}.mx .w{font-weight:700;font-family:'Poppins';font-size:15px;}.mx .fr{font-size:12.5px;}
+.mx.out{border-color:var(--coral);background:#fff0f0;text-decoration:line-through;}
+.mx.placed{opacity:.3;pointer-events:none;}
+.order-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.oslot{width:150px;min-height:120px;border-radius:16px;border:3px dashed #9cc;background:#f7fdfd;text-align:center;padding:8px;}
+.oslot .lab{font-weight:800;color:var(--pool1);font-size:15px;font-family:'Poppins';}.oslot .e{font-size:38px;}.oslot .w{font-weight:600;font-size:14px;}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px;}
+.st{padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#f4f7f7;color:#7a8f95;}
+.st.on{background:var(--pool1);color:#fff;}.st.ok{background:#e7f8ee;color:var(--green);}
+.msg{min-height:26px;font-weight:700;font-size:17px;text-align:center;margin:8px 0;}
+/* silly */
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0;}
+.reel{background:#012a3d;color:#fff;border-radius:16px;padding:14px 18px;min-width:190px;text-align:center;font-family:'Poppins';font-weight:700;font-size:21px;border:4px solid var(--gold);}
+.reel .e{font-size:40px;display:block;}.reel .fr{color:#d9ccff;font-size:14px;}
+/* TH */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.pair{display:flex;gap:8px;}
+.pair button{flex:1;font-family:'Poppins';font-weight:700;font-size:20px;padding:10px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;}
+.pair button.th{border-color:var(--violet);}
+.tongue{background:#f1ecff;border-radius:16px;padding:12px 16px;font-size:17px;margin:10px 0;}
+.twister{font-family:'Poppins';font-size:22px;font-weight:700;text-align:center;background:#fff7dd;border-radius:16px;padding:12px;margin:10px 0;}
+/* reveal */
+.reveal{position:relative;width:300px;height:300px;margin:10px auto;border-radius:20px;overflow:hidden;background:#fff;border:5px solid var(--gold);}
+.reveal .pic-under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);}
+.tile{background:linear-gradient(135deg,#00637a,#012a3d);border:2px solid #5be0d8;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Poppins';font-weight:800;font-size:26px;cursor:pointer;transition:opacity .3s;}
+.tile.gone{opacity:0;pointer-events:none;}
+.ptsbig{text-align:center;font-family:'Poppins';font-weight:800;font-size:20px;color:var(--pool1);}
+/* wyr */
+.wyr{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0;}
+.wyr .side{border-radius:20px;padding:16px;text-align:center;cursor:pointer;border:4px solid var(--line);font-family:'Poppins';font-weight:700;font-size:19px;background:#fff;}
+.wyr .side .e{font-size:60px;display:block;}.wyr .side.on{border-color:var(--gold);background:#fff7dd;}
+.wyr .or{align-self:center;font-family:'Poppins';font-weight:800;font-size:22px;color:var(--coral);}
+.because{background:#f1ecff;border-radius:14px;padding:10px 14px;font-size:18px;font-weight:600;text-align:center;}
+@media(max-width:560px){.wyr{grid-template-columns:1fr;}.wyr .or{text-align:center;}}
+/* storyboard / book */
+.storyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.sb{background:var(--soft);border-radius:16px;padding:10px;border:2px solid var(--line);}
+.sb .lab{font-weight:800;color:var(--pool1);font-family:'Poppins';text-align:center;}.sb .lab .fr{font-size:13px;}
+.sb .choices{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;}
+.sb .choices button{font-size:26px;padding:4px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;}
+.sb .choices button.on{border-color:var(--gold);background:#fff7dd;}
+.sb .said{text-align:center;font-family:'Poppins';font-weight:600;font-size:15px;min-height:22px;margin-top:6px;}
+.levels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.lvl{border:3px solid var(--line);border-radius:16px;padding:8px 14px;text-align:center;cursor:pointer;background:#fff;min-width:120px;font-weight:700;}
+.lvl .e{font-size:30px;display:block;}.lvl.on{border-color:var(--gold);background:#fff7dd;}.lvl .fr{font-size:12px;}
+.book{background:#fffdf5;border:3px solid var(--gold);border-radius:18px;padding:12px 16px;}
+.bline{margin:10px 0;}.bline .lbl{font-family:'Poppins';font-weight:700;font-size:20px;}
+.bline .said{font-family:'Poppins';font-size:20px;color:var(--pool1);font-weight:700;margin-left:6px;}
+.bline .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.bline .choices button{font-size:15px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;}
+.bline .choices button.on{border-color:var(--gold);background:#fff7dd;font-weight:700;}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0;}
+.stat{background:var(--soft);border-radius:18px;padding:14px 20px;text-align:center;min-width:150px;}
+.stat .v{font-family:'Poppins';font-size:38px;font-weight:800;color:var(--pool1);}.stat .k{font-size:14px;font-weight:600;}
+.cando{font-size:18px;margin:8px 0;padding:10px 14px;border-radius:14px;background:#f6fbfb;border:2px solid var(--line);cursor:pointer;}
+.cando.ok{background:#e7f8ee;border-color:var(--green);}.cando::before{content:"⬜ ";}.cando.ok::before{content:"✅ ";}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:12px;background:rgba(1,42,56,.55);backdrop-filter:blur(6px);z-index:60;}
+.nav button{font-family:'Poppins';font-weight:700;font-size:16px;border-radius:14px;padding:11px 22px;border:none;cursor:pointer;}
+.nav .prev-b{background:#fff;color:var(--pool1);}.nav .next-b{background:var(--gold);color:var(--ink);}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transition:.3s;z-index:80;pointer-events:none;font-family:'Poppins';}
+.toast.show{opacity:1;}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden;}
+.confetti i{position:absolute;top:-20px;font-size:26px;animation:fall 2.6s linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);}}
+@media(max-width:560px){h2.t{font-size:22px;}.card{padding:16px 14px;}.wheel{width:200px;height:200px;}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="hud">
+  <div class="who"><span>🦇</span> Bibi &amp; Elina</div>
+  <div class="dots" id="dots"></div>
+  <div class="score" title="Tutor: tap ⭐ each time Elina says a full sentence">⭐ <span id="starN">0</span><button id="starPlus" aria-label="Add a star">+1</button></div>
+  <button class="pill on" id="frBtn">🇫🇷 FR</button>
+  <button class="pill on" id="sndBtn">🔊</button>
+</div>
+
+<!-- 1 MISSION -->
+<section class="slide active">
+<div class="card">
+  <div class="top"><span class="kicker">Lesson 22 · My Friends · Episode 22</span><span class="mins">1 min</span></div>
+  <h2 class="t">Bibi and Her Friends 💛</h2><span class="fr">Bibi et ses amis</span>
+  <div class="bibi"><div class="b">🦇</div><p>Hi Elina! Tonight, I play with my friends Mia, Leo, and Sam. I want to tell you about them, but in English I mix up "she" and "he"! You are the expert! Can you help me?<span class="fr">Salut Elina ! Cette nuit, je joue avec mes amis Mia, Leo et Sam. Je veux te parler d'eux, mais en anglais, je mélange « she » (elle) et « he » (il) ! C'est toi l'experte ! Tu peux m'aider ?</span></p></div>
+  <div class="big-goal"><small>Today I can… / Aujourd'hui, je peux…</small>talk about a friend: "She is kind and funny. He can swim."<span class="fr">parler d'un ami ou d'une amie : « She is kind and funny. He can swim. » (Elle est gentille et drôle. Il sait nager.)</span></div>
+  <p class="lead">Every full sentence you say = ⭐. Can you get <b>40 stars</b> today?<span class="fr">Chaque phrase complète = une étoile ⭐. Tu peux gagner 40 étoiles aujourd'hui ?</span></p>
+  <details class="tutor"><summary>Tutor notes · how this lesson runs (≈45 min)</summary><div class="in">
+    <b>Zoom setup:</b> you share the screen and click everything; Elina only talks. Tap <b>⭐ +1</b> in the top bar each time she says a full English sentence (it's the score for the whole lesson). Each slide shows its target minutes.<br>
+    <b>Pattern of the day:</b> "She <b>is</b> ___ and ___." + "He <b>can</b> ___." <b>She</b> for a girl, <b>he</b> for a boy. This lesson closes Stage 1 ("I can say what I like and want", 5–6 words joined with and / but): the wheel brings back Lessons 17–21, and the <b>stretch sentence</b> on the Big talk slide joins <i>is</i> and <i>can</i>: "She is kind and funny, and she can dance."<br>
+    <b>French-speaker traps:</b> "She can to dance" → <b>She can dance</b> (no "to"); "He cans swim" → <b>He can swim</b> (no -s after can; it is not like "it says" in Lesson 14); "She kind" → <b>She is kind</b>; "he" for a girl or "she" for a boy → point to a picture and ask "She or he?"; "he" with no H → breathe out (Lesson 10); "She knows dance" (from "elle sait danser") → <b>can</b>; "funny" is drôle, not "fun"; "kind" said like "kinnd" → long I (Sound spot). Good news for her: the English word never changes: <b>kind</b> for a girl and for a boy (French gentil / gentille).<br>
+    <b>Fun fact for her:</b> in English, children often say "BFF" for a best friend. It means "best friends forever": meilleurs amis pour toujours!<br>
+    <b>Correcting:</b> never "No." Repeat it back correctly ("Yes! She <i>can</i> dance!") and let her say it again for the star.
+  </div></details>
+</div>
+</section>
+
+<!-- 2 WARM-UP -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Warm-Up · On discute</span><span class="mins">3 min</span></div>
+  <h2 class="t">👋 Let's Catch Up!</h2><span class="fr">On discute un peu !</span>
+  <p class="lead">Answer with a full sentence. Then ask me back!<span class="fr">Réponds avec une phrase complète. Puis pose-moi la question !</span></p>
+  <div class="qgrid" id="warmQs">
+    <div class="qcard" data-st="w1"><button class="spk" data-a="w1">🔊</button><div class="tx">😊 How are you today?<span class="fr">Comment tu vas aujourd'hui ?</span></div></div>
+    <div class="qcard" data-st="w2"><button class="spk" data-a="w2">🔊</button><div class="tx">🛏️ What is there in your room?<span class="fr">Qu'est-ce qu'il y a dans ta chambre ?</span></div></div>
+    <div class="qcard" data-st="w3"><button class="spk" data-a="w3">🔊</button><div class="tx">👫 Who is your best friend?<span class="fr">Qui est ton meilleur ami ou ta meilleure amie ?</span></div></div>
+    <div class="qcard" data-st="w4"><button class="spk" data-a="w4">🔊</button><div class="tx">🎈 What do you play with your friends?<span class="fr">À quoi est-ce que tu joues avec tes amis ?</span></div></div>
+  </div>
+  <p style="font-weight:700;margin:10px 0 4px;">💬 Answer starters <span class="fr inl">Pour commencer ta réponse</span> · <span id="stWhich" style="color:var(--pool1)">tap a question</span></p>
+  <div class="starters" id="warmStarters"></div>
+  <div class="askback">🔁 <b>Your turn:</b> "And you? Who is your best friend?" · "What is there in your room?"<span class="fr">À toi : « Et toi ? Qui est ton meilleur ami ? » · « Qu'est-ce qu'il y a dans ta chambre ? »</span></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    Push for full sentences ("A lamp." → "There is a lamp next to my bed."). The first question brings back last lesson: "There is a … on / under / next to the …". If she did My English Book page 21, start by asking her to tell you about her room. She must ask you at least one question back. ⭐ for each full sentence.
+  </div></details>
+</div>
+</section>
+
+<!-- 3 REMEMBER WHEEL -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Remember? · Spin the wheel</span><span class="mins">2 min</span></div>
+  <h2 class="t">🎡 Spin &amp; Answer!</h2><span class="fr">Fais tourner la roue et réponds !</span>
+  <p class="lead">Six questions from Lessons 17 to 21. Can you answer all six in a full sentence?<span class="fr">Six questions des leçons 17 à 21. Tu peux répondre aux six avec une phrase complète ?</span></p>
+  <div class="wheel-wrap"><div class="pointer">👉</div><div class="wheel" id="wheel"></div><div class="wq" id="wq">Press SPIN!<span class="fr">Appuie sur SPIN !</span></div></div>
+  <div class="row center"><button class="btn gold" id="spinWheel">🎡 SPIN!</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is the Stage 1 review; try to get all six (the wheel picks at random, so spin again when a question comes back). 🐱 "I like…, but I don't like…" (L17) · 🍎 "I want … and …, please." (L18) · ⚽ "Can I have…?" (L19) · 🎩 "I am wearing a … and a …" (L20) · 🛏️ "There is a … under / on my bed." (L21) · 👀 "You are wearing… There is a … next to you." (L20 and L21 together). ⭐ for each full sentence; a second ⭐ when she joins two things with <b>and</b> or <b>but</b>.</div></details>
+</div>
+</section>
+
+<!-- 4 STORY -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Listen · Story time</span><span class="mins">3 min</span></div>
+  <h2 class="t">🦇 Bibi's Three Friends</h2><span class="fr">Les trois amis de Bibi</span>
+  <p class="lead">Listen and watch the pictures. Look at the time on each picture!<span class="fr">Écoute et regarde les images. Regarde le moment de la journée sur chaque image !</span></p>
+  <div class="row"><button class="btn gold" id="playStory">▶ Play the story</button></div>
+  <div class="story" id="story"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Play it once just listening, then tap each picture and have her repeat Bibi's sentences (⭐ each). Point to the time tag: evening → night → night → night → morning. After each friend, ask: "Mia: she or he?" "Leo: she or he?" Picture 4 has <b>but</b>: "He is shy, but he is smart."</div></details>
+</div>
+</section>
+
+<!-- 5 STORY CHECK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Did you understand? · Story quiz</span><span class="mins">3 min</span></div>
+  <h2 class="t">🤔 Bibi Quiz</h2><span class="fr">Le quiz de Bibi</span>
+  <p class="lead">Say the answer in a sentence first. Then choose!<span class="fr">Dis la réponse avec une phrase d'abord. Puis choisis !</span></p>
+  <div id="storyQuiz"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She says the full answer before you click ("Mia is kind and funny." / "He can run very fast."). Listen for <b>she / he</b> and for <b>can</b> with no "to". Last question has no wrong answer: it's her opinion with <b>because</b>.</div></details>
+</div>
+</section>
+
+<!-- 6a WORDS -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">New words · 16 words about friends</span><span class="mins">3 min</span></div>
+  <h2 class="t">🖼️ My Friend Is… My Friend Can…</h2><span class="fr">Mon ami(e) est… Mon ami(e) sait…</span>
+  <p class="lead">Tap a picture to hear it. Say the sentence: <b>"My friend is kind."</b> or <b>"My friend can dance."</b> Then say it again with <b>she</b> or <b>he</b>!<span class="fr">Touche une image pour l'écouter. Dis la phrase : « My friend is kind. » (Mon ami est gentil.) ou « My friend can dance. » (Mon amie sait danser.) Puis redis-la avec « she » (elle) ou « he » (il) !</span></p>
+  <div class="pics" id="wordPics"></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn ghost" id="hideWords">🙈 Hide the words <span class="fr inl">Cacher les mots</span></button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Round 1: tap each card, she repeats the sentence (⭐ each) and mimes it (strong: show your muscles; shy: hide your face). Then you say "A girl!" or "A boy!" and she says it again: "She is kind." / "He is kind." Round 2: press <b>Hide the words</b>, point to a picture, she says it from the picture only. Note the pictures: 🤗 kind, 🦸 brave, ⚡ fast, 🤫 quiet, 🖍️ draw, 🌳 climb a tree.</div></details>
+</div>
+</section>
+
+<!-- 6b FLASH -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Game · Flash</span><span class="mins">2 min</span></div>
+  <h2 class="t">⚡ Flash Game!</h2><span class="fr">Le jeu Flash !</span>
+  <div class="qgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+    <div class="qcard" style="cursor:default">1️⃣ <div class="tx">I press FLASH.<span class="fr">J'appuie sur FLASH.</span></div></div>
+    <div class="qcard" style="cursor:default">2️⃣ <div class="tx">A picture shows for 3 seconds.<span class="fr">Une image apparaît 3 secondes.</span></div></div>
+    <div class="qcard" style="cursor:default">3️⃣ <div class="tx">Say it fast: "My friend can swim!"<span class="fr">Dis vite : « My friend can swim! »</span></div></div>
+    <div class="qcard" style="cursor:default">4️⃣ <div class="tx">Then we check the answer!<span class="fr">Puis on vérifie la réponse !</span></div></div>
+  </div>
+  <div class="flash" id="flash"><span class="e">⚡</span>Ready?<span class="fr" style="color:#d9ccff">Prête ?</span></div>
+  <div class="ptsbig" id="flashCount">Round 0</div>
+  <div class="row center" style="margin-top:8px;"><button class="btn gold" id="flashGo">⚡ FLASH!</button><button class="btn" id="flashGot">✅ She said it! ⭐</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Play 8–10 rounds. If she says "My friend is ___." or "My friend can ___." before the picture hides, press <b>She said it!</b> (adds a star). Make it harder: she says it with she, then with he.</div></details>
+</div>
+</section>
+
+<!-- 7 SENTENCE CHAIN -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Build long sentences · Chain challenge</span><span class="mins">4 min</span></div>
+  <h2 class="t">🔗 The Superstar Chain</h2><span class="fr">La chaîne de la superstar</span>
+  <p class="lead">Mia is a superstar: she can do so many things! Choose one thing at a time. Each time, say the <b>whole chain again</b> from the start and add one more. We finish with <b>"and finally"</b>!<span class="fr">Mia est une superstar : elle sait faire plein de choses ! Choisis une chose à la fois. À chaque fois, redis <b>toute la chaîne</b> depuis le début et ajoute une chose. On termine avec « and finally » !</span></p>
+  <div class="lvlbar" id="chainLv"></div>
+  <div class="starters"><span class="starter">first <span class="fr">d'abord</span></span><span class="starter">then <span class="fr">ensuite</span></span><span class="starter">next <span class="fr">après</span></span><span class="starter">after that <span class="fr">puis</span></span><span class="starter">and finally <span class="fr">et enfin</span></span></div>
+  <div class="chainbox" id="chainBox"></div>
+  <div class="pics" id="chainPics"></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn" id="chainFinish">🏁 Finish the chain <span class="fr inl">Terminer</span></button><button class="btn gold" id="chainRead">🔊 Hear my chain</button><button class="btn ghost" id="chainUndo">↶ Undo</button><button class="btn ghost" id="chainReset">↺ New chain</button><button class="btn ghost" id="chainMode"></button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    It's a memory game: she chooses the next thing; you click what she says. Every part starts with <b>she can</b> + the action (no "to", no -s). Connectors appear on their own: <b>first → then → next → after that</b>. When she's finished, press <b>Finish the chain</b>: the last one becomes <b>and finally</b>, and she says the whole chain from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Goal: 5 things with no help. Then switch to <b>Leo</b>: the same game with <b>he can</b>.
+  </div></details>
+</div>
+</section>
+
+<!-- 8 SORT -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Is or can? · Sort the words</span><span class="mins">3 min</span></div>
+  <h2 class="t">🗂️ Is… or Can…?</h2><span class="fr">« Is » ou « can » ?</span>
+  <p class="lead">Look at the card. Does it say what your friend <b>is like</b>, or what your friend <b>can do</b>? Say the whole sentence: <b>"My friend is brave."</b> or <b>"My friend can sing."</b> Then I put it where you say.<span class="fr">Regarde la carte. Est-ce qu'elle dit <b>comment est</b> ton ami(e), ou ce que ton ami(e) <b>sait faire</b> ? Dis toute la phrase : « My friend is brave. » ou « My friend can sing. » Puis je la place où tu dis.</span></p>
+  <div class="card-now"><div class="big" id="sortNow"></div></div>
+  <div class="row center"><button class="btn ghost" id="sortStart">↺ Start over</button></div>
+  <div class="board" id="sortBoard"></div>
+  <div class="msg" id="sortMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is her matching game: each word goes with <b>is</b> or with <b>can</b>, never both. No timer. She says the sentence before you click (⭐ each). If the box doesn't work, the page explains why; she tries again. For more talk, ask "She or he?" after each card.</div></details>
+</div>
+</section>
+
+<!-- 9 FIX BIBI -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Think! · Fix Bibi's mistakes</span><span class="mins">4 min</span></div>
+  <h2 class="t">🕵️ Bibi Is Mixed Up!</h2><span class="fr">Bibi s'est trompée !</span>
+  <div class="bibi"><div class="b">🦇</div><p id="fixIntro"></p></div>
+  <div class="stepper"><span class="st on" id="fs1">1 · Find the intruder <span class="fr inl">l'intrus</span></span><span class="st" id="fs2">2 · Put it in order <span class="fr inl">dans l'ordre</span></span><span class="st" id="fs3">3 · Tell it! <span class="fr inl">raconte</span></span></div>
+  <div class="mixed" id="mixed"></div>
+  <div class="order-row" id="fixSlots"></div>
+  <div class="msg" id="fixMsg"></div>
+  <div class="row center"><button class="btn ghost" id="fixReset">↺ Try again</button><button class="btn gold" id="fixNext">➡ Round 2: the race</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    <b>Step 1:</b> she names the intruder and says <b>why</b> ("Shouting is not kind!" / "A tree can't run!"). Click it. <b>Step 2:</b> she puts the cards in order; click the cards in her order. Round 1 is how to make a new friend, from first to last; round 2 goes from the slowest to the fastest. The page checks and explains. <b>Step 3:</b> she tells it ("A snail is slow. A girl can run fast, but a horse is the fastest!"). ⭐ for the reason and for each sentence.
+  </div></details>
+</div>
+</section>
+
+<!-- 10 TRUE OR SILLY -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">True or silly? · Spin</span><span class="mins">3 min</span></div>
+  <h2 class="t">🎰 True or Silly?</h2><span class="fr">Vrai ou rigolo ?</span>
+  <p class="lead">Spin! Read the sentence. Is it <b>true</b> or <b>silly</b>? If it's silly, fix it: <b>"No! A snail is very slow!"</b><span class="fr">Lis la phrase. C'est vrai ou rigolo ? Si c'est rigolo, corrige-la : « Non ! Un escargot est très lent ! »</span></p>
+  <div class="slots"><div class="reel" id="r1"><span class="e">🦇</span>A bat<span class="fr">Une chauve-souris</span></div><div class="reel" id="r2"><span class="e">☁️</span>can fly.<span class="fr">peut voler.</span></div></div>
+  <div class="row center"><button class="btn gold" id="spin">🎰 SPIN!</button><button class="btn ghost" id="sayIt">🔊 Hear it</button></div>
+  <div class="row center" style="margin-top:8px;"><button class="btn" data-v="true">✅ True! <span class="fr inl">Vrai !</span></button><button class="btn red" data-v="silly">🤪 That's silly! <span class="fr inl">Rigolo !</span></button></div>
+  <div class="msg" id="verdict"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She reads it aloud and decides. Every TRUE sentence is a real fact: an elephant really can't jump, an owl can turn its head very far, an ant can carry things heavier than its own body, and bats are the only mammals that can really fly. She <b>fixes silly ones in a full sentence</b> with is or can (⭐). Then swap: she makes up a silly sentence about an animal and you fix it.</div></details>
+</div>
+</section>
+
+<!-- 11 SOUND SPOT -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Sound spot · long I as in kind</span><span class="mins">2 min</span></div>
+  <h2 class="t">🪁 The Kite Sound: Long I</h2><span class="fr">Le son du cerf-volant : le I long</span>
+  <div class="tongue">In <b>kind, nice, bike</b>, the letter I says its name: <b>"eye"</b>. Open your mouth, then smile! In the other words, the i is short and quick: kit, bit.<span class="fr">Dans kind, nice, bike, la lettre I dit son nom : « aï », comme quand on dit « aïe ! ». Ouvre la bouche, puis souris ! Attention : « kind » se dit « kaïnd », pas « kinnd ». Dans les autres mots, le i est court et rapide : kit, bit.</span></div>
+  <p class="lead">Listen. Which one did you hear: the <b>long I</b> or the <b>short i</b>? Then say both!<span class="fr">Écoute. Lequel tu as entendu : le I long ou le i court ? Puis dis les deux !</span></p>
+  <div class="pairs">
+    <div class="pair"><button class="th" data-a="li_kite">kite</button><button data-a="li_kit">kit</button></div>
+    <div class="pair"><button class="th" data-a="li_bite">bite</button><button data-a="li_bit">bit</button></div>
+    <div class="pair"><button class="th" data-a="li_hide">hide</button><button data-a="li_hid">hid</button></div>
+    <div class="pair"><button class="th" data-a="li_like">like</button><button data-a="li_lick">lick</button></div>
+  </div>
+  <div class="twister">My kind friend Mike likes to ride a white bike! 🚲<span class="fr">Mon gentil ami Mike aime rouler sur un vélo blanc !</span></div>
+  <div class="row center"><button class="btn gold" data-a="snd_twister">🔊 Hear it</button><button class="btn ghost" id="mystery">🎲 Mystery word</button></div>
+  <div class="msg" id="thMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">French readers see an "i" and say "ee": "kind" becomes "keend" and "bike" becomes "beek". The purple word in each pair has the long I. Press <b>Mystery word</b>: it plays one word; she says which one. Then she says one and <b>you</b> guess: if her "kite" sounds like "kit", "guess" the wrong one so she hears why it matters. Finish with the twister: slow, normal, fast. Long I words to listen for: my, kind, Mike, likes, ride, white, bike.</div></details>
+</div>
+</section>
+
+<!-- 12 PICTURE REVEAL -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Game · Picture reveal</span><span class="mins">3 min</span></div>
+  <h2 class="t">🧩 What's Behind the Squares?</h2><span class="fr">Qu'est-ce qui se cache derrière les carrés ?</span>
+  <p class="lead">I take away one square at a time. Guess with a full sentence: <b>"I think it's "strong"! My friend is strong!"</b> Fewer squares gone = more points!<span class="fr">J'enlève un carré à la fois. Devine avec une phrase complète. Moins de carrés enlevés = plus de points !</span></p>
+  <div class="reveal" id="reveal"><div class="pic-under" id="revealPic">💪</div><div class="tiles" id="tiles"></div></div>
+  <div class="ptsbig" id="revealPts">Points for this round: 9</div>
+  <div class="row center" style="margin-top:8px;"><button class="btn gold" id="revealNew">🎲 New picture</button><button class="btn" id="revealGot">✅ She got it!</button><button class="btn ghost" id="revealAll">👀 Show all</button></div>
+  <div class="msg" id="revealMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Click squares one by one until she guesses with a full sentence. Then press <b>She got it!</b> (points = squares still covering; stars added). Follow-up each round: "And you? Are you strong?" → "Yes, I am!" or "Can you swim?" → "Yes, I can!"</div></details>
+</div>
+</section>
+
+<!-- 13 WOULD YOU RATHER -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Your opinion · Would you rather?</span><span class="mins">3 min</span></div>
+  <h2 class="t">🤷 Would You Rather…?</h2><span class="fr">Tu préfères… ?</span>
+  <p class="lead">Choose one and say <b>why</b> with <b>because</b>. Then ask me!<span class="fr">Choisis et dis <b>pourquoi</b> avec « because » (parce que). Puis pose-moi la question !</span></p>
+  <div class="mcq" style="text-align:center;"><div class="q" style="justify-content:center;"><button class="spk" id="wyrSpk">🔊</button><span id="wyrQ"></span></div><span class="fr" id="wyrQfr"></span></div>
+  <div class="wyr"><div class="side" id="wyrA"></div><div class="or">OR</div><div class="side" id="wyrB"></div></div>
+  <div class="because">I'd rather ___ because ___.<span class="fr">Je préfère ___ parce que ___.</span></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn gold" id="wyrNext">➡ Next question</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is critical thinking: there is no right answer, but there must be a <b>reason</b>. Model one first ("I'd rather have a kind friend because a kind friend helps me!"). After each answer she asks you the same question. ⭐ for each "because" sentence.</div></details>
+</div>
+</section>
+
+<!-- 14 BIG TALK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Big talk · My friend</span><span class="mins">3 min</span></div>
+  <h2 class="t">💛 Tell Bibi About Your Friends!</h2><span class="fr">Parle de tes amis à Bibi !</span>
+  <p class="lead">Choose one for each card. I tap it. Then say all four with no stopping! Card 3 is the <b>long sentence</b>: <b>"She is kind and funny, and she can dance."</b> Remember: <b>she</b> for a girl, <b>he</b> for a boy!<span class="fr">Choisis une réponse pour chaque carte. Je la touche. Puis dis les quatre sans t'arrêter ! La carte 3, c'est la <b>longue phrase</b> : « She is kind and funny, and she can dance. » (Elle est gentille et drôle, et elle sait danser.) N'oublie pas : « she » pour une fille, « he » pour un garçon !</span></p>
+  <div class="storyboard" id="storyboard"></div>
+  <p style="font-weight:700;margin:14px 0 2px;text-align:center;">🎭 Voice challenge: Elina says it again in a funny voice! Tap the voice for each round.<span class="fr">Défi des voix : Elina le redit avec une voix rigolote ! Touche la voix pour chaque tour.</span></p>
+  <div class="levels" id="levels">
+    <div class="lvl"><span class="e">🤫</span>Whisper<span class="fr">en chuchotant</span></div>
+    <div class="lvl"><span class="e">🙂</span>Normal<span class="fr">normal</span></div>
+    <div class="lvl"><span class="e">💪</span>Big strong voice<span class="fr">grosse voix forte</span></div>
+    <div class="lvl"><span class="e">🙈</span>Little shy voice<span class="fr">petite voix timide</span></div>
+  </div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is the goal of the lesson. She says all four in a row: card 1 is a girl (she is), card 2 is a boy (he can). <b>Card 3 is today's stretch sentence</b>, the longest of Stage 1: two words with <b>and</b>, then <b>and she can</b> or <b>but he can</b> ("She is kind and funny, and she can dance." / "He is shy, but he can sing."). Have her say card 3 one more time on her own, about a real friend, with nothing on the screen. Do it 2–3 times in different voices. ⭐ per sentence.</div></details>
+</div>
+</section>
+
+<!-- 15 BOOK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">My English Book · Page 22</span><span class="mins">2 min</span></div>
+  <h2 class="t">✍️ My Best Friend</h2><span class="fr">Mon meilleur ami, ma meilleure amie</span>
+  <p class="lead">Say your three sentences about a real friend. I tap your choice and it goes in your book! Think: <b>she</b> or <b>he</b>? They must go together!<span class="fr">Dis tes trois phrases sur un vrai ami ou une vraie amie. Je touche ton choix et il va dans ton livre ! Réfléchis : « she » ou « he » ? Elles doivent aller ensemble !</span></p>
+  <div class="book" id="book"></div>
+  <div class="row" style="margin-top:10px;"><button class="btn gold" id="readBook">🔊 Read my page</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She says each sentence; you tap the matching choice. Line 1 (a girl or a boy) decides lines 2 and 3: a girl → "She is… She can…", a boy → "He is… He can…". That is the logic check. Then she reads the whole page aloud once (⭐ ×3). It saves in this browser, and next lesson's warm-up can start with these three sentences.</div></details>
+</div>
+</section>
+
+<!-- 16 CEREMONY -->
+<section class="slide">
+<div class="card" style="text-align:center;">
+  <div class="top"><span class="kicker">Ceremony · Episode 22 complete</span><span class="mins">1 min</span></div>
+  <h2 class="t">🏅 Thank You, Expert Elina!</h2><span class="fr">Merci, experte Elina !</span>
+  <div class="bibi" style="text-align:left;"><div class="b">🦇</div><p>Thank you, Elina! Now I can talk about my friends: Mia is kind and funny, Leo can run very fast, and Sam can count to fifty. And you are my friend too: you are kind and smart, and you can speak English! Me? I can sleep upside down. Can your friends do that? 😂<span class="fr">Merci Elina ! Maintenant je sais parler de mes amis : Mia est gentille et drôle, Leo sait courir très vite et Sam sait compter jusqu'à cinquante. Et toi aussi, tu es mon amie : tu es gentille et intelligente, et tu sais parler anglais ! Moi ? Je sais dormir la tête en bas. Est-ce que tes amis savent faire ça ? 😂</span></p></div>
+  <div class="stats">
+    <div class="stat"><div class="v" id="stStars">0</div><div class="k">⭐ sentences / phrases</div></div>
+    <div class="stat"><div class="v" id="stMedal">—</div><div class="k">🏅 medal / médaille</div></div>
+  </div>
+  <div style="text-align:left;">
+    <div class="cando">I can say what a friend is like: "She is kind and funny."<span class="fr">Je peux dire comment est un ami ou une amie : « She is kind and funny. »</span></div>
+    <div class="cando">I can say what a friend can do: "He can swim."<span class="fr">Je peux dire ce qu'un ami sait faire : « He can swim. »</span></div>
+    <div class="cando">I can say the long sentence: "She is kind and funny, and she can dance."<span class="fr">Je peux dire la longue phrase : « She is kind and funny, and she can dance. »</span></div>
+    <div class="cando">I can say the long I: kind, bike, nice.<span class="fr">Je peux prononcer le I long : kind, bike, nice.</span></div>
+  </div>
+  <div class="row center" style="margin-top:12px;"><button class="btn gold" id="medal">🥇 Open your medal!</button></div>
+  <details class="tutor" style="text-align:left;"><summary>Tutor: before you go</summary><div class="in">Mini homework (tell her mom in French): Elina plays "Who is it?" with the family in English. She describes someone with three sentences and the family guesses: "She is kind and funny. She can cook. Who is it?"</div></details>
+</div>
+</section>
+
+</div>
+<div class="nav"><button class="prev-b" id="prevB">⬅ Back</button><button class="next-b" id="nextB">Next ➡</button></div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+/* ---------- audio: basic browser voice (text-to-speech) only ---------- */
+var TEXT={}; // key -> English text the browser voice reads
+var sound=true,queue=[];
+function T(k,t){TEXT[k]=t;return k;}
+function stopAll(){queue=[];if(window.speechSynthesis)speechSynthesis.cancel();}
+function tts(t,done){if(!t||!window.speechSynthesis){done&&done();return;}var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;var v=speechSynthesis.getVoices().filter(function(v){return /en-US/.test(v.lang);});var p=v.filter(function(x){return /Samantha|Google US|Aria|Jenny/i.test(x.name);});if(p[0])u.voice=p[0];else if(v[0])u.voice=v[0];u.onend=function(){done&&done();};u.onerror=function(){done&&done();};speechSynthesis.speak(u);}
+function playKey(k,done){if(!sound){done&&done();return;}tts(TEXT[k]||'',done);}
+function play(keys,onEach){stopAll();queue=keys.slice();(function next(){if(!queue.length)return;var k=queue.shift();onEach&&onEach(k);playKey(k,function(){setTimeout(next,250);});})();}
+window.KCE_AUDIO_TEXT=TEXT;
+
+/* ---------- lesson data ---------- */
+var CONFETTI=['💛','👫','🎈','⭐','🦇','✨'];
+var BOOK_KEY='elina_book_l22';
+var PRAISE='Champion of the day! Great job, Elina!';
+var VOICE_TOAST='Tell Bibi about your friends!';
+
+/* vocabulary: 8 words for "My friend is…" and 8 actions for "My friend can…" */
+var G=[{z:'is',em:'😊',name:'My friend is…',fr:'Mon ami(e) est…'},{z:'can',em:'🙌',name:'My friend can…',fr:'Mon ami(e) sait…'}];
+function AD(k,e,w,frm,frf){var same=!frf||frm===frf;return {k:k,e:e,w:w,frm:frm,frf:frf||frm,fr:same?frm:frm+' / '+frf,z:'is',s:'My friend is '+w+'.',sfr:same?'Mon ami(e) est '+frm+'.':'Mon ami est '+frm+'. Mon amie est '+frf+'.'};}
+function CA(k,e,w,fr){return {k:k,e:e,w:w,fr:fr,z:'can',s:'My friend can '+w+'.',sfr:'Mon ami(e) sait '+fr+'.'};}
+var A=[
+ AD('a_kind','🤗','kind','gentil','gentille'),
+ AD('a_funny','😂','funny','drôle'),
+ AD('a_smart','🧠','smart','intelligent','intelligente'),
+ AD('a_strong','💪','strong','fort','forte'),
+ AD('a_shy','🙈','shy','timide'),
+ AD('a_brave','🦸','brave','courageux','courageuse'),
+ AD('a_fast','⚡','fast','rapide'),
+ AD('a_quiet','🤫','quiet','calme'),
+ CA('a_dance','💃','dance','danser'),
+ CA('a_sing','🎤','sing','chanter'),
+ CA('a_draw','🖍️','draw','dessiner'),
+ CA('a_swim','🏊','swim','nager'),
+ CA('a_bike','🚲','ride a bike','faire du vélo'),
+ CA('a_climb','🌳','climb a tree','grimper aux arbres'),
+ CA('a_soccer','⚽','play soccer','jouer au foot'),
+ CA('a_cartwheel','🤸','do a cartwheel','faire la roue')
+];
+var ABY={};A.forEach(function(a){ABY[a.k]=a;});
+var CAN=A.filter(function(a){return a.z==='can';});
+
+/* warm-up */
+var WST={w1:['How are you today?',[["I'm great, thanks!","Ça va super, merci !"],["I'm happy because…","Je suis contente parce que…"],["I'm a little tired because…","Je suis un peu fatiguée parce que…"]]],
+ w2:['What is there in your room?',[["There is a … on my bed.","Il y a … sur mon lit."],["There is a … under my bed.","Il y a … sous mon lit."],["There is a … next to the …","Il y a … à côté de …"]]],
+ w3:['Who is your best friend?',[["My best friend is …","Mon meilleur ami / Ma meilleure amie, c'est …"],["I have two best friends: … and …","J'ai deux meilleurs amis : … et …"],["I have lots of friends!","J'ai plein d'amis !"]]],
+ w4:['What do you play with your friends?',[["We play … and …","On joue à … et à …"],["I say: Let's play …!","Je dis : On joue à … !"],["We like …, but we don't like …","On aime …, mais on n'aime pas …"]]]};
+
+/* wheel: the Stage 1 review, Lessons 17–21 (Lessons 20 and 21 come up twice) */
+var W=[["🐱","Do you like cats? Do you like dogs?","Est-ce que tu aimes les chats ? Et les chiens ?","I like …, but I don't like …","J'aime …, mais je n'aime pas …"],
+ ["🍎","It's time for lunch! What do you want?","C'est l'heure du déjeuner ! Qu'est-ce que tu veux ?","I want … and …, please.","Je veux … et …, s'il te plaît."],
+ ["⚽","I have a ball. Ask me for it!","J'ai un ballon. Demande-le-moi !","Can I have the ball, please?","Est-ce que je peux avoir le ballon, s'il te plaît ?"],
+ ["🎩","What are you wearing today?","Qu'est-ce que tu portes aujourd'hui ?","I am wearing a … and a …","Je porte un(e) … et un(e) …"],
+ ["🛏️","What is there under your bed? And on your bed?","Qu'est-ce qu'il y a sous ton lit ? Et sur ton lit ?","There is a … under my bed.","Il y a … sous mon lit."],
+ ["👀","Look at me! What am I wearing? What is there next to me?","Regarde-moi ! Qu'est-ce que je porte ? Qu'est-ce qu'il y a à côté de moi ?","You are wearing … There is a … next to you.","Tu portes … Il y a … à côté de toi."]];
+
+/* story */
+var S=[
+ ['s1','dusk','🌆 evening · le soir','😊',"This evening, I wake up, and I am happy. Tonight, I play with my friends!","Ce soir, je me réveille et je suis contente. Cette nuit, je joue avec mes amis !"],
+ ['s2','night','🌙 night · la nuit','💃',"This is Mia. She is kind and funny. She can dance!","Voici Mia. Elle est gentille et drôle. Elle sait danser !"],
+ ['s3','night','🌙 night · la nuit','🏃',"This is Leo. He is strong and fast. He can run very fast!","Voici Leo. Il est fort et rapide. Il sait courir très vite !"],
+ ['s4','night','🌙 night · la nuit','🔢',"This is Sam. He is shy, but he is smart. He can count to fifty!","Voici Sam. Il est timide, mais il est intelligent. Il sait compter jusqu'à cinquante !"],
+ ['s5','day','☀️ morning · le matin','💛',"In the morning, I go to bed. I love my friends! Elina, tell me about your friends!","Le matin, je vais me coucher. J'adore mes amis ! Elina, parle-moi de tes amis !"]
+];
+var Q=[
+ ['q1','Who is kind and funny?','Qui est gentil et drôle ?',[['🏃 Leo','Leo',0,'Not quite: Leo is strong and fast. Mia is kind and funny!','Pas tout à fait : Leo est fort et rapide. C\'est Mia qui est gentille et drôle !'],['💃 Mia','Mia',1,'Yes! "She is kind and funny." And she can dance!','Oui ! « Elle est gentille et drôle. » Et elle sait danser !'],['🔢 Sam','Sam',0,'Not quite: Sam is shy, but he is smart. Mia is kind and funny!','Pas tout à fait : Sam est timide, mais il est intelligent. C\'est Mia qui est gentille et drôle !']]],
+ ['q2','What can Leo do?','Qu\'est-ce que Leo sait faire ?',[['🏃 He can run very fast.','Il sait courir très vite.',1,'Yes! "He can run very fast." Leo is strong and fast.','Oui ! « Il sait courir très vite. » Leo est fort et rapide.'],['💃 He can dance.','Il sait danser.',0,'Not quite: Mia can dance. Leo can run very fast!','Pas tout à fait : c\'est Mia qui sait danser. Leo sait courir très vite !'],['🔢 He can count to fifty.','Il sait compter jusqu\'à cinquante.',0,'Not quite: Sam can count to fifty. Leo can run very fast!','Pas tout à fait : c\'est Sam qui sait compter jusqu\'à cinquante. Leo sait courir très vite !']]],
+ ['q3','What is Sam like?','Comment est Sam ?',[['😂 He is kind and funny.','Il est gentil et drôle.',0,'Not quite: Mia is kind and funny. Sam is shy, but he is smart!','Pas tout à fait : c\'est Mia qui est gentille et drôle. Sam est timide, mais il est intelligent !'],['💪 He is strong and fast.','Il est fort et rapide.',0,'Not quite: Leo is strong and fast. Sam is shy, but he is smart!','Pas tout à fait : c\'est Leo qui est fort et rapide. Sam est timide, mais il est intelligent !'],['🙈 He is shy, but he is smart.','Il est timide, mais il est intelligent.',1,'Yes! "He is shy, but he is smart." And he can count to fifty!','Oui ! « Il est timide, mais il est intelligent. » Et il sait compter jusqu\'à cinquante !']]],
+ ['q4','Which friend do YOU want to play with? Why?','Avec quel ami est-ce que TOI, tu veux jouer ? Pourquoi ?',[['💃 Mia, because…','Mia, parce que…',1,'Tell me why! "I want to play with Mia because she is funny."','Dis-moi pourquoi ! « Je veux jouer avec Mia parce qu\'elle est drôle. »'],['🏃 Leo, because…','Leo, parce que…',1,'Tell me why! "I want to play with Leo because he can run fast."','Dis-moi pourquoi ! « Je veux jouer avec Leo parce qu\'il sait courir vite. »'],['🔢 Sam, because…','Sam, parce que…',1,'Tell me why! "I want to play with Sam because he is smart."','Dis-moi pourquoi ! « Je veux jouer avec Sam parce qu\'il est intelligent. »']]]
+];
+
+/* sentence chain: Mia (she can…), then Leo (he can…) */
+function CC(pron){return function(a){return {k:'ch_'+pron+'_'+a.k,e:a.e,w:a.w,fr:a.fr,c:pron+' can '+a.w};};}
+var CHAIN=[
+ {id:'mia',em:'👧',name:'Mia (she can)',namefr:'Mia (elle sait)',frame:'Mia is a superstar:',fr:'Mia est une superstar :',pool:CAN.map(CC('she'))},
+ {id:'leo',em:'👦',name:'Leo (he can)',namefr:'Leo (il sait)',frame:'Leo is a superstar:',fr:'Leo est une superstar :',pool:CAN.map(CC('he'))}
+];
+var CHAIN_UNIT='things',CHAIN_END='!';
+var CON=[['c_first','first','d\'abord'],['c_then','then','ensuite'],['c_next','next','après'],['c_after','after that','puis'],['c_finally','and finally','et enfin']];
+
+/* sorting: each word goes with "is" or with "can" */
+var SORT={zones:[{id:'is',cls:'m',em:'😊',name:'My friend IS…',fr:'Mon ami(e) est… (comment il ou elle est)'},{id:'can',cls:'e',em:'🙌',name:'My friend CAN…',fr:'Mon ami(e) sait… (ce qu\'il ou elle sait faire)'}],
+ ok:function(it){return it.ok||[it.z];},
+ right:function(it,ok){return '✅ Great sentence! Now say it with she or he.<span class="fr">Super phrase ! Maintenant, dis-la avec « she » ou « he ».</span>';},
+ wrong:function(it,z){return it.z==='is'?'🤔 Hmm… "'+it.w+'" tells what my friend is like. Say: "My friend IS '+it.w+'." Try again!<span class="fr">« '+it.w+' » ('+it.fr+') dit comment est mon ami(e). Dis : « My friend IS '+it.w+'. » Essaie encore !</span>':'🤔 Hmm… "'+it.w+'" is something you do. Say: "My friend CAN '+it.w+'." Try again!<span class="fr">« '+it.w+' » ('+it.fr+'), c\'est quelque chose qu\'on fait. Dis : « My friend CAN '+it.w+'. » Essaie encore !</span>';},
+ doneMsg:'Now tell me about a friend: "She is … and she can …" or "He is … and he can …"<span class="fr">Maintenant, parle-moi d\'un ami ou d\'une amie : « She is … and she can … » ou « He is … and he can … »</span>'};
+
+/* critical thinking: intruder + one order */
+function FC(k,e,w,fr,s){return {k:k,e:e,w:w,fr:fr,s:s||w};}
+var FIX=[
+ {cards:[FC('f_hello','👋','say hello','dire bonjour'),FC('f_ask','🙋','ask to play','demander à jouer'),FC('f_play','⚽','play together','jouer ensemble'),FC('f_bye','🏠','say goodbye','dire au revoir'),FC('f_shout','😠','shout at my friend','crier sur mon ami')],
+  intruder:'f_shout',order:['f_hello','f_ask','f_play','f_bye'],labels:[['First','d\'abord'],['Then','ensuite'],['Next','après'],['Finally','enfin']],
+  intro:'I see a new friend at the park! What do I do? My cards are mixed up, and one card is <b>not kind</b>. Which one? Why?',introfr:'Je vois un nouvel ami au parc ! Qu\'est-ce que je fais ? Mes cartes sont mélangées, et une carte n\'est <b>pas gentille</b>. Laquelle ? Pourquoi ?',
+  why:'Shouting is not kind! A good friend is kind.',whyfr:'Crier, ce n\'est pas gentil ! Un bon ami est gentil.',
+  belongs:'is a kind thing to do.',belongsfr:'est une chose gentille à faire.',
+  hint:'Think: what do you say first when you meet a friend? And what do you say at the end, when you go home?',hintfr:'Réfléchis : qu\'est-ce qu\'on dit en premier quand on rencontre un ami ? Et à la fin, quand on rentre à la maison ?',
+  done:'Now I have a new friend! Tell it: "First, I say hello. Then I ask to play. Next, we play together. Finally, I say goodbye."',donefr:'Maintenant j\'ai un nouvel ami ! Raconte : « D\'abord, je dis bonjour. Ensuite, je demande à jouer. Après, on joue ensemble. Enfin, je dis au revoir. »',
+  nextBtn:'➡ Round 2: the race',back:'⬅ Back to round 1: a new friend'},
+ {cards:[FC('f_snail','🐌','a snail','un escargot'),FC('f_turtle','🐢','a turtle','une tortue'),FC('f_girl','👧','a girl','une fille'),FC('f_horse','🐎','a horse','un cheval'),FC('f_tree','🌳','a tree','un arbre')],
+  intruder:'f_tree',order:['f_snail','f_turtle','f_girl','f_horse'],labels:[['Slowest','le plus lent'],['Slow','lent'],['Fast','rapide'],['Fastest','le plus rapide']],
+  intro:'My friends have a running race! Who is slow? Who is fast? But one card <b>can\'t</b> run at all. Which one? Why?',introfr:'Mes amis font une course à pied ! Qui est lent ? Qui est rapide ? Mais une carte ne peut <b>pas</b> courir du tout. Laquelle ? Pourquoi ?',
+  why:'A tree can\'t run! It stays in the ground.',whyfr:'Un arbre ne peut pas courir ! Il reste dans la terre.',
+  belongs:'can move.',belongsfr:'peut se déplacer.',
+  hint:'Think: a snail is very, very slow. A turtle is slow too, but not so slow. And a horse can run much faster than a girl!',hintfr:'Réfléchis : un escargot est très, très lent. Une tortue est lente aussi, mais un peu moins. Et un cheval court beaucoup plus vite qu\'une fille !',
+  done:'The horse wins! Now tell it: "A snail is slow. A turtle is slow too. A girl can run fast, but a horse is the fastest!"',donefr:'Le cheval gagne ! Maintenant, raconte : « Un escargot est lent. Une tortue est lente aussi. Une fille sait courir vite, mais le cheval est le plus rapide ! »',
+  nextBtn:'➡ Round 2: the race',back:'⬅ Back to round 1: a new friend'}
+];
+
+/* true or silly: every TRUE sentence is a real fact */
+var TS=[
+ ['🦇','A bat','Une chauve-souris','☁️','can fly.','peut voler.',true,'Bats are the only mammals that can really fly.','Les chauves-souris sont les seuls mammifères qui peuvent vraiment voler.'],
+ ['🐘','An elephant','Un éléphant','⬆️','can jump very high.','peut sauter très haut.',false,'An elephant is too big and heavy. It can\'t jump!','Un éléphant est trop gros et trop lourd. Il ne peut pas sauter !'],
+ ['🦜','A parrot','Un perroquet','💬','can say words.','peut dire des mots.',true,'A parrot can copy the words it hears.','Un perroquet peut répéter les mots qu\'il entend.'],
+ ['🐌','A snail','Un escargot','⚡','is very fast.','est très rapide.',false,'A snail is very slow!','Un escargot est très lent !'],
+ ['🐆','A cheetah','Un guépard','⚡','is very fast.','est très rapide.',true,'The cheetah is the fastest animal on land.','Le guépard est l\'animal le plus rapide sur terre.'],
+ ['👶','A baby','Un bébé','🚲','can ride a bike.','sait faire du vélo.',false,'A baby is too little. A baby can\'t ride a bike!','Un bébé est trop petit. Il ne sait pas faire du vélo !'],
+ ['🦒','A giraffe','Une girafe','📏','is very tall.','est très grande.',true,'The giraffe is the tallest animal in the world.','La girafe est l\'animal le plus grand du monde.'],
+ ['🐄','A cow','Une vache','☁️','can fly.','peut voler.',false,'A cow can walk and run, but it can\'t fly!','Une vache peut marcher et courir, mais elle ne peut pas voler !'],
+ ['🐜','An ant','Une fourmi','💪','is small but strong.','est petite mais forte.',true,'An ant can carry things much heavier than its own body.','Une fourmi peut porter des choses beaucoup plus lourdes que son propre corps.'],
+ ['🐶','A dog','Un chien','🗣️','can speak English.','sait parler anglais.',false,'A dog can\'t speak. In English, a dog says woof!','Un chien ne sait pas parler. En anglais, un chien fait « woof » !'],
+ ['🦉','An owl','Une chouette','🔄','can turn its head very far.','peut tourner la tête très loin.',true,'An owl can turn its head much farther than you can.','Une chouette peut tourner la tête beaucoup plus loin que toi.'],
+ ['🐠','A fish','Un poisson','🎤','can sing a song.','sait chanter une chanson.',false,'A fish can swim, but it can\'t sing a song!','Un poisson sait nager, mais il ne sait pas chanter !'],
+ ['🐒','A monkey','Un singe','🌳','can climb a tree.','sait grimper aux arbres.',true,'Many monkeys live in trees. They are great climbers!','Beaucoup de singes vivent dans les arbres. Ce sont de très bons grimpeurs !']
+];
+
+/* sound spot: long I (kite) against short i (kit) */
+var SND={li_kite:'kite',li_kit:'kit',li_bite:'bite',li_bit:'bit',li_hide:'hide',li_hid:'hid',li_like:'like',li_lick:'lick'};
+var TWISTER='My kind friend Mike likes to ride a white bike!';
+
+/* would you rather */
+var WY=[['wy1','Would you rather have a funny friend or a kind friend?','Tu préfères avoir un ami drôle ou un ami gentil ?',['😂','a funny friend','un ami drôle'],['🤗','a kind friend','un ami gentil']],
+ ['wy2','Would you rather be very strong or very fast?','Tu préfères être très forte ou très rapide ?',['💪','very strong','très forte'],['⚡','very fast','très rapide']],
+ ['wy3','Would you rather sing with a friend or dance with a friend?','Tu préfères chanter avec un ami ou danser avec un ami ?',['🎤','sing with a friend','chanter avec un ami'],['💃','dance with a friend','danser avec un ami']],
+ ['wy4','Would you rather have one best friend or lots of friends?','Tu préfères avoir un seul meilleur ami ou plein d\'amis ?',['💛','one best friend','un seul meilleur ami'],['🎈','lots of friends','plein d\'amis']],
+ ['wy5','Would you rather have a friend who can fly or a friend who can swim under the water?','Tu préfères avoir un ami qui sait voler ou un ami qui sait nager sous l\'eau ?',['🦇','a friend who can fly','un ami qui sait voler'],['🐠','a friend who can swim under the water','un ami qui sait nager sous l\'eau']],
+ ['wy6','Would you rather play soccer or ride a bike with your friends?','Tu préfères jouer au foot ou faire du vélo avec tes amis ?',['⚽','play soccer','jouer au foot'],['🚲','ride a bike','faire du vélo']]];
+
+/* big talk: box 3 is the stretch sentence (is… and…, and / but … can…) */
+function O(e,w,wfr,s,sfr){return {e:e,w:w,wfr:wfr,s:s,sfr:sfr};}
+var SB=[{em:'👧',lab:'She is…',fr:'Elle est…',opts:[
+  O('😂','kind + funny','gentille + drôle','She is kind and funny.','Elle est gentille et drôle.'),
+  O('🧠','smart + brave','intelligente + courageuse','She is smart and brave.','Elle est intelligente et courageuse.'),
+  O('🙈','shy but funny','timide mais drôle','She is shy but funny.','Elle est timide mais drôle.'),
+  O('⚡','fast + strong','rapide + forte','She is fast and strong.','Elle est rapide et forte.'),
+  O('🤫','quiet + kind','calme + gentille','She is quiet and kind.','Elle est calme et gentille.')]},
+ {em:'👦',lab:'He can…',fr:'Il sait…',opts:[
+  O('🏊','swim + ride a bike','nager + faire du vélo','He can swim and ride a bike.','Il sait nager et faire du vélo.'),
+  O('🎤','sing + dance','chanter + danser','He can sing and dance.','Il sait chanter et danser.'),
+  O('🖍️','draw + play soccer','dessiner + jouer au foot','He can draw and play soccer.','Il sait dessiner et jouer au foot.'),
+  O('🤸','climb a tree + do a cartwheel','grimper aux arbres + faire la roue','He can climb a tree and do a cartwheel.','Il sait grimper aux arbres et faire la roue.')]},
+ {em:'🌟',lab:'The long sentence: is… and can…',fr:'La longue phrase : est… et sait…',opts:[
+  O('💃','kind + funny + dance','gentille + drôle + danser','She is kind and funny, and she can dance.','Elle est gentille et drôle, et elle sait danser.'),
+  O('🎤','shy, but… sing','timide, mais… chanter','He is shy, but he can sing.','Il est timide, mais il sait chanter.'),
+  O('🌳','smart + brave + climb','intelligente + courageuse + grimper','She is smart and brave, and she can climb a tree.','Elle est intelligente et courageuse, et elle sait grimper aux arbres.'),
+  O('⚽','strong + fast + soccer','fort + rapide + foot','He is strong and fast, and he can play soccer.','Il est fort et rapide, et il sait jouer au foot.')]},
+ {em:'💛',lab:'I like my friend because…',fr:'J\'aime bien mon ami(e) parce que…',opts:[
+  O('🤗','she is kind','elle est gentille','I like my friend because she is kind.','J\'aime bien mon amie parce qu\'elle est gentille.'),
+  O('😂','he is funny','il est drôle','I like my friend because he is funny.','J\'aime bien mon ami parce qu\'il est drôle.'),
+  O('⚽','she can play soccer with me','elle sait jouer au foot avec moi','I like my friend because she can play soccer with me.','J\'aime bien mon amie parce qu\'elle sait jouer au foot avec moi.'),
+  O('🖍️','he can draw with me','il sait dessiner avec moi','I like my friend because he can draw with me.','J\'aime bien mon ami parce qu\'il sait dessiner avec moi.')]}];
+
+/* My English Book: line 1 (a girl or a boy) decides she / he in lines 2 and 3 */
+function BS(e,s,fr){return {e:e,w:s,fr:fr,said:s};}
+var BOOK=[{id:'b1',lbl:'👫 My best friend is',say:'My best friend is',lblfr:'Mon meilleur ami / Ma meilleure amie, c\'est…',opts:[{e:'👧',w:'a girl',fr:'une fille',said:'a girl.'},{e:'👦',w:'a boy',fr:'un garçon',said:'a boy.'}]},
+ {id:'b2',lbl:'😊 What is my friend like?',say:'',lblfr:'Comment est mon ami(e) ?',opts:[
+  BS('👧','She is kind and funny.','Elle est gentille et drôle.'),BS('👧','She is smart and brave.','Elle est intelligente et courageuse.'),BS('👧','She is shy but kind.','Elle est timide mais gentille.'),BS('👧','She is strong and fast.','Elle est forte et rapide.'),
+  BS('👦','He is kind and funny.','Il est gentil et drôle.'),BS('👦','He is smart and brave.','Il est intelligent et courageux.'),BS('👦','He is shy but kind.','Il est timide mais gentil.'),BS('👦','He is strong and fast.','Il est fort et rapide.')]},
+ {id:'b3',lbl:'🙌 What can my friend do?',say:'',lblfr:'Qu\'est-ce que mon ami(e) sait faire ?',opts:[
+  BS('👧','She can dance.','Elle sait danser.'),BS('👧','She can swim.','Elle sait nager.'),BS('👧','She can draw.','Elle sait dessiner.'),BS('👧','She can play soccer.','Elle sait jouer au foot.'),
+  BS('👦','He can dance.','Il sait danser.'),BS('👦','He can swim.','Il sait nager.'),BS('👦','He can draw.','Il sait dessiner.'),BS('👦','He can play soccer.','Il sait jouer au foot.')]}];
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},1500);}
+function confetti(){var c=$('confetti');var em=CONFETTI;for(var i=0;i<40;i++){var s=document.createElement('i');s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*.8)+'s';c.appendChild(s);}setTimeout(function(){c.innerHTML='';},3600);}
+function frs(t){return t?'<span class="fr">'+t+'</span>':'';}
+var stars=0;function addStars(n){stars+=n;$('starN').textContent=stars;}
+$('starPlus').onclick=function(){addStars(1);toast('⭐ +1');};
+$('frBtn').onclick=function(){document.body.classList.toggle('no-fr');this.classList.toggle('on');};
+$('sndBtn').onclick=function(){sound=!sound;this.classList.toggle('on',sound);this.textContent=sound?'🔊':'🔇';if(!sound)stopAll();};
+document.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();play([b.dataset.a]);});});
+
+/* ---------- vocabulary lookup ---------- */
+A.forEach(function(a){T(a.k,a.s);});
+var BY={};A.forEach(function(a){BY[a.k]=a;});
+
+/* ---------- slides ---------- */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,dots=$('dots');
+slides.forEach(function(_,i){var d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.onclick=function(){go(i);};dots.appendChild(d);});
+function go(n){if(n<0||n>=slides.length)return;stopAll();$('toast').classList.remove('show');slides[cur].classList.remove('active');dots.children[cur].classList.remove('active');dots.children[cur].classList.add('done');cur=n;slides[cur].classList.add('active');dots.children[cur].classList.add('active');dots.children[cur].classList.remove('done');$('prevB').style.visibility=cur===0?'hidden':'visible';$('nextB').style.visibility=cur===slides.length-1?'hidden':'visible';window.scrollTo({top:0,behavior:'smooth'});if(cur===slides.length-1)ceremony();}
+window.goTo=go;$('prevB').onclick=function(){go(cur-1);};$('nextB').onclick=function(){go(cur+1);};$('prevB').style.visibility='hidden';
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+document.querySelectorAll('.qcard').forEach(function(q){q.addEventListener('click',function(){q.classList.toggle('asked');});});
+
+/* ---------- warm-up ---------- */
+for(var wk in WST)T(wk,WST[wk][0]);
+function showStarters(k){var w=WST[k];$('stWhich').textContent=w[0];$('warmStarters').innerHTML=w[1].map(function(x){return '<span class="starter">'+x[0]+'<span class="fr">'+x[1]+'</span></span>';}).join('');document.querySelectorAll('#warmQs .qcard').forEach(function(c){c.style.outline=c.dataset.st===k?'3px solid var(--gold)':'';});}
+document.querySelectorAll('#warmQs .qcard').forEach(function(c){c.addEventListener('click',function(){showStarters(c.dataset.st);});});showStarters('w1');
+
+/* ---------- wheel (review of earlier lessons) ---------- */
+W.forEach(function(w,i){T('r'+(i+1),w[1]);var s=document.createElement('span');var ang=i*60+30;s.textContent=w[0];s.style.transform='rotate('+ang+'deg) translate(0,-95px) rotate(-'+ang+'deg) translate(-50%,-50%)';$('wheel').appendChild(s);});
+var rot=0;
+$('spinWheel').onclick=function(){var pick=Math.floor(Math.random()*6),th=pick*60+30;rot=rot-(rot%360)+1440+((270-th)%360+360)%360;$('wheel').style.transform='rotate('+rot+'deg)';var w=W[pick];$('wq').innerHTML='…';setTimeout(function(){$('wq').innerHTML=w[0]+' '+w[1]+'<span class="fr">'+w[2]+'</span><span class="s">'+w[3]+frs(w[4])+'</span>';play(['r'+(pick+1)]);},3000);};
+
+/* ---------- story ---------- */
+S.forEach(function(p){T(p[0],p[4]);var d=document.createElement('div');d.className='panel '+p[1];d.id='p_'+p[0];d.innerHTML='<span class="tag">'+p[2]+'</span><div class="sc">'+p[3]+'</div><p>'+p[4]+'</p><span class="fr">'+p[5]+'</span>';d.onclick=function(){play([p[0]],hl);};$('story').appendChild(d);});
+function hl(k){document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('playing',x.id==='p_'+k);});}
+$('playStory').onclick=function(){play(S.map(function(p){return p[0];}),hl);};
+
+/* ---------- story quiz ---------- */
+Q.forEach(function(q){T(q[0],q[1]);var d=document.createElement('div');d.className='mcq';d.innerHTML='<div class="q"><button class="spk">🔊</button>'+q[1]+'</div><span class="fr">'+q[2]+'</span><div class="opts"></div><div class="why"></div>';d.querySelector('.spk').onclick=function(){play([q[0]]);};var o=d.querySelector('.opts'),why=d.querySelector('.why');q[3].forEach(function(op){var b=document.createElement('button');b.className='opt';b.innerHTML=op[0]+'<span class="fr">'+op[1]+'</span>';b.onclick=function(){b.classList.add(op[2]?'ok':'no');why.className='why show '+(op[2]?'good':'bad');why.innerHTML=(op[2]?'✅ ':'💡 ')+op[3]+'<span class="fr">'+op[4]+'</span>';};o.appendChild(b);});$('storyQuiz').appendChild(d);});
+
+/* ---------- words (grouped) + flash ---------- */
+G.forEach(function(g){var h=document.createElement('div');h.style.cssText='grid-column:1/-1;font-family:Poppins;font-weight:800;font-size:17px;color:var(--pool1);margin-top:6px;';h.innerHTML=g.em+' '+g.name+' <span class="fr inl">'+g.fr+'</span>';$('wordPics').appendChild(h);A.filter(function(a){return a.z===g.z;}).forEach(function(a){var d=document.createElement('div');d.className='pic';d.innerHTML='<div class="e">'+a.e+'</div><div class="w">'+a.w+'</div><span class="fr">'+a.fr+'</span>';d.onclick=function(){play([a.k]);};$('wordPics').appendChild(d);});});
+$('hideWords').onclick=function(){var h=this.dataset.h!=='1';this.dataset.h=h?'1':'0';this.innerHTML=h?'👀 Show the words <span class="fr inl">Montrer les mots</span>':'🙈 Hide the words <span class="fr inl">Cacher les mots</span>';document.querySelectorAll('#wordPics .pic').forEach(function(p){p.classList.toggle('hide',h);});};
+var flashBag=[],flashT=null,flashT2=null;
+var flashN=0;$('flashGot').onclick=function(){addStars(1);toast('⭐ +1');};
+$('flashGo').onclick=function(){flashN++;$('flashCount').textContent='Round '+flashN;if(!flashBag.length)flashBag=shuffle(A);var a=flashBag.pop();var f=$('flash');clearTimeout(flashT);clearTimeout(flashT2);f.innerHTML='<span class="e">'+a.e+'</span>';flashT=setTimeout(function(){f.innerHTML='<span class="e">⏳</span>Say it! / Dis-le !';flashT2=setTimeout(function(){f.innerHTML='<span class="e">'+a.e+'</span><span style="font-size:17px">'+a.s+'</span><span class="fr" style="color:#d9ccff">'+(a.sfr||a.fr)+'</span>';play([a.k]);},2500);},3000);};
+
+/* ---------- chain ---------- */
+var CBY={};CHAIN.forEach(function(m){m.pool.forEach(function(it){CBY[it.k]=it;T(it.k,it.c);});T('cm_'+m.id,m.frame);});
+CON.forEach(function(c){if(c[0])T(c[0],c[1]);});
+var chainMi=0,chain=[],chainDone=false;
+function conAt(i){if(i===0)return CON[0];if(chainDone&&i===chain.length-1)return CON[4];return CON[[1,2,3,1][(i-1)%4]];}
+function renderChainLv(){var l=$('chainLv');l.innerHTML='';[3,4,5].forEach(function(n,i){var sp=document.createElement('span');sp.className='lv'+(chain.length>=n&&chainDone?' done':'')+(!chainDone&&chain.length<n&&(i===0||chain.length>=n-1)?' on':'');sp.textContent='⭐ '+n+' '+CHAIN_UNIT;l.appendChild(sp);});}
+function renderChain(){var b=$('chainBox');var m=CHAIN[chainMi];if(!chain.length){b.innerHTML='<span style="color:#9aa">'+m.em+' '+m.frame+' … tap what she says first</span><span class="fr">'+m.fr+'… touche ce qu\'elle dit en premier</span>';}else{var html=m.em+' <b>'+m.frame+'</b> ';chain.forEach(function(k,i){var c=conAt(i)[1];html+=(c?'<span class="c">'+c+'</span> ':'')+CBY[k].c+(i<chain.length-1?', ':(chainDone?CHAIN_END:' …'));});b.innerHTML=html;}
+ var p=$('chainPics');p.innerHTML='';m.pool.forEach(function(it){var k=it.k;var d=document.createElement('div');d.className='pic'+(chain.indexOf(k)>=0||chainDone?' used':'');d.innerHTML='<div class="e">'+it.e+'</div><div class="w">'+it.w+'</div><span class="fr">'+it.fr+'</span>';d.onclick=function(){if(chainDone||chain.indexOf(k)>=0||chain.length>=6)return;chain.push(k);renderChain();renderChainLv();};p.appendChild(d);});
+ $('chainFinish').disabled=chain.length<2||chainDone;}
+function modeBtn(){var nx=CHAIN[(chainMi+1)%CHAIN.length];$('chainMode').innerHTML=nx.em+' Switch to: '+nx.name+' <span class="fr inl">'+nx.namefr+'</span>';}
+$('chainFinish').onclick=function(){if(chain.length<2)return;chainDone=true;renderChain();renderChainLv();addStars(chain.length>=5?3:chain.length>=4?2:1);toast('🔗 Now say the WHOLE chain! / Redis toute la chaîne !');};
+$('chainUndo').onclick=function(){if(chainDone){chainDone=false;}else chain.pop();renderChain();renderChainLv();};
+$('chainReset').onclick=function(){chain=[];chainDone=false;renderChainLv();renderChain();};
+$('chainMode').onclick=function(){chainMi=(chainMi+1)%CHAIN.length;modeBtn();chain=[];chainDone=false;renderChainLv();renderChain();};
+$('chainRead').onclick=function(){if(!chain.length)return;var keys=['cm_'+CHAIN[chainMi].id];chain.forEach(function(k,i){var c=conAt(i);if(c[0])keys.push(c[0]);keys.push(k);});play(keys);};
+modeBtn();renderChainLv();renderChain();
+
+/* ---------- sorting (no race) ---------- */
+SORT.zones.forEach(function(z){var d=document.createElement('div');d.className='zone '+z.cls;d.dataset.z=z.id;d.innerHTML='<h4>'+z.em+' '+z.name+'</h4><span class="fr">'+z.fr+'</span>';$('sortBoard').appendChild(d);});
+var ZBY={};SORT.zones.forEach(function(z){ZBY[z.id]=z;});
+var sortBag=[],sortCur=null;
+function nextSort(){if(!sortBag.length){sortCur=null;$('sortNow').innerHTML='<div class="e">🎉</div>All done!<span class="fr">Fini !</span>';$('sortMsg').innerHTML=SORT.doneMsg;document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('target');});return;}sortCur=sortBag.pop();$('sortNow').innerHTML='<div class="e">'+sortCur.e+'</div>'+sortCur.w+'<span class="fr">'+sortCur.fr+'</span>';document.querySelectorAll('.zone').forEach(function(z){z.classList.add('target');});}
+function startSort(){sortBag=shuffle(A);document.querySelectorAll('.zone .chip').forEach(function(c){c.remove();});$('sortMsg').textContent='';nextSort();}
+$('sortStart').onclick=startSort;
+document.querySelectorAll('.zone').forEach(function(z){z.onclick=function(){if(!sortCur)return;var it=sortCur,ok=SORT.ok(it);if(ok.indexOf(z.dataset.z)<0){$('sortMsg').innerHTML=SORT.wrong(it,ZBY[z.dataset.z]);return;}var c=document.createElement('span');c.className='chip';c.textContent=it.e+' '+it.w;z.appendChild(c);addStars(1);play([it.k]);$('sortMsg').innerHTML=SORT.right(it,ok);nextSort();};});
+startSort();
+
+/* ---------- critical thinking: intruder + order ---------- */
+var FBY={};FIX.forEach(function(r,ri){r.cards.forEach(function(c){FBY[c.k]=c;T(c.k,c.s);});r.labels.forEach(function(l,i){T('fl'+ri+'_'+i,l[0]);});});
+var fixR=0,fixStep=1,fixOrder=[],fixCards=[];
+function stepUI(){[1,2,3].forEach(function(i){$('fs'+i).className='st'+(i===fixStep?' on':'')+(i<fixStep?' ok':'');});}
+function renderFix(){var r=FIX[fixR];$('fixIntro').innerHTML=r.intro+'<span class="fr">'+r.introfr+'</span>';var m=$('mixed');m.innerHTML='';fixCards.forEach(function(k){var a=FBY[k];var d=document.createElement('div');d.className='mx'+(fixStep>1&&k===r.intruder?' out':'')+(fixOrder.indexOf(k)>=0?' placed':'');d.innerHTML='<div class="e">'+a.e+'</div><div class="w">'+a.w+'</div><span class="fr">'+a.fr+'</span>';d.onclick=function(){clickFix(k);};m.appendChild(d);});
+ var s=$('fixSlots');s.innerHTML='';if(fixStep>=2){r.labels.forEach(function(l,i){var k=fixOrder[i];var d=document.createElement('div');d.className='oslot';d.innerHTML='<div class="lab">'+l[0]+'<span class="fr" style="font-size:12px">'+l[1]+'</span></div>'+(k?'<div class="e">'+FBY[k].e+'</div><div class="w">'+FBY[k].s+'</div>':'<div class="e" style="opacity:.25">?</div>');s.appendChild(d);});}stepUI();}
+function clickFix(k){var r=FIX[fixR];if(fixStep===1){if(k===r.intruder){fixStep=2;$('fixMsg').innerHTML='✅ Yes! '+r.why+'<span class="fr">'+r.whyfr+'</span>';addStars(1);}else{$('fixMsg').innerHTML='🤔 Hmm, "'+FBY[k].w+'" '+r.belongs+' Look again!<span class="fr">« '+FBY[k].fr+' » '+r.belongsfr+' Regarde encore !</span>';}renderFix();return;}
+ if(fixStep===2){if(k===r.intruder||fixOrder.indexOf(k)>=0)return;fixOrder.push(k);play(['fl'+fixR+'_'+(fixOrder.length-1),k]);renderFix();if(fixOrder.length===4)checkFix();}}
+function same(a,b){return a.join('|')===b.join('|');}
+function checkFix(){var r=FIX[fixR];var good=same(fixOrder,r.order)||(r.alts||[]).some(function(o){return same(fixOrder,o);});
+ if(good){fixStep=3;$('fixMsg').innerHTML='🎉 '+r.done+'<span class="fr">'+r.donefr+'</span>';addStars(2);confetti();}else{$('fixMsg').innerHTML='💡 '+r.hint+' <br>Press "Try again".<span class="fr">'+r.hintfr+' Appuie sur « Try again ».</span>';}renderFix();}
+function startFix(r){fixR=r;fixStep=1;fixOrder=[];fixCards=shuffle(FIX[r].cards.map(function(c){return c.k;}));$('fixMsg').textContent='';renderFix();}
+$('fixReset').onclick=function(){if(fixStep===1){startFix(fixR);return;}fixOrder=[];fixStep=2;$('fixMsg').textContent='';renderFix();};
+$('fixNext').onclick=function(){startFix(fixR?0:1);this.innerHTML=fixR?FIX[0].back:FIX[1].nextBtn;};
+startFix(0);
+
+/* ---------- true or silly (every fact checked) ---------- */
+TS.forEach(function(t,i){T('ts'+i,t[1]+' '+t[4]);});
+var last=null,tsBag=[];
+$('spin').onclick=function(){if(!tsBag.length)tsBag=shuffle(TS.map(function(_,i){return i;}));var fin=tsBag.pop();var n=0;$('verdict').textContent='';var iv=setInterval(function(){var i=++n>12?fin:Math.floor(Math.random()*TS.length),t=TS[i];$('r1').innerHTML='<span class="e">'+t[0]+'</span>'+t[1]+'<span class="fr">'+t[2]+'</span>';$('r2').innerHTML='<span class="e">'+t[3]+'</span>'+t[4]+'<span class="fr">'+t[5]+'</span>';if(n>12){clearInterval(iv);last=i;$('verdict').innerHTML='Read it! True or silly?<span class="fr">Lis-la ! Vrai ou rigolo ?</span>';}},70);};
+$('sayIt').onclick=function(){if(last!==null)play(['ts'+last]);};
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){if(last===null){$('verdict').innerHTML='Press SPIN first!<span class="fr">Appuie d\'abord sur SPIN !</span>';return;}var t=TS[last],said=b.dataset.v==='true',right=said===t[6];if(right)addStars(1);$('verdict').innerHTML=(right?'✅ Yes! ':'🤔 Not quite! ')+(t[6]?'It\'s TRUE. ':'It\'s SILLY! ')+t[7]+(t[6]?'':' Now say the true sentence!')+'<span class="fr">'+(right?'Oui ! ':'Pas tout à fait ! ')+(t[6]?'C\'est VRAI. ':'C\'est RIGOLO ! ')+t[8]+(t[6]?'':' Maintenant, dis la phrase vraie !')+'</span>';};});
+
+/* ---------- sound spot ---------- */
+for(var sk in SND)T(sk,SND[sk]);T('snd_twister',TWISTER);
+var myst=null;$('mystery').onclick=function(){var ks=Object.keys(SND);myst=ks[Math.floor(Math.random()*ks.length)];play([myst]);$('thMsg').innerHTML='Which word? Say it! <button class="btn ghost" id="thShow" style="padding:4px 10px;font-size:14px">Show</button><span class="fr">Quel mot ? Dis-le !</span>';$('thShow').onclick=function(){$('thMsg').innerHTML='It was: <b>'+SND[myst]+'</b><span class="fr">C\'était : '+SND[myst]+'</span>';};};
+
+/* ---------- picture reveal ---------- */
+var revBag=[],revCur=null,revPts=9;
+function newReveal(){if(!revBag.length)revBag=shuffle(A);revCur=revBag.pop();$('revealPic').textContent=revCur.e;var t=$('tiles');t.innerHTML='';revPts=9;$('revealPts').textContent='Points for this round: 9';$('revealMsg').textContent='';for(var i=0;i<9;i++){var d=document.createElement('div');d.className='tile';d.textContent=i+1;d.onclick=function(){if(this.classList.contains('gone'))return;this.classList.add('gone');revPts--;$('revealPts').textContent='Points for this round: '+revPts;};t.appendChild(d);}}
+$('revealNew').onclick=newReveal;
+$('revealAll').onclick=function(){document.querySelectorAll('.tile').forEach(function(t){t.classList.add('gone');});$('revealMsg').innerHTML=revCur.s+'<span class="fr">'+(revCur.sfr||revCur.fr)+'</span>';play([revCur.k]);};
+$('revealGot').onclick=function(){var p=Math.max(1,revPts);addStars(p);$('revealAll').click();toast('⭐ +'+p+'!');};
+newReveal();
+
+/* ---------- would you rather ---------- */
+WY.forEach(function(w){T(w[0],w[1]);});
+var wyI=0;function renderWY(){var w=WY[wyI];$('wyrQ').textContent=w[1];$('wyrQfr').textContent=w[2];[['wyrA',w[3]],['wyrB',w[4]]].forEach(function(p){var el=$(p[0]);el.className='side';el.innerHTML='<span class="e">'+p[1][0]+'</span>'+p[1][1]+'<span class="fr">'+p[1][2]+'</span>';el.onclick=function(){$('wyrA').classList.remove('on');$('wyrB').classList.remove('on');el.classList.add('on');};});}
+$('wyrSpk').onclick=function(){play([WY[wyI][0]]);};$('wyrNext').onclick=function(){wyI=(wyI+1)%WY.length;renderWY();};renderWY();
+
+/* ---------- big talk storyboard ---------- */
+SB.forEach(function(c,ci){var d=document.createElement('div');d.className='sb';d.innerHTML='<div class="lab">'+c.em+' '+c.lab+'<span class="fr">'+c.fr+'</span></div><div class="choices"></div><div class="said"></div>';var ch=d.querySelector('.choices'),said=d.querySelector('.said');c.opts.forEach(function(o,oi){var key='sb'+ci+'_'+oi;T(key,o.s);var b=document.createElement('button');b.innerHTML=o.e+'<div style="font-size:11px">'+o.w+'</div>'+(o.wfr?'<span class="fr" style="font-size:10px">'+o.wfr+'</span>':'');b.title=o.w;b.onclick=function(){ch.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');said.innerHTML=o.s+'<span class="fr" style="font-size:13px;font-weight:500">'+o.sfr+'</span>';play([key]);};ch.appendChild(b);});$('storyboard').appendChild(d);});
+document.querySelectorAll('.lvl').forEach(function(l){l.onclick=function(){document.querySelectorAll('.lvl').forEach(function(x){x.classList.remove('on');});l.classList.add('on');toast('🎭 Round: '+l.childNodes[1].textContent.trim()+'! '+VOICE_TOAST+' ⭐');};});
+
+/* ---------- book (tap choices, saved in this browser) ---------- */
+var book={};try{book=JSON.parse(localStorage.getItem(BOOK_KEY)||'{}');}catch(e){}
+BOOK.forEach(function(l){l.opts.forEach(function(o,oi){T(l.id+'_'+oi,l.say+' '+o.said);});var d=document.createElement('div');d.className='bline';d.innerHTML='<span class="lbl">'+l.lbl+'</span><span class="said"></span><span class="fr">'+l.lblfr+'</span><div class="choices"></div>';var said=d.querySelector('.said'),ch=d.querySelector('.choices');function show(i){said.textContent=(i!==undefined&&l.opts[i])?l.opts[i].said:'…';}show(book[l.id]);l.opts.forEach(function(o,oi){var b=document.createElement('button');b.innerHTML=o.e+' '+o.w+'<span class="fr" style="font-size:11.5px">'+o.fr+'</span>';if(book[l.id]===oi)b.classList.add('on');b.onclick=function(){ch.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');book[l.id]=oi;show(oi);try{localStorage.setItem(BOOK_KEY,JSON.stringify(book));}catch(e){}};ch.appendChild(b);});$('book').appendChild(d);});
+$('readBook').onclick=function(){var keys=[];BOOK.forEach(function(l){if(book[l.id]!==undefined&&l.opts[book[l.id]])keys.push(l.id+'_'+book[l.id]);});play(keys);};
+
+/* ---------- ceremony ---------- */
+T('praise',PRAISE);
+function ceremony(){$('stStars').textContent=stars;$('stMedal').textContent=stars>=40?'🥇':stars>=25?'🥈':'🥉';}
+document.querySelectorAll('.cando').forEach(function(c){c.onclick=function(){c.classList.toggle('ok');};});
+$('medal').onclick=function(){confetti();play(['praise']);ceremony();toast((stars>=40?'🥇 Gold':stars>=25?'🥈 Silver':'🥉 Bronze')+' medal!');};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+})();
+</script>
+<div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body>
+</html>
