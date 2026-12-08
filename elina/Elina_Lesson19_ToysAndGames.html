@@ -220,7 +220,7 @@ details.tutor .in b{color:var(--pool1);}
   <div class="starters" id="warmStarters"></div>
   <div class="askback">🔁 <b>Your turn:</b> "And you? What is your favorite toy?" · "What games do you play?"<span class="fr">À toi : « Et toi ? Quel est ton jouet préféré ? » · « À quels jeux est-ce que tu joues ? »</span></div>
   <details class="tutor"><summary>Tutor prompts</summary><div class="in">
-    Push for full sentences ("A doll." → "My favorite toy is a doll."). If she did My English Book page 18, start by asking her to read her lunch order: "For lunch, I want… and…, but I don't want…". She must ask you at least one question back. ⭐ for each full sentence.
+    Push for full sentences ("A doll." → "My favorite toy is a doll."). If she did My English Book page 18, start by asking her to read her lunch order: "For lunch, I want… and…, please, but I don't want…". She must ask you at least one question back. ⭐ for each full sentence.
   </div></details>
 </div>
 </section>
@@ -268,7 +268,7 @@ details.tutor .in b{color:var(--pool1);}
   <p class="lead">Tap a picture to hear it. For a toy, ask: <b>"Can I have the kite, please?"</b> For a game, say: <b>"Let's play tag!"</b><span class="fr">Touche une image pour l'écouter. Pour un jouet, demande : « Can I have the kite, please ? » Pour un jeu, dis : « Let's play tag ! »</span></p>
   <div class="pics" id="wordPics"></div>
   <div class="row center" style="margin-top:10px;"><button class="btn ghost" id="hideWords">🙈 Hide the words <span class="fr inl">Cacher les mots</span></button></div>
-  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Round 1: tap each card, she repeats the sentence (⭐ each). Answer her toy questions with "Sure! Here you are." so she hears a real exchange. After "play" there is no "to" and no "the": Let's play tag, Let's play soccer; but <b>a</b> board game, <b>a</b> video game. Round 2: press <b>Hide the words</b>, point to a picture, she says it from the picture only.</div></details>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Round 1: tap each card, she repeats the sentence (⭐ each). Answer her toy questions with "Sure! Here you are." so she hears a real exchange. After "play" there is no "to" and no "the": Let's play tag, Let's play soccer, Let's play cards. Round 2: press <b>Hide the words</b>, point to a picture, she says it from the picture only.</div></details>
 </div>
 </section>
 
@@ -302,7 +302,7 @@ details.tutor .in b{color:var(--pool1);}
   <div class="pics" id="chainPics"></div>
   <div class="row center" style="margin-top:10px;"><button class="btn" id="chainFinish">🏁 Finish the chain <span class="fr inl">Terminer</span></button><button class="btn gold" id="chainRead">🔊 Hear my chain</button><button class="btn ghost" id="chainUndo">↶ Undo</button><button class="btn ghost" id="chainReset">↺ New chain</button><button class="btn ghost" id="chainMode"></button></div>
   <details class="tutor"><summary>Tutor prompts</summary><div class="in">
-    It's a memory game: she chooses the next toy; you click what she says. The commas appear on their own. When she's finished, press <b>Finish the chain</b>: <b>and</b> comes before the last toy, <b>please</b> closes the question, and she says the whole question from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Goal: 5 toys with no help. Then switch to <b>games</b>: the question becomes "Can we play…?", a cousin of "Let's play…".
+    It's a memory game: she chooses the next toy; you click what she says. The commas appear on their own. When she's finished, press <b>Finish the chain</b>: <b>and</b> comes before the last toy, <b>please</b> closes the question, and she says the whole question from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Goal: 5 toys with no help. Then switch to <b>the park</b>: the same polite question, "For the park, can I have…, please?"
   </div></details>
 </div>
 </section>
@@ -317,7 +317,7 @@ details.tutor .in b{color:var(--pool1);}
   <div class="row center"><button class="btn ghost" id="sortStart">↺ Start over</button></div>
   <div class="board" id="sortBoard"></div>
   <div class="msg" id="sortMsg"></div>
-  <details class="tutor"><summary>Tutor prompts</summary><div class="in">No timer. This is her matching game: each card goes in one box only. A toy is a thing she can touch, so she asks for it ("Can I have…?"); a game is something we play together ("Let's play…"). She says the sentence before you click (⭐ each). If the box doesn't work, the page gives a clue; she tries again.</div></details>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">No timer. This is her matching game: each card goes in one box only. A toy is a thing she can touch, so she asks for it ("Can I have…?"); a game is something we play together ("Let's play…"). She says the sentence before you click (⭐ each). If the box doesn't work, the page gives a clue; she tries again. The ⚽, 🏀, ♟️, and 🃏 cards are games here: the card says the name of the game (soccer, basketball, chess, cards), not the thing.</div></details>
 </div>
 </section>
 
@@ -493,14 +493,14 @@ var A=[
  GM('a_tennis','🎾','tennis','le tennis','au tennis'),
  GM('a_chess','♟️','chess','les échecs','aux échecs'),
  GM('a_simon','🗣️','Simon Says','« Jacques a dit »','à « Jacques a dit »'),
- GM('a_board','🎲','a board game','un jeu de société','à un jeu de société'),
- GM('a_video','🎮','a video game','un jeu vidéo','à un jeu vidéo')
+ GM('a_cards','🃏','cards','les cartes','aux cartes'),
+ GM('a_basket','🏀','basketball','le basket','au basket')
 ];
 var TOYS=A.filter(function(a){return a.z==='toy';}),GAMES=A.filter(function(a){return a.z==='game';});
 
 /* warm-up */
 var WST={w1:['How are you today?',[["I'm great, thanks!","Ça va super, merci !"],["I'm happy because…","Je suis contente parce que…"],["I'm a little tired because…","Je suis un peu fatiguée parce que…"]]],
- w2:['What do you want for lunch tomorrow?',[["I want … and …, please.","Je veux … et …, s'il te plaît."],["I want …, but I don't want …","Je veux …, mais je ne veux pas …"],["I don't know! Maybe pizza.","Je ne sais pas ! Peut-être de la pizza."]]],
+ w2:['What do you want for lunch tomorrow?',[["I want … and …, please.","Je veux … et …, s'il te plaît."],["I want …, please, but I don't want …","Je veux …, s'il te plaît, mais je ne veux pas …"],["I don't know! Maybe pizza.","Je ne sais pas ! Peut-être de la pizza."]]],
  w3:['What is your favorite toy?',[["My favorite toy is…","Mon jouet préféré, c'est…"],["I have a … It is big.","J'ai un … Il est grand."],["I like …, but I don't like …","J'aime …, mais je n'aime pas …"]]],
  w4:['What games do you play with your friends?',[["We play … at school.","On joue à … à l'école."],["I play … with my friends.","Je joue à … avec mes amis."],["I like to play … because it's fun.","J'aime jouer à … parce que c'est amusant."]]]};
 
@@ -508,8 +508,8 @@ var WST={w1:['How are you today?',[["I'm great, thanks!","Ça va super, merci !"
 var W=[['🐰',"What animals do you like? What animals don't you like?","Quels animaux est-ce que tu aimes ? Quels animaux est-ce que tu n'aimes pas ?","I like …, but I don't like …","J'aime les …, mais je n'aime pas les …"],
  ['🐞','Tell me two animals with six legs!','Dis-moi deux animaux qui ont six pattes !','Ants and bees have six legs.','Les fourmis et les abeilles ont six pattes.'],
  ['⭐','What is your favorite pet? Why?','Quel est ton animal de compagnie préféré ? Pourquoi ?','My favorite pet is … because…',"Mon animal préféré, c'est … parce que…"],
- ['🍽️','You are at the lunch counter. What do you want?',"Tu es au comptoir de la cantine. Qu'est-ce que tu veux ?",'I want … and …, please.',"Je veux … et …, s'il te plaît."],
- ['🥦',"What don't you want for lunch?","Qu'est-ce que tu ne veux pas pour le déjeuner ?","I want …, but I don't want …",'Je veux …, mais je ne veux pas …'],
+ ['🍽️','You are at the lunch counter. What do you want?',"Tu es au comptoir du déjeuner. Qu'est-ce que tu veux ?",'I want … and …, please.',"Je veux … et …, s'il te plaît."],
+ ['🥦',"What don't you want for lunch?","Qu'est-ce que tu ne veux pas pour le déjeuner ?","I want …, please, but I don't want …","Je veux …, s'il te plaît, mais je ne veux pas …"],
  ['🍓','Tell me three fruits and one drink!','Dis-moi trois fruits et une boisson !','Bananas, grapes, and … And to drink: …','Des bananes, du raisin et … Et à boire : …']];
 
 /* story */
@@ -527,10 +527,10 @@ var Q=[
  ['q4','Which game do YOU like better: tag or hide-and-seek? Why?','Quel jeu est-ce que TOI, tu préfères : chat ou cache-cache ? Pourquoi ?',[['🏃 Tag, because…','Chat, parce que…',1,'Tell me why! "Tag, because I run fast!"','Dis-moi pourquoi ! « Chat, parce que je cours vite ! »'],['🙈 Hide-and-seek, because…','Cache-cache, parce que…',1,'Great! For example: "Hide-and-seek, because I hide very well!"','Super ! Par exemple : « Cache-cache, parce que je me cache très bien ! »']]]
 ];
 
-/* sentence chain: "Can I have the kite, the yo-yo, and the robot, please?" then "Can we play tag, soccer, and chess, please?" */
+/* sentence chain: "Can I have the kite, the yo-yo, and the robot, please?" then "For the park, can I have the kite, the scooter, and the toy car, please?" */
 var CHAIN=[
- {id:'toys',em:'🧸',name:'toys',namefr:'les jouets',frame:'Can I have',fr:'Est-ce que je peux avoir',pool:TOYS.map(function(a){return {k:'ch_'+a.k,e:a.e,w:a.the,fr:a.frthe,c:a.the};})},
- {id:'games',em:'🎲',name:'games',namefr:'les jeux',frame:'Can we play',fr:"Est-ce qu'on peut jouer",pool:GAMES.map(function(a){return {k:'ch_'+a.k,e:a.e,w:a.w,fr:a.fra,c:a.w};})}
+ {id:'toys',em:'🧸',name:'the toy box',namefr:'le coffre à jouets',frame:'Can I have',fr:'Est-ce que je peux avoir',pool:TOYS.map(function(a){return {k:'ch_'+a.k,e:a.e,w:a.the,fr:a.frthe,c:a.the};})},
+ {id:'park',em:'🌳',name:'the park',namefr:'le parc',frame:'For the park, can I have',fr:'Pour le parc, est-ce que je peux avoir',pool:TOYS.map(function(a){return {k:'ch_p_'+a.k,e:a.e,w:a.the,fr:a.frthe,c:a.the};})}
 ];
 var CHAIN_UNIT='things',CHAIN_END=', please?';
 var CON=[['','',''],['','',''],['','',''],['','',''],['c_and','and','et']];
@@ -590,12 +590,12 @@ var WY=[['wy1','Would you rather have a robot or a teddy bear?','Tu préfères a
  ['wy2','Would you rather play tag or hide-and-seek?','Tu préfères jouer à chat ou à cache-cache ?',['🏃','play tag','jouer à chat'],['🙈','play hide-and-seek','jouer à cache-cache']],
  ['wy3','Would you rather play inside or outside?',"Tu préfères jouer à l'intérieur ou dehors ?",['🏠','play inside',"jouer à l'intérieur"],['🌳','play outside','jouer dehors']],
  ['wy4','Would you rather fly a kite or ride a scooter?','Tu préfères faire voler un cerf-volant ou faire de la trottinette ?',['🪁','fly a kite','faire voler un cerf-volant'],['🛴','ride a scooter','faire de la trottinette']],
- ['wy5','Would you rather play a board game or a video game?','Tu préfères jouer à un jeu de société ou à un jeu vidéo ?',['🎲','play a board game','jouer à un jeu de société'],['🎮','play a video game','jouer à un jeu vidéo']],
+ ['wy5','Would you rather play cards or basketball?','Tu préfères jouer aux cartes ou au basket ?',['🃏','play cards','jouer aux cartes'],['🏀','play basketball','jouer au basket']],
  ['wy6','Would you rather play chess with Bibi or soccer with Leo?','Tu préfères jouer aux échecs avec Bibi ou au foot avec Léo ?',['♟️','play chess with Bibi','jouer aux échecs avec Bibi'],['⚽','play soccer with Leo','jouer au foot avec Léo']]];
 
 /* big talk storyboard: boxes 3 and 4 together are the stretch sentence */
 var ASK=[['🪁🪀','the kite and the yo-yo','le cerf-volant et le yo-yo'],['🤖🚂','the robot and the toy train','le robot et le petit train'],['🧸🧱','the teddy bear and the blocks',"l'ours en peluche et les cubes"],['🚗🛴','the toy car and the scooter','la petite voiture et la trottinette']];
-var PLAY=[['🏃🙈','tag and hide-and-seek','à chat et à cache-cache'],['⚽🎾','soccer and tennis','au foot et au tennis'],['♟️🎲','chess and a board game','aux échecs et à un jeu de société'],['🗣️🎮','Simon Says and a video game','à « Jacques a dit » et à un jeu vidéo']];
+var PLAY=[['🏃🙈','tag and hide-and-seek','à chat et à cache-cache'],['⚽🎾','soccer and tennis','au foot et au tennis'],['♟️🃏','chess and cards','aux échecs et aux cartes'],['🗣️🏀','Simon Says and basketball','à « Jacques a dit » et au basket']];
 var SB=[{em:'🧸',lab:'Can I have… and…?',fr:'Est-ce que je peux avoir… et… ?',opts:ASK.map(function(p){return {e:p[0],w:p[1],wfr:p[2],s:'Can I have '+p[1]+', please?',sfr:'Est-ce que je peux avoir '+p[2]+", s'il te plaît ?"};})},
  {em:'🎲',lab:"Let's play… and…",fr:'On joue à… et à…',opts:PLAY.map(function(p){return {e:p[0],w:p[1],wfr:p[2],s:"Let's play "+p[1]+'!',sfr:'On joue '+p[2]+' !'};})},
  {em:'🚀',lab:"Stretch sentence, part 1: I don't want…,",fr:'La grande phrase, partie 1 : Je ne veux pas…,',opts:TOYS.map(function(a){return {e:a.e,w:a.the,wfr:a.frthe,s:"I don't want "+a.the+',',sfr:'Je ne veux pas '+a.frthe+','};})},
@@ -604,7 +604,7 @@ var SB=[{em:'🧸',lab:'Can I have… and…?',fr:'Est-ce que je peux avoir… e
 /* My English Book: lines 1 and 2 make the stretch sentence; the toy in line 2 must not be the toy in line 1 */
 var BOOK=[{id:'b1',lbl:"🚫 I don't want",say:"I don't want",lblfr:'Je ne veux pas…',opts:TOYS.map(function(a){return {e:a.e,w:a.the,fr:a.frthe,said:a.the+','};})},
  {id:'b2',lbl:'🙏 but can I have',say:'but can I have',lblfr:'mais est-ce que je peux avoir…',opts:TOYS.map(function(a){return {e:a.e,w:a.the,fr:a.frthe,said:a.the+', please?'};})},
- {id:'b3',lbl:"🎲 Let's play",say:"Let's play",lblfr:'On joue à…',opts:GAMES.map(function(a){return {e:a.e,w:a.w,fr:a.fr,said:a.w+'!'};})}];
+ {id:'b3',lbl:"🎲 Let's play",say:"Let's play",lblfr:'On joue…',opts:GAMES.map(function(a){return {e:a.e,w:a.w,fr:a.fra,said:a.w+'!'};})}];
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}

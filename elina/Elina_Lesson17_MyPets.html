@@ -302,7 +302,7 @@ details.tutor .in b{color:var(--pool1);}
   <div class="pics" id="chainPics"></div>
   <div class="row center" style="margin-top:10px;"><button class="btn" id="chainFinish">🏁 Finish the chain <span class="fr inl">Terminer</span></button><button class="btn gold" id="chainRead">🔊 Hear my chain</button><button class="btn ghost" id="chainUndo">↶ Undo</button><button class="btn ghost" id="chainReset">↺ New chain</button><button class="btn ghost" id="chainMode"></button></div>
   <details class="tutor"><summary>Tutor prompts</summary><div class="in">
-    It's a memory game: she chooses the next animal; you click what she says. The commas appear on their own. When she's finished, press <b>Finish the chain</b>: <b>and</b> comes before the last animal, and she says the whole chain from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Goal: 5 animals with no help. Then switch to <b>I don't like</b> and build a second chain. To finish, she joins her two chains out loud with <b>but</b>: "I like rabbits, fish, and turtles, but I don't like spiders and worms!"
+    It's a memory game: she chooses the next animal; you click what she says. The commas appear on their own. When she's finished, press <b>Finish the chain</b>: <b>and</b> comes before the last animal, and she says the whole chain from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Goal: 5 animals with no help. Then switch to <b>I don't like</b> and build a second chain ("I don't like these animals: spiders, snakes, and snails!"). To finish, she joins her two chains out loud with <b>but</b>: "I like rabbits, fish, and turtles, but I don't like spiders or snakes!" (after "don't", English joins with <b>or</b>).
   </div></details>
 </div>
 </section>
@@ -317,7 +317,7 @@ details.tutor .in b{color:var(--pool1);}
   <div class="row center"><button class="btn ghost" id="sortStart">↺ Start over</button></div>
   <div class="board" id="sortBoard"></div>
   <div class="msg" id="sortMsg"></div>
-  <details class="tutor"><summary>Tutor prompts</summary><div class="in">No timer. This is her matching game: each animal goes in one box only. She says the sentence before you click (⭐ each). If the box doesn't work, the page tells her the number of legs; she tries again. After each card, ask "Do you like snails?" → "Yes, I like snails." / "No, I don't like snails." The facts: birds (parrot, bird, chick) have two legs; insects (ant, bee, ladybug, butterfly, mosquito) have six; a spider has eight; a fish, a worm, and a snail have no legs.</div></details>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">No timer. This is her matching game: each animal goes in one box only. She says the sentence before you click (⭐ each). If the box doesn't work, the page tells her the number of legs; she tries again. After each card, ask "Do you like snails?" → "Yes, I like snails." / "No, I don't like snails." The facts: birds (parrot, bird, chick) have two legs; insects (ant, bee, ladybug, butterfly, mosquito) have six; a spider has eight; a fish, a snake, and a snail have no legs.</div></details>
 </div>
 </section>
 
@@ -497,7 +497,7 @@ var A=[
  AN('a_ladybug','🐞','a','ladybug','ladybugs','une coccinelle','coccinelles','six','garden'),
  AN('a_butterfly','🦋','a','butterfly','butterflies','un papillon','papillons','six','garden'),
  AN('a_mosquito','🦟','a','mosquito','mosquitoes','un moustique','moustiques','six','garden'),
- AN('a_worm','🪱','a','worm','worms','un ver de terre','vers de terre','none','garden'),
+ AN('a_snake','🐍','a','snake','snakes','un serpent','serpents','none','garden'),
  AN('a_snail','🐌','a','snail','snails','un escargot','escargots','none','garden')
 ];
 var ABY={};A.forEach(function(a){ABY[a.k]=a;});
@@ -534,12 +534,12 @@ var Q=[
  ['q4','Would YOU like a ladybug for a pet? Why?','Est-ce que TOI, tu aimerais avoir une coccinelle comme animal de compagnie ? Pourquoi ?',[['👍 Yes, because…','Oui, parce que…',1,'Tell me why! "Yes, because ladybugs are cute!"','Dis-moi pourquoi ! « Oui, parce que les coccinelles sont mignonnes ! »'],['👎 No, because…','Non, parce que…',1,'Great! For example: "No, because I like rabbits better!"','Super ! Par exemple : « Non, parce que je préfère les lapins ! »']]]
 ];
 
-/* sentence chain: "I like rabbits, fish, and turtles!" then "But I don't like spiders, worms, and snails!" */
+/* sentence chain: "I like rabbits, fish, and turtles!" then "I don't like these animals: spiders, snakes, and snails!" */
 var ALL=A.concat(OLD);
 function CL(p){return function(a){return {k:'ch_'+p+'_'+a.k,e:a.e,w:a.pl,fr:'les '+a.frpl,c:a.pl};};}
 var CHAIN=[
  {id:'like',em:'😍',name:'I like',namefr:"j'aime",frame:'I like',fr:"J'aime",pool:ALL.map(CL('l'))},
- {id:'dont',em:'😝',name:"I don't like",namefr:"je n'aime pas",frame:"But I don't like",fr:"Mais je n'aime pas",pool:ALL.map(CL('d'))}
+ {id:'dont',em:'😝',name:"I don't like",namefr:"je n'aime pas",frame:"I don't like these animals:",fr:"Je n'aime pas ces animaux :",pool:ALL.map(CL('d'))}
 ];
 var CHAIN_UNIT='animals',CHAIN_END='!';
 var CON=[['','',''],['','',''],['','',''],['','',''],['c_and','and','et']];
@@ -588,7 +588,7 @@ var TS=[
  ['🦔','A hedgehog','Un hérisson','☁️','is soft like a rabbit.','est doux comme un lapin.',false,'A hedgehog has spines on its back. Ouch!','Un hérisson a des piquants sur le dos. Aïe !'],
  ['🐱','A kitten','Un chaton','🍼','is a baby cat.','est un bébé chat.',true,'Yes! And a baby dog is a puppy.',"Oui ! Et un bébé chien, c'est un « puppy » (un chiot)."],
  ['🐶','A puppy','Un chiot','🐰','is a baby rabbit.','est un bébé lapin.',false,'A puppy is a baby dog.',"Un « puppy », c'est un bébé chien."],
- ['🪱','A worm','Un ver de terre','🦵','has no legs.',"n'a pas de pattes.",true,'Yes! A worm has no legs. It wiggles in the ground.',"Oui ! Un ver de terre n'a pas de pattes. Il se tortille dans la terre."]
+ ['🐍','A snake','Un serpent','🦵','has no legs.',"n'a pas de pattes.",true,'Yes! A snake has no legs. It slides on the ground.',"Oui ! Un serpent n'a pas de pattes. Il glisse sur le sol."]
 ];
 
 /* sound spot: ER as in bird, fur, her, turtle */
@@ -598,7 +598,7 @@ var TWISTER='Her bird chirps, and her furry kitten purrs!';
 /* would you rather */
 var WY=[['wy1','Would you rather have a rabbit or a turtle?','Tu préfères avoir un lapin ou une tortue ?',['🐰','a rabbit','un lapin'],['🐢','a turtle','une tortue']],
  ['wy2','Would you rather have a parrot or a fish?','Tu préfères avoir un perroquet ou un poisson ?',['🦜','a parrot','un perroquet'],['🐟','a fish','un poisson']],
- ['wy3','Would you rather find a spider or a worm in your shoe?','Tu préfères trouver une araignée ou un ver de terre dans ta chaussure ?',['🕷️','a spider','une araignée'],['🪱','a worm','un ver de terre']],
+ ['wy3','Would you rather find a spider or a snail in your shoe?','Tu préfères trouver une araignée ou un escargot dans ta chaussure ?',['🕷️','a spider','une araignée'],['🐌','a snail','un escargot']],
  ['wy4','Would you rather have fifty ants or one mouse in your house?','Tu préfères avoir cinquante fourmis ou une souris dans ta maison ?',['🐜','fifty ants','cinquante fourmis'],['🐭','one mouse','une souris']],
  ['wy5','Would you rather be a butterfly or a bee?','Tu préfères être un papillon ou une abeille ?',['🦋','a butterfly','un papillon'],['🐝','a bee','une abeille']],
  ['wy6','Would you rather have a pet ladybug like Bibi or a pet hedgehog?','Tu préfères avoir une coccinelle comme Bibi ou un hérisson ?',['🐞','a pet ladybug','une coccinelle'],['🦔','a pet hedgehog','un hérisson']]];
@@ -608,7 +608,7 @@ function pick(ks){return ks.map(function(k){return ABY[k];});}
 function defArt(fr){return fr.replace(/^une? (?=[aeioué])/,"l'").replace(/^un /,'le ').replace(/^une /,'la ');}
 var LIKE=pick(['x_cat','x_dog','a_rabbit','a_fish','a_turtle','a_parrot','a_bird','a_chick','a_hedgehog','a_butterfly']);
 var LIKE8=LIKE.slice(0,8);
-var DONT=pick(['a_spider','a_worm','a_snail','a_mosquito','a_bee','a_ant','a_mouse']);
+var DONT=pick(['a_spider','a_snake','a_snail','a_mosquito','a_bee','a_ant','a_mouse']);
 var FAVP=pick(['a_rabbit','a_fish','a_turtle','a_parrot','a_bird','a_mouse','x_dog','x_cat']);
 var PAIRS=[['🐰🐢','rabbits and turtles','les lapins et les tortues'],['🐶🐱','dogs and cats','les chiens et les chats'],['🐟🦜','fish and parrots','les poissons et les perroquets'],['🐦🦋','birds and butterflies','les oiseaux et les papillons'],['🐞🦔','ladybugs and hedgehogs','les coccinelles et les hérissons']];
 var SB=[{em:'😍',lab:'I like… and…',fr:"J'aime… et…",opts:PAIRS.map(function(p){return {e:p[0],w:p[1],wfr:p[2],s:'I like '+p[1]+'.',sfr:"J'aime "+p[2]+'.'};})},
