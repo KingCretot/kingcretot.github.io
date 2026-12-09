@@ -62,7 +62,7 @@ _b("paws", "cleaning muddy paws", "Here is how to clean muddy paws.", ["stop the
    "Now the floor will stay clean.", "Mom likes tea in the morning.", "Mud is wet dirt.", "Then, wipe the dog's nose.")
 _b("fetch", "playing fetch with Cam", "Here is how to play fetch with Cam.", ["show Cam the ball.", "throw the ball across the yard.", "clap when he brings it back."],
    "Fetch is a fun way for Cam to run!", "Shampoo is $5 a bottle.", "Cam has a ball.", "Then, get a new ball.")
-_b("afterwalk", "what to do after a walk", "Here is what to do after a walk.", ["take off the leash.", "hang the leash on the hook by the door.", "give the dogs fresh water."],
+_b("afterwalk", "coming home from a walk", "Here is what to do after a walk.", ["take off the leash.", "hang the leash on the hook by the door.", "give the dogs fresh water."],
    "Now the dogs can rest.", "A bowl is $8 at the store.", "The dogs walk 2 times a day.", "Then, go for one more walk.")
 _b("list", "making a shopping list", "It is easy to make a shopping list.", ["look at what the dogs have left.", "write down each thing you need.", "write the price next to each thing."],
    "Now you are ready to shop.", "Cam is a boy dog.", "A list is on paper.", "Then, write one more thing.")
@@ -150,7 +150,10 @@ def q_part(v, say=False):
          ("<i>It is easy to make River's bed.</i> This sentence comes first. It names the job. It is the ____ sentence.", ["topic", "topic sentence"], "The <b>topic</b> sentence comes first. It names the job.", "It starts with t. It comes first.", "t o p i c"),
          ("Every step in a how-to paragraph starts with an ____ word, like First, Next or Last.", ["order"], "First, Next and Last are <b>order</b> words. They tell which step comes when.", "These words put the steps in ____.", "o r d e r"),
          ("<i>Now you are ready to shop.</i> This sentence wraps up the paragraph. It is the ____ sentence.", ["closing", "closing sentence"], "The <b>closing</b> sentence comes last. It wraps it up.", "It starts with c. It comes last.", "c l o s i n g"),
-         ("The steps in a how-to paragraph must be in the right ____, or the reader will get mixed up.", ["order"], "The steps go in <b>order</b>: First, Next, Last.", "First, Next and Last are ____ words.", "o r d e r")][v]
+         ("The steps in a how-to paragraph must be in the right ____, or the reader will get mixed up.", ["order"], "The steps go in <b>order</b>: First, Next, Last.", "First, Next and Last are ____ words.", "o r d e r"),
+         ("<i>You can wash the dog bowls in three steps.</i> This sentence names the job. It is the ____ sentence.", ["topic", "topic sentence"], "The <b>topic</b> sentence comes first. It names the job.", "It starts with t. It comes first.", "t o p i c"),
+         ("<i>First</i>, <i>Next</i> and <i>Last</i> tell the reader which step comes when. They are ____ words.", ["order"], "First, Next and Last are <b>order</b> words.", "These words put the steps in ____.", "o r d e r"),
+         ("<i>Now Cam is clean!</i> This sentence comes after the last step. It is the ____ sentence.", ["closing", "closing sentence"], "The <b>closing</b> sentence comes last. It wraps it up.", "It starts with c. It comes last.", "c l o s i n g")][v]
     reg("part", v)
     return F(Q[0], Q[1], Q[2], Q[3], Q[4], "Word" if say else "Type the word")
 
@@ -176,3 +179,41 @@ def save(L):
     print("wrote", p, "| paragraph questions registered:", len(USED))
 PARTS = [{"text": "🟢 <b>Topic sentence.</b> It comes first. It names the job."}, {"text": "🔢 <b>3 steps in order.</b> Each step starts with an order word: <b>First</b>, <b>Next</b>, <b>Last</b>."},
          {"text": "🔴 <b>Closing sentence.</b> It comes last. It wraps it up."}]
+
+# ---------- added after restart: key allocation, notes, plan builder ----------
+KEYS = [k for k in B if k not in ("feed", "bath")]          # feed and bath are the class models
+ROT = {"topic": 0, "close": 3, "word": 6, "num": 9, "not": 12, "wrong": 15, "first": 1}
+_cnt = {}
+def take(kind):
+    li = LESSON[0] - 40; r = KEYS[ROT[kind]:] + KEYS[:ROT[kind]]; sl = r[li * 6:(li + 1) * 6]
+    i = _cnt.get(kind, 0); _cnt[kind] = i + 1
+    assert i < len(sl), ("out of paragraphs for", kind)
+    return sl[i]
+def far(k): return KEYS[(KEYS.index(k) + 8) % len(KEYS)]
+def T_(a, say=False): k = take("topic"); return q_topic(k, a, far(k), say)
+def C_(a, say=False): return q_close(take("close"), a, say)
+def W_(i, say=False): return q_word(take("word"), i, say)
+def N_(perm, which=0, say=False): return q_num(take("num"), perm, which, say)
+def X_(a, pos, say=False): return q_not(take("not"), a, pos, say)
+def R_(kind, a, who="Dad", say=False): return q_wrong(take("wrong"), kind, a, who, say)
+def F_(a, say=False): return q_first(take("first"), a, say)
+def N(do=None, say=None, ask=None, listen=None):
+    return {k: v for k, v in (("do", do), ("say", say), ("ask", ask), ("listen", listen)) if v}
+def plan(rows):
+    """rows = (minutes, block, number of class slides, text). Times and slide numbers are computed."""
+    out = []; t = 0; s = 1
+    for m, block, ns, text in rows:
+        f = lambda x: "%d:%02d" % (x // 60, x % 60)
+        ref = "Class slide %d. " % s if ns == 1 else "Class slides %d–%d. " % (s, s + ns - 1)
+        out.append({"time": f(t) + "–" + f(t + m), "block": block, "do": ref + text}); t += m; s += ns
+    assert t == 60, t
+    return out, s - 1
+MODEL = para("feed")
+
+def wstart(good, a, stem="The <b>when</b> part comes first. Which one is written the <b>right</b> way?"):
+    """when at the start: comma after the when part"""
+    g = good; i = g.index(","); nocomma = g[:i] + g[i + 1:]; first, rest = g[:i], g[i + 2:]
+    wrongplace = first.replace("When ", "When, ", 1) + " " + rest
+    return M(stem, [g, nocomma, wrongplace], a,
+             f"<b>{g}</b> The comma comes at the end of the when part.",
+             ["It needs a comma. Where does the when part stop?", "The comma is in the wrong spot. It goes at the end of the when part, not after the word When."])

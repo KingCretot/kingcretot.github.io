@@ -12,7 +12,7 @@ class HT:
     def __init__(s, title, topic, steps, closing, em):
         s.title, s.topic, s.steps, s.closing, s.em = title, topic, steps, closing, em
         s.words = ["First", "Next", "Last"]
-    def sents(s): return [s.topic] + [f"{w}, {t[0].lower() + t[1:]}" if not t.split()[0] in NAMES else f"{w}, {t}" for w, t in zip(s.words, s.steps)] + [s.closing]
+    def sents(s): return [s.topic] + [f"{w}, {t[0].lower() + t[1:]}" for w, t in zip(s.words, s.steps)] + [s.closing]
     def para(s): return PV(f"<b>{s.em} {s.title}</b><br>" + " ".join(s.sents()))
 NAMES = {"Cam", "River", "Bristol"}
 def ht_topic(p, pos):
@@ -31,50 +31,50 @@ def ht_word(p, letters, ask):
     lab = "ABC"; shown = "<br>".join(f"<b>{lab[i]}.</b> {p.steps[k]}" for i, k in enumerate(order))
     L = lab[order.index(ask)]; w = p.words[ask].lower()
     return F(f"These steps for <b>{p.title}</b> are mixed up.<br>{shown}<br>Which order word goes with step <b>{L}</b>? Type <b>first</b>, <b>next</b> or <b>last</b>. ____", [w, w + ","],
-             "In order: " + " ".join(f"{a}, {b[0].lower() + b[1:] if b.split()[0] not in NAMES else b}" for a, b in zip(p.words, p.steps)) + f" Step {L} gets <b>{w}</b>.",
+             "In order: " + " ".join(p.sents()[1:4]) + f" Step {L} gets <b>{w}</b>.",
              "Put the three steps in order in your head. What do you have to do before the others?", f"Step {lab[order.index(0)]} comes first.", "first, next or last")
 
 H_BATH = HT("How to Give Cam a Bath", "A bath for Cam takes three steps.", ["Fill the tub with warm water.", "Wash Cam with dog shampoo.", "Dry him with a big towel."], "Now Cam is clean and soft!", "🛁")
 H_FEED = HT("How to Feed River and Cam", "It is easy to feed River and Cam.", ["Get the two bowls.", "Put 2 scoops in River's bowl.", "Put 3 scoops in Cam's bowl."], "Now both dogs can eat!", "🥣")
 H_WALK = HT("How to Walk River", "You can walk River in three steps.", ["Get the leash.", "Clip it on River.", "Walk with her on the path."], "River loves her walk!", "🐕")
 H_WATER = HT("How to Fill the Water Bowl", "Cam needs fresh water each day.", ["Wash the bowl.", "Fill it with cold water.", "Set it on the mat."], "Now Cam has a cool drink!", "💧")
-H_BRUSH = HT("How to Brush River", "Brushing River keeps her coat soft.", ["Get the dog brush.", "Brush her back.", "Brush her tail."], "Now River looks her best!", "🪮")
+H_BRUSH = HT("How to Brush River", "Brushing River keeps her coat soft.", ["Get the dog brush.", "Brush her coat from head to tail.", "Give her a treat when you are done."], "Now River looks her best!", "🪮")
 H_TREAT = HT("How to Give Cam a Treat", "Here is how to give Cam a treat.", ["Tell Cam to sit.", "Wait until he is still.", "Hand him one treat."], "Cam is a good boy!", "🦴")
 H_FETCH = HT("How to Play Fetch", "Fetch is a fun game to play with Cam.", ["Show Cam the ball.", "Toss the ball across the yard.", "Say good boy when he brings it back."], "Cam can play fetch all day!", "🎾")
 
 # ---------------- two-step problems (registry: none was used in Lessons 37-39) ----------------
 c_t1 = mul_add("Bristol", 4, "toy", "brush"); c_t2 = mul_sub("Dad", 50, 4, "bowl")
-c_note = add_sub("Grandma", 30, "brush", "shampoo")
+c_note = add_sub("Grandma", 20, "brush", "leash")
 c_q = half_eat("Cam", 8)
 a_t = mul_add("Mom", 5, "treats", "leash")
 a_m = mul_sub("Grandpa", 40, 5, "shampoo")
-k1a, k1b = mul_add("Bristol", 3, "bowl", "toy"), add_sub("Mom", 30, "leash", "treats")
-k2a, k2b = mul_add("Bristol", 5, "toy", "leash"), add_sub("Dad", 30, "bowl", "brush")
-k3a, k3b = mul_add("Bristol", 2, "leash", "bowl"), add_sub("Grandma", 20, "treats", "toy")
-p_a, p_b, p_c = mul_sub("Mom", 40, 6, "treats"), scoops(6), mul_add("Dad", 4, "shampoo", "bowl")
-pk_a, pk_b = mul_add("Bristol", 2, "brush", "toy"), mul_sub("Mom", 30, 4, "shampoo")
+k1a, k1b = mul_add("Bristol", 3, "brush", "shampoo"), add_sub("Mom", 30, "leash", "toy")
+k2a, k2b = mul_add("Bristol", 5, "toy", "leash"), add_sub("Dad", 30, "bowl", "treats")
+k3a, k3b = mul_add("Bristol", 2, "leash", "bowl"), add_sub("Grandma", 20, "shampoo", "toy")
+p_a, p_b, p_c = mul_sub("Mom", 40, 6, "treats"), walks(6, 4), mul_add("Dad", 4, "shampoo", "bowl")
+pk_a, pk_b = mul_add("Bristol", 2, "brush", "shampoo"), mul_sub("Mom", 40, 4, "toy")
 
 # ---------------- Show What You Know: 3 parallel sets, 2 questions for each project week ----------------
 def checkset(sh, gr, th, nf, ta, tb, ht, hw):
     return [sh, gr, th, nf, ffinal(ta), tb, ht, hw]
 set1 = checkset(
-    f_share("Bristol has <b>20</b> treats. <b>4</b> dogs at the park share them equally. How many treats does each dog get?", 20, 4, "treats"),
+    f_share("Bristol packs <b>20</b> treats into <b>4</b> gift bags for her friends' dogs. Each bag gets the same number. How many treats go in each bag?", 20, 4, "treats"),
     f_groups("The dogs eat 5 scoops of food a day. A small bag holds <b>35</b> scoops. At <b>5</b> scoops a day, how many days does the bag last?", 35, 5, "days"),
-    f_think(9, 4), m_notfam(5, 7, 2), k1a, mmist(k1b, 0, 1, "Grandpa"), ht_topic(H_WALK, 1), ht_word(H_WATER, [2, 0, 1], 1))
+    f_think(4, 9), m_notfam(5, 7, 2), k1a, mmist(k1b, 0, 1, "Grandpa"), ht_topic(H_WALK, 1), ht_word(H_WATER, [2, 0, 1], 1))
 set2 = checkset(
     f_share("Dr. Reyes has <b>30</b> dog treats. She puts the same number in each of <b>5</b> jars. How many treats go in each jar?", 30, 5, "treats"),
-    f_groups("A bag has <b>24</b> treats. Bristol gives out <b>3</b> treats a day. How many days does the bag last?", 24, 3, "days"),
+    f_groups("Grandpa has <b>24</b> tennis balls for the dogs. He puts <b>3</b> balls in each can. How many cans does he fill?", 24, 3, "cans"),
     f_think(8, 7), m_notfam(4, 9, 0), k2a, mmist(k2b, 1, 2, "Dad"), ht_topic(H_WATER, 2), ht_word(H_BRUSH, [1, 2, 0], 2))
 set3 = checkset(
-    f_share("Grandpa has <b>32</b> tennis balls for the dogs. He puts the same number in each of <b>4</b> bins. How many balls go in each bin?", 32, 4, "balls"),
+    f_share("Dr. Reyes has <b>32</b> dog toys. She puts the same number in each of <b>4</b> baskets. How many toys go in each basket?", 32, 4, "toys"),
     f_groups("Bristol has <b>40</b> treats. She puts <b>8</b> treats in each small bag. How many small bags does she fill?", 40, 8, "bags"),
     f_think(6, 9), m_notfam(6, 8, 1), k3a, mmist(k3b, 0, 0, "Grandma"), ht_topic(H_BRUSH, 0), ht_word(H_WALK, [2, 1, 0], 0))
 
 practice = [
     f_share("Mom has <b>28</b> dog treats. She shares them equally into <b>4</b> bags for the week. How many treats go in each bag?", 28, 4, "treats"),
     f_groups("Cam eats 3 scoops of food a day. A tub holds <b>27</b> scoops. At <b>3</b> scoops a day, how many days does the tub last for Cam?", 27, 3, "days"),
-    F("Bristol has <b>17</b> treats. River and Cam get <b>8</b> treats each. How many treats are <b>left over</b>? ____", [17 - 2 * 8],
-      f"2 × 8 = {2 * 8} treats go to the dogs. 17 − {2 * 8} = <b>{17 - 2 * 8}</b> is left over.", "Find how many treats the two dogs get in all. What is left?", f"The dogs get {2 * 8} in all."),
+    F("Bristol has <b>17</b> treats. She puts <b>8</b> treats in River's bag and <b>8</b> in Cam's bag. How many treats are <b>left over</b>? ____", [17 - 2 * 8],
+      f"2 × 8 = {2 * 8} treats go in the two bags. 17 − {2 * 8} = <b>{17 - 2 * 8}</b> is left over.", "Find how many treats go in the two bags in all. What is left?", f"The two bags hold {2 * 8} in all."),
     f_think(7, 9),
     m_notfam(3, 9, 1),
     F("One <b>dozen</b> is 12. Grandma has <b>4</b> dozen eggs. How many eggs is that? ____", [4 * 12], f"4 × 12 = 4 × 10 + 4 × 2 = 40 + 8 = <b>{4 * 12}</b> eggs.", "A dozen is 12. You need 4 groups of 12.", "4 × 10 = 40 and 4 × 2 = 8. Add them."),
@@ -92,7 +92,7 @@ RUBRIC = "<b>🎤 Showcase stars</b><br>⭐ I use a <b>loud, clear voice</b>.<br
 teach = [
  {"type": "hello", "title": "Showcase Day!", "text": "Your Pet Care Guide is <b>done</b>! 🎉<br>Today you <b>present</b> it. Then you get a new job for spring break.",
   "visual": {"kind": "emoji", "text": "🎤📘🐾"},
-  "notes": {"do": "Set out on the table: her project folder (the cover and Pages 1 to 4 inside), the whiteboard and a marker, plain paper, a pencil, colored pencils and her book. Keep the printed Spring Field Guide pages, the ruler and the small thing from outside (a leaf, a flower or a twig) out of sight until Class slide 14. Open the Class lesson on your laptop; she taps and types her own answers.",
+  "notes": {"do": "Set out on the table: her project folder (the cover and Pages 1 to 4 inside), the whiteboard and a marker, plain paper, a pencil, colored pencils and her book. Keep the ruler and the leaf out of sight until Class slides 14 and 15. Open the Class lesson on your laptop; she taps and types her own answers.",
             "say": "\"Four weeks ago you started a guide for anyone who takes care of River and Cam. Today it is done, and you are the author. Authors share their books.\"",
             "ask": "\"Who could use your guide? When would they need it?\"", "listen": "A real person and a real time: Grandma when she watches the dogs, a friend, Mom and Dad on a busy day."}},
  {"type": "talk", "kick": "Book Talk", "title": "Tell it like a reporter", "text": "Think about your chapter book.",
@@ -144,8 +144,8 @@ teach = [
   "items": [f_share("Jade brings her dog. Now <b>3</b> dogs share the bag of <b>24</b> treats equally. How many treats does each dog get?", 24, 3, "treats"),
             f_share("Mia brings her dog too. Now <b>4</b> dogs share the <b>24</b> treats equally. How many treats does each dog get?", 24, 4, "treats"),
             f_groups("Bristol puts the <b>24</b> treats in small bags. She puts <b>6</b> treats in each bag. How many small bags does she fill?", 24, 6, "bags"),
-            F("Bristol has <b>13</b> treats. River and Cam get <b>6</b> treats each. How many treats are <b>left over</b>? ____", [13 - 2 * 6],
-              f"2 × 6 = {2 * 6} treats go to the dogs. 13 − {2 * 6} = <b>{13 - 2 * 6}</b> is left over.", "Find how many treats the two dogs get in all. What is left?", f"The dogs get {2 * 6} in all.")],
+            F("Bristol has <b>13</b> treats. She puts <b>6</b> treats in River's bag and <b>6</b> in Cam's bag. How many treats are <b>left over</b>? ____", [13 - 2 * 6],
+              f"2 × 6 = {2 * 6} treats go in the two bags. 13 − {2 * 6} = <b>{13 - 2 * 6}</b> is left over.", "Find how many treats go in the two bags in all. What is left?", f"The two bags hold {2 * 6} in all.")],
   "notes": {"do": "Check her Lesson 42 After-Class score first. This starts the mixed review: one slide for each page of her guide. She types her own answers and may use paper.",
             "ask": "\"More dogs share the same bag. Does each dog get more treats or fewer?\" \"Is that one a share story or a make-groups story?\"",
             "listen": f"{24 // 3}; {24 // 4}; {24 // 6} bags; 1 left over. More dogs means fewer treats for each one. The first two are share stories (find how many each); the bags are a make-groups story (find how many groups)."}},
@@ -178,17 +178,19 @@ teach = [
             "listen": f"She touches the right sentence each time. Page 1 tells the scoops. {c_note.s1}, then {c_note.s2}: ${c_note.ans} left."}},
  {"type": "learn", "kick": "New project", "title": "Your spring break job: Reporter", "text": "Spring break starts this weekend. You have a new project: your <b>Spring Field Guide</b>! 🌼",
   "steps": [{"text": "A <b>field guide</b> is a book about things you find <b>outside</b>."}, {"text": "You are the <b>Reporter</b>. A reporter looks closely and tells what is <b>true</b>."},
-            {"text": "Each day, go out in the <b>yard</b> or on a <b>walk</b> with River and Cam."}, {"text": "🔢 <b>Count</b> · 📏 <b>Measure</b> · ✏️ <b>Sketch</b> · 📝 <b>Write</b> a few sentences"},
-            {"text": "You do it <b>on your own</b>, a little each day. Each page tells you what to do."}, {"text": "On the last day, you put on a <b>five-minute show</b> for Mom and Dad."}],
-  "tip": "Mom and Dad have just one job: watch your show!",
-  "notes": {"do": "Now bring out the printed Spring Field Guide pages and the ruler. Reveal one line at a time. Page through the printed pages with her so she sees that every day has the same four jobs. She writes her name on the first page.",
-            "say": "\"In your Pet Care Guide you were the author. In this one you are the Reporter. You do not need help. Each page tells you what to do that day.\"",
+            {"text": "It has <b>7 pages</b>: Cover, Weather Log, Plant Page, Animal Watch, Animal Graph, River and Cam's Page, Spring Interview."},
+            {"text": "🔢 <b>Count</b> · 📏 <b>Measure</b> · ✏️ <b>Sketch</b> · 📝 <b>Write</b> a few sentences"},
+            {"text": "You work in the <b>yard</b> and on <b>walks</b> with River and Cam, about <b>20 minutes</b> a day, <b>on your own</b>."},
+            {"text": "At the end, you put on a <b>five-minute show</b> for Mom and Dad."}],
+  "tip": "Mom and Dad have two small jobs: answer your two interview questions, and watch your show!",
+  "notes": {"do": "Reveal one line at a time. Then open the Spring Field Guide project page from her course page (the Spring Field Guide card) and walk her through it on the screen, one worksheet at a time: on the Weather Log she draws the sky each day; on the Plant Page she measures a leaf to the nearest inch; for Animal Watch she tallies animals for 10 minutes, and she turns the tally into a bar graph on the Animal Graph; she writes River and Cam's Page; for the Spring Interview she asks Mom or Dad two questions. Show her the <b>Print the worksheets</b> button: the family prints the worksheets at home. Give her the ruler.",
+            "say": "\"In your Pet Care Guide you were the author. In this one you are the Reporter. You do not need help. Each page tells you what to do.\"",
             "ask": "\"What are the four jobs?\" \"Where will you keep your pages so you can find them each day?\"",
-            "listen": "Count, measure, sketch, write. A real place at home (with her book, on her desk). The only thing asked of Mom and Dad is to watch the five-minute show at the end of the break."}},
- {"type": "talk", "kick": "Hands on", "title": "Try it: a practice page", "text": "Do the four jobs one time, right now, with the thing on the table.",
+            "listen": "Count, measure, sketch, write. A real place at home (with her book, on her desk). All that is asked of Mom and Dad is to answer her two interview questions and to watch the five-minute show at the end of the break."}},
+ {"type": "talk", "kick": "Hands on", "title": "Try it: a practice page", "text": "Do the four jobs one time, right now, with the leaf on the table.",
   "prompts": ["🔢 <b>Count</b> something on it: points, parts or colors.", "📏 <b>Measure</b> it with the ruler. Say: It is <b>about</b> … inches long.", "✏️ <b>Sketch</b> it in one minute. Big and simple!", "📝 <b>Write</b> two whole sentences that tell what is true."],
   "starters": ["I counted …", "It is about … inches long.", "It is … and …", "I found it …"],
-  "notes": {"do": "About 6 minutes, on plain paper (the printed pages stay clean for the break). Put the leaf, flower or twig in front of her. Show her how to line one end up with the 0 on the ruler and read the nearest inch. She counts, measures, sketches for one minute by the clock and writes two sentences. Then she reads her practice page out loud, like a reporter.",
+  "notes": {"do": "About 6 minutes, on plain paper. This is a practice run for the Plant Page. Put the leaf in front of her. Show her how to line one end up with the 0 on the ruler and read the nearest inch. She counts, measures, sketches for one minute by the clock and writes two sentences. Then she reads her practice page out loud, like a reporter.",
             "ask": "\"Which two inches is it between? Which one is closer?\" \"Is that sentence true? Could a reader check it?\"",
             "listen": "A count, a measure to the nearest inch with the word about (the same two questions she uses to round), a quick sketch and two whole sentences with capital letters and end marks, for example: \"The leaf has five points. It is about four inches long.\" The ruler goes home with her."}},
  {"type": "tap", "kick": "Quick check", "title": "Show me", "items": [f_share("Grandpa has <b>21</b> dog treats. <b>3</b> dogs share them equally. How many treats does each dog get?", 21, 3, "treats"), ffinal(c_q)],
@@ -196,8 +198,8 @@ teach = [
  {"type": "talk", "kick": "Wrap-up", "title": "Your plan for spring break", "text": "Your next lesson is Lesson 44. It is on Zoom, the Monday after spring break.",
   "prompts": ["What is the <b>first</b> thing you will do tonight?", "What are the <b>four jobs</b> of a Reporter?", "What will you look for <b>first</b> in your yard?"],
   "starters": ["First I will …", "A Reporter can …", "I want to find …"],
-  "notes": {"do": "Turn the screen away for the first two questions. Then open the course page and show the task list. Hand her the Field Guide pages and the ruler; they go in her project folder with the Pet Care Guide. The Pet Care Guide stays at home now: it is done.",
-            "say": "\"Tonight: the After-Class Lesson and the Lesson 42 Practice. Friday: the Lesson 42 Packet. Then it is spring break: your Field Guide a little each day, and 15 minutes of reading a day. I will see you on Zoom on Monday, March 22. Have your Field Guide next to you. I can not wait to see it.\"",
+  "notes": {"do": "Turn the screen away for the first two questions. Then open the course page and show the task list. Show her the Print the worksheets button on the project page one more time, and make sure the ruler is in her project folder. The Pet Care Guide stays at home now: it is done.",
+            "say": "\"Tonight: the After-Class Lesson and the Lesson 42 Practice. Friday: the Lesson 42 Packet, and print your Field Guide worksheets. Then it is spring break: your Field Guide a little each day, and 15 minutes of reading a day. I will see you on Zoom on Monday, March 22. Have your Field Guide next to you. I can not wait to see it.\"",
             "listen": "The After-Class Lesson first. Count, measure, sketch, write. A real thing she wants to find: a bird, a bug, a flower, a lizard."}},
 ]
 
@@ -225,8 +227,8 @@ slides = [
  {"type": "tap", "kick": "Page 1", "title": "Share it", "text": "Share equally means <b>divide</b>.",
   "items": [f_share("Mom has <b>16</b> treats. River and Cam share them equally. That is <b>2</b> dogs. How many treats does each dog get?", 16, 2, "treats"),
             f_groups("River eats 2 scoops of food a day. A small tub holds <b>18</b> scoops. At <b>2</b> scoops a day, how many days does the tub last for River?", 18, 2, "days"),
-            F("Bristol has <b>11</b> treats. River and Cam get <b>5</b> treats each. How many treats are <b>left over</b>? ____", [11 - 2 * 5],
-              f"2 × 5 = {2 * 5} treats go to the dogs. 11 − {2 * 5} = <b>{11 - 2 * 5}</b> is left over.", "Find how many treats the two dogs get in all. What is left?", f"The dogs get {2 * 5} in all.")]},
+            F("Bristol has <b>11</b> treats. She puts <b>5</b> treats in River's bag and <b>5</b> in Cam's bag. How many treats are <b>left over</b>? ____", [11 - 2 * 5],
+              f"2 × 5 = {2 * 5} treats go in the two bags. 11 − {2 * 5} = <b>{11 - 2 * 5}</b> is left over.", "Find how many treats go in the two bags in all. What is left?", f"The two bags hold {2 * 5} in all.")]},
  {"type": "sort", "kick": "Page 2", "title": "Which family?", "text": "Tap each fact. Then tap its family.", "buckets": ["🔺 4, 6, 24", "🔺 3, 8, 24"],
   "items": [{"text": f"24 ÷ 6 = {24 // 6}", "b": 0, "why": "It uses 4, 6 and 24.", "hint": "Which three numbers does it use?"}, {"text": f"3 × 8 = {3 * 8}", "b": 1, "why": "It uses 3, 8 and 24.", "hint": "Which three numbers does it use?"},
             {"text": f"24 ÷ 3 = {24 // 3}", "b": 1, "why": "It uses 3, 8 and 24.", "hint": "Which three numbers does it use?"}, {"text": f"6 × 4 = {6 * 4}", "b": 0, "why": "It uses 4, 6 and 24.", "hint": "Which three numbers does it use?"},
@@ -259,9 +261,9 @@ packet = {"title": "My Pet Care Guide: All Four Pages", "pages": [[
    "items": [{"type": "fill", "text": "3. ____ × ____ = ____ &nbsp;&nbsp;&nbsp;&nbsp; ____ × ____ = ____", "lines": 0},
              {"type": "fill", "text": "4. ____ ÷ ____ = ____ &nbsp;&nbsp;&nbsp;&nbsp; ____ ÷ ____ = ____", "lines": 0}]},
   {"title": "Part 3: Two steps (Page 3)", "directions": "Write Step 1. Then write Step 2." + box(SIGN),
-   "items": [{"type": "fill", "text": "5. Bristol buys 2 brushes and 1 toy. How much does she pay?", "lines": 0},
+   "items": [{"type": "fill", "text": "5. Bristol buys 2 brushes and 1 bottle of shampoo. How much does she pay?", "lines": 0},
              {"type": "fill", "text": "Step 1: ________________ &nbsp;&nbsp; Step 2: ________________ &nbsp;&nbsp; $ ______", "lines": 0},
-             {"type": "fill", "text": "6. Mom has $30. She buys 4 bottles of shampoo. How much does she have left?", "lines": 0},
+             {"type": "fill", "text": "6. Mom has $40. She buys 4 toys. How much does she have left?", "lines": 0},
              {"type": "fill", "text": "Step 1: ________________ &nbsp;&nbsp; Step 2: ________________ &nbsp;&nbsp; $ ______", "lines": 0}]}],
  [{"title": "Part 4: How-to (Page 4)", "directions": "These steps are mixed up. Write <b>First</b>, <b>Next</b> or <b>Last</b> on each line. " + H_FETCH.topic,
    "items": [{"type": "fill", "text": "7. __________, toss the ball across the yard.", "lines": 0},
@@ -286,8 +288,8 @@ teacher = {
  "objective": "Showcase day. Bristol presents River and Cam's Pet Care Guide (the cover and Pages 1 to 4) with a loud, clear voice and whole sentences, and she explains the math on one page. She gets ready with a checklist, then reviews the four project weeks, mixed: sharing equally and making equal groups (Page 1), fact families (Page 2), two-step word problems (Page 3) and the parts of a how-to paragraph (Page 4). She meets her spring break project, the Spring Field Guide, learns the four jobs of the Reporter (count, measure, sketch, write) and tries them one time. Showcase (after project week 4). In person: she taps and types her own answers.",
  "materials": ["The <b>Class lesson</b> open on your laptop or tablet (course page, code 9110); she taps and types her own answers",
                "Her project folder with the finished guide: the cover and Pages 1 to 4 (the cover and Page 4 were made in Lesson 42)",
-               "The printed <b>Spring Field Guide</b> pages (print them from the spring break project page before class) and a 12-inch ruler she keeps for the break. You hand both to her today.",
-               "One small thing from outside for the practice page: a leaf, a flower or a twig",
+               "The <b>Spring Field Guide</b> project page (the Spring Field Guide card on her course page). You open it on the screen and walk her through it. The family prints the worksheets at home with the Print the worksheets button.",
+               "A 12-inch ruler she keeps for the break, and one leaf from outside for the practice page",
                "Plain paper, a pencil and colored pencils; whiteboard and marker; her book",
                "Anyone at home is welcome to watch the showcase. Nothing depends on them.",
                "The Lesson 42 Practice and Packet are on today's task list (Thursday night and Friday). The family prints the packet at home."],
@@ -299,7 +301,7 @@ teacher = {
   {"time": "0:17–0:28", "block": "Showcase", "do": "Class slide 8. She presents the cover and Pages 1 to 4 and explains one math page. Score the rubric. Ask one or two questions at the end."},
   {"time": "0:28–0:40", "block": "Mixed review: the guide quiz", "do": "Class slides 9–12. Check her Lesson 42 After-Class score first. One slide for each page: sharing, fact families, two steps, how-to in order."},
   {"time": "0:40–0:44", "block": "Read and prove: a note from Grandma", "do": "Class slide 13. Echo reading: you read the note aloud first, she reads it back. She touches the sentence that proves each answer."},
-  {"time": "0:44–0:54", "block": "Launch: the Spring Field Guide", "do": "Class slides 14–15. Hand her the printed pages and the ruler. The four jobs of the Reporter; then one practice page on plain paper."},
+  {"time": "0:44–0:54", "block": "Launch: the Spring Field Guide", "do": "Class slides 14–15. The Reporter and the four jobs; open the project page on the screen and walk her through the 7 worksheets and the Print the worksheets button; give her the ruler; then one practice page on plain paper."},
   {"time": "0:54–0:57", "block": "Quick check", "do": "Class slide 16. On her own. She types each answer."},
   {"time": "0:57–1:00", "block": "Wrap-up", "do": "Class slide 17. Show the task list: tonight, Friday, then spring break. Lesson 44 is Monday, March 22, on Zoom."}],
  "watch": ["Reading the pages too fast or into the paper. Before she starts, agree on a signal (you touch your ear) that means louder and slower. Do not stop her with words.",
@@ -311,7 +313,7 @@ teacher = {
            "On the practice Field Guide page: a sentence that is a guess, not a fact (\"The leaf is sad\"). Say: \"A reporter tells what is true. What can you see or count?\"",
            "Spelling: bole, tret, lesh, yrd, stor, mornig."],
  "packet_key": [{"item": i, "answer": a} for i, a in key],
- "notes": "Today has two big moments: the showcase (Class slide 8) and the launch of the spring break project (Class slides 14 and 15). <b>Showcase rubric</b> (score each line 0, 1 or 2 and write the total out of 6 in her Weekly Score Log): 1. Loud, clear voice: you can hear every word without leaning in, and she reads slowly. 2. Complete sentences: she speaks in whole sentences when she tells about a page and when she answers your question. 3. She explains one math page: she tells what she did and how she knows it is right, not only what the page says. Anyone at home is welcome to watch; nothing depends on them. Fixed project facts used today: River eats 2 scoops a day and Cam, who is bigger, eats 3; treats come in bags of 24; bath day is Saturday; the store is Paws and Tails with its seven prices (toy $4, shampoo $5, bag of treats $6, brush $7, bowl $8, leash $9, bag of food $18). The guide pages: Page 1 Feeding and Treats (2 + 3 = 5; 24 ÷ 2 = 12; 12 ÷ 2 = 6 days), Page 2 Dog Facts by the Numbers (the families 2, 7, 14; 3, 7, 21; 2, 12, 24), Page 3 The Shopping List (2 × 6 = 12, then 18 + 12 = 30; her own pick and her change from $20), Page 4 How to Take Care of River and Cam, and the cover. The how-to review uses only what Lessons 40 to 42 teach: a topic sentence, three steps in order with order words, and a closing sentence. <b>The Spring Field Guide:</b> hand her the printed pages and the ruler today. She is the Reporter: each day of the break, in the yard and on walks with River and Cam, she counts, measures, sketches and writes a few sentences, on her own. The printed pages tell her what to do each day; today she only tries the four jobs one time on plain paper. The only thing asked of Mom and Dad is to watch a five-minute show at the end of the break. She presents the Field Guide to you on Zoom at Lesson 44. Homework: tonight the After-Class Lesson (it ends with Show What You Know on all four project weeks, 3 sets that rotate on retakes) and the Lesson 42 Practice; Friday the Lesson 42 Packet, which the family prints at home; then the Field Guide and 15 minutes of reading a day. The Lesson 43 Practice and Packet are not on any task list: they are extra mixed review, there if she wants more over the break or if you want to assign them later. There is no new spelling list this week; the six words are review words from her guide. The class text is read with echo reading: you read each sentence aloud first, she reads it back. What she reads on her own tonight is short, with words she can sound out. If she scores under 85 on Show What You Know, note which page the misses come from; Lesson 44 (Monday, March 22, on Zoom) has a short mixed review where you can go back to it, and she retakes it (new set) that night. Promotion skill this lesson moves: Division facts, Multiplication facts through 12 × 12, Two-step word problems, and Write a paragraph that explains a topic (mixed review of the four project weeks).",
+ "notes": "Today has two big moments: the showcase (Class slide 8) and the launch of the spring break project (Class slides 14 and 15). <b>Showcase rubric</b> (score each line 0, 1 or 2 and write the total out of 6 in her Weekly Score Log): 1. Loud, clear voice: you can hear every word without leaning in, and she reads slowly. 2. Complete sentences: she speaks in whole sentences when she tells about a page and when she answers your question. 3. She explains one math page: she tells what she did and how she knows it is right, not only what the page says. Anyone at home is welcome to watch; nothing depends on them. Fixed project facts used today: River eats 2 scoops a day and Cam, who is bigger, eats 3; treats come in bags of 24; bath day is Saturday; the store is Paws and Tails with its seven prices (toy $4, shampoo $5, bag of treats $6, brush $7, bowl $8, leash $9, bag of food $18). The guide pages: Page 1 Feeding and Treats (2 + 3 = 5; 24 ÷ 2 = 12; 12 ÷ 2 = 6 days), Page 2 Dog Facts by the Numbers (the families 2, 7, 14; 3, 7, 21; 2, 12, 24), Page 3 The Shopping List (2 × 6 = 12, then 18 + 12 = 30; her own pick and her change from $20), Page 4 How to Take Care of River and Cam, and the cover. The how-to review uses only what Lessons 40 to 42 teach: a topic sentence, three steps in order with order words, and a closing sentence. <b>The Spring Field Guide</b> runs from Saturday, March 13 to Sunday, March 21 (Saturday, March 20 is the first day of spring). She is the Reporter: in the yard and on walks with River and Cam she counts, measures, sketches and writes a few sentences, on her own, about 20 minutes on a work day. It has 7 worksheet pages: Cover, Weather Log (she draws the sky each day), Plant Page (she measures a leaf to the nearest inch), Animal Watch (she tallies animals for 10 minutes), Animal Graph (a bar graph of her tally), River and Cam's Page (she writes it) and Spring Interview (she asks Mom or Dad two questions). Today you open the project page on the screen and walk her through it, and she tries the four jobs one time on plain paper with a leaf. The family prints the worksheets at home with the Print the worksheets button on the project page (it is on her task list for Friday); give her a ruler to keep. All that is asked of Mom and Dad is to answer the two interview questions and to watch a five-minute show at the end. She shows the Field Guide to you on Zoom at Lesson 44. Homework: tonight the After-Class Lesson (it ends with Show What You Know on all four project weeks, 3 sets that rotate on retakes) and the Lesson 42 Practice; Friday the Lesson 42 Packet, which the family prints at home; and she prints her Field Guide worksheets; then the Field Guide and 15 minutes of reading a day. The Lesson 43 Practice and Packet are not on any task list: they are extra mixed review, there if she wants more over the break or if you want to assign them later. There is no new spelling list this week; the six words are review words from her guide. The class text is read with echo reading: you read each sentence aloud first, she reads it back. What she reads on her own tonight is short, with words she can sound out. If she scores under 85 on Show What You Know, note which page the misses come from; Lesson 44 (Monday, March 22, on Zoom) has a short mixed review where you can go back to it, and she retakes it (new set) that night. Promotion skill this lesson moves: Division facts, Multiplication facts through 12 × 12, Two-step word problems, and Write a paragraph that explains a topic (a mixed review of the four project weeks).",
 }
 
 L = {"student": "bristol", "n": 43, "title": "Showcase: My Pet Care Guide", "goal": "I can present my Pet Care Guide and explain my math.",
@@ -322,6 +324,7 @@ L = {"student": "bristol", "n": 43, "title": "Showcase: My Pet Care Guide", "goa
  "tasks": ["Thursday night: do the <a href=\"lesson-43.html\">After-Class Lesson</a>. Finish with <b>Show What You Know</b>.",
            "Thursday night: do the <a href=\"practice-42.html\">Lesson 42 Practice</a>. Try to get 85 or more.",
            "Friday: print and do the <a href=\"packet-42.html\">Lesson 42 Packet</a>, pages 1 and 2.",
+           "Friday: print your <b>Spring Field Guide</b> worksheets. Use the <b>Print the worksheets</b> button on the project page.",
            "Spring break is March 13–21. Do your <b>Spring Field Guide</b> a little each day and read <b>15 minutes</b> a day.",
            "Lesson 44 is <b>Monday, March 22, on Zoom</b>. Have your Field Guide next to you."],
  "also": [], "teach": {"slides": teach}, "ra_noq": True}

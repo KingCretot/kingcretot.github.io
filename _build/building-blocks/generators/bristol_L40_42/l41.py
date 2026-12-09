@@ -1,0 +1,217 @@
+# Bristol Lesson 41 (Mon Mar 8, Zoom, Practice it): Fix It and Plan It
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from h import *
+LESSON[0] = 41
+PROMO = "Promotion skill this lesson moves: Write a paragraph that explains a topic."
+S = True   # Zoom: she says, Jonathan enters
+
+def gmath(c, pack, say=False):
+    used = c * 5; left = pack - used; assert left > 0 and c >= 2
+    return F(f"Bristol's guide has <b>5</b> sheets of paper: a cover and 4 pages. She wants to make <b>{c}</b> more guides just like it for her family. She has <b>{pack}</b> sheets of paper. How many sheets will be left?",
+             [left], f"Step 1: {c} × 5 = {used}. Step 2: {pack} − {used} = {left}. The answer is <b>{left}</b>.",
+             "This one takes two steps. First find how many sheets the new guides need. Then take that away from the paper she has.", f"Step 1: {c} × 5 = {used}. Now do Step 2.", "Say it" if say else "Type a number")
+def cset(ta, pv, wi, perm, which, ca, sixth, m, last):
+    return [T_(ta), q_part(pv), W_(wi), N_(perm, which), C_(ca), sixth, gmath(*m), last]
+set1 = cset(2, 3, 0, [1, 2, 0], 0, 0, R_(1, 2, "Grandpa"), (3, 24), spell("sort", "Please ____ the big toys from the small toys.", frame=False))
+set2 = cset(0, 4, 1, [2, 0, 1], 2, 1, X_(1, 0), (2, 20), spell("for", "Dad got a new leash ____ Cam.", frame=False))
+set3 = cset(1, 5, 2, [0, 2, 1], 2, 2, X_(0, 2), (4, 28), spell("more", "River wants one ____ walk today.", frame=False))
+
+practice = [
+    X_(2, 1), R_(0, 0, "Dad"), T_(1), C_(2), W_(0), N_([2, 1, 0], 2), F_(1),
+    wstart("When the mail truck stops, Cam barks.", 0),
+    when("____ it is Saturday, the dogs get a bath."),
+    spell("morning", "We walk River and Cam each ____.", frame=False),
+    spell("store", "Paws and Tails is a pet ____.", frame=False),
+    gmath(3, 20),
+]
+
+TRIP = ("You can pack treats for a trip to Grandma's house in three steps. First, count the days of the trip. Next, put in 4 treats for each day. Last, shut the bag tight. Now River and Cam have treats for the trip!")
+BOTTLE = ("<b>🧴 Clean Pup Dog Shampoo</b><br>Use this shampoo for dogs, not for people. Wet the fur first. Rub in a short line of shampoo. Rinse well when you are done. "
+          "Keep the shampoo away from your dog's eyes. Store the bottle in a cool spot.")
+teach = [
+ {"type": "hello", "title": "Fix It and Plan It", "text": "You know the three parts of a how-to paragraph. ✏️<br>Today you <b>fix</b> how-to paragraphs, and you <b>plan</b> Page 4 of your guide.", "visual": {"kind": "emoji", "text": "🔧✏️🐾"},
+  "notes": N("Share your screen. Check that she has, next to her: the envelope you sent home on Thursday (her 5 written strips and 5 blank strips), 2 sheets of paper, a pencil and her book. She gets the paper and pencil herself. If the envelope is lost, she tears one sheet of paper into 5 strips.",
+             "\"On Thursday you learned the three parts of a how-to paragraph. Today you are the checker. You fix paragraphs that went wrong. Then you plan your own for Page 4.\"",
+             "\"Name the three parts for me.\"", "Topic sentence, three steps in order (First, Next, Last), closing sentence.")},
+ {"type": "talk", "kick": "Book Talk", "title": "When did it happen?", "text": "Think about your chapter book.",
+  "prompts": ["What happened in your chapter book since Thursday?", "Hold up your page. Read one sentence out loud.", "Pick one thing that happened. <b>When</b> did it happen? Say it with <b>when</b>."],
+  "starters": ["Since Thursday, …", "My sentence is …", "… when …"],
+  "notes": N("About 6 minutes. She holds the page up to the camera and reads one sentence. In December she was reading <i>The Critter Club: Liz Learns a Lesson</i>; ask what she is reading now.",
+             ask="\"What happened?\" \"When did that happen? Say the whole thing in one sentence with when.\"",
+             listen="A complete sentence about her own book, then one when sentence with a what part and a time part. Write her when sentence on your whiteboard; you come back to it on Class slide 4.")},
+ {"type": "tap", "kick": "Word Workshop", "title": "Spell it out loud", "text": "Spell each word out loud. Jonathan writes what you say.",
+  "items": [spell("more", "Cam is big. He needs ____ food than River.", say=S), spell("morning", "We feed the dogs each ____.", say=S), spell("sort", "We ____ the toys by size.", say=S)],
+  "notes": N("She spells each word out loud, letter by letter; you write exactly what she says. Then hold up your whiteboard with short, store and for: she reads each one, looks away, and spells it out loud.",
+             ask="\"What sound do o and r make as a team? Which two words end with a silent e?\"",
+             listen="m-o-r-e, m-o-r-n-i-n-g, s-o-r-t, then the other three. more and store end with a silent e. Note any word she misses; it goes on the whiteboard first thing on Tuesday. Watch for m-o-r (no e) and m-o-r-i-n-g (no n).")},
+ {"type": "tap", "kick": "Sentence Workshop", "title": "When can come first", "text": "The <b>when</b> part can come first. Then it needs a <b>comma</b> after it.",
+  "visual": BT("When Cam sees his leash, he runs to the door.", "The comma comes at the end of the when part."),
+  "items": [wstart("When Bristol comes home, River wags her tail.", 1), wstart("When it is bath day, River hides.", 2), when("____ the sun is out, River naps on the rug.", say=S)],
+  "notes": N("Write on your whiteboard: Cam runs to the door when he sees his leash. Then flip it: When Cam sees his leash, he runs to the door. Hold it up. She reads each choice out loud and tells you where she hears the short stop; you select her pick. Then read back the when sentence she said in Book Talk and ask her to flip it.",
+             "\"On Thursday when was in the middle, with no comma. You can also start with the when part. Then you put a comma where the when part ends.\"",
+             "\"Where does the when part stop?\" \"Flip your Book Talk sentence so it starts with When.\"",
+             "The comma goes at the end of the when part, never right after the word When. Her flipped sentence starts with When and she says \"comma\" at the right spot.")},
+ {"type": "recall", "kick": "Remember?", "title": "The three parts", "items": [q_part(6, say=S), F_(0, say=S)],
+  "notes": N("Check her Lesson 40 After-Class score and weekend work first. She says each answer; you enter it. Then she takes her 5 written strips out of the envelope, mixes them, puts them in order on her table and reads her paragraph to you.",
+             ask="\"Which strip is your topic sentence? Which is your closing?\"",
+             listen="order; the step that must come first. Her strips: topic, First, Next, Last, closing. If Thursday's score is under 85, have her name the part on each strip before you go on.")},
+ {"type": "learn", "kick": "Learn", "title": "Stay on the topic", "text": "Every sentence in a how-to paragraph is about <b>the job</b>.",
+  "visual": PV("<b>🥣 How to feed River and Cam</b><br>It is easy to feed River and Cam. First, put 2 scoops of food in River's bowl. <u>Paws and Tails opens at 9.</u> Next, put 3 scoops of food in Cam's bowl. Last, fill the water bowl with cool, fresh water. Now the dogs are ready to eat!"),
+  "steps": [{"text": "Read it. One sentence is <b>not</b> about feeding the dogs."}, {"text": "<b>Paws and Tails opens at 9.</b> That is true, but it is not a step for this job."},
+            {"text": "Take it out. Now every sentence is about <b>the topic</b>."}, {"text": "Ask of each sentence: does this help the reader <b>do the job</b>?"}],
+  "tip": "True is not enough. It must be <b>on the topic</b>.",
+  "notes": N("Echo reading: you read the paragraph aloud first, one sentence at a time, and she reads it back. Reveal one line at a time.",
+             "\"A helper who reads your guide wants to feed the dogs. The store hours do not help with that. A good writer takes that sentence out.\"",
+             "\"Which sentence does not help the helper feed the dogs?\" \"Is it a true sentence? So why does it have to go?\"",
+             "Paws and Tails opens at 9. It is true, but it is not about the job. This is the one new idea today; give it time.")},
+ {"type": "tap", "kick": "We do", "title": "Which one does not belong?", "text": "Read the paragraph with Jonathan. Say the sentence that does <b>not</b> belong.", "items": [X_(0, 0, say=S), X_(2, 2, say=S)],
+  "notes": N("Echo reading for each paragraph. She says the sentence that does not belong and tells you why; you select it.", ask="\"What is the job in this paragraph?\" \"Is that sentence about the job?\"",
+             listen="She names the job first, then finds the sentence about something else. If she picks a real step, ask: \"Would the helper need that to do the job?\"")},
+ {"type": "learn", "kick": "Learn", "title": "Check your how-to", "text": "Writers <b>check</b> their work. Ask these four things.",
+  "steps": [{"text": "1. Does the <b>topic sentence</b> name the job?"}, {"text": "2. Are there <b>3 steps</b>, in an order that works?"}, {"text": "3. Does each step start with an <b>order word</b> and a comma?"},
+            {"text": "4. Does the <b>closing sentence</b> wrap it up, with no new step?"}],
+  "tip": "And one more: is every sentence <b>on the topic</b>?",
+  "notes": N("Reveal one line at a time. She writes four short words on her paper to remember them: topic, order, words, closing. She holds the paper up.",
+             "\"Last week you checked your math: does the answer make sense? This week you check your writing the same way.\"", "\"What would go wrong for the helper if the steps were out of order?\"",
+             "The helper would do the job wrong (dry the dog before the bath). Tie it to the Two-Step Plan: checking is the last thing a careful worker does.")},
+ {"type": "tap", "kick": "Fix it", "title": "Catch the mistakes", "text": "Dad and Grandpa made mistakes on purpose. Say what is wrong.", "items": [R_(0, 1, "Dad", say=S), R_(2, 2, "Grandpa", say=S), R_(1, 0, "Dad", say=S)],
+  "notes": N("Read each paragraph aloud; she follows on the screen and uses her four-word check list. She says what is wrong; you select her pick. Then she says how to fix it.",
+             ask="\"Which of your four checks caught it?\" \"Fix it for him. What should it say?\"",
+             listen="1: the steps are out of order; she says them in the right order. 2: no closing sentence; she makes one up. 3: no topic sentence; she makes one up that names the job.")},
+ {"type": "talk", "kick": "Hands on", "title": "Jonathan's mixed-up paragraph", "text": "Get your <b>5 blank strips</b> and your pencil.",
+  "prompts": ["Listen. Jonathan reads five sentences. They are <b>mixed up</b>.", "Write <b>one or two words</b> from each sentence on a strip.", "Put your strips in order. Hold them up.", "Say the paragraph in order. Then name each part."],
+  "starters": ["The topic sentence is …", "First, … Next, … Last, …", "The closing sentence is …"],
+  "notes": N("About 6 minutes. Read these five sentences aloud, slowly, in this mixed-up order, two times: (1) Next, pour in 3 scoops for Cam. (2) Now both bowls are full. (3) Here is how to fill the food bowls. (4) Last, put the scoop back in the tub. (5) First, pour in 2 scoops for River. She writes a word or two for each on a blank strip (Next 3, Now full, Here is how, Last scoop back, First 2), puts the strips in order on her table and holds them up to the camera one at a time.",
+             ask="\"Which one did you look for first?\" \"How many scoops went in the bowls in all?\"",
+             listen="Order: Here is how to fill the food bowls. First, pour in 2 scoops for River. Next, pour in 3 scoops for Cam. Last, put the scoop back in the tub. Now both bowls are full. 2 + 3 = 5 scoops. She names the topic sentence, the three steps and the closing.")},
+ {"type": "tap", "kick": "We do", "title": "Pick the best sentence", "text": "One part is missing. Say the sentence that fits best.", "items": [T_(0, say=S), C_(1, say=S)],
+  "notes": N("She reads each paragraph out loud and says \"blank\" at the missing sentence, then reads her pick out loud; you select it.", ask="\"Why is the other one a weak topic sentence?\" \"Why is that one not a closing?\"",
+             listen="A fact about the dogs is not a topic sentence; it must name the job. A sentence with Then and a new thing to do is a step, not a closing.")},
+ {"type": "tap", "kick": "Math inside", "title": "A how-to with numbers", "text": "Some steps have <b>numbers</b> in them. A good helper does the math!", "visual": PV("<b>🧳 How to pack treats for a trip</b><br>" + TRIP),
+  "items": [F("Each dog gets <b>2</b> treats a day. There are <b>2</b> dogs. So the step says ____ treats for each day.", [2 * 2], "2 dogs × 2 treats = <b>4</b> treats for each day. That is what the step says.", "Each dog gets the same. That is equal groups.", "2 × 2 = ?", "Say it"),
+            F("The trip is <b>3 days</b>. How many treats go in the bag? ____", [3 * 4], "3 days × 4 treats = <b>12</b> treats. That is one dozen.", "Each day is 4 treats. That is equal groups.", "3 × 4 = ?", "Say it"),
+            F("A new bag has <b>24</b> treats. Bristol packs the treats for <b>5 days</b>. How many treats are left in the bag at home? ____", [24 - 5 * 4], "Step 1: 5 × 4 = 20. Step 2: 24 − 20 = <b>4</b>.", "Two steps. First find the treats for 5 days.", "Step 1: 5 × 4 = 20. Now do Step 2.", "Say it")],
+  "notes": N("Echo reading first. She writes Step 1 on her paper and holds it up before she says the last answer. This is her math from Pages 1 and 3 inside a how-to.",
+             ask="\"Which step in the paragraph has the math in it?\" \"Why 4 treats for each day?\"",
+             listen="The Next step. 2 treats for each of 2 dogs is 4. 3 × 4 = 12. 5 × 4 = 20, then 24 − 20 = 4. If she says 24 − 5, ask: \"How many treats for one day?\"")},
+ {"type": "talk", "kick": "Plan it", "title": "Plan Page 4", "text": "Page 4 is <b>How to Take Care of River and Cam</b>. Plan it on a clean sheet of paper.",
+  "prompts": ["Write <b>Page 4 plan</b> at the top.", "Pick <b>3 care jobs</b> for the helper: feed, water, walk, treats, bath or brush. Write one or two words for each. Put them in the order of the day.", "Say your <b>topic sentence</b> out loud. Say your <b>closing sentence</b> out loud.", "Hold your plan up. Put it in your project folder."],
+  "starters": ["Here is how to take care of …", "First, … Next, … Last, …", "Now River and Cam …"],
+  "notes": N("About 7 minutes. This is only a plan: a few words, not sentences. She writes Page 4 plan, then First, Next, Last down the side with one or two words next to each (for example: First feed, Next walk, Last treats). She says her topic sentence and closing sentence out loud; write them down yourself so you have them on Tuesday. She holds the plan up to the camera and puts it in her project folder.",
+             ask="\"Which job comes first in the day?\" \"What number does the helper need for that step?\"",
+             listen="Three care jobs in an order that works, each with its fact from the guide: River 2 scoops and Cam 3 scoops a day; 2 walks a day; no more than 2 treats a day for each dog; bath day is Saturday. A topic sentence that names the job and a closing that adds no step.")},
+ {"type": "tap", "kick": "Read and prove", "title": "The back of the shampoo bottle", "text": "Read the bottle. Then say the sentence that <b>proves</b> each answer.", "visual": PV(BOTTLE),
+  "items": [M("Can Bristol wash her own hair with this shampoo? Which sentence <b>proves</b> it?", ["Use this shampoo for dogs, not for people.", "Rub in a short line of shampoo.", "Store the bottle in a cool spot."], 1,
+              "<b>Use this shampoo for dogs, not for people.</b> So it is not for Bristol's hair.", ["That tells how much to use. It does not tell who it is for.", "That tells where to keep it. It does not tell who it is for."]),
+            M("When do you rinse the dog? Which sentence <b>proves</b> it?", ["Rinse well when you are done.", "Wet the fur first.", "Keep the shampoo away from your dog's eyes."], 2,
+              "<b>Rinse well when you are done.</b> The part after <b>when</b> tells the time.", ["That is the first thing you do. Look for the word rinse.", "That tells where not to put the shampoo. Look for the word rinse."]),
+            F("A bottle of shampoo is <b>$5</b> at Paws and Tails. Mom buys <b>2</b> bottles and pays with a <b>$20</b> bill. How much change does she get? ____", [20 - 2 * 5], "Step 1: 2 × 5 = 10. Step 2: 20 − 10 = <b>10</b>.", "Two steps. First find what the 2 bottles cost.", "Step 1: 2 × 5 = 10. Now do Step 2.", "Say it")],
+  "notes": N("Echo reading: you read the bottle aloud first, one sentence at a time, and she reads it back. For each question she reads the proving sentence out loud; you select it.",
+             ask="\"Read me the sentence that proves it.\" \"Which three spelling words are on the bottle?\" \"Is this a how-to paragraph? What is missing?\"",
+             listen="She reads the right sentence each time. The spelling words are for, short and store. The bottle has steps, but no topic sentence, no First, Next, Last and no closing. $10 change.")},
+ {"type": "tap", "kick": "Quick check", "title": "Show me", "items": [W_(2, say=S), N_([1, 0, 2], 2, say=S)],
+  "notes": N("On her own. She says each answer; you enter exactly what she says.", listen="Last (Then is right too); the number of the step that comes last. If she misses one, she reads the paragraph out loud and acts out the job with her hands.")},
+ {"type": "talk", "kick": "Wrap-up", "title": "Your plan before Tuesday", "text": "Your next lesson is Lesson 42, on Tuesday, in person.",
+  "prompts": ["Say the <b>four checks</b> for a how-to paragraph.", "What are your <b>three care jobs</b> for Page 4?", "What is the <b>first</b> thing you will do tonight?"],
+  "starters": ["Topic, order, …", "First, … Next, … Last, …", "First, I will …"],
+  "notes": N("Open the course page and show the task list: tonight the After-Class Lesson and 10 minutes of reading; the rest on Tuesday night and Wednesday. Remind her to bring the project folder with Pages 1, 2 and 3 and her Page 4 plan.",
+             "\"Tonight: the After-Class Lesson and 10 minutes of reading. That is all. Tomorrow you write Page 4 and make your cover. Then your guide is done!\"",
+             listen="Topic, order, order words, closing. Her three jobs from her plan. She names the After-Class Lesson first.")},
+]
+rows = [(2, "Hello", 1, "Share your screen. Check her envelope, paper, pencil and book. She names the three parts."),
+        (6, "Book Talk", 1, "What she read since Thursday; she reads one sentence; one thing that happened, said with when."),
+        (7, "Word and Sentence Workshop", 2, "She spells all six words out loud and you write; then when at the start of a sentence, with a comma after the when part."),
+        (4, "Recall: the three parts", 1, "Check her Lesson 40 After-Class score and weekend work first. She says each answer; then she orders and reads her own five strips."),
+        (7, "Stay on the topic", 2, "Echo reading. The sentence that does not belong; then two more paragraphs."),
+        (7, "Check your how-to, and catch the mistakes", 2, "Four checks; then three paragraphs: steps out of order, no closing sentence, no topic sentence."),
+        (6, "Hands on: Jonathan's mixed-up paragraph", 1, "You read five mixed-up sentences; she writes key words on her blank strips, orders them and holds them up."),
+        (3, "Pick the best sentence", 1, "A missing topic sentence and a missing closing sentence."),
+        (4, "Math inside a how-to", 1, "Echo reading. Treats for a trip: 2 × 2, 3 × 4, then a two-step one."),
+        (7, "Plan Page 4", 1, "She plans How to Take Care of River and Cam on paper: three care jobs in order, a topic sentence and a closing sentence said out loud."),
+        (3, "Read and prove: the back of the shampoo bottle", 1, "Echo reading: you read the bottle aloud first, she reads it back. She reads the proving sentence out loud."),
+        (2, "Quick check", 1, "On her own. She says; you enter it."),
+        (2, "Wrap-up", 1, "Show the task list: tonight the After-Class Lesson and 10 minutes of reading; the rest on Tuesday night and Wednesday. Lesson 42 is Tuesday, in person.")]
+PLAN, ns = plan(rows); assert ns == len(teach), (ns, len(teach))
+
+CARD = ("<b>🍪 Grandma's Dog Biscuits</b><br>First, mix 2 cups of flour and 1 cup of peanut butter. Next, add water and roll the dough flat. Then, cut out 12 short bone shapes. "
+        "Last, bake them for 20 minutes. Let them cool before you give one to a dog.")
+slides = [
+ {"type": "hello", "title": "Fix It and Plan It: On Your Own", "text": "You fixed how-to paragraphs with Jonathan. 🔧<br>Now be the checker on your own!", "visual": {"kind": "emoji", "text": "🔧✅🐾"}},
+ {"type": "learn", "kick": "Remember", "title": "Check your how-to", "text": "Ask these four things.",
+  "steps": [{"text": "1. Does the <b>topic sentence</b> name the job?"}, {"text": "2. Are the <b>3 steps</b> in an order that works?"}, {"text": "3. Does each step start with an <b>order word</b>?"}, {"text": "4. Does the <b>closing</b> wrap it up, with no new step?"}],
+  "tip": "Every sentence must be <b>on the topic</b>."},
+ {"type": "talk", "kick": "Say it", "title": "Say it out loud", "text": "Get your Page 4 plan. You can tell your mom or dad!",
+  "prompts": ["Tell them your <b>three care jobs</b> for Page 4.", "Say your <b>topic sentence</b>.", "Say a sentence that <b>starts</b> with When."],
+  "starters": ["First, … Next, … Last, …", "Here is how to …", "When …, …"]},
+ {"type": "tap", "kick": "Word Workshop", "title": "Spell it", "text": "Say each word. Then type it.",
+  "items": [spell("short", "A pup has ____ legs."), spell("store", "Dad got a new leash at the ____."), spell("for", "This toy is ____ River.")]},
+ {"type": "tap", "kick": "Sentence Workshop", "title": "When comes first", "text": "The <b>when</b> part can come first. Put a <b>comma</b> after it.",
+  "items": [wstart("When Dad gets home, the dogs run to the door.", 2), wstart("When the bowl is empty, Cam barks.", 0), when("____ River is muddy, she needs a bath.")]},
+ {"type": "tap", "kick": "Your turn", "title": "Which one does not belong?", "text": "Read the paragraph. Find the sentence that is <b>not</b> on the topic.", "items": [X_(1, 1), W_(1)]},
+ {"type": "tap", "kick": "Fix it", "title": "Catch the mistake", "text": "Grandpa made a mistake on purpose. Use your four checks!", "items": [R_(1, 1, "Grandpa"), N_([2, 0, 1], 0)]},
+ {"type": "order", "kick": "Order it", "title": "Put the paragraph in order", "text": "This paragraph is mixed up. Tap the sentences in order.",
+  "steps": ["You can get ready for bath day in three steps.", "First, get the shampoo and a towel.", "Next, fill the tub with warm water.", "Last, call the dogs.", "Now you are ready for bath day!"],
+  "why": "Topic sentence, then <b>First, Next, Last</b>, then the closing sentence.", "hint": "Find the sentence that names the job. Then look for the order words."},
+ {"type": "tap", "kick": "Read and prove", "title": "Grandma's recipe card", "text": "Read the card. Find the sentence that <b>proves</b> each answer.", "visual": PV(CARD),
+  "items": [M("How many biscuits does the recipe make? Which sentence <b>proves</b> it?", ["Then, cut out 12 short bone shapes.", "Last, bake them for 20 minutes.", "First, mix 2 cups of flour and 1 cup of peanut butter."], 1,
+              "<b>Then, cut out 12 short bone shapes.</b> Each shape is one biscuit: 12 in all.", ["That tells how long to bake. It does not tell how many.", "That tells what to mix. It does not tell how many biscuits."]),
+            M("Can River have a biscuit right out of the oven? Which sentence <b>proves</b> it?", ["Let them cool before you give one to a dog.", "Last, bake them for 20 minutes.", "Next, add water and roll the dough flat."], 0,
+              "<b>Let them cool before you give one to a dog.</b> So River must wait.", ["That tells how long to bake. It does not tell when a dog can have one.", "That is a step for the dough. It does not tell when a dog can have one."]),
+            F("Grandma makes the recipe <b>2</b> times. How many biscuits does she make? ____", [2 * 12], "2 × 12 = <b>24</b>. That is 2 dozen.", "One time makes 12. She makes it 2 times.", "12 + 12 = ?")]},
+ {"type": "recall", "kick": "Remember?", "title": "Numbers and facts",
+  "items": [F("River and Cam go on <b>2</b> walks a day. How many walks is that in <b>one week</b>? ____", [7 * 2], "7 days × 2 walks = <b>14</b> walks. That is on Page 2 of your guide.", "A week has 7 days. Each day has 2 walks.", "7 × 2 = ?"),
+            F("You know <b>3 × 9 = 27</b>. So 27 ÷ 9 = ____", [27 // 9], "It is the same fact family: 3 × 9 = 27, so 27 ÷ 9 = <b>3</b>.", "9 times what number is 27?", "3 × 9 = 27."),
+            F("Dad buys <b>1 leash</b> and <b>2 toys</b>. A leash is <b>$9</b>. A toy is <b>$4</b>. How much does he pay? ____", [9 + 2 * 4], "Step 1: 2 × 4 = 8. Step 2: 9 + 8 = <b>17</b>.", "Two steps. First find what the 2 toys cost.", "Step 1: 2 × 4 = 8. Now do Step 2.")]},
+ {"type": "check", "title": "Show What You Know", "sets": [set1, set2, set3]},
+]
+
+pk = "sit"; bb = B[pk]
+packet = {"title": "Fix It and Plan It", "pages": [[
+  {"title": "Part 1: Stay on the topic", "directions": "One sentence does not belong." + box(para("tub", extra=1)),
+   "items": [{"type": "problem", "text": "1. Copy the sentence that does <b>not</b> belong.", "lines": 1}]},
+  {"title": "Part 2: Fix the order", "directions": "Grandpa mixed up the steps for <b>cleaning muddy paws</b>. Write the right order word on each line: First, Next or Last.",
+   "items": [{"type": "fill", "text": "2. ____________, let the dog come in.", "lines": 0}, {"type": "fill", "text": "3. ____________, stop the dog on the mat by the door.", "lines": 0}, {"type": "fill", "text": "4. ____________, wipe each paw with a towel.", "lines": 0}]},
+  {"title": "Part 3: Pick the best sentence", "directions": "The job is <b>brushing Cam</b>. Circle one.",
+   "items": [{"type": "choice", "text": "5. The best topic sentence:", "options": ["Cam has a brush.", "It is easy to brush Cam."]},
+             {"type": "choice", "text": "6. The best closing sentence:", "options": ["Now Cam's coat is neat.", "Then, brush his ears."]}]}],
+ [{"title": "Part 4: Fix the word", "directions": "The letters are mixed up. Write each word the right way.",
+   "items": [{"type": "fill", "text": "7. shrot ________ &nbsp;&nbsp; 8. mroe ________ &nbsp;&nbsp; 9. srot ________", "lines": 0}]},
+  {"title": "Part 5: When comes first", "directions": "Write the sentence again. Start with <b>When</b>. Use a comma.",
+   "items": [{"type": "problem", "text": "10. Cam barks when the mail truck stops.", "lines": 1}]},
+  {"title": "Part 6: Write your own", "directions": "Pick a job you do at home. Write a how-to paragraph: a topic sentence, 3 steps (First, Next, Last) and a closing sentence.",
+   "items": [{"type": "write", "text": "11. My how-to paragraph", "lines": 5}]}]]}
+key = [("1", B["tub"]["X"]), ("2", "Last"), ("3", "First"), ("4", "Next"), ("5", "It is easy to brush Cam. (It names the job.)"), ("6", "Now Cam's coat is neat. (The other one adds a new step.)"),
+       ("7", "short"), ("8", "more"), ("9", "sort"), ("10", "When the mail truck stops, Cam barks."),
+       ("11", "Her own paragraph about a real job at home. It needs a topic sentence that names the job, three steps in an order that works (First, Next or Then, Last, each with a comma), and a closing sentence that adds no step. Use the four checks with her on Tuesday.")]
+
+teacher = {
+ "objective": "Bristol checks and fixes how-to paragraphs: she finds a sentence that is not on the topic, catches steps that are out of order, and spots a missing topic sentence or closing sentence. She picks the best topic and closing sentences, does the math inside a how-to (treats for a trip), and plans guide Page 4, How to Take Care of River and Cam, as three care jobs in order. She starts a sentence with a when part and puts the comma after it. Project week 4, Day 2 (Practice it). It is on Zoom: she works with her strips and paper at home and says her answers; you tap and type.",
+ "materials": ["Zoom with screen share (open the <b>Class lesson</b> from the course page, code 9110)",
+               "At her home: the envelope you sent home at Lesson 40 (her 5 written strips and 5 blank strips). If it is lost, she tears a sheet of paper into 5 strips.",
+               "At her home, things she gets herself: 2 sheets of paper, a pencil, her book, and her project folder (her Page 4 plan goes in it today)",
+               "Your own whiteboard and marker to hold up to the camera"],
+ "plan": PLAN,
+ "watch": ["Picking a real step as the sentence that does not belong. Ask: \"What is the job? Does the helper need that sentence to do it?\"",
+           "Saying a paragraph is fine when the steps are out of order. Have her act the job out with her hands, one step at a time.",
+           "Calling a new step a closing sentence because it comes last. Ask: \"Is the job done, or is that one more thing to do?\"",
+           "A plan for Page 4 written as full sentences. Today is one or two words for each step; the sentences are for Tuesday.",
+           "Three care jobs in an order that does not fit the day (treats before food). Ask: \"What happens first in the morning?\"",
+           "The comma right after the word When (\"When, Cam sees his leash he runs\"). Ask: \"Where does the when part stop?\"",
+           "Spelling out loud: m-o-r (no silent e), s-t-o-r, m-o-r-i-n-g, s-h-r-o-t. She says the word slowly and listens for or.",
+           "Not writing Step 1 down in the two-step items. On Zoom, she holds her paper up after Step 1."],
+ "packet_key": [{"item": i, "answer": a} for i, a in key],
+ "notes": "Tonight is light: the After-Class Lesson and 10 minutes of reading. The Practice and page 2 of the Lesson 40 Packet are on Tuesday night; this Packet is on Wednesday. The family prints the packets at home. There is no linked reading lesson this week (no Reading Foundations lesson for or exists yet). All the hands-on work today uses the envelope you sent home on Thursday plus paper and a pencil she gets herself; no one at home has to set anything up. The class texts are read with echo reading: you read each sentence aloud first, she reads it back. The quick check paragraphs are short enough for her to read on her own. Keep the same shape from Thursday (topic sentence; First, Next, Last; closing sentence); the new things today are staying on the topic, the four checks, and when at the start of a sentence. Write down the topic sentence and closing sentence she says for her Page 4 plan, so you have them on Tuesday if the plan stays home. Fixed project facts used: River eats 2 scoops a day and Cam eats 3; no more than 2 treats a day for each dog (4 a day for both); treats come in bags of 24; the dogs walk 2 times a day (14 walks a week, as on Page 2); bath day is Saturday; shampoo is $5, a leash is $9 and a toy is $4 at Paws and Tails, which opens at 9. Lesson 42 (Tuesday, in person) is <b>Make it</b>: she writes guide Page 4, How to Take Care of River and Cam, makes the cover, and gets the guide ready for the Showcase on Thursday; the spelling check for the six words (short, more, store, morning, for, sort) is inside the lesson. Ask her to bring her project folder with Pages 1, 2 and 3, her Page 4 plan and her book. If she scores under 85 on Show What You Know, start Lesson 42 with 5 minutes on her own five strips and the four checks, then she retakes it (new set). " + PROMO,
+}
+L = {"student": "bristol", "n": 41, "title": "Fix It and Plan It", "goal": "I can check a how-to paragraph, fix it, and plan my own.",
+ "card": {"desc": "Bristol is the <b>checker</b>: she finds the sentence that is <b>not on the topic</b>, catches steps that are <b>out of order</b>, and spots a missing topic or closing sentence. Then she <b>plans Page 4</b> of her Pet Care Guide, How to Take Care of River and Cam, as three care jobs in order. It is on Zoom: she works with her paper strips at home and says her answers."},
+ "win": "You checked it, fixed it and planned it! 🔧✅",
+ "slides": slides, "practice": {"intro": "Three tries on each one. Only your first try counts. Read each paragraph slowly. Use your four checks.", "questions": practice},
+ "packet": packet, "teacher": teacher,
+ "tasks": ["Monday night: do the <a href=\"lesson-41.html\">After-Class Lesson</a>. Finish with <b>Show What You Know</b>.",
+           "Monday night: read your chapter book for <b>10 minutes</b>.",
+           "Tuesday night: do the <a href=\"practice-41.html\">Lesson 41 Practice</a>. Try to get 85 or more. Then do <b>page 2</b> of the <a href=\"packet-40.html\">Lesson 40 Packet</a> (the page you saved).",
+           "Wednesday: print and do the <a href=\"packet-41.html\">Lesson 41 Packet</a>, pages 1 and 2.",
+           "Lesson 42 is <b>Tuesday, in person</b>. Bring your project folder with Pages 1, 2 and 3, your Page 4 plan and your book."],
+ "also": [], "teach": {"slides": teach}, "ra_noq": True}
+save(L)

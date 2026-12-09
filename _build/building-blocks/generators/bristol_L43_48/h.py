@@ -81,7 +81,7 @@ def m_true(a, b, pos):
     sa, sb = str(a), str(b); i = next(i for i in range(len(sa)) if sa[i] != sb[i])
     place = ["ones", "tens", "hundreds", "thousands"][len(sa) - 1 - i]
     word = "greater" if s == ">" else "less"
-    return M("Which one is <b>true</b>?", [f"{fmt(a)} {ent[s]} {fmt(b)}", f"{fmt(a)} {ent[other]} {fmt(b)}", f"{fmt(a)} = {fmt(b)}"], pos,
+    return M(f"Look at <b>{fmt(a)}</b> and <b>{fmt(b)}</b>. Which one is <b>true</b>?", [f"{fmt(a)} {ent[s]} {fmt(b)}", f"{fmt(a)} {ent[other]} {fmt(b)}", f"{fmt(a)} = {fmt(b)}"], pos,
              f"Start at the biggest place. The {place} are the first place that is different: {sa[i]} is {word} than {sb[i]}. So {fmt(a)} is {word} than {fmt(b)}.",
              [f"Look at the {place}: {sa[i]} and {sb[i]}. Which one is more?", f"The {place} are not the same, so they are not equal."])
 
@@ -125,3 +125,70 @@ def spell(word, sentence, frame=True, say=False):
 def heard(i, word):
     em, fr, rule, miss = PAT[word]
     return F(f"✏️ Word {i}. Listen to Jonathan. Then type the word. ____", [word], f"<b>{word}</b>: {rule}.", "Listen again. Say it slowly. Listen to each sound.", None, "Type the word")
+
+# ---------- main idea (first look in Lesson 44; taught in Lessons 45-47) ----------
+class TX:
+    def __init__(s, title, em, sents, main, small, off):
+        s.title, s.em, s.sents, s.main, s.small, s.off = title, em, sents, main, small, off
+    def vis(s): return PV(f"<b>{s.em} {s.title}</b><br>" + " ".join(s.sents))
+def mi_main(t, pos, bare=False):
+    """main = the main idea as a whole sentence; small = one detail from the text; off = a sentence the text does not say."""
+    for x in (t.main, t.small, t.off): assert x[-1] in ".!" and x[0].isupper(), x
+    return M(("" if bare else f"Read <b>{t.title}</b>. ") + "What is the <b>main idea</b>? What is it <b>mostly</b> about?", [t.main, t.small, t.off], pos,
+             f"All the sentences tell more about it: <b>{t.main}</b> That is the main idea.",
+             ["That is in the text, but it is one small detail. What is the whole text about?", "The text does not say that. What do all the sentences tell about?"], None if bare else t.vis())
+def mi_kind(t, i, say=False, bare=False):
+    """Is sentence i of the text the main idea (i == 0) or a detail?"""
+    ans = "main idea" if i == 0 else "detail"
+    verb = "Say" if say else "Type"
+    why = ("It tells what the whole text is about. It is the <b>main idea</b>." if i == 0 else "It tells one small thing more about the main idea. It is a <b>detail</b>.")
+    return F(("" if bare else f"Read <b>{t.title}</b>. ") + f"Look at this sentence: <b>{t.sents[i]}</b><br>Is it the <b>main idea</b> or a <b>detail</b>? {verb} <b>main idea</b> or <b>detail</b>. ____",
+             [ans, "a " + ans, "the " + ans] + (["main"] if i == 0 else ["details"]), why,
+             "The main idea is what the whole text is mostly about. A detail tells one small thing more.", "Ask: do all the other sentences tell about this one?", "main idea or detail", None if bare else t.vis())
+
+# ---------- used by the January-to-March review (Lesson 48) ----------
+PAT["her"] = ("👧", "h _ _", "the letters <b>er</b> say <i>er</i>", "e and r")
+class HT:
+    """How-to paragraph: topic sentence, three steps with First / Next / Last, closing sentence."""
+    words = ["First", "Next", "Last"]
+    def __init__(s, title, em, topic, steps, closing): s.title, s.em, s.topic, s.steps, s.closing = title, em, topic, steps, closing
+    def sents(s): return [s.topic] + [f"{w}, {t[0].lower() + t[1:]}" for w, t in zip(s.words, s.steps)] + [s.closing]
+    def para(s): return PV(f"<b>{s.em} {s.title}</b><br>" + " ".join(s.sents()))
+def ht_word(p, order, ask):
+    """Steps shown with no order words, in the mixed order given (step indexes). ask = index of the step she names the order word for."""
+    lab = "ABC"; shown = "<br>".join(f"<b>{lab[i]}.</b> {p.steps[k]}" for i, k in enumerate(order))
+    L = lab[order.index(ask)]; w = p.words[ask].lower()
+    return F(f"These steps for <b>{p.title}</b> are mixed up.<br>{shown}<br>Which order word goes with step <b>{L}</b>? Type <b>first</b>, <b>next</b> or <b>last</b>. ____", [w, w + ","],
+             "In order: " + " ".join(p.sents()[1:4]) + f" Step {L} gets <b>{w}</b>.",
+             "Put the three steps in order in your head. What do you have to do before the others?", f"Step {lab[order.index(0)]} comes first.", "first, next or last")
+def ht_part(p, which, pos):
+    st = p.sents(); name = {0: "topic sentence", 4: "closing sentence"}[which]
+    others = [st[2], st[4 - which]]
+    return M(f"Read <b>{p.title}</b>. Which sentence is the <b>{name}</b>?", [st[which]] + others, pos,
+             (f"The topic sentence comes first. It tells what the whole paragraph is about: <b>{st[0]}</b>" if which == 0 else f"The closing sentence comes last. It wraps up the paragraph: <b>{st[4]}</b>"),
+             ["That is one of the steps. Look at the " + ("start" if which == 0 else "end") + " of the paragraph.",
+              "That is the " + ("closing sentence. It comes at the end." if which == 0 else "topic sentence. It comes first.")], p.para())
+def sent_piece(text, missing):
+    assert missing in ("who", "what")
+    why = ("It does not tell <b>who</b> did it. " if missing == "who" else "It names a who, but it does not tell <b>what</b> happens. ") + "A whole sentence needs a who and a what."
+    return F(f"<b>{text}</b><br>This is not a whole sentence. Which part is missing: the <b>who</b> or the <b>what</b>? Type <b>who</b> or <b>what</b>. ____",
+             [missing, "the " + missing] + (["what happens"] if missing == "what" else []), why, "A whole sentence has a who and a what happens. Which one can you not find?", "Ask: who did it? What happened? Which one has no answer?", "who or what")
+def cr(n, to, bigger, pos):
+    """One true statement about n: the right rounding. Wrong: rounding the other way; a wrong comparison."""
+    lo = n // to * to; hi = lo + to; mid = lo + to // 2; assert n != mid and n != lo and bigger > n
+    r, w = (hi, lo) if n > mid else (lo, hi)
+    return M(f"Think about <b>{fmt(n)}</b>. Which one is <b>true</b>?", [f"To the nearest {to}, it rounds to {fmt(r)}.", f"To the nearest {to}, it rounds to {fmt(w)}.", f"{fmt(n)} &gt; {fmt(bigger)}"], pos,
+             f"{fmt(n)} is between {fmt(lo)} and {fmt(hi)}. The middle is {fmt(mid)}, so it is closer to <b>{fmt(r)}</b>.",
+             [f"The middle of {fmt(lo)} and {fmt(hi)} is {fmt(mid)}. Which side is {fmt(n)} on?", f"The sign &gt; means greater than. Is {fmt(n)} greater than {fmt(bigger)}? Start at the biggest place."])
+def pov(text, ans):
+    assert ans in ("in", "out")
+    return F(f"<i>{text}</i><br>Who tells this? Type <b>in</b> if the teller is in the story. Type <b>out</b> if the teller is out of the story. ____", [ans, ans + " the story" if ans == "in" else "out of the story", ans + "side"],
+             ("The clue words <b>I</b>, <b>me</b>, <b>my</b> or <b>we</b> are there. The teller is <b>in</b> the story." if ans == "in" else "The clue words are <b>he</b>, <b>she</b> or <b>they</b>. A narrator <b>out</b> of the story tells it."),
+             "Look for the clue words. I, me, my, we mean in. He, she, they mean out.", "Is the word I, my or we in it?", "in or out")
+class ST:
+    def __init__(s, title, em, text, lesson, small, other): s.title, s.em, s.text, s.lesson, s.small, s.other = title, em, text, lesson, small, other
+    def vis(s): return PV(f"<b>{s.em} {s.title}</b><br>{s.text}")
+def theme(t, pos, bare=False):
+    return M(("" if bare else f"Read <b>{t.title}</b>. ") + "What is the <b>lesson</b> of the story?", [t.lesson, t.small, t.other], pos,
+             f"Ask: did, happened, learned. The lesson is for all of us: <b>{t.lesson}</b>",
+             ["That is true in the story, but it is a small part. What did the character learn?", "That is the lesson of a different story. What happened in this one?"], None if bare else t.vis())
