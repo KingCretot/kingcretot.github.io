@@ -1,5 +1,14 @@
 # SPEC — Elina's lessons (Lessons 17–33)
 
+> **CHANGE, Dec 9, 2026 (Jonathan): Elina's guide is now MIMI, a girl cat. Bibi the Bat is retired.**
+> Elina said on Dec 8 that she does not like Bibi. From Lesson 13 on, every lesson uses Mimi (🐱).
+> Wherever this spec says "Bibi", read "Mimi"; wherever it describes bat behavior (flies, cave, upside-down clock,
+> Bat School, eats bugs), use the cat rules in `mimi/BRIEF_MIMI.md` instead: she walks, jumps, naps, says meow,
+> lives in a house with a garden, goes to Cat School, likes fish and milk, and has a ladybug friend named Dot (Lesson 17).
+> French stays feminine ("Mimi s'est trompée"); never write "chatte". CSS classes and ids named `bibi` stay as they are.
+> Lessons 23-34 must be written with Mimi. Lessons 5-12 (already taught) still show Bibi and were left as taught.
+
+
 Elina is a young child. Her lessons are fully bilingual: French sits under every English line until she understands English better. Jonathan shares his screen on Zoom and clicks everything; Elina only talks and never types. Her guide is **Bibi**, a girl bat (French text about Bibi is feminine: "Bibi s'est trompée") who is awake at night and asleep by day, and who treats Elina as "the expert". Read `PLAN.md` first for the seventeen topics and the three stages. This spec says how to build a lesson that cannot be told apart from the existing ones in structure.
 
 Studied closely: Lessons 14, 15 and 16. Skimmed: Lessons 5, 8, 11, 12 and 13. All data shapes below were read from the page code, not guessed.
