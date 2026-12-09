@@ -894,9 +894,12 @@ function runner(D, run, key, week, isDiag, subj){
   if (!isDiag && deadline() && Date.now()>=deadline()) { render(); updTimer(); } else render();
 }
 function clip(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
+/* Formspree holds any submission that contains a dollar sign as spam and never emails it (found Dec 9, 2026).
+   Swap it for the full-width sign so results with money questions still reach the instructor. */
+function mailSafe(p){var o={},k;for(k in p){o[k]=typeof p[k]==='string'?p[k].replace(/\$/g,'\uFF04'):p[k]}return o}
 function send(payload, el, key){
   el.className='sendmsg wait'; el.textContent='Sending your results to your instructor…';
-  fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(mailSafe(payload))})
   .then(function(r){if(!r.ok)throw new Error(r.status);el.className='sendmsg ok';el.textContent='✓ Sent to your instructor.';sdel('kce_ged_pending_'+key)})
   .catch(function(){sset('kce_ged_pending_'+key,payload);el.className='sendmsg err';el.innerHTML='Not sent yet. Check your internet connection, then <button class="btn small" type="button" id="resend">Send again</button>';$('#resend').onclick=function(){send(payload,el,key)}});
 }
@@ -924,7 +927,7 @@ function showResults(D, R, key, week, reviewOnly, payload){
   };
 }
 // resend anything that failed earlier
-(function(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('kce_ged_pending_')===0){var p=sget(k,null);if(p)fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(p)}).then(function(kk){return function(r){if(r.ok)sdel(kk)}}(k)).catch(function(){})}}}catch(e){}})();
+(function(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('kce_ged_pending_')===0){var p=sget(k,null);if(p)fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(mailSafe(p))}).then(function(kk){return function(r){if(r.ok)sdel(kk)}}(k)).catch(function(){})}}}catch(e){}})();
 
 route();
 })();
