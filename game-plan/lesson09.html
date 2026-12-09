@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 9: Weather Delay · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=16"></script>
+<script>
+(function () {
+  /* ---------- number line graphs for inequalities ---------- */
+  var INK = '#0A1F3D', BLUE = '#0047BA';
+  function mnum(v) { return v < 0 ? '−' + (-v) : String(v); }
+  /* min..max: whole numbers shown. a: boundary. dir: 1 shades right, -1 shades left. closed: filled circle. */
+  function nl(min, max, a, dir, closed) {
+    var L = 24, R = 296, y = 24, step = (R - L) / (max - min), s = '', v, x;
+    function X(n) { return L + (n - min) * step; }
+    var words = (closed ? 'closed' : 'open') + ' circle at ' + mnum(a) + ', shaded to the ' + (dir > 0 ? 'right' : 'left');
+    s += '<line x1="8" y1="' + y + '" x2="312" y2="' + y + '" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<path d="M2 ' + y + ' L10 ' + (y - 5) + ' V' + (y + 5) + ' Z M318 ' + y + ' L310 ' + (y - 5) + ' V' + (y + 5) + ' Z" fill="' + INK + '"/>';
+    for (v = min; v <= max; v++) {
+      x = X(v);
+      s += '<line x1="' + x + '" y1="' + (y - 6) + '" x2="' + x + '" y2="' + (y + 6) + '" stroke="' + INK + '" stroke-width="2"/>';
+      s += '<text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" fill="' + INK + '">' + mnum(v) + '</text>';
+    }
+    var end = dir > 0 ? 306 : 14;
+    s += '<line x1="' + X(a) + '" y1="' + y + '" x2="' + end + '" y2="' + y + '" stroke="' + BLUE + '" stroke-width="6"/>';
+    s += dir > 0 ? '<path d="M319 ' + y + ' L304 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>' : '<path d="M1 ' + y + ' L16 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>';
+    s += '<circle cx="' + X(a) + '" cy="' + y + '" r="8" fill="' + (closed ? BLUE : '#fff') + '" stroke="' + BLUE + '" stroke-width="3"/>';
+    return '<svg viewBox="0 0 320 56" width="100%" style="display:block;max-width:320px;height:auto;margin:4px auto 6px" role="img" aria-label="Number line from ' + mnum(min) + ' to ' + mnum(max) + ': ' + words + '" font-family="Arial" font-size="12" font-weight="bold">' + s + '</svg>';
+  }
+  function cap(s) { return '<span style="display:block;font-size:14px;font-weight:bold;color:var(--navy);text-align:center;margin-top:10px">' + s + '</span>'; }
+
+  var PASSAGE = '<div class="passage"><h4>The Longest Half Hour</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The sky over the stadium had been gray all afternoon. Just before kickoff, it turned the color of a bruise. Then the horn sounded, and the referee waved both teams off the field. Weather delay.</p>' +
+    '<p><span class="pn">2</span>Micah Okafor, the backup kicker, sat on a bench in the tunnel. Thunder growled somewhere above the upper deck. The rain came down like a marching band, drumming on the roof and the empty seats. Outside, the wind grabbed the flags on the goalposts and shook them.</p>' +
+    '<p><span class="pn">3</span>Micah’s stomach was a knot. The starting kicker had twisted his ankle in warm-ups, so tonight’s kicks belonged to Micah. He had waited a million years for this chance, and now he had to wait again.</p>' +
+    '<p><span class="pn">4</span>“Thirty minutes,” Coach Whitaker said, checking her watch. “Use them.”</p>' +
+    '<p><span class="pn">5</span>So Micah closed his eyes and kicked the ball in his mind. Plant. Swing. Thwack. Over and over, he practiced the same smooth swing.</p>' +
+    '<p><span class="pn">6</span>When the horn sounded again, the clouds had cracked open, and a stripe of gold light lay across the wet grass. Micah picked up his helmet. His stomach was still a knot, but his leg was ready.</p></div>';
+
+  var items = {
+    sym1: { t: 'mc', o: ['t ≥ 30', 't > 30', 't ≤ 30', 't < 30'], a: 0, q: 'After lightning, a game can restart only when <b>at least 30 minutes</b> have passed with no new lightning. Let <b>t</b> = minutes since the last lightning. Which inequality shows when the game can restart?', hint: '“At least 30” means 30 works, and so does anything more.', why: '“At least 30” means 30 or more, so t ≥ 30. The common mistake is t > 30, which leaves out 30 itself. At exactly 30 minutes, the game can restart.' },
+    sort1: { t: 'sort', bins: ['>', '<', '≥', '≤'], items: [['above 8', 0], ['more than 8', 0], ['under 8', 1], ['fewer than 8', 1], ['at least 8', 2], ['a minimum of 8', 2], ['at most 8', 3], ['no more than 8', 3]], q: 'Scout the words. Sort each phrase to the <b>symbol</b> it means.', hint: 'Ask: could the number be exactly 8? If yes, the symbol needs the “or equal to” line under it.', why: 'Above and more than leave 8 out, so they are >. Under and fewer than leave 8 out, so they are <. At least 8 and a minimum of 8 mean 8 or more (≥). At most 8 and no more than 8 mean 8 or less (≤). The usual mix-up is reading “at least” as less than.' },
+
+    sol1: { t: 'multi', o: ['24.5 mph', '18 mph', '25 mph', '31 mph'], a: [0, 1], q: 'The grounds crew can roll the tarp onto the field only when the wind is <b>under 25 mph</b>: <b>w < 25</b>. Which <b>two</b> wind speeds make the inequality true?', hint: 'Put each number in for w. Is it really less than 25?', why: '24.5 < 25 is true and 18 < 25 is true. 31 is too big. The trap is 25: 25 < 25 is false, because 25 is not less than itself.' },
+    sol3: { t: 'num', a: 13, q: 'The league needs <b>more than 12</b> stadium lights working to play at night: <b>x > 12</b>. What is the <b>smallest whole number</b> of lights that makes the inequality true?', unit: 'lights', ph: 'Lights', hint: 'Test 12 first. Is 12 > 12 true?', why: '12 > 12 is false, so 12 does not work. The next whole number is 13, and 13 > 12 is true. If you typed 12, you counted the boundary, but > does not include it.' },
+
+    gr1: { t: 'mc', keep: true, o: ['Graph 1', 'Graph 2', 'Graph 3', 'Graph 4'], a: 2, q: 'Which number line shows <b>x > 2</b>?' + cap('Graph 1') + nl(-3, 7, 2, 1, true) + cap('Graph 2') + nl(-3, 7, 2, -1, false) + cap('Graph 3') + nl(-3, 7, 2, 1, false) + cap('Graph 4') + nl(-3, 7, 2, -1, true), hint: 'Greater than 2 points right. Does > include 2 itself?', why: 'Graph 3 has an open circle at 2 (2 is not included) and shading to the right (numbers greater than 2). Graph 1 is the common wrong pick: its closed circle shows x ≥ 2. Graphs 2 and 4 shade left, toward numbers less than 2.' },
+    gr2: { t: 'mc', o: ['x ≤ −1', 'x < −1', 'x ≥ −1', 'x > −1'], a: 0, q: 'Which inequality does this number line show?' + nl(-6, 4, -1, -1, true), hint: 'Check the circle first (open or closed), then the direction of the shading.', why: 'The circle at −1 is closed, so −1 is included. The shading goes left, toward smaller numbers. That is x ≤ −1. The common wrong answer is x < −1, which would need an open circle.' },
+
+    lim2: { t: 'mc', keep: true, o: ['Yes, the game is delayed.', 'No, the game goes on.', 'There is no way to tell.'], a: 1, q: 'League rule: a game is delayed when wind gusts are <b>greater than 40 mph</b> (<b>w > 40</b>). Right now the gusts are <b>exactly 40 mph</b>. Does the rule delay the game?', hint: 'Put 40 in for w. Is 40 > 40 a true statement?', why: '40 > 40 is false, because 40 is not greater than itself. So 40 is not a solution, and the game goes on. Saying yes treats > like ≥. The rule would have to say “40 mph or more” for 40 to count.' },
+    bus1: { t: 'num', a: 5, q: 'A storm is coming, and <b>200 fans</b> need a ride to the far parking lot. Each shuttle bus holds <b>40 fans</b>. Use last week’s play: solve <b>40b = 200</b> to find the number of buses that is exactly enough.', unit: 'buses', ph: 'b', hint: 'Undo the multiplication. Divide both sides by 40.', why: '40b = 200. Divide both sides by 40: b = 200 ÷ 40 = 5 buses. Check: 40 × 5 = 200. Subtracting (200 − 40 = 160) is the common mistake. Multiplication is undone by division.' },
+    bus2: { t: 'mc', o: ['b ≥ 5', 'b > 5', 'b ≤ 5', 'b < 5'], a: 0, q: 'Five buses is exactly enough. Sending extra buses also works. Sending fewer leaves fans in the rain. Which inequality shows <b>every</b> number of buses that gets all 200 fans out?', hint: 'Does 5 work? Does 6 work? Does 4 work?', why: '5 buses work (40 × 5 = 200), and so do 6, 7 and more. 4 buses carry only 160 fans. So b ≥ 5. The common wrong answer is b > 5, which leaves out 5 even though 5 buses are enough.', badge: 'stormlimits' },
+
+    fl1: { t: 'mc', o: ['Simile', 'Metaphor', 'Personification', 'Hyperbole'], a: 0, q: 'In paragraph 2, “The rain came down <b>like a marching band</b>.” What type of figurative language is this?', hint: 'Look for the word “like” or “as.”', why: 'It compares the rain to a marching band using the word <i>like</i>, so it is a simile. Metaphor is the common wrong answer. A metaphor would skip the comparing word: “The rain was a marching band.”' },
+    fl2: { t: 'mc', o: ['He felt tense and nervous.', 'He had a rope tied around his waist.', 'He was hungry because he skipped dinner.', 'He was sick from the stormy weather.'], a: 0, q: 'In paragraph 3, “Micah’s stomach <b>was a knot</b>.” What does this metaphor mean?', hint: 'Why might his stomach feel tight? Read the next two sentences.', why: 'A knot is tight and twisted, and that is how nerves feel. Micah is about to kick in a real game for the first time. Reading it literally (a real rope) is the mistake to avoid: a metaphor is not meant word for word.' },
+    fl3: { t: 'sort', bins: ['Simile', 'Metaphor', 'Personification'], items: [['The rain came down like a marching band.', 0], ['The field was as slick as glass.', 0], ['Micah’s stomach was a knot.', 1], ['The tunnel was an oven.', 1], ['Thunder growled above the upper deck.', 2], ['The wind grabbed the flags and shook them.', 2]], q: 'Sort each sentence by the <b>type</b> of figurative language it uses.', hint: 'Like or as = simile. Says one thing IS another = metaphor. A thing acts like a person or animal = personification.', why: 'Similes compare with like or as (like a marching band, as slick as glass). Metaphors say one thing is another (stomach was a knot, tunnel was an oven). Personification gives human or animal actions to things (thunder growled, wind grabbed). Mixing up simile and metaphor is the common slip: check for like or as.' },
+
+    fl4: { t: 'mc', o: ['To show how badly Micah wanted this chance and how long the wait felt', 'To tell the reader exactly how old Micah is', 'To explain how long the weather delay lasted', 'To show that Micah does not care about kicking'], a: 0, q: 'Paragraph 3 says Micah “had waited <b>a million years</b> for this chance.” Why does the author use this hyperbole?', hint: 'Nobody waits a million years. What feeling is the author stretching?', why: 'Hyperbole exaggerates on purpose to show a strong feeling. A million years shows how much Micah wanted to kick and how long his wait felt. Taking the number as a fact is the mistake: the delay was only thirty minutes.' },
+    ono: { t: 'mc', o: ['Thwack', 'Plant', 'Swing', 'Smooth'], a: 0, q: 'Which word in paragraph 5 is an example of <b>onomatopoeia</b>?', hint: 'Say each word out loud. Which one sounds like a noise?', why: 'Thwack sounds like a foot hitting a football. Onomatopoeia is a word that imitates a sound. Swing is the common wrong answer, but it names an action, not a sound.' },
+    fl5: { t: 'mc', o: ['It makes the storm feel alive and threatening, which builds tension while Micah waits.', 'It makes the storm seem silly, so the reader laughs.', 'It tells the reader exactly how much rain fell.', 'It shows that Micah is calm and relaxed.'], a: 0, q: 'In paragraph 2, the thunder <b>growled</b>, the rain was <b>drumming</b> and the wind <b>grabbed</b> the flags. How does this language affect the story?', hint: 'What kind of creature growls and grabs? How would you feel sitting near it?', why: 'Growling and grabbing make the storm act like an angry animal. That creates a tense, uneasy mood that matches the knot in Micah’s stomach. The language gives a feeling, not a measurement, so it does not tell how much rain fell.', badge: 'colorcomm' },
+
+    voc: { t: 'mc', o: ['The $1,000 he puts in', 'The 3%', 'The 2 years', 'The extra money the bank pays him'], a: 0, q: 'Marcus puts <b>$1,000</b> into a savings account that pays <b>3%</b> simple interest each year. He leaves it alone for <b>2 years</b>. What is the <b>principal</b>?', hint: 'The principal is the amount you start with.', why: 'The principal is the starting amount, $1,000. The 3% is the rate, the 2 years is the time, and the extra money the bank pays is the interest. Mixing up principal and interest is the common mistake.' },
+    i1: { t: 'num', a: 30, q: 'How much interest does Marcus’s <b>$1,000</b> earn in <b>1 year</b> at <b>3%</b>?', unit: 'dollars', ph: 'Interest', hint: '3% = 0.03. Multiply 1,000 × 0.03 × 1.', why: 'I = P × r × t = 1,000 × 0.03 × 1 = $30. If you got $300, you used 0.3 instead of 0.03. 3% means 3 hundredths.', show: '$30' },
+    i2: { t: 'num', a: 120, q: 'Suppose Marcus leaves the $1,000 in the account for <b>4 years</b> at 3% simple interest. How much interest does he earn <b>in all</b>?', unit: 'dollars', ph: 'Interest', hint: 'He earns the same $30 every year. How many years?', why: 'I = 1,000 × 0.03 × 4 = $120. That is $30 a year for 4 years. Answering $30 forgets to multiply by the time.', show: '$120' },
+
+    i3: { t: 'num', a: 360, q: 'Marcus’s teammate Tyrell borrows <b>$2,000</b> to buy a used car. The loan charges <b>6%</b> simple interest each year for <b>3 years</b>. How much <b>interest</b> will Tyrell pay?', unit: 'dollars', ph: 'Interest', hint: '6% = 0.06. Multiply 2,000 × 0.06 × 3.', why: 'I = 2,000 × 0.06 × 3. One year of interest is 2,000 × 0.06 = $120, and 3 years is 120 × 3 = $360. Stopping at $120 forgets the 3 years.', show: '$360' },
+    i4: { t: 'num', a: 2360, q: 'How much will Tyrell pay back <b>in all</b> for that $2,000 loan?', unit: 'dollars', ph: 'Total', hint: 'Total = principal + interest.', why: 'He pays back the $2,000 he borrowed plus $360 in interest: 2,000 + 360 = $2,360. The common wrong answer is $360, which is only the interest.', show: '$2,360', badge: 'extrapts' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 9 · Weather Delay</div><h2>Weather Delay</h2>' +
+      '<p>One hour before kickoff, dark clouds stack up over your stadium. The league office is on the phone with a list of weather rules: how hard the wind can blow, how long to wait after lightning, how many buses you need on standby. Not one of those rules is a single number. Every rule is a <b>limit</b>, and the GM has to know which side of the limit the team is on.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Storm Limits.</b> Write, graph and read inequalities.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Color Commentary.</b> Figurative language and what it adds.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Extra Points.</b> Simple interest: money that earns money.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Storm Limits</span></div><h2>A Limit Is a Whole Range of Numbers</h2>' +
+      '<p>Last week you solved equations, and each one had <b>one</b> answer. Weather rules are different. “Gusts over 40 mph delay the game” is true for 41, for 52.5, for 60 and for every other number above 40. A statement like that is an <b>inequality</b>.</p>' +
+      '<div class="callout"><b>&gt;</b> greater than: more than, above, over<br><b>&lt;</b> less than: fewer than, below, under<br><b>≥</b> greater than or equal to: at least, a minimum of<br><b>≤</b> less than or equal to: at most, no more than, a maximum of</div>' +
+      '<div class="callout blue"><b>Worked example:</b> “The game is delayed when gusts are more than 40 mph.” Let w = the gust speed. <i>More than</i> means &gt;, and 40 itself does not count.<br><b>w &gt; 40</b></div>' +
+      '<div data-item="sym1"></div><div data-item="sort1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Storm Limits</span></div><h2>Which Values Make It True?</h2>' +
+      '<p>A <b>solution</b> of an inequality is any number that makes it true. An inequality has lots of solutions, including decimals and fractions. To test a number, put it in for the letter, the same way you check an equation.</p>' +
+      '<div class="callout blue"><b>Worked example:</b> test three numbers in <b>t ≥ 30</b>.<br>45 ≥ 30 is true, so 45 is a solution.<br>30 ≥ 30 is true, because equal counts. 30 is a solution.<br>29.5 ≥ 30 is false, so 29.5 is not a solution.</div>' +
+      '<div class="callout red"><b>Watch out:</b> with &gt; or &lt;, the boundary number itself is <b>not</b> a solution. With ≥ or ≤, it is.</div>' +
+      '<div data-item="sol1"></div><div data-item="sol3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Storm Limits</span></div><h2>Graph It: Open or Closed Circle</h2>' +
+      '<p>You can’t list every solution, so you draw them. Put a circle on the boundary number, then shade the side where the solutions live.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Closed circle</b> ●: the boundary counts (≥ or ≤).' + cap('x ≥ 3') + nl(-2, 8, 3, 1, true) + '</div><div class="callout"><b>Open circle</b> ○: the boundary does not count (&gt; or &lt;).' + cap('x &lt; 1') + nl(-4, 6, 1, -1, false) + '</div></div>' +
+      '<p>Greater numbers are to the <b>right</b>. Lesser numbers are to the <b>left</b>. The arrow means the solutions keep going forever in that direction.</p>' +
+      '<div data-item="gr1"></div><div data-item="gr2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Storm Limits</span></div><h2>Limits in Real Life</h2>' +
+      '<p>Before you write an inequality for a real rule, ask two questions. <b>Which direction?</b> (more or less) <b>Does the boundary count?</b> (equal or not)</p>' +
+      '<div class="callout blue"><b>Worked example:</b> the press box elevator sign says “Maximum 12 people.” Let p = the number of people. Twelve is allowed, and so is any number below it. Thirteen is not.<br><b>p ≤ 12</b></div>' +
+      '<p>Sometimes you need an equation first to find the boundary. Then you decide which side of it works.</p>' +
+      '<div data-item="lim2"></div><div data-item="bus1"></div><div data-item="bus2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Color Commentary</span></div><h2>Figurative Language: Saying More Than the Words</h2>' +
+      '<p>A play-by-play announcer says what happened. The color commentator makes you <i>feel</i> it: “That linebacker is a brick wall!” Writers do the same thing with <b>figurative language</b>, words that mean more than their plain, literal meaning.</p>' +
+      '<div class="callout"><b>Simile:</b> compares two things using <i>like</i> or <i>as</i>. <i>He runs like the wind.</i><br><b>Metaphor:</b> says one thing <i>is</i> another. <i>That linebacker is a brick wall.</i><br><b>Personification:</b> gives a thing human or animal actions. <i>The scoreboard blinked awake.</i></div>' +
+      PASSAGE + '<div data-item="fl1"></div><div data-item="fl2"></div><div data-item="fl3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Color Commentary</span></div><h2>Why Did the Author Say It That Way?</h2>' +
+      '<p>Two more tools, then the big question.</p>' +
+      '<div class="callout"><b>Hyperbole:</b> a huge exaggeration that shows a strong feeling. <i>I’ve told you a thousand times.</i><br><b>Onomatopoeia:</b> a word that sounds like the noise it names. <i>Buzz, crunch, splash.</i></div>' +
+      '<p>Naming the type is only the first down. The real question is <b>what the language adds</b>: a picture in your head, a feeling, a mood. Ask: what would be lost if the author had used plain words?</p>' +
+      PASSAGE + '<div data-item="fl4"></div><div data-item="ono"></div><div data-item="fl5"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Extra Points</span></div><h2>Interest: Money That Earns Money</h2>' +
+      '<p>When you keep money in a savings account, the bank gets to use it. In return, the bank pays you a little extra, called <b>interest</b>. Think of it as extra points your money scores while it sits on the bench.</p>' +
+      '<div class="callout"><b>Principal (P):</b> the amount you start with.<br><b>Rate (r):</b> the percent paid each year.<br><b>Time (t):</b> the number of years.</div>' +
+      '<p class="big-rule">Simple interest: I = P × r × t</p>' +
+      '<div class="callout blue"><b>Worked example:</b> $500 at 4% for 2 years. Change the percent to a decimal first: 4% = 0.04.<br>I = 500 × 0.04 × 2 = 20 × 2 = <b>$40</b></div>' +
+      '<p style="font-size:15px;color:var(--muted)">It’s called <i>simple</i> interest because it is figured on the principal only. Many real accounts use compound interest, which also pays interest on the interest. Simple interest is where you start.</p>' +
+      '<div data-item="voc"></div><div data-item="i1"></div><div data-item="i2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Extra Points</span></div><h2>Interest When You Borrow</h2>' +
+      '<p>Interest runs both ways. When you <b>save</b>, the bank pays interest to you. When you <b>borrow</b>, you pay interest to the lender. A loan always costs more than the amount you borrowed.</p>' +
+      '<p class="big-rule">Total to pay back = principal + interest</p>' +
+      '<div class="callout blue"><b>Worked example:</b> borrow $1,000 at 5% simple interest for 3 years.<br>I = 1,000 × 0.05 × 3 = $150<br>Total = 1,000 + 150 = <b>$1,150</b></div>' +
+      '<div class="callout red"><b>GM’s rule:</b> a higher rate or a longer time means more interest. That’s good news when you save and bad news when you borrow.</div>' +
+      '<div data-item="i3"></div><div data-item="i4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 9 in the Books</h2>' +
+      '<ul><li>An inequality describes a whole range of numbers: &gt; and &lt; leave the boundary out, ≥ and ≤ include it.</li>' +
+      '<li>“At least” means ≥. “At most” and “no more than” mean ≤. Test a value by putting it in for the letter.</li>' +
+      '<li>On a number line: open circle if the boundary doesn’t count, closed circle if it does. Shade right for greater, left for less.</li>' +
+      '<li>Similes, metaphors, personification, hyperbole and onomatopoeia say more than plain words. Always ask what feeling or picture they add.</li>' +
+      '<li>Simple interest: I = P × r × t, with the percent written as a decimal. When you borrow, you pay back principal plus interest.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice09.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-01-21', 'Week 9', document.getElementById('deck'))) return; FO.deck({ id: 'L09', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

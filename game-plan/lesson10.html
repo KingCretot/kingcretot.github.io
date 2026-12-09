@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 10: Road Trip · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=16"></script>
+<script>
+(function () {
+  /* ---------- coordinate grids (drawn to scale: every square is 1 unit) ---------- */
+  var INK = '#0A1F3D', RED = '#DB2F30', BLUE = '#0047BA';
+  function grid(o) {
+    var lo = o.lo === undefined ? -6 : o.lo, hi = o.hi === undefined ? 6 : o.hi, n = hi - lo, c = n > 10 ? 24 : 30;
+    var pl = 26, pr = 22, pt = 22, pb = 26, W = pl + pr + n * c, H = pt + pb + n * c, s = '', v;
+    function X(a) { return pl + (a - lo) * c; }
+    function Y(a) { return pt + (hi - a) * c; }
+    function lab(a) { return a < 0 ? '−' + (-a) : String(a); }
+    var HALO = ' stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"';
+    s += '<rect x="' + X(lo) + '" y="' + Y(hi) + '" width="' + n * c + '" height="' + n * c + '" fill="#fff"/>';
+    if (o.quad) [[3, 3, 'I'], [-3, 3, 'II'], [-3, -3, 'III'], [3, -3, 'IV']].forEach(function (q) { s += '<text x="' + X(q[0]) + '" y="' + (Y(q[1]) + 12) + '" text-anchor="middle" font-size="34" fill="' + INK + '" opacity=".16">' + q[2] + '</text>'; });
+    for (v = lo; v <= hi; v++) s += '<line x1="' + X(v) + '" y1="' + Y(lo) + '" x2="' + X(v) + '" y2="' + Y(hi) + '" stroke="' + INK + '" stroke-width="1" opacity=".18"/><line x1="' + X(lo) + '" y1="' + Y(v) + '" x2="' + X(hi) + '" y2="' + Y(v) + '" stroke="' + INK + '" stroke-width="1" opacity=".18"/>';
+    s += '<line x1="' + (X(lo) - (lo < 0 ? 8 : 0)) + '" y1="' + Y(0) + '" x2="' + (X(hi) + 8) + '" y2="' + Y(0) + '" stroke="' + INK + '" stroke-width="2.5"/><line x1="' + X(0) + '" y1="' + (Y(lo) + (lo < 0 ? 8 : 0)) + '" x2="' + X(0) + '" y2="' + (Y(hi) - 8) + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<path d="M' + (X(hi) + 14) + ' ' + Y(0) + ' l-8 -5 v10 Z M' + X(0) + ' ' + (Y(hi) - 14) + ' l-5 8 h10 Z" fill="' + INK + '"/>';
+    s += '<text x="' + (X(hi) + 14) + '" y="' + (Y(0) - 9) + '" text-anchor="middle" font-size="14" font-style="italic" fill="' + INK + '">x</text><text x="' + (X(0) + 12) + '" y="' + (Y(hi) - 8) + '" text-anchor="middle" font-size="14" font-style="italic" fill="' + INK + '">y</text>';
+    (o.segs || []).forEach(function (g) { s += '<line x1="' + X(g[0]) + '" y1="' + Y(g[1]) + '" x2="' + X(g[2]) + '" y2="' + Y(g[3]) + '" stroke="' + RED + '" stroke-width="3" stroke-dasharray="7 4"/>'; });
+    for (v = lo; v <= hi; v++) {
+      if (v === 0) continue;
+      s += '<text x="' + X(v) + '" y="' + (Y(0) + 15) + '" text-anchor="middle" font-size="12" fill="' + INK + '"' + HALO + '>' + lab(v) + '</text>';
+      s += '<text x="' + (X(0) - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="' + INK + '"' + HALO + '>' + lab(v) + '</text>';
+    }
+    s += '<text x="' + (X(0) - 6) + '" y="' + (Y(0) + 15) + '" text-anchor="end" font-size="12" fill="' + INK + '"' + HALO + '>0</text>';
+    (o.pts || []).forEach(function (p) {
+      var a = p.a || 'start', dx = p.dx === undefined ? (a === 'end' ? -9 : 9) : p.dx, dy = p.dy === undefined ? -9 : p.dy;
+      s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="6" fill="' + (p.c || BLUE) + '" stroke="#fff" stroke-width="2"/>';
+      if (p.l) s += '<text x="' + (X(p.x) + dx) + '" y="' + (Y(p.y) + dy) + '" text-anchor="' + a + '" font-size="14" fill="' + (p.c || BLUE) + '"' + HALO + '>' + p.l + '</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  var PASSAGE = '<div class="passage"><h4>Text 1: Four Hours on the Bus</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The bus pulled out of the school lot at noon, and by one o’clock Theo’s legs already felt like wet towels. His knees were jammed against the seat in front of him. Somebody’s speaker was playing the same song for the third time.</p>' +
+    '<p><span class="pn">2</span>He tried to sleep, but every bump woke him up. He tried to study the playbook, but reading on the highway made his stomach turn. So he stared out the window and counted mile markers.</p>' +
+    '<p><span class="pn">3</span>When the bus finally stopped, the stadium looked wrong. The lights were too bright. The home crowd was already stomping on the metal bleachers, and Theo did not know a single face.</p>' +
+    '<p><span class="pn">4</span>“Legs feel heavy?” Coach Ortiz asked. Theo nodded. “Good. That means you’re normal. Walk a lap, drink your water and pretend this is our field.”</p>' +
+    '<p><span class="pn">5</span>Theo walked the lap. By the second corner, his legs remembered what they were for.</p></div>' +
+    '<div class="passage" style="margin-top:12px"><h4>Text 2: The Road-Game Problem</h4><div class="by">An informational article</div>' +
+    '<p><span class="pn">1</span>In almost every team sport, home teams win more often than visiting teams. Fans call it home-field advantage. But what makes playing on the road so hard?</p>' +
+    '<p><span class="pn">2</span>One reason is travel. Sitting still for hours on a bus or plane makes muscles stiff, and it is hard to rest well in a cramped seat. Players may arrive tired before the game even starts.</p>' +
+    '<p><span class="pn">3</span>Another reason is the setting. Visiting players do not know the field, the locker room or the lighting. The crowd cheers against them, and loud noise can make it hard to hear play calls.</p>' +
+    '<p><span class="pn">4</span>Smart teams plan for this. Many arrive early so players can stretch, walk the field and get used to the stadium. They also keep the same warm-up routine they use at home. The trip may still be long, but a good plan shrinks the home team’s edge.</p></div>';
+
+  var items = {
+    m1: { t: 'mc', keep: true, o: ['A', 'B', 'C', 'D'], a: 1, q: 'The team bus is parked at <b>(5, 2)</b>. Which point is the bus?', pre: grid({ lo: 0, hi: 8, label: 'Grid from 0 to 8. Point A at 2, 5. Point B at 5, 2. Point C at 5, 5. Point D at 2, 2.', pts: [{ x: 2, y: 5, l: 'A' }, { x: 5, y: 2, l: 'B' }, { x: 5, y: 5, l: 'C' }, { x: 2, y: 2, l: 'D' }] }), hint: 'The first number tells how far to go right. The second tells how far to go up.', why: 'Start at the origin. Go 5 right, then 2 up. That lands on B. Point A is at (2, 5), which is what you get if you swap the two numbers.' },
+    m2: { t: 'text', a: ['(3, 7)', '3,7', '(3,7', '3,7)'], q: 'The diner is at point <b>P</b>. Write the <b>ordered pair</b> for P. Type it like (1, 2).', pre: grid({ lo: 0, hi: 8, label: 'Grid from 0 to 8 with point P 3 units right and 7 units up from the origin.', pts: [{ x: 3, y: 7, l: 'P' }] }), ph: 'Like (1, 2)', hint: 'Count how far right first (x), then how far up (y).', why: 'P is 3 units right and 7 units up, so it is at (3, 7). Writing (7, 3) puts the up number first, which is backwards.' },
+
+    m3: { t: 'mc', o: ['(−5, 2)', '(5, 2)', '(2, −5)', '(−5, −2)'], a: 0, q: 'Your scout marked the Herons’ practice field at point <b>K</b>. What are the coordinates of K?', pre: grid({ quad: true, label: 'Four-quadrant grid from negative 6 to 6 with point K 5 units left and 2 units up from the origin.', pts: [{ x: -5, y: 2, l: 'K' }] }), hint: 'Left of the origin means x is negative. Above the origin means y is positive.', why: 'K is 5 units left (x = −5) and 2 units up (y = 2), so K is (−5, 2). (5, 2) forgets the negative sign, and (2, −5) swaps the order.' },
+    m4: { t: 'mc', keep: true, o: ['Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV'], a: 3, q: 'Which quadrant is the point <b>(3, −4)</b> in?', hint: 'Positive x means right. Negative y means down.', why: 'Go 3 right and 4 down. Right and down is the bottom-right corner of the map, Quadrant IV. Quadrant II is the common mix-up: that is where (−3, 4) is.' },
+    m5: { t: 'mc', o: ['On the y-axis', 'On the x-axis', 'In Quadrant III', 'In Quadrant IV'], a: 0, q: 'Where is the point <b>(0, −3)</b>?', hint: 'x = 0 means you don’t move left or right at all.', why: 'With x = 0, you stay on the vertical line through the origin, the y-axis, and go 3 down. A point on an axis is not in any quadrant. Choosing the x-axis is the common mistake, because the 0 is in the x spot.' },
+
+    m6: { t: 'num', a: 5, q: 'The bus drives straight from <b>(6, −2)</b> to <b>(6, −7)</b>. How many blocks is that?', unit: 'blocks', ph: 'Blocks', hint: 'Both points are below the x-axis, on the same side. Subtract the distances from 0.', why: 'The x-coordinates match, so the points are on a vertical line. |−7| − |−2| = 7 − 2 = 5 blocks. Adding to get 9 is the mistake: you only add when the points are on opposite sides of an axis.' },
+    m7: { t: 'num', a: 8, q: 'The team hotel is at <b>(−3, 4)</b>. The stadium is at <b>(5, 4)</b>. How many blocks apart are they?', unit: 'blocks', ph: 'Blocks', hint: 'One point is left of the y-axis and one is right of it. Add the distances from 0.', why: 'The y-coordinates match, so the points are on a horizontal line. They are on opposite sides of the y-axis, so add: |−3| + |5| = 3 + 5 = 8 blocks. Subtracting to get 2 forgets that the trip crosses the axis.' },
+    m8: { t: 'num', a: 70, q: 'On your trip map, <b>each unit is 10 miles</b>. Your stadium is at <b>(−4, −1)</b> and Marsh Point is at <b>(3, −1)</b>. How many <b>miles</b> is the drive?', unit: 'miles', ph: 'Miles', hint: 'Find the distance in units first, then multiply by 10.', why: 'Opposite sides of the y-axis, so add: |−4| + |3| = 7 units. 7 × 10 = 70 miles. An answer of 7 is the number of units, not miles, and 10 comes from subtracting 4 − 3 by mistake.' },
+
+    m9: { t: 'mc', o: ['(4, 5)', '(−4, −5)', '(−4, 5)', '(−5, 4)'], a: 0, q: 'Reflect the point <b>(4, −5)</b> across the <b>x-axis</b>. Where does it land?', hint: 'Flipping over the x-axis moves a point straight up or down. Which coordinate changes?', why: 'Across the x-axis, x stays the same and y changes sign: (4, −5) becomes (4, 5). (−4, −5) is the reflection across the y-axis, the other mirror.' },
+    m10: { t: 'text', a: ['(2, 6)', '2,6', '(2,6', '2,6)'], q: 'Reflect the point <b>(−2, 6)</b> across the <b>y-axis</b>. Write the new ordered pair. Type it like (1, 2).', ph: 'Like (1, 2)', hint: 'Flipping over the y-axis moves a point straight left or right. y stays the same.', why: 'Across the y-axis, y stays the same and x changes sign: (−2, 6) becomes (2, 6). (−2, −6) changes the wrong coordinate.' },
+    m11: { t: 'num', a: 10, q: 'A receiver lines up at <b>(−5, 3)</b>. His teammate lines up at the <b>reflection across the y-axis</b>. How many units apart are the two players?', unit: 'units', ph: 'Units', hint: 'First find the reflection. Then find the distance between two points on the same horizontal line.', why: 'The reflection is (5, 3). The points are on opposite sides of the y-axis, so add: |−5| + |5| = 10 units. An answer of 5 is only the distance from one player to the y-axis.', badge: 'roadmap' },
+
+    e1: { t: 'mc', o: ['Why playing a game away from home is hard', 'How to drive a team bus safely', 'Why home crowds are so loud', 'How Theo became a starter'], a: 0, q: 'What <b>topic</b> do both texts share?', hint: 'Ask what the story and the article are both about.', why: 'The story shows one player struggling on the way to an away game, and the article explains why road games are hard. Crowd noise is only one detail, and neither text is about driving or about Theo’s career.' },
+    e2: { t: 'sort', bins: ['Only the story', 'Only the article', 'Both texts'], items: [['Reading on the highway upsets a player’s stomach.', 0], ['A coach tells a player his heavy legs are normal.', 0], ['Home teams win more often in almost every team sport.', 1], ['Many teams arrive early on purpose.', 1], ['A long ride leaves the body stiff or heavy.', 2], ['The other team’s stadium feels unfamiliar.', 2]], q: 'Where does each idea appear? Sort it: <b>only the story</b>, <b>only the article</b> or <b>both texts</b>.', hint: 'Check each text. If you can point to the idea in both, it goes in Both.', why: 'Only the story has the upset stomach and Coach Ortiz’s words. Only the article has the fact about home teams winning and teams arriving early. Both have tired bodies after travel (Theo’s legs; stiff muscles) and a strange stadium (Theo knows no faces; visitors do not know the field).' },
+    e3: { t: 'mc', o: ['The story shows what the trip feels like for one player. The article explains the reasons with general facts.', 'The story gives facts about many teams. The article follows one player.', 'Both texts are made-up stories about the same game.', 'The story argues that road games should be canceled. The article disagrees.'], a: 0, q: 'How do the two texts handle the topic <b>differently</b>?', hint: 'One text has a character and feelings. One has facts and reasons.', why: 'Text 1 is fiction: we ride along with Theo and feel what he feels. Text 2 is informational: it gives reasons that fit any visiting team. The second choice has the two texts backwards.' },
+
+    e4: { t: 'mc', o: ['“Sitting still for hours on a bus or plane makes muscles stiff, and it is hard to rest well in a cramped seat.”', '“In almost every team sport, home teams win more often than visiting teams.”', '“The crowd cheers against them, and loud noise can make it hard to hear play calls.”', '“They also keep the same warm-up routine they use at home.”'], a: 0, q: 'Which sentence from the <b>article</b> best explains why Theo’s legs “felt like wet towels” in the <b>story</b>?', hint: 'Look in paragraph 2 of the article for what a long ride does to the body.', why: 'Theo sat with his knees jammed against a seat for hours and could not sleep. The article says sitting still makes muscles stiff and a cramped seat makes rest hard. The other sentences are about winning, noise and routines.' },
+    e5: { t: 'mc', o: ['Road games are hard on players, but a simple routine at the stadium helps them get ready.', 'Visiting teams have no real chance to win.', 'A long bus ride is the only reason visiting teams lose.', 'Players should skip warm-ups on the road to save energy.'], a: 0, q: 'Which idea is supported by <b>both</b> texts?', hint: 'Compare Coach Ortiz’s advice in the story with paragraph 4 of the article.', why: 'In the story, Theo walks a lap and his legs come back. In the article, smart teams stretch, walk the field and keep their routine. Both show a problem and a way to handle it. Neither says visitors can’t win, and the article gives more than one reason road games are hard.', badge: 'twoangles' },
+
+    f1: { t: 'num', a: 0.5, q: 'You’re stocking the bus. A box of <b>12 granola bars</b> costs <b>$6.00</b>. What is the <b>unit price</b> for one bar? Write your answer in dollars as a decimal.', unit: 'dollars per bar', ph: 'Like 2.50', hint: 'Unit price = price ÷ quantity.', why: '$6.00 ÷ 12 = $0.50 per bar. Dividing the wrong way (12 ÷ 6 = 2) gives bars per dollar, not dollars per bar.', show: '$0.50' },
+    f2: { t: 'mc', keep: true, o: ['The 10 oz bag for $2.00', 'The 25 oz bag for $4.00', 'They cost the same per ounce'], a: 1, q: 'Sunflower seeds come in two sizes: a <b>10 oz bag for $2.00</b> and a <b>25 oz bag for $4.00</b>. Which is the <b>better buy</b>?', hint: 'Find the price for 1 ounce of each bag.', why: '$2.00 ÷ 10 = $0.20 per ounce. $4.00 ÷ 25 = $0.16 per ounce. The 25 oz bag costs less per ounce. Picking the 10 oz bag because $2.00 is the smaller price tag is the trap.' },
+    f3: { t: 'mc', keep: true, o: ['The 6-pack for $3.90', 'The 10-pack for $7.00', 'They cost the same per stick'], a: 0, q: 'Marcus grabs the <b>10-pack</b> of jerky sticks for <b>$7.00</b>. “Bigger is always cheaper,” he says. The <b>6-pack</b> costs <b>$3.90</b>. Which is really the <b>better buy</b>?', hint: 'Divide each price by the number of sticks.', why: '$3.90 ÷ 6 = $0.65 per stick. $7.00 ÷ 10 = $0.70 per stick. The smaller pack wins this time. Marcus assumed the bigger pack was cheaper without checking.' },
+    f4: { t: 'num', a: 0.25, q: 'A case of <b>24 water bottles</b> costs <b>$7.20</b>. You have a coupon for <b>$1.20 off</b>. What is the unit price for one bottle <b>with the coupon</b>? Write your answer in dollars as a decimal.', unit: 'dollars per bottle', ph: 'Like 2.50', hint: 'Subtract the coupon first. Then divide by 24.', why: '$7.20 − $1.20 = $6.00. $6.00 ÷ 24 = $0.25 per bottle. Without the coupon it would be $7.20 ÷ 24 = $0.30.', show: '$0.25', badge: 'pricecheck' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 10 · Road Trip</div><h2>Road Trip</h2>' +
+      '<p>Your team’s first long road game is this week: a bus ride to Marsh Point to play the Herons. A GM doesn’t just hope the trip goes well. You read the map, you study what the trip does to your players, and you stock the bus without wasting a dollar.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Road Map.</b> The coordinate plane and distance.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Two Angles.</b> Compare two texts on one topic.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Price Check.</b> Unit price and the better buy.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Road Map</span></div><h2>Reading the Map: Ordered Pairs</h2>' +
+      '<p>A map grid is two number lines that cross. The one going left and right is the <b>x-axis</b>. The one going up and down is the <b>y-axis</b>. They cross at the <b>origin</b>, the point (0, 0).</p>' +
+      '<p>Every spot on the grid has an address called an <b>ordered pair</b>.</p>' +
+      '<p class="big-rule">(x, y) = (how far right, how far up)</p>' +
+      grid({ lo: 0, hi: 8, label: 'Grid from 0 to 8 with the stadium at 4, 3: 4 units right and 3 units up from the origin.', segs: [[0, 0, 4, 0], [4, 0, 4, 3]], pts: [{ x: 4, y: 3, l: 'Stadium (4, 3)', dy: -11 }] }) +
+      '<div class="callout"><b>Worked example:</b> the Herons’ stadium is at <b>(4, 3)</b>. Start at the origin, go <b>4 right</b>, then <b>3 up</b>. Always x first, then y. Run across before you climb.</div>' +
+      '<div data-item="m1"></div><div data-item="m2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Road Map</span></div><h2>Four Quadrants</h2>' +
+      '<p>In Week 1, the field was a number line with negative numbers to the <b>left</b> of 0. Now give the y-axis negatives too: they go <b>below</b> 0. The two axes cut the map into four parts called <b>quadrants</b>, numbered I, II, III and IV, starting at the top right and going counterclockwise.</p>' +
+      grid({ quad: true, label: 'Four-quadrant grid from negative 6 to 6. Stadium at 4, 3 in Quadrant I. Diner at negative 4, 3 in Quadrant II. Gym at negative 3, negative 2 in Quadrant III. Gas station at 2, negative 5 in Quadrant IV.', pts: [{ x: 4, y: 3, l: '(4, 3)' }, { x: -4, y: 3, l: '(−4, 3)', c: RED, a: 'end' }, { x: -3, y: -2, l: '(−3, −2)', c: RED, dy: -12, dx: 0, a: 'middle' }, { x: 2, y: -5, l: '(2, −5)', c: RED }] }) +
+      '<div class="callout blue"><b>Read the signs:</b> negative x means go <b>left</b>. Negative y means go <b>down</b>.<br>Quadrant I: (+, +) &nbsp; Quadrant II: (−, +)<br>Quadrant III: (−, −) &nbsp; Quadrant IV: (+, −)</div>' +
+      '<div class="callout"><b>Worked example:</b> to plot <b>(−3, −2)</b>, start at the origin, go 3 <b>left</b>, then 2 <b>down</b>. Both numbers are negative, so it is in Quadrant III.</div>' +
+      '<div data-item="m3"></div><div data-item="m4"></div><div data-item="m5"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Road Map</span></div><h2>How Far? Distance on the Grid</h2>' +
+      '<p>If two points share an x-coordinate or a y-coordinate, they sit on the same straight street. The distance between them comes from the coordinates that are <b>different</b>. Use <b>absolute value</b>, the distance from 0 you learned in Week 1.</p>' +
+      grid({ label: 'Four-quadrant grid with a dashed line from negative 2, 3 to 4, 3. The line is 6 units long.', segs: [[-2, 3, 4, 3]], pts: [{ x: -2, y: 3, l: '(−2, 3)', a: 'end' }, { x: 4, y: 3, l: '(4, 3)' }] }) +
+      '<div class="callout"><b>Worked example:</b> from (−2, 3) to (4, 3). The y’s match, so look at the x’s. −2 is 2 units from the y-axis and 4 is 4 units from it, on <b>opposite sides</b>. Add: |−2| + |4| = 2 + 4 = <b>6 units</b>.</div>' +
+      '<div class="grid2"><div class="callout blue"><b>Opposite sides of an axis:</b> add the absolute values.</div><div class="callout red"><b>Same side of an axis:</b> subtract the smaller absolute value from the bigger one. From (2, 1) to (2, 6): 6 − 1 = 5.</div></div>' +
+      '<div data-item="m6"></div><div data-item="m7"></div><div data-item="m8"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Road Map</span></div><h2>Mirror Plays: Reflections</h2>' +
+      '<p>A <b>reflection</b> flips a point over an axis, like a mirror. The point and its reflection are the same distance from the mirror line, on opposite sides.</p>' +
+      grid({ label: 'Four-quadrant grid. Point P at 3, 2. Its reflection across the x-axis is at 3, negative 2. Its reflection across the y-axis is at negative 3, 2.', segs: [[3, 2, 3, -2], [3, 2, -3, 2]], pts: [{ x: 3, y: 2, l: 'P (3, 2)' }, { x: 3, y: -2, l: '(3, −2)', c: RED, dy: 20 }, { x: -3, y: 2, l: '(−3, 2)', c: RED, a: 'end' }] }) +
+      '<div class="grid2"><div class="callout blue"><b>Across the x-axis:</b> the point flips up or down. x stays, <b>y changes sign</b>. (3, 2) → (3, −2)</div><div class="callout"><b>Across the y-axis:</b> the point flips left or right. y stays, <b>x changes sign</b>. (3, 2) → (−3, 2)</div></div>' +
+      '<div class="callout red"><b>Watch out:</b> the axis you flip over names the coordinate that <b>stays the same</b>.</div>' +
+      '<div data-item="m9"></div><div data-item="m10"></div><div data-item="m11"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Two Angles</span></div><h2>Two Texts, One Topic</h2>' +
+      '<p>A replay crew shows the same play from two camera angles, and each angle shows something the other one misses. Two texts on one topic work the same way. When you <b>compare texts</b>, ask three questions: What is the shared topic? What does each text tell me that the other doesn’t? What do they both say?</p>' +
+      '<div class="callout"><b>How to do it:</b> read each text on its own first. Then go back and match ideas. An idea counts as “both” only if you can point to it in each text.</div>' +
+      PASSAGE + '<div data-item="e1"></div><div data-item="e2"></div><div data-item="e3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Two Angles</span></div><h2>Put the Angles Together</h2>' +
+      '<p>A story <b>shows</b> an idea through a character. An article <b>explains</b> it with facts and reasons. Read together, one text can explain the other, and an idea that shows up in both is one you can trust the texts to support.</p>' +
+      PASSAGE + '<div data-item="e4"></div><div data-item="e5"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Price Check</span></div><h2>Unit Price: The Price for One</h2>' +
+      '<p>The bus needs snacks and water, and every package on the shelf is a different size. You can’t compare price tags alone. You compare the <b>unit price</b>: what you pay for <b>one</b> item, one ounce or one pound.</p>' +
+      '<p class="big-rule">Unit price = price ÷ quantity</p>' +
+      '<div class="callout"><b>Worked example:</b> an 8 oz bag of trail mix costs $2.00. $2.00 ÷ 8 = <b>$0.25 per ounce</b>.</div>' +
+      '<div class="callout blue"><b>Better buy:</b> find the unit price of each choice, using the same unit for both. The <b>lower</b> unit price is the better buy.</div>' +
+      '<div data-item="f1"></div><div data-item="f2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Price Check</span></div><h2>Bigger Isn’t Always Cheaper</h2>' +
+      '<p><b>Marcus Hale</b>, your rookie linebacker, is helping you load the cart. He reaches for the biggest package every time. Big packages often have a lower unit price, but not always. The only way to know is to divide.</p>' +
+      '<div class="grid2"><div class="callout"><b>Coupons and sales:</b> take the discount off the price first, then divide by the quantity.</div><div class="callout red"><b>Watch out:</b> a low unit price only saves money if you use all of it. Food that goes bad before you eat it is money in the trash.</div></div>' +
+      '<div data-item="f3"></div><div data-item="f4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 10 in the Books</h2>' +
+      '<ul><li>An ordered pair is (x, y): go left or right first, then up or down. Negative x is left and negative y is down.</li>' +
+      '<li>The quadrants run I, II, III, IV counterclockwise from the top right. A point on an axis is in no quadrant.</li>' +
+      '<li>Distance on one straight line: add absolute values when the points are on opposite sides of an axis, subtract when they are on the same side.</li>' +
+      '<li>Reflect across the x-axis and y changes sign. Reflect across the y-axis and x changes sign.</li>' +
+      '<li>To compare texts, find the shared topic, what only one text tells you and what both support.</li>' +
+      '<li>Unit price = price ÷ quantity. The lower unit price is the better buy, if you will use it all.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice10.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-01-28', 'Week 10', document.getElementById('deck'))) return; FO.deck({ id: 'L10', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

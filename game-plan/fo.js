@@ -71,7 +71,23 @@
     mathfilm:  { n: 'Math Film Review', d: 'Finished the Weeks 1–5 math review', c: '#1E6B3A', i: 'ball' },
     elafilm:   { n: 'ELA Film Review', d: 'Finished the Weeks 1–5 reading review', c: '#DB2F30', i: 'doc' },
     rainyday:  { n: 'Rainy Day Fund', d: 'Finished Rainy Day Fund (emergency funds)', c: '#0047BA', i: 'cash' },
-    w6win:     { n: 'Week 6 W', d: 'Won Practice Here, Week 6', c: '#0A1F3D', i: 'trophy' }
+    w6win:     { n: 'Week 6 W', d: 'Won Practice Here, Week 6', c: '#0A1F3D', i: 'trophy' },
+    playbook:  { n: 'Playbook Math', d: 'Finished Playbook Math (order of operations)', c: '#1E6B3A', i: 'ball' },
+    lockerroom:{ n: 'Locker Room Lesson', d: 'Finished Locker Room Lesson (theme)', c: '#DB2F30', i: 'doc' },
+    bankonit:  { n: 'Bank on It', d: 'Finished Bank on It (checking vs. savings)', c: '#0047BA', i: 'cash' },
+    w7win:     { n: 'Week 7 W', d: 'Won Practice Here, Week 7', c: '#0A1F3D', i: 'trophy' },
+    hurryup:   { n: 'Hurry-Up Offense', d: 'Finished Hurry-Up Offense (one-step equations)', c: '#1E6B3A', i: 'ball' },
+    huddle:    { n: 'Inside the Huddle', d: 'Finished Inside the Huddle (character and point of view)', c: '#DB2F30', i: 'doc' },
+    swipesmart:{ n: 'Swipe Smart', d: 'Finished Swipe Smart (debit vs. credit)', c: '#0047BA', i: 'cash' },
+    w8win:     { n: 'Week 8 W', d: 'Won Practice Here, Week 8', c: '#0A1F3D', i: 'trophy' },
+    stormlimits:{ n: 'Storm Limits', d: 'Finished Storm Limits (inequalities)', c: '#1E6B3A', i: 'ball' },
+    colorcomm: { n: 'Color Commentary', d: 'Finished Color Commentary (figurative language)', c: '#DB2F30', i: 'doc' },
+    extrapts:  { n: 'Extra Points', d: 'Finished Extra Points (simple interest)', c: '#0047BA', i: 'cash' },
+    w9win:     { n: 'Week 9 W', d: 'Won Practice Here, Week 9', c: '#0A1F3D', i: 'trophy' },
+    roadmap:   { n: 'Road Map', d: 'Finished Road Map (coordinate plane)', c: '#1E6B3A', i: 'ball' },
+    twoangles: { n: 'Two Angles', d: 'Finished Two Angles (comparing texts)', c: '#DB2F30', i: 'doc' },
+    pricecheck:{ n: 'Price Check', d: 'Finished Price Check (unit price)', c: '#0047BA', i: 'cash' },
+    w10win:    { n: 'Week 10 W', d: 'Won Practice Here, Week 10', c: '#0A1F3D', i: 'trophy' }
   };
   FO.addBadges = function (o) { for (var k in o) FO.BADGES[k] = o[k]; };
   function icon(kind, c) {

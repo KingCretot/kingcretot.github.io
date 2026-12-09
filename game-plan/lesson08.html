@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 8: Two-Minute Drill · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=16"></script>
+<script>
+(function () {
+  var PASSAGE = '<div class="passage"><h4>Next Man Up</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>With two minutes left, our quarterback, Dre, limped off the field. Coach Vega pointed at me. I had thrown exactly zero passes all season. My stomach dropped to my cleats.</p>' +
+    '<p><span class="pn">2</span>On the sideline, Dre was staring at me with his jaw tight. <i>He’s mad,</i> I thought. <i>He thinks I’m going to blow his game.</i> I looked away and jammed my helmet on.</p>' +
+    '<p><span class="pn">3</span>In the huddle, ten faces waited. My voice came out as a squeak. “Trips right, um…” I had forgotten the play. Somebody groaned.</p>' +
+    '<p><span class="pn">4</span>“Timeout!” Coach yelled. I jogged to the sideline, sure I was about to be benched. Instead, Dre hobbled over and grabbed my face mask. “Hey. Look at me,” he said. “You know this playbook better than I do. I’ve seen you study it. Now call the play like you’re ordering a pizza.”</p>' +
+    '<p><span class="pn">5</span>I laughed. I couldn’t help it. Back in the huddle, I called the play loud and clear. Three passes later, we were in the end zone.</p>' +
+    '<p><span class="pn">6</span>Dre was the first one to reach me, hopping on one leg and grinning wider than anybody.</p></div>';
+
+  var items = {
+    sol: { t: 'mc', o: ['x = 15', 'x = 33', 'x = 16', 'x = 24'], a: 0, q: 'Which value of x makes the equation <b>x + 9 = 24</b> true?', hint: 'Substitute each value for x. Which one makes the left side equal 24?', why: '15 + 9 = 24, so x = 15 is the solution. x = 33 comes from adding 9 and 24. Check it: 33 + 9 = 42, not 24.' },
+    chk: { t: 'mc', o: ['No. 6 × 7 = 42, and 42 is not 48.', 'Yes. 6 × 7 = 48.', 'Yes. 6y means 67, and 67 is more than 48.', 'No. 6 + 7 = 13, and 13 is not 48.'], a: 0, q: 'A teammate says <b>y = 7</b> is the solution of <b>6y = 48</b>. Is he right? Pick the answer with the correct check.', hint: 'A number right next to a letter means multiply. Substitute 7 for y.', why: '6y means 6 × y. Substitute 7: 6 × 7 = 42, and 42 is not 48, so 7 is not the solution. (The solution is 8, because 6 × 8 = 48.) 6y does not mean 6 + y, and it does not mean the digits 6 and 7 side by side.' },
+
+    a1: { t: 'num', a: 43, q: 'Two-minute drill. The end zone was <b>80 yards</b> away when your drive started. Your offense has gained some yards, and <b>37 yards</b> are still to go. Solve <b>y + 37 = 80</b> to find the yards gained so far.', unit: 'yards', ph: 'y =', hint: 'Undo “+ 37.” Subtract 37 from both sides.', why: 'y + 37 − 37 = 80 − 37, so y = 43 yards. Check: 43 + 37 = 80. If you got 117, you added 37 instead of undoing it.' },
+    a2: { t: 'num', a: 4.9, q: 'Your rookie receiver ran the 40-yard dash twice. His second run was <b>0.3 seconds faster</b> than his first, and it took <b>4.6 seconds</b>. Solve <b>f − 0.3 = 4.6</b> to find his first time. Write your answer as a decimal.', unit: 'seconds', ph: 'f =', hint: 'Undo “− 0.3.” Add 0.3 to both sides.', why: 'f − 0.3 + 0.3 = 4.6 + 0.3, so f = 4.9 seconds. Check: 4.9 − 0.3 = 4.6. If you got 4.3, you subtracted again instead of undoing the subtraction.' },
+
+    d1: { t: 'num', a: 8, q: 'Two minutes is <b>120 seconds</b>. In your hurry-up offense, each play uses up <b>15 seconds</b>. Solve <b>15p = 120</b> to find how many plays you can run.', unit: 'plays', ph: 'p =', hint: 'Undo “times 15.” Divide both sides by 15.', why: '15p ÷ 15 = 120 ÷ 15, so p = 8 plays. Check: 15 × 8 = 120. If you got 105, you subtracted 15. But 15p means 15 times p, so you undo it with division.' },
+    d2: { t: 'num', a: 60, q: 'Coach splits the two-minute playbook into <b>4 equal sections</b>. Each section has <b>15 plays</b>. Solve <b>n ÷ 4 = 15</b> to find the number of plays in the whole playbook.', unit: 'plays', ph: 'n =', hint: 'Undo “divided by 4.” Multiply both sides by 4.', why: 'n ÷ 4 × 4 = 15 × 4, so n = 60 plays. Check: 60 ÷ 4 = 15. If you got 3.75, you divided 15 by 4 instead of undoing the division.' },
+    d3: { t: 'mc', o: ['4/5 mile', '5/4 miles', '20 miles', '1 mile'], a: 0, q: 'Your conditioning run is <b>5 equal laps</b> that add up to <b>4 miles</b>. Solve <b>5m = 4</b> to find the length of one lap.', hint: 'Divide both sides by 5. The answer is less than 1, and that’s OK.', why: '5m ÷ 5 = 4 ÷ 5, so m = 4/5 mile. Check: 5 × 4/5 = 20/5 = 4. 5/4 divides the wrong way around (5 ÷ 4), and 20 multiplies instead of dividing.' },
+
+    w1: { t: 'mc', o: ['12s = 180', 's + 12 = 180', 's ÷ 12 = 180', 's − 12 = 180'], a: 0, q: 'A Two-Minute Drill T-shirt costs <b>$12</b>. The team store sold some shirts and took in <b>$180</b>. Which equation can you use to find <b>s</b>, the number of shirts sold?', hint: 'Every shirt brings in another $12. Is that adding 12 one time, or multiplying by 12?', why: '$12 for each shirt means 12 times the number of shirts, so 12s = 180. The equation s + 12 = 180 adds 12 only once, which is the most common mix-up.' },
+    w2: { t: 'num', a: 15, q: 'Now solve <b>12s = 180</b>. How many shirts did the store sell?', unit: 'shirts', ph: 's =', hint: 'Divide both sides by 12.', why: '12s ÷ 12 = 180 ÷ 12, so s = 15 shirts. Check: 12 × 15 = 180. If you got 168, you subtracted 12 instead of dividing.' },
+    w3: { t: 'num', a: 54, q: 'Four captains split the bill for a team dinner equally. Each captain paid <b>$13.50</b>. Write a division equation for the total bill, <b>b</b>, and solve it. What was the total bill?', unit: 'dollars', ph: 'Total bill', hint: 'The equation is b ÷ 4 = 13.50. Undo the division by multiplying both sides by 4.', why: 'b ÷ 4 = 13.50, so b = 13.50 × 4 = $54. Check: 54 ÷ 4 = 13.50. If you got about 3.38, you divided by 4 again instead of multiplying.', show: '$54', badge: 'hurryup' },
+
+    pov: { t: 'mc', o: ['First person. The backup quarterback tells the story himself, using <i>I</i> and <i>my</i>.', 'First person. Dre tells the story, using <i>I</i> and <i>my</i>.', 'Third person. A narrator outside the story tells everyone’s thoughts.', 'Third person. A narrator outside the story tells only Coach Vega’s thoughts.'], a: 0, q: 'From what <b>point of view</b> is “Next Man Up” told?', hint: 'Look at the pronouns in paragraph 1. Who is “me”?', why: 'The narrator says “Coach Vega pointed at me” and “I had thrown exactly zero passes.” The storyteller is a character in the story, the backup quarterback, so it is first person. Dre is always called “Dre” or “he,” so he is not the one telling it.' },
+    lim: { t: 'mc', o: ['It is only the narrator’s guess. A first-person narrator can’t see inside Dre’s head.', 'Dre says out loud that he isn’t mad.', 'Coach Vega tells the narrator that Dre is happy.', 'A narrator outside the story reports what Dre is really thinking.'], a: 0, q: 'In paragraph 2, the narrator decides that Dre is <b>mad at him</b>. Why should a careful reader <b>not</b> be sure that is true?', hint: 'Find the words “I thought.” Whose thought is it?', why: '“He’s mad, I thought” is the narrator’s own thought. In first person, we get only one character’s thoughts. We can see Dre’s tight jaw, but not what is behind it. Paragraph 4 shows the guess was wrong. Nobody in paragraph 2 says how Dre feels, and there is no outside narrator.' },
+
+    trait: { t: 'mc', o: ['He is a supportive teammate who cares more about the team than about who gets the glory.', 'He is jealous that someone else is playing quarterback.', 'He is bossy and wants to embarrass the narrator.', 'He has stopped caring about the game because he is hurt.'], a: 0, q: 'What do Dre’s words and actions in <b>paragraphs 4 and 6</b> show about him?', hint: 'What does he tell the narrator during the timeout? What does he do after the touchdown?', why: 'Dre hobbles over on a hurt leg to encourage the narrator (“You know this playbook better than I do”), and he is the first to celebrate. Those actions show a supportive teammate. The narrator expected jealousy, but nothing Dre says or does shows it.' },
+    shift: { t: 'mc', o: ['What Dre was really thinking when he stared from the sideline', 'How the backup quarterback’s stomach felt when Coach pointed at him', 'That the backup quarterback believed Dre was mad', 'Why the backup quarterback looked away and jammed his helmet on'], a: 0, q: 'Suppose <b>Dre</b> told this story instead. What would the reader most likely learn that this narrator <b>can’t</b> tell us?', hint: 'A first-person narrator shares his own thoughts. Whose thoughts would Dre share?', why: 'Change the narrator and you change whose thoughts you get. Dre could tell us what was behind that tight jaw. The other three choices are thoughts and feelings that only the backup quarterback knows about himself, so Dre could not report them.' },
+    chg: { t: 'mc', o: ['He goes from scared and unsure to confident, because Dre shows that he believes in him.', 'He goes from confident to scared, because Dre gets hurt.', 'He stays scared the whole time and wins by luck.', 'He goes from angry at Dre to scared, because Coach Vega calls a timeout.'], a: 0, q: 'How does the narrator <b>change</b> from the beginning of the story to the end, and <b>what causes</b> the change?', hint: 'Compare his voice in paragraph 3 with his voice in paragraph 5. What happens in between?', why: 'In paragraph 3 his voice is “a squeak” and he forgets the play. After Dre’s pep talk in paragraph 4, he laughs and calls the play “loud and clear.” Dre’s support is the turning point. He was never confident at the start, and he does not stay scared.', badge: 'huddle' },
+
+    sortdc: { t: 'sort', bins: ['Debit card', 'Credit card'], items: [['It is linked to your checking account.', 0], ['The money leaves your account right away.', 0], ['You spend money you already have.', 0], ['You borrow money and pay it back later.', 1], ['A bill comes every month.', 1], ['Interest is added if you don’t pay the full bill.', 1]], q: 'Sort each fact. Is it true of a <b>debit card</b> or a <b>credit card</b>?', hint: 'Debit: your own money, now. Credit: borrowed money, paid back later.', why: 'A debit card pulls your own money straight out of your checking account. A credit card is a loan from the card company: you get a bill each month, and interest is added to whatever you don’t pay.' },
+    deb: { t: 'mc', o: ['His checking balance drops to $170 right away.', 'He gets a bill for $80 next month.', 'His balance stays at $250, and he owes the card company $80.', 'He pays $80 plus interest.'], a: 0, q: 'Marcus’s teammate Devon has <b>$250</b> in his checking account. He pays <b>$80</b> for cleats with his <b>debit card</b>. What happens?', hint: 'A debit card uses the money that is already in checking.', why: '$250 − $80 = $170. A debit card takes the money out of checking right away. Bills, owing the card company and interest all belong to credit cards.' },
+
+    full: { t: 'mc', o: ['$0', '$8', '$400', '$408'], a: 0, q: 'Marcus’s first credit card bill is <b>$400</b>. He pays the <b>whole $400</b> by the due date. How much <b>interest</b> does he pay?', hint: 'Interest is charged on the part you leave unpaid.', why: 'He paid the full bill on time, so nothing is left unpaid and he pays $0 in interest. $8 is 2% of $400, but interest is not charged on a bill that is paid in full.' },
+    part: { t: 'num', a: 6, q: 'Now suppose Marcus pays only <b>$100</b> of that $400 bill. As in the simplified example, his card charges <b>2% interest</b> for the month on the unpaid part. How much interest is added?', unit: 'dollars', ph: 'Interest', hint: 'First find the unpaid part: $400 − $100. Then find 2% of it.', why: 'Unpaid: $400 − $100 = $300. Interest: 2% of $300 = 0.02 × 300 = $6. Now he owes $306. If you got $8, you took 2% of the whole $400 instead of the unpaid $300.', show: '$6' },
+    smart: { t: 'mc', o: ['Charge only what he can pay off in full when the bill comes.', 'Pay just the smallest amount the bill allows each month.', 'Use it for wants whenever his checking account runs low.', 'Treat the $1,000 credit limit like extra income.'], a: 0, q: 'Which is the <b>smartest</b> way for Marcus to use his credit card?', hint: 'Which choice never leaves an unpaid balance?', why: 'If he pays the full bill every month, he never pays interest. Paying only a small part leaves a balance that keeps growing with interest. A credit limit is not income. It is the most he can borrow, and every dollar has to be paid back.', badge: 'swipesmart' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 8 · Two-Minute Drill</div><h2>Two-Minute Drill</h2>' +
+      '<p>Two minutes left. Your team is down by four, and there are no timeouts. In a two-minute drill, nobody has time to guess. You need to know <b>exactly</b> how many yards, how many seconds and how many plays. This week you find the missing number fast, and you check it every time.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Hurry-Up Offense.</b> Write and solve one-step equations.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Inside the Huddle.</b> Character and point of view in a story.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Swipe Smart.</b> Debit cards vs. credit cards.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Hurry-Up Offense</span></div><h2>Equations: Both Sides Match</h2>' +
+      '<p>Last week you put a number in for a letter in an expression like x + 12. An <b>equation</b> goes one step further. It says two things are <b>equal</b>.</p>' +
+      '<p class="big-rule">x + 12 = 30</p>' +
+      '<p>The <b>solution</b> is the value of the variable that makes the equation true. To check a value, <b>substitute</b> it and see if both sides match.</p>' +
+      '<div class="callout blue"><b>Try x = 18:</b> 18 + 12 = 30. Both sides match, so 18 is the solution.<br><b>Try x = 20:</b> 20 + 12 = 32. That is not 30, so 20 is not a solution.</div>' +
+      '<div data-item="sol"></div><div data-item="chk"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Hurry-Up Offense</span></div><h2>Undo It: Addition and Subtraction</h2>' +
+      '<p>You don’t have to test numbers one at a time. Get the variable alone by <b>undoing</b> what was done to it. Addition and subtraction undo each other.</p>' +
+      '<div class="callout red"><b>The one rule:</b> whatever you do to one side, do to the other side too. That keeps the two sides equal.</div>' +
+      '<div class="grid2"><div class="callout blue"><b>x + 15 = 42</b><br>Subtract 15 from both sides.<br>x = 42 − 15<br><b>x = 27</b><br>Check: 27 + 15 = 42</div>' +
+      '<div class="callout"><b>x − 9 = 20</b><br>Add 9 to both sides.<br>x = 20 + 9<br><b>x = 29</b><br>Check: 29 − 9 = 20</div></div>' +
+      '<div data-item="a1"></div><div data-item="a2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Hurry-Up Offense</span></div><h2>Undo It: Multiplication and Division</h2>' +
+      '<p>A number right next to a letter means <b>multiply</b>: 6x means 6 × x. Multiplication and division undo each other.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>6x = 54</b><br>Divide both sides by 6.<br>x = 54 ÷ 6<br><b>x = 9</b><br>Check: 6 × 9 = 54</div>' +
+      '<div class="callout"><b>x ÷ 5 = 7</b><br>Multiply both sides by 5.<br>x = 7 × 5<br><b>x = 35</b><br>Check: 35 ÷ 5 = 7</div></div>' +
+      '<p>You may also see x ÷ 5 written as a fraction, x/5. It means the same thing.</p>' +
+      '<div data-item="d1"></div><div data-item="d2"></div><div data-item="d3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Hurry-Up Offense</span></div><h2>Call the Play: Write the Equation</h2>' +
+      '<p>Real problems don’t come with the equation written out. You write it.</p>' +
+      '<div class="callout"><b>Four quick steps:</b><br>1. Pick a letter for the number you don’t know.<br>2. Write what the story says as an equation.<br>3. Solve it with one undo move.<br>4. Check by substituting your answer.</div>' +
+      '<div class="callout blue"><b>Example:</b> after an 11-yard pass, your drive has gained 48 yards. How many yards had it gained <b>before</b> the pass?<br>Let y = yards before the pass. y + 11 = 48, so y = 48 − 11 = <b>37 yards</b>. Check: 37 + 11 = 48.</div>' +
+      '<div data-item="w1"></div><div data-item="w2"></div><div data-item="w3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Inside the Huddle</span></div><h2>Who Is Telling the Story?</h2>' +
+      '<p>Every story has a <b>narrator</b>, the voice that tells it. The narrator’s <b>point of view</b> decides what you get to see and know.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>First person:</b> a character in the story tells it, using <i>I</i>, <i>me</i> and <i>my</i>. You hear that one character’s thoughts and nobody else’s.</div>' +
+      '<div class="callout"><b>Third person:</b> a narrator outside the story tells it, using <i>he</i>, <i>she</i> and <i>they</i>. That narrator may share one character’s thoughts or many.</div></div>' +
+      '<p>A narrator can only report what he knows. When he tells you what someone else is feeling, ask yourself: does he know that, or is he guessing?</p>' +
+      PASSAGE + '<div data-item="pov"></div><div data-item="lim"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Inside the Huddle</span></div><h2>Reading a Character</h2>' +
+      '<p>Authors rarely say “this character is brave.” They <b>show</b> you. Scout a character the way you scout a player: watch what he <b>says</b>, what he <b>does</b> and what he <b>thinks</b>.</p>' +
+      '<div class="callout"><b>Characters change.</b> Compare how a character acts at the start and at the end. Then find the moment in between that caused the change.</div>' +
+      PASSAGE + '<div data-item="trait"></div><div data-item="shift"></div><div data-item="chg"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Swipe Smart</span></div><h2>Two Cards, Two Different Deals</h2>' +
+      '<p><b>Marcus Hale</b>, your rookie linebacker, has two cards in his wallet that look almost the same. One is the debit card that came with his checking account. The other is his first credit card. They do not work the same way.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Debit card:</b> it is linked to your checking account. When you pay, the money comes out of your account right away. You are spending <b>your own money</b>.</div>' +
+      '<div class="callout"><b>Credit card:</b> the card company pays the store, and you pay the company back later. You are <b>borrowing</b>. A bill comes every month.</div></div>' +
+      '<p>If a debit purchase costs more than what is in checking, the card may be declined, or the bank may charge a fee.</p>' +
+      '<div data-item="sortdc"></div><div data-item="deb"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Swipe Smart</span></div><h2>The Bill Comes Due</h2>' +
+      '<p>A credit card has a <b>credit limit</b>, the most you can borrow. Marcus’s limit is $1,000. Each month the card company sends a bill with a due date.</p>' +
+      '<div class="callout blue"><b>Pay the full bill by the due date</b> and, with most cards, you pay <b>no interest</b> on what you bought.</div>' +
+      '<div class="callout red"><b>Pay less than the full bill</b> and the company charges <b>interest</b>, an extra cost for borrowing, on the part you did not pay.</div>' +
+      '<p><b>A simplified example:</b> Devon’s bill is $500. He pays $300, so $200 is unpaid. Say his card charges 2% interest for the month on the unpaid part: 0.02 × 200 = $4. Now he owes $204.</p>' +
+      '<p style="font-size:14px;color:var(--muted)">We keep the math simple here. Real cards figure interest in a more detailed way, and every card has its own rate and rules.</p>' +
+      '<p>In the questions below, Marcus’s card works like this simplified example: 2% interest for the month on any unpaid part.</p>' +
+      '<div data-item="full"></div><div data-item="part"></div><div data-item="smart"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 8 in the Books</h2>' +
+      '<ul><li>An equation says two things are equal. The solution is the value that makes it true.</li>' +
+      '<li>Solve with one undo move: subtract to undo adding, add to undo subtracting, divide to undo multiplying, multiply to undo dividing. Do it to both sides.</li>' +
+      '<li>Always check by substituting your answer back into the equation.</li>' +
+      '<li>Point of view is who tells the story. A first-person narrator shares only his own thoughts, so his ideas about other characters may be guesses.</li>' +
+      '<li>Characters show who they are through what they say, do and think, and they can change.</li>' +
+      '<li>Debit spends your own money now. Credit is borrowing, and interest is added to any part of the bill you don’t pay.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice08.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-01-14', 'Week 8', document.getElementById('deck'))) return; FO.deck({ id: 'L08', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

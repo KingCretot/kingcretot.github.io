@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 7: New Year, New Playbook · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=16"></script>
+<script>
+(function () {
+  var PASSAGE = '<div class="passage"><h4>The Scout Team</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Every Tuesday, Dante pulled a plain red jersey over his pads. Red meant scout team. His job was to pretend to be next week’s opponent so the starters could practice against their plays. On Friday nights, he stood on the sideline in a clean uniform.</p>' +
+    '<p><span class="pn">2</span>“Nobody even knows I’m on this team,” he told his friend Kofi after practice. “I could quit tomorrow and the scoreboard would look the same.”</p>' +
+    '<p><span class="pn">3</span>That week, the opponent was Stone Creek, a team famous for one trick play. The quarterback would fake a handoff, hide the ball on his hip and throw deep. Coach Alvarez asked Dante to run it again and again. He ran it eleven times. By Thursday, his legs ached, and the starting defense groaned every time he lined up.</p>' +
+    '<p><span class="pn">4</span>On Friday, Stone Creek led by four with two minutes left. Their quarterback faked the handoff and hid the ball on his hip. Dante’s heart jumped. He knew that play. So did the defense. Safety Isaiah Brooks didn’t fall for the fake. He drifted back, caught the pass himself and ran it all the way for the winning touchdown.</p>' +
+    '<p><span class="pn">5</span>In the locker room, Isaiah found Dante and handed him the game ball. “I’ve seen that play eleven times this week,” Isaiah said. “You threw it better than they did.”</p>' +
+    '<p><span class="pn">6</span>On Tuesday, Dante put on the red jersey again. This time, he pulled it on like it was a starter’s.</p></div>';
+
+  var items = {
+    exp1: { t: 'num', a: 125, q: '5³ = ? <span style="font-weight:normal">(That is 5 with an exponent of 3.)</span>', ph: 'Type a number', hint: 'The exponent 3 tells you to use 5 as a factor 3 times.', why: '5³ = 5 × 5 × 5 = 25 × 5 = 125. The common mistake is 5 × 3 = 15. An exponent is repeated multiplication, not base times exponent.' },
+    exp2: { t: 'mc', o: ['2 × 2 × 2 × 2 × 2', '2 × 5', '5 × 5', '2 + 2 + 2 + 2 + 2'], a: 0, q: 'A playoff bracket has 5 rounds, and each round cuts the field in half, so it starts with <b>2⁵</b> teams. What does <b>2⁵</b> mean?', hint: 'The base is the number you multiply. The exponent is how many times you use it.', why: '2⁵ means 2 used as a factor 5 times: 2 × 2 × 2 × 2 × 2 = 32 teams. 2 × 5 = 10 is the classic mix-up, and 5 × 5 swaps the base and the exponent.' },
+
+    oo1: { t: 'num', a: 11, q: '8 + 12 ÷ 4 = ?', ph: 'Type a number', hint: 'Divide before you add.', why: 'Division comes before addition: 12 ÷ 4 = 3, then 8 + 3 = 11. Going left to right (8 + 12 = 20, then 20 ÷ 4) gives 5, which is wrong.' },
+    oo2: { t: 'mc', o: ['Find 3²', 'Subtract 20 − 2', 'Multiply 2 × 3', 'It doesn’t matter. Any order gives the same answer.'], a: 0, q: 'Look at <b>20 − 2 × 3²</b>. What is the <b>first</b> step?', hint: 'There are no parentheses, so check for exponents next.', why: 'With no grouping symbols, exponents come first: 3² = 9. Subtracting first is the left-to-right mistake, and multiplying 2 × 3 first would square the wrong number.' },
+    oo3: { t: 'num', a: 2, q: 'Now finish it: <b>20 − 2 × 3²</b> = ?', ph: 'Type a number', hint: '3² = 9. Next multiply, then subtract.', why: '3² = 9. Then 2 × 9 = 18. Then 20 − 18 = 2. If you multiplied 2 × 3 first, you got 20 − 36, and if you subtracted first you got 18 × 9 = 162. Both break the order.' },
+
+    g1: { t: 'num', a: 100, q: '3 × (4 + 2)² − 8 = ?', ph: 'Type a number', hint: 'Parentheses first, then the exponent, then multiply, then subtract.', why: 'Parentheses: 4 + 2 = 6. Exponent: 6² = 36. Multiply: 3 × 36 = 108. Subtract: 108 − 8 = 100. If you squared only the 2, you got 3 × (4 + 4) − 8 = 16. The exponent belongs to the whole group (4 + 2).' },
+    g2: { t: 'mc', o: ['3 × (6 + 1) + 2 × 3', '3 × 6 + 1 + 2 × 3', '(3 + 2) × (6 + 1 + 3)', '3 + 6 + 1 + 2 + 3'], a: 0, q: 'In the first game of the new year, your team scores <b>3 touchdowns</b>, kicks the extra point after <b>every</b> touchdown, and makes <b>2 field goals</b>. A touchdown is 6 points, an extra point is 1 and a field goal is 3. Which expression gives your <b>total points</b>?', hint: 'Each touchdown drive is worth 6 + 1. How do you show that happening 3 times?', why: 'Each touchdown with its extra point is (6 + 1), and that happens 3 times: 3 × (6 + 1). The field goals add 2 × 3. Without the parentheses, 3 × 6 + 1 + 2 × 3 counts only one extra point.' },
+    g3: { t: 'num', a: 27, q: 'Evaluate <b>3 × (6 + 1) + 2 × 3</b>. How many points did your team score?', unit: 'points', ph: 'Points', hint: 'Parentheses, then both multiplications, then add.', why: '6 + 1 = 7. Then 3 × 7 = 21 and 2 × 3 = 6. Then 21 + 6 = 27 points. Going straight left to right (21 + 2 = 23, then 23 × 3) gives 69, which is wrong.' },
+
+    a1: { t: 'mc', o: ['12p + 30', '30p + 12', '42p', '12 + 30 + p'], a: 0, q: 'Printing the new playbook costs <b>$12 for each copy</b>, plus a <b>one-time $30 setup fee</b>. Which expression gives the cost, in dollars, of printing <b>p</b> playbooks?', hint: 'Which number gets charged again for every copy? That one is multiplied by p.', why: '$12 is charged for every copy, so that part is 12p. The $30 is charged once, so it is added: 12p + 30. 30p + 12 swaps the two, and 42p charges the setup fee on every copy.' },
+    a2: { t: 'num', a: 630, q: 'Use <b>12p + 30</b>. What does it cost to print playbooks for <b>50</b> players and coaches (p = 50)?', unit: 'dollars', ph: 'Cost', show: '$630', hint: '12p means 12 × p. Multiply first, then add the fee.', why: '12 × 50 + 30 = 600 + 30 = $630. 12p means 12 times p, not the number 1,250. Adding before multiplying (12 × 80) gives 960, which is wrong.' },
+    a3: { t: 'num', a: 23, q: 'Evaluate <b>2x² + 5</b> when <b>x = 3</b>.', ph: 'Type a number', hint: 'Swap in 3 for x. Do the exponent before you multiply by 2.', why: '2 × 3² + 5 = 2 × 9 + 5 = 18 + 5 = 23. If you got 41, you multiplied 2 × 3 before squaring. The exponent belongs only to the x.', badge: 'playbook' },
+
+    tt: { t: 'mc', o: ['Hard work that nobody sees can still make a big difference.', 'Football practice', 'Teamwork', 'A scout team player named Dante'], a: 0, q: 'Which of these is a <b>theme</b>, not just a topic?', hint: 'A theme is a full sentence that says something true about life.', why: 'A theme is a message in a complete sentence. “Football practice” and “teamwork” are topics, and “a scout team player named Dante” is just who the story is about.' },
+    feel: { t: 'mc', o: ['He thinks his job doesn’t matter to the team.', 'He is proud to be on the scout team.', 'He is angry at Coach Alvarez for making him run.', 'He is nervous about playing on Friday night.'], a: 0, q: 'At the <b>beginning</b> of “The Scout Team,” how does Dante feel about his role?', hint: 'Reread what he tells Kofi in paragraph 2.', why: 'In paragraph 2 he says nobody knows he is on the team and the scoreboard would look the same without him. He believes his job doesn’t count.' },
+    turn: { t: 'mc', o: ['The defense stops Stone Creek’s trick play because it practiced against Dante all week.', 'Dante is moved into the starting lineup.', 'Kofi tells Dante that he should quit.', 'Coach Alvarez gives Dante a new jersey.'], a: 0, q: 'Which event <b>changes</b> how Dante sees his job?', hint: 'Look at paragraphs 4 and 5. Why was Isaiah ready for the fake?', why: 'Isaiah reads the trick play and scores because he saw Dante run it eleven times. Dante never becomes a starter, and he still wears the same red jersey at the end.' },
+    det: { t: 'multi', o: ['Isaiah says, “I’ve seen that play eleven times this week.”', 'Isaiah hands Dante the game ball.', 'Stone Creek led by four with two minutes left.', 'On Friday nights, Dante stood on the sideline in a clean uniform.'], a: [0, 1], q: 'Which <b>two details</b> best show that Dante’s work <b>mattered</b> to the team?', hint: 'Find the two moments where a starter gives Dante credit.', why: 'Isaiah’s words connect the win to Dante’s practice reps, and the game ball is the team’s thank-you. The score sets up the big moment, and the clean uniform shows why Dante felt left out.' },
+    theme: { t: 'mc', o: ['Every role on a team matters, even the ones that don’t get the cheers.', 'Trick plays are the best way to win a close game.', 'Dante ran Stone Creek’s trick play eleven times.', 'Football practice'], a: 0, q: 'Which sentence best states the <b>theme</b> of “The Scout Team”?', hint: 'What does Dante understand in paragraph 6 that he didn’t understand in paragraph 2?', why: 'Dante starts out thinking his job is worthless and ends up wearing the red jersey with pride, because his unseen work helped win the game. The trick-play sentence misses the point, “ran it eleven times” is one detail, and “football practice” is only a topic.', badge: 'lockerroom' },
+
+    acct: { t: 'sort', bins: ['Checking', 'Savings'], items: [['Paying this month’s rent', 0], ['Buying groceries with a debit card', 0], ['Paying the electric bill online', 0], ['His emergency fund', 1], ['Money for a used truck next year', 1], ['Money for next December’s holiday gifts', 1]], q: 'Help Marcus pick the right account for each job: <b>checking</b> or <b>savings</b>?', hint: 'Spending it this month? Checking. Keeping it for later? Savings.', why: 'Rent, groceries and the electric bill are everyday spending, which is what checking is for. The emergency fund, the truck money and the holiday money are waiting for later, so they belong in savings, where they can earn interest.' },
+    home: { t: 'mc', o: ['Savings, because it can earn interest and stays apart from his spending money', 'Checking, because checking accounts pay the most interest', 'Checking, because money in savings can never be taken out', 'Neither. Cash in a drawer at home is safer than a bank.'], a: 0, q: 'Marcus is building up <b>$1,800</b> to fly his family to a road game. He won’t spend it for months. Which account is the better home for it, and why?', hint: 'Which account is built for money you are not spending yet?', why: 'Money that is waiting for a goal belongs in savings. It can earn interest there, and it is harder to spend by accident. Checking usually pays little or no interest, you can take money out of savings when you need it, and cash at home can be lost or stolen and earns nothing.' },
+    left: { t: 'num', a: 2400, q: 'Marcus’s <b>$3,000</b> paycheck lands in his checking account. He pays himself first and moves <b>20%</b> into savings right away. How much is <b>left in checking</b> for his needs and wants?', unit: 'dollars', ph: 'Left in checking', show: '$2,400', hint: 'Find 20% of $3,000. Then subtract it from $3,000.', why: '20% of $3,000 = $600 goes to savings. $3,000 − $600 = $2,400 stays in checking. $600 is the savings amount, not what is left.' },
+    bal: { t: 'num', a: 2285, q: 'Marcus’s checking account has <b>$2,400</b>. This week he pays his <b>$35</b> phone bill, spends <b>$140</b> on groceries and deposits a <b>$60</b> refund for cleats he returned. What is his new <b>balance</b>?', unit: 'dollars', ph: 'Balance', show: '$2,285', hint: 'Subtract the money going out. Add the money coming in.', why: '$2,400 − $35 − $140 = $2,225. Then add the refund: $2,225 + $60 = $2,285. If you got $2,165, you subtracted the refund. A deposit makes the balance go up.', badge: 'bankonit' }
+  };
+
+  var NM = 'text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)';
+  var slides = [
+    { html: '<div class="eyebrow">Week 7 · New Year, New Playbook</div><h2>New Year, New Playbook</h2>' +
+      '<p>Welcome back, GM, and happy new year. While you were on break, your coaches rewrote the whole playbook. Every play in it is written in symbols, and all eleven players have to read those symbols in the <b>same order</b>, or the play falls apart. Math works the same way. This week you learn to read its playbook.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="' + NM + '">Playbook Math.</b> Exponents, order of operations and expressions.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="' + NM + '">Locker Room Lesson.</b> Find the theme of a story.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="' + NM + '">Bank on It.</b> Checking accounts vs. savings accounts.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="' + NM + '">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Playbook Math</span></div><h2>Exponents: Multiplication on Repeat</h2>' +
+      '<p>An <b>exponent</b> is a short way to write the same number multiplied by itself. The big number is the <b>base</b>. The small raised number is the <b>exponent</b>, and it tells you how many times to use the base as a factor.</p>' +
+      '<p class="big-rule">2⁴ = 2 × 2 × 2 × 2 = 16</p>' +
+      '<div class="callout blue"><b>Worked example:</b> 3⁴ = 3 × 3 × 3 × 3. Go two at a time: 3 × 3 = 9, then 9 × 3 = 27, then 27 × 3 = <b>81</b>.</div>' +
+      '<div class="callout red"><b>Watch out:</b> 2⁴ is <b>not</b> 2 × 4. An exponent means multiply the base by itself, so 2⁴ is 16, not 8.</div>' +
+      '<div data-item="exp1"></div><div data-item="exp2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Playbook Math</span></div><h2>Order of Operations: Run the Play in Order</h2>' +
+      '<p>A <b>numerical expression</b> is a math phrase made of numbers and operations, like 6 + 4 × 5. Everyone has to do the steps in the same order, or two people get two different answers.</p>' +
+      '<div class="callout"><b>The order:</b><br>1. <b>Grouping symbols</b>: do what is inside parentheses first.<br>2. <b>Exponents.</b><br>3. <b>Multiply and divide</b>, from left to right.<br>4. <b>Add and subtract</b>, from left to right.</div>' +
+      '<div class="callout blue"><b>Worked example:</b> 6 + 4 × 5. Multiply first: 4 × 5 = 20. Then add: 6 + 20 = <b>26</b>. (Adding first would give 50. That’s the wrong read.)</div>' +
+      '<p>Multiplying and dividing are partners, so take them in the order they show up: 24 ÷ 4 × 2 = 6 × 2 = 12.</p>' +
+      '<div data-item="oo1"></div><div data-item="oo2"></div><div data-item="oo3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Playbook Math</span></div><h2>Grouping Symbols: The Audible</h2>' +
+      '<p>Parentheses are like an audible at the line: they change the play. Whatever is inside them goes <b>first</b>, no matter what.</p>' +
+      '<p class="big-rule">6 + 4 × 5 = 26 &nbsp;&nbsp; (6 + 4) × 5 = 50</p>' +
+      '<div class="callout blue"><b>Worked example:</b> 2 × (5 − 2)² + 4. Parentheses: 5 − 2 = 3. Exponent: 3² = 9. Multiply: 2 × 9 = 18. Add: 18 + 4 = <b>22</b>.</div>' +
+      '<div data-item="g1"></div><div data-item="g2"></div><div data-item="g3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Playbook Math</span></div><h2>Expressions With Variables</h2>' +
+      '<p>A <b>variable</b> is a letter that stands for a number you don’t know yet or a number that can change. An expression with a variable is an <b>algebraic expression</b>. A number written right next to a variable means multiply: <b>6t</b> means 6 × t.</p>' +
+      '<div class="callout blue"><b>Worked example:</b> your offense scores <b>t</b> touchdowns and one field goal. The points are <b>6t + 3</b>. To <b>evaluate</b> it when t = 4, swap in 4 for t: 6 × 4 + 3 = 24 + 3 = <b>27</b>.</div>' +
+      '<div class="callout"><b>How to do it:</b> swap the number in for the letter (this is called <b>substitution</b>), then follow the order of operations.</div>' +
+      '<div data-item="a1"></div><div data-item="a2"></div><div data-item="a3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Locker Room Lesson</span></div><h2>Topic vs. Theme</h2>' +
+      '<p>After a big game, the coach’s locker room talk boils everything down to one lesson. Stories do the same thing. The <b>topic</b> is what a story is about in a word or two, like <i>teamwork</i>. The <b>theme</b> is the <b>message about life</b> the story leaves you with, and you say it in a full sentence, like <i>a team wins when everyone trusts each other</i>.</p>' +
+      '<div class="callout"><b>How to find it:</b> authors almost never state the theme. Watch the main character. What does he want? What problem gets in the way? How does he <b>change</b> by the end?</div>' +
+      PASSAGE + '<div data-item="tt"></div><div data-item="feel"></div><div data-item="turn"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Locker Room Lesson</span></div><h2>Prove the Theme</h2>' +
+      '<p>A theme has to fit the <b>whole</b> story, not just one moment, and you should be able to point to details that prove it. A good theme is also bigger than the story. It would still be true for someone who has never played football.</p>' +
+      PASSAGE + '<div data-item="det"></div><div data-item="theme"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Bank on It</span></div><h2>Two Accounts, Two Jobs</h2>' +
+      '<p>New year, new habit for <b>Marcus Hale</b>, your rookie linebacker: he wants to know exactly where every dollar lives. A bank or credit union gives him two main places to keep money, and each one has its own job.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Checking account:</b> for everyday spending. Money moves in and out all the time. Paychecks come in, and bills and purchases go out by debit card, online payment or check. It usually pays little or no interest.</div><div class="callout"><b>Savings account:</b> for money you are <b>not</b> spending yet, like goals and an emergency fund. The bank pays you <b>interest</b>, a small percent of your balance, for keeping your money there.</div></div>' +
+      '<p>Both accounts are safe places for money. Deposits are insured up to a set limit, by the FDIC at banks and the NCUA at credit unions.</p>' +
+      '<div data-item="acct"></div><div data-item="home"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Bank on It</span></div><h2>Running Both Accounts</h2>' +
+      '<p>Smart players use both accounts together. The paycheck lands in <b>checking</b>. The savings amount moves to <b>savings</b> right away (pay yourself first). Bills and spending come out of what stays in checking.</p>' +
+      '<p>Your <b>balance</b> is how much money is in an account right now.</p>' +
+      '<p class="big-rule">New balance = old balance − money out + money in</p>' +
+      '<div class="callout red"><b>Watch out:</b> if you try to spend more than your checking balance, the payment can be turned down or the bank can charge an <b>overdraft fee</b>. Some accounts also charge a monthly fee if the balance drops too low. Always know your balance.</div>' +
+      '<div data-item="left"></div><div data-item="bal"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 7 in the Books</h2>' +
+      '<ul><li>An exponent tells you how many times to multiply the base by itself: 2⁴ = 2 × 2 × 2 × 2 = 16.</li>' +
+      '<li>Order of operations: grouping symbols, exponents, multiply and divide left to right, add and subtract left to right.</li>' +
+      '<li>To evaluate an algebraic expression, substitute the number for the variable, then follow the order.</li>' +
+      '<li>A topic is a word or two. A theme is the story’s message about life, in a full sentence, backed by details.</li>' +
+      '<li>Checking is for everyday spending. Savings is for goals and emergencies, and it earns interest. Always know your balance.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice07.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-01-07', 'Week 7', document.getElementById('deck'))) return; FO.deck({ id: 'L07', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

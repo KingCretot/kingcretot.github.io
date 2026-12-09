@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 9 · KCE Game Plan</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=16"></script>
+<script>
+(function () {
+  /* ---------- number line graphs for inequalities ---------- */
+  var INK = '#0A1F3D', BLUE = '#0047BA';
+  function mnum(v) { return v < 0 ? '−' + (-v) : String(v); }
+  /* min..max: whole numbers shown. a: boundary. dir: 1 shades right, -1 shades left. closed: filled circle. */
+  function nl(min, max, a, dir, closed) {
+    var L = 24, R = 296, y = 24, step = (R - L) / (max - min), s = '', v, x;
+    function X(n) { return L + (n - min) * step; }
+    var words = (closed ? 'closed' : 'open') + ' circle at ' + mnum(a) + ', shaded to the ' + (dir > 0 ? 'right' : 'left');
+    s += '<line x1="8" y1="' + y + '" x2="312" y2="' + y + '" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<path d="M2 ' + y + ' L10 ' + (y - 5) + ' V' + (y + 5) + ' Z M318 ' + y + ' L310 ' + (y - 5) + ' V' + (y + 5) + ' Z" fill="' + INK + '"/>';
+    for (v = min; v <= max; v++) {
+      x = X(v);
+      s += '<line x1="' + x + '" y1="' + (y - 6) + '" x2="' + x + '" y2="' + (y + 6) + '" stroke="' + INK + '" stroke-width="2"/>';
+      s += '<text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" fill="' + INK + '">' + mnum(v) + '</text>';
+    }
+    var end = dir > 0 ? 306 : 14;
+    s += '<line x1="' + X(a) + '" y1="' + y + '" x2="' + end + '" y2="' + y + '" stroke="' + BLUE + '" stroke-width="6"/>';
+    s += dir > 0 ? '<path d="M319 ' + y + ' L304 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>' : '<path d="M1 ' + y + ' L16 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>';
+    s += '<circle cx="' + X(a) + '" cy="' + y + '" r="8" fill="' + (closed ? BLUE : '#fff') + '" stroke="' + BLUE + '" stroke-width="3"/>';
+    return '<svg viewBox="0 0 320 56" width="100%" style="display:block;max-width:320px;height:auto;margin:4px auto 6px" role="img" aria-label="Number line from ' + mnum(min) + ' to ' + mnum(max) + ': ' + words + '" font-family="Arial" font-size="12" font-weight="bold">' + s + '</svg>';
+  }
+  function cap(s) { return '<span style="display:block;font-size:14px;font-weight:bold;color:var(--navy);text-align:center;margin-top:10px">' + s + '</span>'; }
+
+
+  var G4 = ['Graph 1', 'Graph 2', 'Graph 3', 'Graph 4'];
+
+  var A = [
+    { s: 'Math', t: 'mc', o: ['d ≤ 48', 'd < 48', 'd ≥ 48', 'd > 48'], a: 0, q: 'Your kicker can make field goals of <b>at most 48 yards</b>. Let <b>d</b> = the distance of a kick he can make. Which inequality fits?', hint: '“At most 48” means 48 works, and so does anything shorter.', why: '“At most 48” means 48 or less, so d ≤ 48. The common mistake is d < 48, which leaves out the 48-yard kick he can make.' },
+    { s: 'Math', t: 'mc', o: ['m > 90', 'm ≥ 90', 'm < 90', 'm ≤ 90'], a: 0, q: 'Fans get a ticket refund when a weather delay lasts <b>more than 90 minutes</b>. Let <b>m</b> = the length of the delay in minutes. Which inequality shows when fans get a refund?', hint: 'Does a delay of exactly 90 minutes count as “more than 90”?', why: '“More than 90” means greater than 90, and 90 itself does not count, so m > 90. Choosing m ≥ 90 would give refunds at exactly 90 minutes, which the rule does not say.' },
+    { s: 'Math', t: 'multi', o: ['7.5', '9', '7', '7.25'], a: [0, 1], q: 'Which <b>two</b> numbers make <b>x ≥ 7.5</b> true?', hint: 'Put each number in for x. Equal counts with ≥.', why: '7.5 ≥ 7.5 is true because equal counts, and 9 ≥ 7.5 is true. 7 and 7.25 are both less than 7.5. Leaving out 7.5 is the common mistake.' },
+    { s: 'Math', t: 'num', a: 19, q: 'The equipment cart can carry <b>fewer than 20</b> helmets: <b>h < 20</b>. What is the <b>greatest whole number</b> of helmets that makes the inequality true?', unit: 'helmets', hint: 'Test 20 first. Is 20 < 20 true?', why: '20 < 20 is false, so 20 does not work. The whole number just below it is 19, and 19 < 20 is true. Typing 20 counts the boundary, but < does not include it.' },
+    { s: 'Math', t: 'mc', keep: true, o: G4, a: 3, q: 'Which number line shows <b>x ≤ 3</b>?' + cap('Graph 1') + nl(-2, 8, 3, -1, false) + cap('Graph 2') + nl(-2, 8, 3, 1, true) + cap('Graph 3') + nl(-2, 8, 3, 1, false) + cap('Graph 4') + nl(-2, 8, 3, -1, true), hint: 'Less than points left. Does ≤ include 3 itself?', why: 'Graph 4 has a closed circle at 3 (3 is included) and shading to the left (numbers less than 3). Graph 1 is the common wrong pick: its open circle shows x < 3.' },
+    { s: 'Math', t: 'mc', o: ['x > −2', 'x ≥ −2', 'x < −2', 'x ≤ −2'], a: 0, q: 'Which inequality does this number line show?' + nl(-6, 4, -2, 1, false), hint: 'Check the circle first (open or closed), then the direction of the shading.', why: 'The circle at −2 is open, so −2 is not included. The shading goes right, toward greater numbers. That is x > −2. A closed circle would be needed for x ≥ −2.' },
+    { s: 'Math', t: 'mc', o: ['A group of 52 fits on the bus, but a group of 53 does not.', 'A group of 52 does not fit on the bus.', 'The bus needs at least 52 passengers before it can leave.', 'Only a group of exactly 52 can ride the bus.'], a: 0, q: 'The team bus holds <b>no more than 52 passengers</b>: <b>p ≤ 52</b>. Which statement is true?', hint: 'Test 52 and 53 in p ≤ 52.', why: '52 ≤ 52 is true and 53 ≤ 52 is false, so 52 fits and 53 does not. Any number below 52 also works. Thinking 52 does not fit treats ≤ like <.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Metaphor', 'Simile', 'Personification', 'Onomatopoeia'], a: 0, q: 'In paragraph 2, “The football <b>was a bar of soap</b>.” What type of figurative language is this?', hint: 'Is there a “like” or “as” in the sentence?', why: 'It says the football was a bar of soap, with no like or as, so it is a metaphor. Simile is the common wrong answer. A simile would say “as slippery as a bar of soap.”' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['His shoes feel very heavy because they are caked with mud.', 'His cleats really weigh one thousand pounds.', 'His cleats are too small for his feet.', 'He wants the team to buy him new cleats.'], a: 0, q: 'In paragraph 3, Owen says, “My cleats weigh <b>a thousand pounds</b>.” What does he mean?', hint: 'This is hyperbole. What feeling is he stretching?', why: 'Hyperbole exaggerates to show a strong feeling. The mud makes his shoes feel very heavy. Reading the number as a fact is the mistake: no shoe weighs a thousand pounds.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['It makes the mud seem like an opponent holding them back, so every yard feels hard to earn.', 'It shows that the players are afraid to touch the mud.', 'It tells the reader exactly how deep the mud is.', 'It makes the game sound easy for the Otters.'], a: 0, q: 'Paragraph 5 says, “The mud <b>grabbed</b> at their ankles.” How does this personification help the reader?', hint: 'Who usually grabs a runner’s ankles in a football game?', why: 'Mud can’t really grab. Giving it a tackler’s action turns the field into one more opponent and shows how hard each yard was. It gives a feeling, not a measurement of the mud.' },
+    { s: 'Money', t: 'mc', o: ['5%', '$800', '3 years', 'The extra money the bank pays'], a: 0, q: 'Marcus’s teammate Devon puts <b>$800</b> in a savings account that pays <b>5%</b> simple interest each year for <b>3 years</b>. Which number is the <b>rate</b>?', hint: 'The rate is the percent paid each year.', why: 'The rate is the percent, 5%. The $800 is the principal, the 3 years is the time, and the extra money is the interest.' },
+    { s: 'Money', t: 'num', a: 120, q: 'How much simple interest does Devon’s <b>$800</b> earn in <b>3 years</b> at <b>5%</b>?', unit: 'dollars', hint: '5% = 0.05. Multiply 800 × 0.05 × 3.', why: 'I = P × r × t = 800 × 0.05 × 3. One year is 800 × 0.05 = $40, and 3 years is 40 × 3 = $120. Stopping at $40 forgets the 3 years.', show: '$120' },
+    { s: 'Money', t: 'num', a: 1740, q: 'A rookie borrows <b>$1,500</b> to move to his new city. The loan charges <b>8%</b> simple interest each year for <b>2 years</b>. How much will he pay back <b>in all</b>?', unit: 'dollars', hint: 'Find the interest (1,500 × 0.08 × 2), then add it to the $1,500.', why: 'Interest: 1,500 × 0.08 × 2 = $240. Total: 1,500 + 240 = $1,740. Answering $240 gives only the interest, not the total.', show: '$1,740' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['p ≥ 8', 'p > 8', 'p ≤ 8', 'p < 8'], a: 0, q: 'In a youth league, every player must be on the field for <b>at least 8 plays</b> each game. Let <b>p</b> = the number of plays a player gets. Which inequality fits the rule?', hint: '“At least 8” means 8 works, and so does anything more.', why: '“At least 8” means 8 or more, so p ≥ 8. The common mistake is p > 8, which leaves out exactly 8 plays. Reading “at least” as ≤ is the other trap.' },
+    { s: 'Math', t: 'mc', o: ['m < 20', 'm ≤ 20', 'm > 20', 'm ≥ 20'], a: 0, q: 'A player is listed as “limited” when he practices for <b>fewer than 20 minutes</b>. Let <b>m</b> = his minutes of practice. Which inequality shows when he is listed as limited?', hint: 'Does exactly 20 minutes count as “fewer than 20”?', why: '“Fewer than 20” means less than 20, and 20 itself does not count, so m < 20. Choosing m ≤ 20 would list a player who practiced exactly 20 minutes.' },
+    { s: 'Math', t: 'multi', o: ['4.5', '3', '4.6', '5'], a: [0, 1], q: 'Which <b>two</b> numbers make <b>x ≤ 4.5</b> true?', hint: 'Put each number in for x. Equal counts with ≤.', why: '4.5 ≤ 4.5 is true because equal counts, and 3 ≤ 4.5 is true. 4.6 and 5 are both greater than 4.5. Leaving out 4.5 is the common mistake.' },
+    { s: 'Math', t: 'num', a: 36, q: 'The stadium opens its upper deck when <b>more than 35</b> ushers are working: <b>u > 35</b>. What is the <b>smallest whole number</b> of ushers that makes the inequality true?', unit: 'ushers', hint: 'Test 35 first. Is 35 > 35 true?', why: '35 > 35 is false, so 35 does not work. The next whole number is 36, and 36 > 35 is true. Typing 35 counts the boundary, but > does not include it.' },
+    { s: 'Math', t: 'mc', keep: true, o: G4, a: 1, q: 'Which number line shows <b>x ≥ −2</b>?' + cap('Graph 1') + nl(-6, 4, -2, 1, false) + cap('Graph 2') + nl(-6, 4, -2, 1, true) + cap('Graph 3') + nl(-6, 4, -2, -1, true) + cap('Graph 4') + nl(-6, 4, -2, -1, false), hint: 'Greater than points right. Does ≥ include −2 itself?', why: 'Graph 2 has a closed circle at −2 (−2 is included) and shading to the right (numbers greater than −2). Graph 1 is the common wrong pick: its open circle shows x > −2.' },
+    { s: 'Math', t: 'mc', o: ['x < 6', 'x ≤ 6', 'x > 6', 'x ≥ 6'], a: 0, q: 'Which inequality does this number line show?' + nl(0, 10, 6, -1, false), hint: 'Check the circle first (open or closed), then the direction of the shading.', why: 'The circle at 6 is open, so 6 is not included. The shading goes left, toward lesser numbers. That is x < 6. A closed circle would be needed for x ≤ 6.' },
+    { s: 'Math', t: 'mc', o: ['A car with exactly 4 people parks free, but a car with 3 people does not.', 'A car with exactly 4 people has to pay.', 'A car can have no more than 4 people in it.', 'Only a car with exactly 4 people parks free.'], a: 0, q: 'On game day, parking is free for any car with <b>at least 4 people</b>: <b>c ≥ 4</b>. Which statement is true?', hint: 'Test 4 and 3 in c ≥ 4.', why: '4 ≥ 4 is true and 3 ≥ 4 is false, so 4 people park free and 3 do not. Any number above 4 also works. Thinking 4 has to pay treats ≥ like >.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Simile', 'Metaphor', 'Personification', 'Hyperbole'], a: 0, q: 'In stanza 2, the throw “wobbled <b>like a shopping cart with one bad wheel</b>.” What type of figurative language is this?', hint: 'Look for the word “like” or “as.”', why: 'It compares the throw to a shopping cart using the word like, so it is a simile. Metaphor is the common wrong answer. A metaphor would skip the comparing word.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Playing in the wind made the half feel very long.', 'The game really lasted one hundred years.', 'The wind stopped blowing at halftime.', 'The speaker is one hundred years old.'], a: 0, q: 'In stanza 4, the speaker says the wind “blew for <b>a hundred years</b>, or one whole half.” What does the speaker mean?', hint: 'This is hyperbole. What feeling is being stretched?', why: 'Hyperbole exaggerates to show a strong feeling. The half only felt like a hundred years because the wind made everything hard. Reading the number as a fact is the mistake.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['It makes the wind seem like another opponent the team has to beat.', 'It shows that the wind was gentle and helpful.', 'It tells the reader exactly how fast the wind was blowing.', 'It shows that a real person ran onto the field.'], a: 0, q: 'In stanzas 1 and 2, the wind <b>jogged</b>, <b>stole a hat</b> and <b>was a bully</b>. How does this language help the reader?', hint: 'What kind of person shoves and steals? How does a team feel about someone like that?', why: 'Wind can’t jog, steal or bully. Giving it a person’s actions turns it into a pushy opponent, so the reader feels what the team was up against. It gives a feeling, not a wind speed.' },
+    { s: 'Money', t: 'mc', o: ['$600', '4%', '2 years', 'The extra money the bank pays'], a: 0, q: 'Marcus’s teammate Tre puts <b>$600</b> in a savings account that pays <b>4%</b> simple interest each year for <b>2 years</b>. Which number is the <b>principal</b>?', hint: 'The principal is the amount you start with.', why: 'The principal is the starting amount, $600. The 4% is the rate, the 2 years is the time, and the extra money is the interest.' },
+    { s: 'Money', t: 'num', a: 48, q: 'How much simple interest does Tre’s <b>$600</b> earn in <b>2 years</b> at <b>4%</b>?', unit: 'dollars', hint: '4% = 0.04. Multiply 600 × 0.04 × 2.', why: 'I = P × r × t = 600 × 0.04 × 2. One year is 600 × 0.04 = $24, and 2 years is 24 × 2 = $48. Stopping at $24 forgets the 2 years.', show: '$48' },
+    { s: 'Money', t: 'num', a: 3100, q: 'A veteran borrows <b>$2,500</b> to fix his roof. The loan charges <b>6%</b> simple interest each year for <b>4 years</b>. How much will he pay back <b>in all</b>?', unit: 'dollars', hint: 'Find the interest (2,500 × 0.06 × 4), then add it to the $2,500.', why: 'Interest: 2,500 × 0.06 × 4 = $600. Total: 2,500 + 600 = $3,100. Answering $600 gives only the interest, not the total.', show: '$3,100' }
+  ];
+  var PA = '<div class="passage"><h4>Mud Bowl</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>By the second quarter, the field at Cypress Park was chocolate pudding. Rain had been falling since breakfast, and every step made a loud squelch.</p>' +
+    '<p><span class="pn">2</span>Tessa Carter, the Otters’ center, wiped her hands on a towel that was already soaked. The football was a bar of soap. Twice it had squirted out of the quarterback’s hands, and twice the other team had landed on it.</p>' +
+    '<p><span class="pn">3</span>“My cleats weigh a thousand pounds,” groaned Owen, the quarterback, scraping his shoes on the grass.</p>' +
+    '<p><span class="pn">4</span>Tessa laughed. “Then quit trying to run like a deer. Tonight we are turtles. Short steps. Two hands on the ball.”</p>' +
+    '<p><span class="pn">5</span>On the next play, she snapped the ball low and slow. Owen hugged it to his chest and followed her into the line. The mud grabbed at their ankles, but they kept pushing. Three yards. Then four. Then three more.</p>' +
+    '<p><span class="pn">6</span>The scoreboard clock crawled. The rain kept drumming on their helmets. Play by play, the Otters slid, slipped and splashed all the way to the end zone.</p>' +
+    '<p><span class="pn">7</span>Tessa held up the ball. It was brown from tip to tip. She had never seen anything so beautiful.</p></div>';
+  var PB = '<div class="passage"><h4>Friday Night Wind</h4><div class="by">A poem</div>' +
+    '<p><span class="pn">1</span>The wind showed up before the fans did.<br>It jogged across the empty field,<br>flipped the orange cones, and stole a hat<br>right off the head of the equipment manager.</p>' +
+    '<p><span class="pn">2</span>By kickoff, the wind was a bully,<br>shoving every pass off course<br>and laughing about it.<br>Our quarterback’s best throw<br>wobbled like a shopping cart<br>with one bad wheel.</p>' +
+    '<p><span class="pn">3</span>“Keep it on the ground,” Coach said,<br>so we turned into a train:<br>five linemen for an engine,<br>one runner riding close behind,<br>chug, chug, chugging down the field.</p>' +
+    '<p><span class="pn">4</span>The wind howled.<br>It whistled through our face masks.<br>It rattled the bleachers like a drummer<br>who had lost the beat.<br>It blew for a hundred years,<br>or one whole half.</p>' +
+    '<p><span class="pn">5</span>We won by three,<br>a small and stubborn score.<br>Walking off, I tipped my helmet to the wind.<br>“Good game,” I said.<br>It ruffled my hair like an old friend,<br>then turned around and headed home.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-01-21', 'Week 9', document.getElementById('practice'))) return;
+    FO.practice({ week: 9, title: 'Weather Delay', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w9win', home: 'index.html' });
+  });
+})();
+</script>
+</body>
+</html>

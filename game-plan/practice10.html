@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 10 · KCE Game Plan</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=16"></script>
+<script>
+(function () {
+  /* ---------- coordinate grids (drawn to scale: every square is 1 unit) ---------- */
+  var INK = '#0A1F3D', RED = '#DB2F30', BLUE = '#0047BA';
+  function grid(o) {
+    var lo = o.lo === undefined ? -6 : o.lo, hi = o.hi === undefined ? 6 : o.hi, n = hi - lo, c = n > 10 ? 24 : 30;
+    var pl = 26, pr = 22, pt = 22, pb = 26, W = pl + pr + n * c, H = pt + pb + n * c, s = '', v;
+    function X(a) { return pl + (a - lo) * c; }
+    function Y(a) { return pt + (hi - a) * c; }
+    function lab(a) { return a < 0 ? '−' + (-a) : String(a); }
+    var HALO = ' stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"';
+    s += '<rect x="' + X(lo) + '" y="' + Y(hi) + '" width="' + n * c + '" height="' + n * c + '" fill="#fff"/>';
+    if (o.quad) [[3, 3, 'I'], [-3, 3, 'II'], [-3, -3, 'III'], [3, -3, 'IV']].forEach(function (q) { s += '<text x="' + X(q[0]) + '" y="' + (Y(q[1]) + 12) + '" text-anchor="middle" font-size="34" fill="' + INK + '" opacity=".16">' + q[2] + '</text>'; });
+    for (v = lo; v <= hi; v++) s += '<line x1="' + X(v) + '" y1="' + Y(lo) + '" x2="' + X(v) + '" y2="' + Y(hi) + '" stroke="' + INK + '" stroke-width="1" opacity=".18"/><line x1="' + X(lo) + '" y1="' + Y(v) + '" x2="' + X(hi) + '" y2="' + Y(v) + '" stroke="' + INK + '" stroke-width="1" opacity=".18"/>';
+    s += '<line x1="' + (X(lo) - (lo < 0 ? 8 : 0)) + '" y1="' + Y(0) + '" x2="' + (X(hi) + 8) + '" y2="' + Y(0) + '" stroke="' + INK + '" stroke-width="2.5"/><line x1="' + X(0) + '" y1="' + (Y(lo) + (lo < 0 ? 8 : 0)) + '" x2="' + X(0) + '" y2="' + (Y(hi) - 8) + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<path d="M' + (X(hi) + 14) + ' ' + Y(0) + ' l-8 -5 v10 Z M' + X(0) + ' ' + (Y(hi) - 14) + ' l-5 8 h10 Z" fill="' + INK + '"/>';
+    s += '<text x="' + (X(hi) + 14) + '" y="' + (Y(0) - 9) + '" text-anchor="middle" font-size="14" font-style="italic" fill="' + INK + '">x</text><text x="' + (X(0) + 12) + '" y="' + (Y(hi) - 8) + '" text-anchor="middle" font-size="14" font-style="italic" fill="' + INK + '">y</text>';
+    (o.segs || []).forEach(function (g) { s += '<line x1="' + X(g[0]) + '" y1="' + Y(g[1]) + '" x2="' + X(g[2]) + '" y2="' + Y(g[3]) + '" stroke="' + RED + '" stroke-width="3" stroke-dasharray="7 4"/>'; });
+    for (v = lo; v <= hi; v++) {
+      if (v === 0) continue;
+      s += '<text x="' + X(v) + '" y="' + (Y(0) + 15) + '" text-anchor="middle" font-size="12" fill="' + INK + '"' + HALO + '>' + lab(v) + '</text>';
+      s += '<text x="' + (X(0) - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="' + INK + '"' + HALO + '>' + lab(v) + '</text>';
+    }
+    s += '<text x="' + (X(0) - 6) + '" y="' + (Y(0) + 15) + '" text-anchor="end" font-size="12" fill="' + INK + '"' + HALO + '>0</text>';
+    (o.pts || []).forEach(function (p) {
+      var a = p.a || 'start', dx = p.dx === undefined ? (a === 'end' ? -9 : 9) : p.dx, dy = p.dy === undefined ? -9 : p.dy;
+      s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="6" fill="' + (p.c || BLUE) + '" stroke="#fff" stroke-width="2"/>';
+      if (p.l) s += '<text x="' + (X(p.x) + dx) + '" y="' + (Y(p.y) + dy) + '" text-anchor="' + a + '" font-size="14" fill="' + (p.c || BLUE) + '"' + HALO + '>' + p.l + '</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  var G = {
+    a1: grid({ label: 'Four-quadrant grid. Point A at 2, negative 4. Point B at negative 4, 2. Point C at negative 2, 4. Point D at 4, negative 2.', pts: [{ x: 2, y: -4, l: 'A' }, { x: -4, y: 2, l: 'B' }, { x: -2, y: 4, l: 'C' }, { x: 4, y: -2, l: 'D' }] }),
+    a2: grid({ label: 'Four-quadrant grid with point P 3 units left and 5 units down from the origin.', pts: [{ x: -3, y: -5, l: 'P' }] }),
+    a7: grid({ label: 'Four-quadrant grid. A dashed path goes from the hotel at negative 4, 2 to the diner at 5, 2, then down to the stadium at 5, negative 4.', segs: [[-4, 2, 5, 2], [5, 2, 5, -4]], pts: [{ x: -4, y: 2, l: 'Hotel' }, { x: 5, y: 2, l: 'Diner', a: 'end' }, { x: 5, y: -4, l: 'Stadium', a: 'end', dy: 20 }] }),
+    b1: grid({ label: 'Four-quadrant grid. Point A at negative 5, 3. Point B at 5, negative 3. Point C at 3, negative 5. Point D at negative 3, 5.', pts: [{ x: -5, y: 3, l: 'A' }, { x: 5, y: -3, l: 'B', a: 'end' }, { x: 3, y: -5, l: 'C' }, { x: -3, y: 5, l: 'D' }] }),
+    b2: grid({ label: 'Four-quadrant grid with point P 4 units right and 3 units down from the origin.', pts: [{ x: 4, y: -3, l: 'P' }] }),
+    b7: grid({ label: 'Four-quadrant grid. A dashed path goes from the airport at 4, negative 3 to the hotel at negative 2, negative 3, then up to the stadium at negative 2, 4.', segs: [[4, -3, -2, -3], [-2, -3, -2, 4]], pts: [{ x: 4, y: -3, l: 'Airport', a: 'end', dy: 20 }, { x: -2, y: -3, l: 'Hotel', a: 'end', dy: 20 }, { x: -2, y: 4, l: 'Stadium', a: 'end' }] })
+  };
+
+  var A = [
+    { s: 'Math', t: 'mc', keep: true, o: ['A', 'B', 'C', 'D'], a: 1, q: 'The team hotel is at <b>(−4, 2)</b>. Which point is the hotel?', pre: G.a1, hint: 'Negative x means go left. Then positive y means go up.', why: 'From the origin, go 4 left and 2 up. That is point B. Point A is at (2, −4), which swaps the two numbers.' },
+    { s: 'Math', t: 'text', a: ['(−3, −5)', '−3,−5', '(−3,−5', '−3,−5)'], q: 'Write the <b>ordered pair</b> for point <b>P</b>. Type it like (1, 2). Use - for a negative.', pre: G.a2, ph: 'Like (1, 2)', hint: 'Count left or right first (x), then up or down (y). Left and down are negative.', why: 'P is 3 units left (x = −3) and 5 units down (y = −5), so P is (−3, −5). (−5, −3) puts the numbers in the wrong order.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV'], a: 1, q: 'Which quadrant is the point <b>(−6, 4)</b> in?', hint: 'Negative x means left. Positive y means up.', why: 'Go 6 left and 4 up. Left and up is the top-left part of the grid, Quadrant II. Quadrant IV is where (6, −4) is.' },
+    { s: 'Math', t: 'num', a: 6, q: 'The bus drives straight from <b>(1, −3)</b> to <b>(7, −3)</b>. How many blocks is that?', unit: 'blocks', hint: 'The y’s match. Both x’s are positive, so the points are on the same side of the y-axis. Subtract.', why: 'Same side of the y-axis, so subtract: 7 − 1 = 6 blocks. Adding to get 8 is the mistake. The −3 is the same for both points, so it does not change the distance.' },
+    { s: 'Math', t: 'num', a: 9, q: 'A water tower is at <b>(−2, 5)</b>. A gas station is at <b>(−2, −4)</b>. How many units apart are they?', unit: 'units', hint: 'The x’s match. One point is above the x-axis and one is below it. Add the distances from 0.', why: 'Opposite sides of the x-axis, so add: |5| + |−4| = 5 + 4 = 9 units. Subtracting to get 1 forgets that the path crosses the x-axis.' },
+    { s: 'Math', t: 'mc', o: ['(−3, −7)', '(3, 7)', '(3, −7)', '(7, −3)'], a: 0, q: 'Reflect the point <b>(−3, 7)</b> across the <b>x-axis</b>. Where does it land?', hint: 'Across the x-axis, x stays the same and y changes sign.', why: '(−3, 7) becomes (−3, −7). (3, 7) is the reflection across the y-axis instead.' },
+    { s: 'Math', t: 'num', a: 15, q: 'The bus drives from the hotel at <b>(−4, 2)</b> straight to the diner at <b>(5, 2)</b>, then straight to the stadium at <b>(5, −4)</b>. How many blocks is the <b>whole trip</b>?', pre: G.a7, unit: 'blocks', hint: 'Find each leg, then add. Both legs cross an axis.', why: 'Hotel to diner: |−4| + |5| = 9 blocks. Diner to stadium: |2| + |−4| = 6 blocks. 9 + 6 = 15 blocks. Subtracting on either leg forgets that the path crosses an axis.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Getting enough sleep helps an athlete play well.', 'Hotels are hard places to sleep.', 'Most teenagers need 8 to 10 hours of sleep each night.', 'Phones should not be allowed on team trips.'], a: 0, q: 'What <b>central idea</b> do both texts share?', hint: 'Think about what goes wrong for Caleb and what the article says sleep does.', why: 'Caleb stays up late and plays badly, and the article explains that sleep is part of training. The 8 to 10 hours fact is a detail found only in the article.' },
+    { s: 'ELA', passage: 1, t: 'multi', o: ['Using a phone at bedtime can cost you sleep.', 'A tired player is slower and makes mistakes.', 'Most teenagers need 8 to 10 hours of sleep.', 'A player stays up past 1:00 a.m.'], a: [0, 1], q: 'Which <b>two ideas</b> appear in <b>both</b> texts?', hint: 'An idea counts as “both” only if you can point to it in each text.', why: 'Caleb’s phone keeps him up, and the article says to put screens away. Caleb drops an easy pass, and the article says tired players react slowly and make mistakes. The hours fact is only in the article, and 1:07 a.m. is only in the story.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The story shows what happens to one tired player. The article explains why sleep matters and how to get more of it.', 'The story gives sleep tips. The article tells about one player’s bad morning.', 'Both texts list facts about how many hours people sleep.', 'The story says sleep matters. The article says sleep does not matter.'], a: 0, q: 'How do the two texts handle the topic <b>differently</b>?', hint: 'One text has characters. One has facts and advice.', why: 'Text 1 is a story about Caleb and Jonah. Text 2 is an article with reasons and tips. The second choice has the two texts backwards.' },
+    { s: 'Money', t: 'num', a: 0.9, q: 'A box of <b>6 protein bars</b> costs <b>$5.40</b>. What is the <b>unit price</b> for one bar? Write your answer in dollars as a decimal.', unit: 'dollars per bar', ph: 'Like 2.50', hint: 'Unit price = price ÷ quantity.', why: '$5.40 ÷ 6 = $0.90 per bar. Dividing the wrong way (6 ÷ 5.40) gives bars per dollar, not dollars per bar.', show: '$0.90' },
+    { s: 'Money', t: 'mc', keep: true, o: ['The 12 oz bag for $3.00', 'The 20 oz bag for $4.00', 'They cost the same per ounce'], a: 1, q: 'Pretzels come in a <b>12 oz bag for $3.00</b> and a <b>20 oz bag for $4.00</b>. Which is the <b>better buy</b>?', hint: 'Find the price for 1 ounce of each bag.', why: '$3.00 ÷ 12 = $0.25 per ounce. $4.00 ÷ 20 = $0.20 per ounce. The 20 oz bag has the lower unit price.' },
+    { s: 'Money', t: 'num', a: 0.25, q: 'A <b>30-pack</b> of water costs <b>$9.50</b>. A coupon takes <b>$2.00 off</b>. What is the unit price for one bottle <b>with the coupon</b>? Write your answer in dollars as a decimal.', unit: 'dollars per bottle', ph: 'Like 2.50', hint: 'Subtract the coupon first. Then divide by 30.', why: '$9.50 − $2.00 = $7.50. $7.50 ÷ 30 = $0.25 per bottle.', show: '$0.25' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', keep: true, o: ['A', 'B', 'C', 'D'], a: 2, q: 'The visitors’ parking lot is at <b>(3, −5)</b>. Which point is the parking lot?', pre: G.b1, hint: 'Positive x means go right. Then negative y means go down.', why: 'From the origin, go 3 right and 5 down. That is point C. Point B is at (5, −3), which swaps the two numbers.' },
+    { s: 'Math', t: 'text', a: ['(4, −3)', '4,−3', '(4,−3', '4,−3)'], q: 'Write the <b>ordered pair</b> for point <b>P</b>. Type it like (1, 2). Use - for a negative.', pre: G.b2, ph: 'Like (1, 2)', hint: 'Count left or right first (x), then up or down (y). Down is negative.', why: 'P is 4 units right (x = 4) and 3 units down (y = −3), so P is (4, −3). (−3, 4) puts the numbers in the wrong order.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV'], a: 2, q: 'Which quadrant is the point <b>(−2, −5)</b> in?', hint: 'Negative x means left. Negative y means down.', why: 'Go 2 left and 5 down. Left and down is the bottom-left part of the grid, Quadrant III. Quadrant I is where both numbers are positive.' },
+    { s: 'Math', t: 'num', a: 7, q: 'The bus drives straight from <b>(−9, 4)</b> to <b>(−2, 4)</b>. How many blocks is that?', unit: 'blocks', hint: 'The y’s match. Both x’s are negative, so the points are on the same side of the y-axis. Subtract the distances from 0.', why: 'Same side of the y-axis, so subtract: |−9| − |−2| = 9 − 2 = 7 blocks. Adding to get 11 is the mistake.' },
+    { s: 'Math', t: 'num', a: 8, q: 'A radio tower is at <b>(4, −6)</b>. A rest stop is at <b>(4, 2)</b>. How many units apart are they?', unit: 'units', hint: 'The x’s match. One point is below the x-axis and one is above it. Add the distances from 0.', why: 'Opposite sides of the x-axis, so add: |−6| + |2| = 6 + 2 = 8 units. Subtracting to get 4 forgets that the path crosses the x-axis.' },
+    { s: 'Math', t: 'mc', o: ['(−6, −2)', '(6, 2)', '(−6, 2)', '(−2, 6)'], a: 0, q: 'Reflect the point <b>(6, −2)</b> across the <b>y-axis</b>. Where does it land?', hint: 'Across the y-axis, y stays the same and x changes sign.', why: '(6, −2) becomes (−6, −2). (6, 2) is the reflection across the x-axis instead.' },
+    { s: 'Math', t: 'num', a: 13, q: 'The team rides from the airport at <b>(4, −3)</b> straight to the hotel at <b>(−2, −3)</b>, then straight to the stadium at <b>(−2, 4)</b>. How many blocks is the <b>whole trip</b>?', pre: G.b7, unit: 'blocks', hint: 'Find each leg, then add. Both legs cross an axis.', why: 'Airport to hotel: |4| + |−2| = 6 blocks. Hotel to stadium: |−3| + |4| = 7 blocks. 6 + 7 = 13 blocks.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Using a checklist keeps a traveling team from leaving gear behind.', 'Student managers have the hardest job on the team.', 'Crews pack spares such as extra cleats and chin straps.', 'Kickers need more equipment than other players.'], a: 0, q: 'What <b>central idea</b> do both texts share?', hint: 'Think about what Rosa skips and what the article says crews work from.', why: 'Rosa skips the checklist and a trunk gets left behind, and the article explains that crews rely on a checklist. Packing spares is a detail found only in the article.' },
+    { s: 'ELA', passage: 1, t: 'multi', o: ['A forgotten item is hard to replace on the road.', 'Packing from memory is risky.', 'Crews load the truck in the same order every time.', 'A home team’s manager lends a spare tee.'], a: [0, 1], q: 'Which <b>two ideas</b> appear in <b>both</b> texts?', hint: 'An idea counts as “both” only if you can point to it in each text.', why: 'Rosa cannot drive back for the trunk, and the article says a missing item may be hours away. Rosa packs from memory and forgets, and the article says crews do not trust their memories. Loading order is only in the article, and the borrowed tee is only in the story.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The story shows one manager’s mistake and what she learns. The article explains how crews pack and why.', 'The story explains how crews pack. The article tells about one manager’s mistake.', 'Both texts are made-up stories about the same road game.', 'The story says checklists help. The article says checklists waste time.'], a: 0, q: 'How do the two texts handle the topic <b>differently</b>?', hint: 'One text has a character who learns something. One has facts and reasons.', why: 'Text 1 is a story about Rosa. Text 2 is an article that explains what crews do and why. The second choice has the two texts backwards.' },
+    { s: 'Money', t: 'num', a: 0.45, q: 'A box of <b>8 granola bars</b> costs <b>$3.60</b>. What is the <b>unit price</b> for one bar? Write your answer in dollars as a decimal.', unit: 'dollars per bar', ph: 'Like 2.50', hint: 'Unit price = price ÷ quantity.', why: '$3.60 ÷ 8 = $0.45 per bar.', show: '$0.45' },
+    { s: 'Money', t: 'mc', keep: true, o: ['The 6 oz bag for $1.80', 'The 15 oz bag for $5.25', 'They cost the same per ounce'], a: 0, q: 'Popcorn comes in a <b>6 oz bag for $1.80</b> and a <b>15 oz bag for $5.25</b>. Which is the <b>better buy</b>?', hint: 'Find the price for 1 ounce of each bag.', why: '$1.80 ÷ 6 = $0.30 per ounce. $5.25 ÷ 15 = $0.35 per ounce. The smaller bag has the lower unit price this time. Bigger is not always cheaper.' },
+    { s: 'Money', t: 'num', a: 0.75, q: 'An <b>18-pack</b> of sports drinks costs <b>$15.50</b>. A coupon takes <b>$2.00 off</b>. What is the unit price for one bottle <b>with the coupon</b>? Write your answer in dollars as a decimal.', unit: 'dollars per bottle', ph: 'Like 2.50', hint: 'Subtract the coupon first. Then divide by 18.', why: '$15.50 − $2.00 = $13.50. $13.50 ÷ 18 = $0.75 per bottle.', show: '$0.75' }
+  ];
+  var PA = '<div class="passage"><h4>Text 1: Lights Out</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The night before the road game, the team hotel went quiet at ten o’clock. Jonah set his alarm, turned off the lamp and was asleep in minutes.</p>' +
+    '<p><span class="pn">2</span>In the other bed, Caleb pulled the blanket over his head so the glow of his phone would not show. One more video, he told himself. Then one more. When he finally checked the time, it said 1:07 a.m. The room was dark except for that small blue light.</p>' +
+    '<p><span class="pn">3</span>At breakfast he barely touched his eggs. At the morning walk-through, Caleb felt like he was moving underwater. Coach called his number on an easy pass route, the kind he caught a hundred times a week. The ball hit him in both hands and bounced away.</p>' +
+    '<p><span class="pn">4</span>“You okay?” Jonah asked.</p>' +
+    '<p><span class="pn">5</span>“My hands are a half second behind my brain,” Caleb said. He looked at the phone in his bag and zipped the pocket shut. On the next road trip, it would stay there.</p></div>' +
+    '<div class="passage" style="margin-top:12px"><h4>Text 2: Sleep Is Part of Training</h4><div class="by">An informational article</div>' +
+    '<p><span class="pn">1</span>Athletes think about practice, food and water. Many forget a fourth part of training: sleep. Most teenagers need 8 to 10 hours of sleep each night.</p>' +
+    '<p><span class="pn">2</span>Sleep is when the body does its repair work. Muscles recover from hard practices, and the brain stores the plays and skills it learned that day.</p>' +
+    '<p><span class="pn">3</span>Athletes who do not get enough sleep pay for it. Tired players react more slowly, make more mistakes and have a harder time paying attention.</p>' +
+    '<p><span class="pn">4</span>Good sleep takes a plan. Go to bed at the same time each night, even on the road. Keep the room dark and cool. Put phones and other screens away before bed, because bright screens can make it harder to fall asleep.</p></div>';
+  var PB = '<div class="passage"><h4>Text 1: The Missing Trunk</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Rosa had been the team’s student manager for two seasons, and she knew the packing checklist by heart. That was the problem. On Friday the bus was running late, so she skipped the list and loaded the trunks from memory.</p>' +
+    '<p><span class="pn">2</span>Three hours later, in the visitors’ locker room, the kicker tapped her shoulder. “Where’s the kicking trunk? My tees are in it.” Kickoff was an hour away.</p>' +
+    '<p><span class="pn">3</span>Rosa’s stomach dropped. She could picture the blue trunk exactly where she had left it, beside the equipment room door.</p>' +
+    '<p><span class="pn">4</span>There was no driving back. She jogged across the field and asked the home team’s manager for a favor. It felt like the longest jog of her life. He laughed, but he handed her a spare tee.</p>' +
+    '<p><span class="pn">5</span>On the ride home, Rosa taped the checklist inside the lid of the first trunk. Next time she would read every line, out loud if she had to.</p></div>' +
+    '<div class="passage" style="margin-top:12px"><h4>Text 2: Packing for the Road</h4><div class="by">An informational article</div>' +
+    '<p><span class="pn">1</span>When a football team travels, its equipment travels too. Helmets, pads, jerseys, cleats, footballs and medical supplies all have to make the trip.</p>' +
+    '<p><span class="pn">2</span>Equipment crews do not trust their memories. They work from a written checklist and mark off each item as it goes on the truck. Many crews load in the same order every time so that a gap is easy to spot.</p>' +
+    '<p><span class="pn">3</span>Crews also pack spares: extra cleats, chin straps, mouthguards and even jerseys. At home, a missing item is a short walk away. On the road, it may be hours away.</p>' +
+    '<p><span class="pn">4</span>One forgotten bag can change a game. That is why a careful crew checks the list twice, once when packing and once before the truck doors close.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-01-28', 'Week 10', document.getElementById('practice'))) return;
+    FO.practice({ week: 10, title: 'Road Trip', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w10win', home: 'index.html' });
+  });
+})();
+</script>
+</body>
+</html>
