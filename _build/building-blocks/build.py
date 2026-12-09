@@ -293,6 +293,7 @@ def course_page(who, Ls):
             else:
                 di, dn = day_in_week(n)
                 dayname = ["", "Learn it", "Practice it", "Prove it"][di] if dn == 3 else (["", "Learn it", "Prove it"][di] if dn == 2 else "Review")
+                if who in ("bristol", "bailey") and w in globals().get("DAYNAMES", {}): dayname = DAYNAMES[w][ns.index(n)]
             prev = prev_of(who, n)
             head = f'<div class="dt">{E(dlabel(m["date"], True))} · {"💻 Zoom" if m["mode"]=="Zoom" else "🏫 In person"}</div><div class="ln">Lesson {n} · {dayname}</div>'
             if not L:

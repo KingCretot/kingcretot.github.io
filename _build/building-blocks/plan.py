@@ -359,3 +359,37 @@ TOPICS["ethan"].update({
  20: ("Unit 4 Checkpoint", "Review of Weeks 16–19", "#C9A84C", []),
  21: ("The Yellowstone Trail Map", "The coordinate plane and number patterns + text structures (Pathways Week 21)", "#0047BA", []),
 })
+
+# ── Dec 8, 2026 (night): Bristol and Bailey, Lessons 31–48, Thu Feb 11 – Tue Mar 30, 2027 (plan approved Dec 8).
+# Four project weeks (Bristol: River and Cam's Pet Care Guide; Bailey: Planning Grandma and Grandpa's Visit), each
+# Thu (in person, Learn it) / Mon (Zoom, Practice it) / Tue (in person, Make it); Thu Mar 11 Showcase; spring break
+# Mar 13–21 (The Simon Sisters' Spring Field Guide); Mon Mar 22 (Zoom) they present it; then one unit Tue Mar 23 /
+# Thu Mar 25 / Mon Mar 29 (Zoom); Tue Mar 30 Show What You Know: January to March.
+_F_SLOTS = ["2027-02-11","2027-02-15","2027-02-16","2027-02-18","2027-02-22","2027-02-23","2027-02-25","2027-03-01","2027-03-02",
+            "2027-03-04","2027-03-08","2027-03-09","2027-03-11","2027-03-22","2027-03-23","2027-03-25","2027-03-29","2027-03-30"]
+_F_WEEKS = [(11,[31,32,33]),(12,[34,35,36]),(13,[37,38,39]),(14,[40,41,42]),(15,[43,44]),(16,[45,46,47]),(17,[48])]
+for _w in ("bristol", "bailey"):
+    STU_DATES[_w] = list(STU_DATES[_w]) + [(n, *_slot(s)) for n, s in zip(range(31, 49), _F_SLOTS)]
+    STU_WEEKS[_w] = list(weeks_for(_w)) + _F_WEEKS
+TOPICS["bristol"].update({
+ 11: ("Pet Care Guide: Sharing Equally", "Division as equal sharing + her guide, page 1", "#0047BA", []),
+ 12: ("Pet Care Guide: Fact Families", "Multiplication and division fact families + her guide, page 2", "#16A085", []),
+ 13: ("Pet Care Guide: Two-Step Supply Problems", "Two-step word problems + her guide, page 3", "#D35400", []),
+ 14: ("Pet Care Guide: Write the Guide", "Writing a how-to paragraph + finishing her guide", "#8E44AD", []),
+ 15: ("Showcase", "She presents her Pet Care Guide, then the Spring Field Guide", "#C9A84C", []),
+ 16: ("Main Idea and Key Details", "Nonfiction: main idea and details", "#DB2F30", []),
+ 17: ("Show What You Know: January to March", "Review of everything since January", "#C9A84C", []),
+})
+TOPICS["bailey"].update({
+ 11: ("Grandparents' Visit: Two-Digit × Two-Digit", "Multiplying two-digit numbers the standard way + her plan, page 1", "#0047BA", []),
+ 12: ("Grandparents' Visit: Estimate and Check", "Estimating products and checking answers + her plan, page 2", "#16A085", []),
+ 13: ("Grandparents' Visit: Multi-Step Budget Problems", "Multi-step word problems with money + her plan, page 3", "#D35400", []),
+ 14: ("Grandparents' Visit: Write the Plan", "Writing to inform from more than one source + finishing her plan", "#8E44AD", []),
+ 15: ("Showcase", "She presents her plan for the visit, then the Spring Field Guide", "#C9A84C", []),
+ 16: ("Summarizing", "Summarize what she read", "#DB2F30", []),
+ 17: ("Show What You Know: January to March", "Review of everything since January", "#C9A84C", []),
+})
+# Day names for these weeks (build.py reads DAYNAMES first, then falls back to Learn it / Practice it / Prove it).
+DAYNAMES = {11: ["Learn it","Practice it","Make it"], 12: ["Learn it","Practice it","Make it"], 13: ["Learn it","Practice it","Make it"],
+            14: ["Learn it","Practice it","Make it"], 15: ["Showcase","Showcase"], 16: ["Learn it","Practice it","Prove it"], 17: ["Review"]}
+WEEKS = list(WEEKS) + [(100 + w, ns) for w, ns in _F_WEEKS]   # day_in_week() finds a lesson's place by its lesson list; week numbers here are not shown
