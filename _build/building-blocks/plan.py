@@ -339,3 +339,23 @@ PENDING_NOTE = "The plan for this lesson is being updated. It will be posted aft
 for _w in ("bristol", "bailey"):
     _t = TOPICS[_w][6]
     TOPICS[_w][6] = (_t[0].replace("Welcome Back: ", ""), _t[1].replace(" + welcome-back review", ""), _t[2], _t[3])
+
+# ── Dec 8, 2026: Ethan, Lessons 8–16 (Jonathan: "build ethan's lessons out to the end of march").
+# One lesson each Wednesday, in person; each follows one Pathways Grades 4–5 week. No lesson Wed Mar 17 (spring break, Mar 13–21).
+# L8 Jan 27 (Wk 13), L9 Feb 3 (Wk 14), L10 Feb 10 (Wk 15, Checkpoint 3), L11 Feb 17 (Wk 16), L12 Feb 24 (Wk 17),
+# L13 Mar 3 (Wk 18), L14 Mar 10 (Wk 19), L15 Mar 24 (Wk 20, Checkpoint 4), L16 Mar 31 (Wk 21).
+STU_DATES["ethan"] = STU_DATES["ethan"] + [(8,"2027-01-27","Wed","In person"),(9,"2027-02-03","Wed","In person"),(10,"2027-02-10","Wed","In person"),
+    (11,"2027-02-17","Wed","In person"),(12,"2027-02-24","Wed","In person"),(13,"2027-03-03","Wed","In person"),
+    (14,"2027-03-10","Wed","In person"),(15,"2027-03-24","Wed","In person"),(16,"2027-03-31","Wed","In person")]
+STU_WEEKS["ethan"] = STU_WEEKS["ethan"] + [(13,[8]),(14,[9]),(15,[10]),(16,[11]),(17,[12]),(18,[13]),(19,[14]),(20,[15]),(21,[16])]
+TOPICS["ethan"].update({
+ 13: ("Market Day in the Andes", "Multiplying fractions + figurative language and poetry (Pathways Week 13)", "#2E86DE", []),
+ 14: ("Cargo Day at PortMiami", "Measurement conversions and multi-step problems + quoting vs. paraphrasing (Pathways Week 14)", "#10AC84", []),
+ 15: ("Unit 3 Checkpoint", "Review of Weeks 11–14", "#C9A84C", []),
+ 16: ("Apple Harvest in the Blue Ridge", "Dividing with unit fractions + Greek and Latin roots, affixes and context clues (Pathways Week 16)", "#8E44AD", []),
+ 17: ("Market Morning in Honolulu", "Dividing decimals + reading drama (Pathways Week 17)", "#E67E22", []),
+ 18: ("The Capital Street Survey", "Lines, rays and angles + opinion and argument (Pathways Week 18)", "#16A085", []),
+ 19: ("The Peach Packing House", "Volume of rectangular prisms + theme across genres and summarizing (Pathways Week 19)", "#D35400", []),
+ 20: ("Unit 4 Checkpoint", "Review of Weeks 16–19", "#C9A84C", []),
+ 21: ("The Yellowstone Trail Map", "The coordinate plane and number patterns + text structures (Pathways Week 21)", "#0047BA", []),
+})
