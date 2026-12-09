@@ -42,7 +42,7 @@
     { w: 2, d: '2026-11-05', t: 'Scouting Combine', m: 'Ratios and unit rates', e: 'Author’s purpose and perspective', f: 'Gross pay vs. net pay', built: true },
     { w: 3, d: '2026-11-12', t: 'Contract Talks', m: 'Percents', e: 'Claims and evidence in an argument', f: 'Contracts and the fine print', built: true },
     { w: 4, d: '2026-12-03', t: 'Building the Roster', m: 'GCF, LCM and dividing fractions', e: 'Text structure', f: 'Budgeting with 50/30/20', built: true },
-    { w: 5, d: '2026-12-10', t: 'Stadium Upgrade', m: 'Area of triangles and composite figures', e: 'Summarizing technical text', f: 'Saving goals', built: true },
+    { w: 5, d: '2026-12-09', t: 'Stadium Upgrade', m: 'Area of triangles and composite figures', e: 'Summarizing technical text', f: 'Saving goals', built: true },
     { w: 6, d: '2026-12-17', t: 'Midseason Film Review', m: 'Review of Weeks 1–5', e: 'Review of Weeks 1–5', f: 'Emergency funds', review: true, built: true },
     { w: 7, d: '2027-01-07', t: 'New Year, New Playbook', m: 'Expressions, order of operations and exponents', e: 'Theme', f: 'Checking vs. savings' },
     { w: 8, d: '2027-01-14', t: 'Two-Minute Drill', m: 'One-step equations', e: 'Character and point of view', f: 'Debit vs. credit' },
@@ -71,7 +71,7 @@
     { n: 'FAST Camp and the Draft', s: 'Weeks 22–25 · Apr–May', from: 22, to: 25 }
   ];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function nice(iso) { var p = iso.split('-'); return 'Thu, ' + MON[+p[1] - 1] + ' ' + (+p[2]); }
+  function nice(iso) { var p = iso.split('-'); var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(+p[0], +p[1] - 1, +p[2]).getDay()]; return D + ', ' + MON[+p[1] - 1] + ' ' + (+p[2]); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   var esc = FO.esc;
 

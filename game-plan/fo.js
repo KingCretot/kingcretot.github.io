@@ -419,7 +419,7 @@
   FO.gate = function (iso, label, root) {
     if (FO.isOpen(iso)) return true;
     var p = iso.split('-'), M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    root.innerHTML = '<div class="slide on" style="text-align:center;max-width:520px;margin:30px auto"><div style="font-size:44px">🔒</div><h2>' + esc(label) + ' opens Thu, ' + M[+p[1] - 1] + ' ' + (+p[2]) + '</h2><p style="margin:0 auto 14px">Check back on lesson day.</p>' +
+    root.innerHTML = '<div class="slide on" style="text-align:center;max-width:520px;margin:30px auto"><div style="font-size:44px">🔒</div><h2>' + esc(label) + ' opens ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + ', ' + M[+p[1] - 1] + ' ' + (+p[2]) + '</h2><p style="margin:0 auto 14px">Check back on lesson day.</p>' +
       '<div class="inrow" style="justify-content:center"><a class="btn navy" href="index.html">Home</a></div>' +
       '<p style="font-size:13px;color:var(--muted);margin:20px auto 0">Teacher code: <input id="tpin" type="password" inputmode="numeric" style="width:100px;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px"> <button type="button" class="btn ghost" id="tok" style="padding:6px 12px;font-size:13px">Open</button></p><p id="tmsg" style="font-size:13px;color:var(--bad);margin:6px auto 0"></p></div>';
     root.querySelector('#tok').addEventListener('click', function () {
