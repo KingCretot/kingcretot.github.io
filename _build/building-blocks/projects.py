@@ -362,7 +362,112 @@ def h_sheets():
           '<p class="dir" style="margin-top:6px">Bailey: write one sentence that uses the word <b>resolution</b>.</p>' + lines(1) + '</div>')
     return s
 
+# ───────────────────────── Project 3: Spring Field Guide (Mar 13 – Mar 21, 2027) ─────────────────────────
+S_WORDS = [("observe", "to look at something closely and carefully"), ("record", "to write down what you see, count or measure"),
+           ("measure", "to find out how long, tall or warm something is"), ("habitat", "the place where a plant or an animal lives"),
+           ("compare", "to tell how two things are the same or different"), ("bloom", "to open up into a flower")]
+
+s_intro = f"""
+<h1>🌿 The Simon Sisters' Spring Field Guide</h1>
+<div class="sub">Saturday, March 13 – Sunday, March 21 · The girls present it at <b>Lesson 44 on Monday, March 22 (Zoom)</b></div>
+<div class="box gold"><p><b>What it is:</b> A field guide is a small book about the plants, animals and weather in one place. The girls make one about their own yard. Bristol is the <b>Reporter</b>: she watches, counts, draws and writes what she sees. Bailey is the <b>Editor</b>: she measures, does the math, writes the reports and checks every page. Mom, Dad, River and Cam are all in it. Saturday, March 20 is the first day of spring.</p>
+<p><b>Time:</b> about 20 minutes on work days, plus one minute a day for the Weather Log. Sunday, March 14 is <b>off</b>.</p></div>
+<h3>Who is in it</h3>
+<div class="who"><div><b>Tia</b><br>Mom · interviewed</div><div><b>Jerry</b><br>Dad · interviewed</div><div><b>Bristol</b><br>Reporter</div><div><b>Bailey</b><br>Editor</div><div><b>River</b><br>Dog · page by Bristol</div><div><b>Cam</b><br>Dog · page by Bailey</div></div>
+<h3>Supplies</h3>
+<ul><li>The printed worksheets (use the <b>Print the worksheets</b> button on the project page). There are 7 pages.</li><li>Pencils, crayons or colored pencils, a stapler</li><li>A ruler and a tape measure (a ruler alone will work)</li><li>A way to read the temperature outside: an outdoor thermometer, or a weather app with a grown-up</li></ul>
+<h3>The field guide, page by page</h3>
+<ol><li><b>Cover:</b> the title, the Reporter, the Editor and a picture of the yard</li><li><b>Weather Log:</b> the sky and the temperature for 8 days</li>
+<li><b>Plant Page:</b> one plant each, drawn, measured and described</li><li><b>Animal Watch:</b> a 10-minute count and field notes</li>
+<li><b>Animal Graph:</b> a bar graph of the count and a data report</li><li><b>River and Cam's Page:</b> the dogs, measured and described</li>
+<li><b>Spring Interview:</b> Mom or Dad remembers spring, and the Editor's Note</li></ol>
+"""
+
+s_rows = [
+ ("WEEK", "Spring break, part 1 · Sat, Mar 13 – Wed, Mar 17"),
+ ("Sat, Mar 13", "Family meeting (10 minutes). Tia reads \"The field guide, page by page\" out loud. Put the <b>Weather Log</b> (page 2) on the fridge. Pick one time of day for the weather check and keep it the same every day through Saturday, March 20.",
+  "Draw today's sky on the Weather Log. Draw the yard on the <b>Cover</b> (page 1) and write your name next to Reporter.", "Read the Word Bank (page 2) out loud to the family. Write today's temperature on the Weather Log. Write your name next to Editor on the Cover."),
+ ("Sun, Mar 14", "<b>Off.</b> Weather Log only (one minute).", "Draw the sky.", "Write the temperature.", "off"),
+ ("Mon, Mar 15", "<b>Plant day.</b> Walk the yard together for 10 minutes. Each girl picks one plant: a flower, a bush, a tree or a weed.",
+  "On the <b>Plant Page</b> (page 3): draw your plant. Measure one leaf to the nearest inch. Write 2 sentences. Use two describing words in one of them.", "On the Plant Page: measure how tall your plant is in inches (measure a tree's lowest branch from the ground). Write it in feet and inches. Write 4–5 sentences with exact details."),
+ ("Tue, Mar 16", "<b>Animal Watch.</b> Sit outside together, still and quiet, for 10 minutes. Count only what you really see.",
+  "On <b>Animal Watch</b> (page 4): make one tally mark for every animal you see. Count each row and write the total.", "Keep the time (10 minutes). Pick one animal and write <b>Field Notes</b> on page 4: what it looked like, what it did and where it went."),
+ ("Wed, Mar 17", "<b>Dog day.</b> Mom or Dad holds each dog still for measuring and counts along.",
+  "On <b>River and Cam's Page</b> (page 6): write River's scoops for one day and for one week. Count how many steps River takes to cross the yard. Write 3 sentences about River.", "On page 6: measure Cam from nose to tail in inches (a grown-up holds him). Write it in feet and inches. Write Cam's scoops for one day and for one week. Write a paragraph about Cam."),
+ ("WEEK", "Spring break, part 2 · Thu, Mar 18 – Mon, Mar 22"),
+ ("Thu, Mar 18", "No family part today.",
+  "On the <b>Animal Graph</b> (page 5): color one box for each animal you counted. Answer the 3 questions.", "After Bristol finishes the graph, write the <b>Data Report</b> on page 5: 3–4 sentences that compare the numbers."),
+ ("Fri, Mar 19", "<b>Spring Interview.</b> Mom or Dad (the girls choose) answers the questions on page 7.",
+  "Ask questions 1 and 2. Write a short answer for each. A few words is fine.", "Ask questions 3 and 4 and take notes. Then write a summary of the whole interview in 3–4 sentences, in your own words."),
+ ("Sat, Mar 20", "<b>First day of spring. Put the field guide together.</b> Take the Weather Log off the fridge after today's check. Stack pages 1 to 7 in order and staple them.",
+  "Draw the last sky. Count the sunny days and the other days on the Weather Log. Color your pictures. Check every sentence: capital letter, period.", "Write the last temperature. Find the highest, the lowest and the difference on the Weather Log. Read every page as the Editor: fix spelling, capitals and periods. Write the <b>Editor's Note</b> on page 7."),
+ ("Sun, Mar 21", "<b>Practice show</b> for the family. After each girl, every person says one thing they liked.", "Read two sentences from each of your pages and show your graph (about 3 minutes).", "Explain one measurement and one edit you made, then read your Data Report (about 5 minutes)."),
+ ("Mon, Mar 22", "Lesson 44 is on Zoom. Have the field guide next to the computer before the lesson starts.", "Hold your pages up to the camera and read them.", "Hold your pages up to the camera and present."),
+]
+
+def s_sheets():
+    s = ""
+    # p1 cover
+    s += (f'<div class="pg">{ph("Bristol and Bailey", "Cover")}<div class="mast" style="margin-top:18px"><div class="n">The Simon Sisters\' Spring Field Guide</div><div class="s">MARCH 13 – MARCH 21, 2027</div></div>'
+          '<p class="q" style="font-size:19px;margin-top:16px">Reporter: ______________________________</p><p class="q" style="font-size:19px;margin-top:14px">Editor: ______________________________</p>'
+          '<p class="q" style="margin-top:16px">Our field is: ____________________________________________ (the yard, or another place outside)</p>'
+          '<p class="q" style="margin-top:14px">Picture of our field (Bristol):</p><div class="bx" style="height:4.6in"></div>'
+          '<p class="dir" style="margin-top:10px">A field guide tells what lives and grows in one place. Everything in this book is something we really saw, counted or measured.</p></div>')
+    # p2 weather log
+    wb = "".join(f'<div><b>{w}</b>: {m}</div>' for w, m in S_WORDS)
+    days = ["Sat, Mar 13", "Sun, Mar 14", "Mon, Mar 15", "Tue, Mar 16", "Wed, Mar 17", "Thu, Mar 18", "Fri, Mar 19", "Sat, Mar 20"]
+    wrows = "".join(f'<tr><td style="width:1.3in">{d}</td><td style="height:.62in"></td><td style="width:1.6in"></td><td style="width:1.9in">______ °F</td></tr>' for d in days)
+    s += (f'<div class="pg">{ph("Family · on the fridge", "Weather Log + Word Bank")}<div class="bank"><b>Word Bank</b> · Bailey uses 3 of these words in her writing{wb}</div>'
+          '<p class="dir">Check the weather at the same time every day. Our time: ____________</p>'
+          f'<table class="ws"><tr><th>Day</th><th>The sky (Bristol draws it)</th><th>One word (Bristol)</th><th>Temperature (Bailey)</th></tr>{wrows}</table>'
+          '<p class="dir" style="margin-top:6px">Words for the sky: sunny · cloudy · rainy · windy</p>'
+          '<p class="q">Bristol: Sunny days: ______ &nbsp; Other days: ______ &nbsp; ______ + ______ = 8 days</p>'
+          '<p class="q">Bailey: Highest: ______ °F &nbsp; Lowest: ______ °F &nbsp; Difference: ______ − ______ = ______ °F</p></div>')
+    # p3 plant page
+    s += (f'<div class="pg">{ph("Bristol and Bailey", "Plant Page")}'
+          '<p class="q">Bristol\'s plant: ______________________________</p>'
+          '<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:14px"><div><div class="bx" style="height:2.5in"><span style="font-size:13px;color:#777;padding:6px;display:block">Draw your plant.</span></div></div>'
+          '<div><p style="font-size:16px;margin:4px 0 10px">One leaf is about ______ inches long.</p><p class="dir">Write 2 sentences. Use two describing words in one of them.</p>' + lines(4) + '</div></div>'
+          '<p class="q" style="margin-top:14px">Bailey\'s plant: ______________________________</p>'
+          '<p style="font-size:16px;margin:4px 0">It is ______ inches tall. &nbsp; 12 inches = 1 foot, so that is ______ feet ______ inches.</p>'
+          '<p class="dir">Show your work: ______ ÷ 12 = ______ R ______</p>'
+          '<p class="dir">Describe your plant in 4–5 sentences. Give exact details: its size, its color, where it grows (its habitat) and one thing you observe about it.</p>' + lines(7) + '</div>')
+    # p4 animal watch
+    kinds = ["Birds", "Lizards", "Bugs", "Squirrels", "Other"]
+    arows = "".join(f'<tr><td style="width:1.4in">{k}</td><td style="height:.5in"></td><td style="width:.9in"></td></tr>' for k in kinds)
+    s += (f'<div class="pg">{ph("Bristol and Bailey", "Animal Watch")}<p class="dir">Sit still and quiet outside for 10 minutes. Bailey keeps the time. Start: ________ &nbsp; Stop: ________</p>'
+          f'<p class="q">Bristol: make one tally mark for every animal you see.</p><table class="ws"><tr><th>Animal</th><th>Tally marks</th><th>Total</th></tr>{arows}</table>'
+          '<p class="q">Bristol: How many animals in all? ______</p>'
+          '<p class="q" style="margin-top:12px">Field Notes · by Bailey</p><p class="dir">Pick one animal you saw. Record what it looked like, what it did and where it went. Write 5–6 sentences. Tell only what you really observed.</p>'
+          '<p style="font-size:15px;margin:2px 0">My animal: ______________________________</p>' + lines(8) + '</div>')
+    # p5 graph
+    s += (f'<div class="pg">{ph("Bristol and Bailey", "Animal Graph")}<p class="dir">Bristol: use your totals from Animal Watch. Each line = 1 animal. Color one box for each animal, starting at the bottom. Write the numbers 1 to 12 next to the lines. If you saw more than 12 of one animal, color to the top and write the number above the bar.</p>'
+          + gridgraph(kinds, 12, 0.26, 3.3) +
+          '<p class="q" style="margin-top:10px">1. Which animal did you see the most? ______________</p><p class="q">2. Which animal did you see the fewest of? ______________</p>'
+          '<p class="q">3. How many more of the most than the fewest? &nbsp; ______ − ______ = ______</p>'
+          '<p class="q" style="margin-top:12px">Data Report · by Bailey</p><p class="dir">Write 3–4 sentences that compare the numbers on the graph. Tell the total and one thing the graph shows about your yard.</p>' + lines(5) + '</div>')
+    # p6 dogs
+    s += (f'<div class="pg">{ph("Bristol and Bailey", "River and Cam\'s Page")}'
+          '<p class="q">River · by Bristol</p>'
+          '<p style="font-size:16px;margin:4px 0">River eats ______ scoops a day. &nbsp; In one week: ______ × 7 = ______ scoops.</p>'
+          '<p style="font-size:16px;margin:4px 0">River takes about ______ steps to cross the yard.</p>'
+          '<div style="display:grid;grid-template-columns:1fr 1.3fr;gap:14px"><div class="bx" style="height:1.9in"><span style="font-size:13px;color:#777;padding:6px;display:block">Draw River.</span></div><div><p class="dir">Write 3 sentences about River in the spring.</p>' + lines(4) + '</div></div>'
+          '<p class="q" style="margin-top:14px">Cam · by Bailey</p>'
+          '<p style="font-size:16px;margin:4px 0">From nose to tail, Cam is ______ inches long. That is ______ feet ______ inches.</p>'
+          '<p style="font-size:16px;margin:4px 0">Cam eats ______ scoops a day. &nbsp; In one week: ______ × 7 = ______ scoops. &nbsp; In 4 weeks: ______ × 4 = ______ scoops.</p>'
+          '<p class="dir">Write a paragraph about Cam in the spring: what he does outside, what he watches and how he is different from River. 5–6 sentences.</p>' + lines(6) + '</div>')
+    # p7 interview + editor's note
+    s += (f'<div class="pg">{ph("Bristol and Bailey", "Spring Interview + Editor\'s Note")}<style>.iv .ln{{height:.37in}}</style><div class="iv"><p class="q">We are interviewing: &nbsp; Mom &nbsp; / &nbsp; Dad &nbsp; (circle one)</p>'
+          '<p class="q">1. Bristol asks: What did you like to do outside in the spring when you were a kid?</p>' + lines(2) +
+          '<p class="q">2. Bristol asks: What is your favorite thing about our yard?</p>' + lines(2) +
+          '<p class="q">3. Bailey asks: How was spring different where you grew up? (notes)</p>' + lines(2) +
+          '<p class="q">4. Bailey asks: What is one thing you want us to notice outside this spring? (notes)</p>' + lines(2) +
+          '<p class="q" style="margin-top:8px">Summary of the interview · by Bailey (3–4 sentences, in your own words)</p>' + lines(4) +
+          '<p class="q" style="margin-top:8px">Editor\'s Note · by Bailey</p><p class="dir">Tell what this field guide is about and one thing you fixed as the Editor. 2–3 sentences.</p>' + lines(3) + '</div></div>')
+    return s
+
 if __name__ == "__main__":   # guarded so projects_ethan.py can import the shared helpers
     build("gratitude.html", "Simon Family Gratitude Project", "#C9A84C", "kce_bb_proj_gratitude", g_intro, g_rows, g_sheets())
     build("holiday.html", "Simon Family Holiday Gazette", "#DB2F30", "kce_bb_proj_holiday", h_intro, h_rows, h_sheets())
+    build("spring.html", "Simon Sisters' Spring Field Guide", "#0047BA", "kce_bb_proj_spring", s_intro, s_rows, s_sheets())
     print("projects built")

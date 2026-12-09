@@ -393,3 +393,11 @@ TOPICS["bailey"].update({
 DAYNAMES = {11: ["Learn it","Practice it","Make it"], 12: ["Learn it","Practice it","Make it"], 13: ["Learn it","Practice it","Make it"],
             14: ["Learn it","Practice it","Make it"], 15: ["Showcase","Showcase"], 16: ["Learn it","Practice it","Prove it"], 17: ["Review"]}
 WEEKS = list(WEEKS) + [(100 + w, ns) for w, ns in _F_WEEKS]   # day_in_week() finds a lesson's place by its lesson list; week numbers here are not shown
+
+# ── Spring break project (Mar 13–21, 2027): the card follows Lesson 43 inside Week 15; shown at Lesson 44.
+def _sisters_desc(show):
+    return f"A project for spring break. Bristol is the Reporter and Bailey is the Editor; Mom, Dad, River and Cam are all in it. Follow the day-by-day plan. Present it at {show}."
+_SPRING = (15, "spring.html", "The Simon Sisters' Spring Field Guide", "Sat, Mar 13 – Sun, Mar 21", "Lesson 44 · Mon, Mar 22 (Zoom)")
+PROJECTS["bristol"] = PROJECTS["bailey"] = PROJECTS["bristol"] + [_SPRING + (_sisters_desc(_SPRING[4]),)]
+for _w in ("bristol", "bailey"):
+    PROJECT_AFTER_LESSON[_w] = dict(PROJECT_AFTER_LESSON[_w], **{"spring.html": 43})
