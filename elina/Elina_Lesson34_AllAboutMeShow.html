@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Elina's English — Lesson 34: All About Me Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#012a3d;--pool1:#00637a;--pool2:#00a7b5;--pool3:#5be0d8;--ink:#012a38;--gold:#ffcc4d;--coral:#ff6f6f;--violet:#6b4fc8;--green:#16a34a;--soft:#f2fbfb;--line:#d6eef0;}
+*{box-sizing:border-box;}html,body{margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 10% 15%,rgba(255,255,255,.18) 0,transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,255,255,.14) 0,transparent 45%),linear-gradient(160deg,var(--deep) 0%,var(--pool1) 42%,var(--pool2) 75%,var(--pool3) 100%);background-attachment:fixed;overflow-x:hidden;}
+h1,h2,h3{font-family:'Poppins',sans-serif;}
+#app{max-width:980px;margin:0 auto;padding:12px 14px 100px;}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(1,42,56,.5);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:16px;padding:8px 12px;margin-bottom:12px;position:relative;z-index:5;color:#fff;}
+.hud .who{font-weight:700;font-size:15px;white-space:nowrap;}.hud .who span{font-size:24px;vertical-align:middle;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1;min-width:120px;}
+.dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.35);cursor:pointer;padding:0;}
+.dot.active{background:var(--gold);transform:scale(1.35);}.dot.done{background:var(--pool3);}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.pill.on{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.score{display:flex;align-items:center;gap:6px;background:rgba(255,204,77,.18);border:1px solid var(--gold);border-radius:999px;padding:3px 4px 3px 10px;font-weight:800;font-size:15px;}
+.score button{width:32px;height:32px;border-radius:50%;border:none;background:var(--gold);color:var(--ink);font-weight:900;font-size:16px;cursor:pointer;line-height:1;}
+.timer-pill{font-variant-numeric:tabular-nums;}
+.slide{display:none;animation:pop .35s ease;}.slide.active{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.card{background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(1,42,56,.28);padding:22px 24px 20px;}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.kicker{display:inline-block;background:var(--soft);color:var(--pool1);font-weight:800;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;padding:5px 12px;border-radius:999px;}
+.mins{font-size:12px;font-weight:800;color:#7a8f95;background:#f4f7f7;border-radius:999px;padding:4px 10px;}
+h2.t{font-size:27px;margin:6px 0 2px;color:var(--deep);line-height:1.2;}
+.fr{display:block;color:var(--violet);font-style:italic;font-size:.9em;margin-top:2px;}
+span.fr.inl{display:inline;margin-left:6px;}
+body.no-fr .fr{display:none!important;}
+.lead{font-size:18px;margin:10px 0 12px;line-height:1.45;}
+.big-goal{background:linear-gradient(135deg,#fff7dd,#ffeeb3);border:3px solid var(--gold);border-radius:18px;padding:14px 18px;margin:12px 0;font-size:21px;font-weight:700;font-family:'Poppins';}
+.big-goal small{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#a07800;margin-bottom:4px;}
+.bibi{display:flex;gap:12px;align-items:flex-start;background:#eef9fa;border-radius:16px;padding:12px 14px;margin:10px 0;}
+.bibi .b{font-size:40px;line-height:1;flex:none;}.bibi p{margin:0;font-size:17px;line-height:1.5;}
+.btn{font-family:'Poppins';font-weight:700;font-size:16px;border:none;border-radius:14px;padding:11px 18px;cursor:pointer;background:var(--pool1);color:#fff;}
+.btn.gold{background:var(--gold);color:var(--ink);}.btn.ghost{background:#fff;color:var(--pool1);border:2px solid var(--pool1);}.btn.red{background:var(--coral);}
+.btn:active{transform:scale(.97);}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}.center{justify-content:center;}
+.spk{border:none;background:var(--soft);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px;flex:none;}
+details.tutor{margin-top:14px;border:2px dashed #b9c9cc;border-radius:14px;background:#fafcfc;}
+details.tutor summary{cursor:pointer;padding:9px 14px;font-weight:700;color:#4a6670;font-size:14px;list-style:none;}
+details.tutor summary::before{content:"🧑‍🏫 ";}details.tutor[open] summary{border-bottom:1px dashed #b9c9cc;}
+details.tutor .in{padding:10px 16px 12px;font-size:14.5px;line-height:1.55;}
+details.tutor .in b{color:var(--pool1);}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0;}
+.qcard{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:18px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:flex-start;}
+.qcard .tx{flex:1;}.qcard .s{display:block;font-size:14px;font-weight:500;color:#4a6670;margin-top:5px;}
+.qcard.asked{background:#e7f8ee;border-color:var(--green);}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.starter{background:#fff7dd;border:1.5px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;font-weight:600;}
+.starter .fr{font-size:13px;}
+.askback{background:#f1ecff;border:2px solid var(--violet);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;}
+/* wheel */
+.wheel-wrap{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.wheel{width:250px;height:250px;border-radius:50%;border:6px solid var(--gold);position:relative;transition:transform 3s cubic-bezier(.17,.67,.21,1);background:conic-gradient(#ffe7a3 0 60deg,#c9f1f3 60deg 120deg,#ffd6cc 120deg 180deg,#e4dcff 180deg 240deg,#d7f5da 240deg 300deg,#ffe1f0 300deg 360deg);}
+.wheel span{position:absolute;left:50%;top:50%;font-size:34px;transform-origin:0 0;}
+.pointer{font-size:38px;}
+.wq{flex:1;min-width:260px;background:var(--soft);border-radius:18px;padding:16px;font-size:22px;font-weight:700;font-family:'Poppins';min-height:120px;}
+.wq .s{display:block;font-size:15px;font-family:'Inter';font-weight:500;color:#4a6670;margin-top:8px;}
+/* story */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0;}
+.panel{border-radius:18px;padding:12px;text-align:center;cursor:pointer;position:relative;min-height:190px;border:3px solid transparent;}
+.panel.night{background:linear-gradient(180deg,#14305a,#2b5288);color:#fff;}.panel.night .fr{color:#d9ccff;}
+.panel.day{background:linear-gradient(180deg,#fff2c4,#ffd98a);}
+.panel.dusk{background:linear-gradient(180deg,#ffb38a,#7b4fa0);color:#fff;}.panel.dusk .fr{color:#ffe9ff;}
+.panel.playing{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,204,77,.5);}
+.panel .tag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:2px 8px;}
+.panel .sc{font-size:44px;line-height:1.1;margin:18px 0 8px;}.panel p{margin:0;font-size:16.5px;font-weight:700;line-height:1.35;}
+.mcq{background:var(--soft);border-radius:16px;padding:12px 14px;margin:10px 0;}
+.mcq .q{font-size:19px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.opt{font-family:'Poppins';font-weight:700;font-size:17px;padding:10px 16px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;text-align:center;}
+.opt .fr{font-size:13px;}
+.opt.ok{border-color:var(--green);background:#e7f8ee;}.opt.no{border-color:var(--coral);background:#fff0f0;opacity:.75;}
+.why{display:none;margin-top:8px;font-size:15.5px;padding:8px 12px;border-radius:10px;}
+.why.show{display:block;}.why.good{background:#e7f8ee;}.why.bad{background:#fff4e5;}
+/* words */
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+.pic{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;user-select:none;position:relative;}
+.pic .e{font-size:46px;line-height:1.1;}.pic .w{font-weight:700;font-size:16px;margin-top:4px;font-family:'Poppins';}.pic .fr{font-size:13px;}
+.pic.hide .w,.pic.hide .fr{visibility:hidden;}.pic.picked{border-color:var(--gold);background:#fff7dd;}.pic.used{opacity:.3;pointer-events:none;}
+.flash{width:260px;height:230px;margin:10px auto;border-radius:24px;background:#012a3d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid var(--gold);font-family:'Poppins';font-size:20px;text-align:center;}
+.flash .e{font-size:96px;line-height:1;}
+/* chain */
+.chainbox{background:#fffdf3;border:3px solid var(--gold);border-radius:18px;padding:14px 16px;margin:10px 0;font-family:'Poppins';font-size:21px;font-weight:600;min-height:70px;line-height:1.6;}
+.chainbox .c{color:var(--pool1);font-weight:800;}
+.lvlbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;}
+.lv{padding:6px 12px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;background:#fff;}
+.lv.on{background:var(--gold);border-color:var(--gold);}.lv.done{background:#e7f8ee;border-color:var(--green);}
+/* sort */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
+.zone{border-radius:16px;padding:10px;min-height:100px;cursor:pointer;border:3px dashed transparent;}
+.zone h4{margin:0 0 4px;font-size:17px;font-family:'Poppins';}.zone .fr{font-size:13px;}
+.zone.m{background:#fff4cf;}.zone.a{background:#dff5ff;}.zone.e{background:#ffe2d6;}.zone.n{background:#1d2f57;color:#fff;}.zone.n .fr{color:#d9ccff;}
+.zone.target{border-color:var(--pool1);}
+.chip{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px;margin:3px;font-size:14px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.card-now{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0;}
+.card-now .big{width:200px;padding:12px;border-radius:20px;background:#012a3d;color:#fff;text-align:center;border:4px solid var(--gold);font-family:'Poppins';}
+.card-now .big .e{font-size:64px;}.card-now .big .fr{color:#d9ccff;}
+/* fix bibi */
+.mixed{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.mx{width:150px;border-radius:18px;border:3px solid var(--line);background:#fff;padding:10px;text-align:center;cursor:pointer;}
+.mx .e{font-size:44px;}.mx .w{font-weight:700;font-family:'Poppins';font-size:15px;}.mx .fr{font-size:12.5px;}
+.mx.out{border-color:var(--coral);background:#fff0f0;text-decoration:line-through;}
+.mx.placed{opacity:.3;pointer-events:none;}
+.order-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.oslot{width:150px;min-height:120px;border-radius:16px;border:3px dashed #9cc;background:#f7fdfd;text-align:center;padding:8px;}
+.oslot .lab{font-weight:800;color:var(--pool1);font-size:15px;font-family:'Poppins';}.oslot .e{font-size:38px;}.oslot .w{font-weight:600;font-size:14px;}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px;}
+.st{padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#f4f7f7;color:#7a8f95;}
+.st.on{background:var(--pool1);color:#fff;}.st.ok{background:#e7f8ee;color:var(--green);}
+.msg{min-height:26px;font-weight:700;font-size:17px;text-align:center;margin:8px 0;}
+/* silly */
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0;}
+.reel{background:#012a3d;color:#fff;border-radius:16px;padding:14px 18px;min-width:190px;text-align:center;font-family:'Poppins';font-weight:700;font-size:21px;border:4px solid var(--gold);}
+.reel .e{font-size:40px;display:block;}.reel .fr{color:#d9ccff;font-size:14px;}
+/* TH */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.pair{display:flex;gap:8px;}
+.pair button{flex:1;font-family:'Poppins';font-weight:700;font-size:20px;padding:10px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;}
+.pair button.th{border-color:var(--violet);}
+.tongue{background:#f1ecff;border-radius:16px;padding:12px 16px;font-size:17px;margin:10px 0;}
+.twister{font-family:'Poppins';font-size:22px;font-weight:700;text-align:center;background:#fff7dd;border-radius:16px;padding:12px;margin:10px 0;}
+/* reveal */
+.reveal{position:relative;width:300px;height:300px;margin:10px auto;border-radius:20px;overflow:hidden;background:#fff;border:5px solid var(--gold);}
+.reveal .pic-under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);}
+.tile{background:linear-gradient(135deg,#00637a,#012a3d);border:2px solid #5be0d8;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Poppins';font-weight:800;font-size:26px;cursor:pointer;transition:opacity .3s;}
+.tile.gone{opacity:0;pointer-events:none;}
+.ptsbig{text-align:center;font-family:'Poppins';font-weight:800;font-size:20px;color:var(--pool1);}
+/* wyr */
+.wyr{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0;}
+.wyr .side{border-radius:20px;padding:16px;text-align:center;cursor:pointer;border:4px solid var(--line);font-family:'Poppins';font-weight:700;font-size:19px;background:#fff;}
+.wyr .side .e{font-size:60px;display:block;}.wyr .side.on{border-color:var(--gold);background:#fff7dd;}
+.wyr .or{align-self:center;font-family:'Poppins';font-weight:800;font-size:22px;color:var(--coral);}
+.because{background:#f1ecff;border-radius:14px;padding:10px 14px;font-size:18px;font-weight:600;text-align:center;}
+@media(max-width:560px){.wyr{grid-template-columns:1fr;}.wyr .or{text-align:center;}}
+/* storyboard / book */
+.storyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.sb{background:var(--soft);border-radius:16px;padding:10px;border:2px solid var(--line);}
+.sb .lab{font-weight:800;color:var(--pool1);font-family:'Poppins';text-align:center;}.sb .lab .fr{font-size:13px;}
+.sb .choices{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;}
+.sb .choices button{font-size:26px;padding:4px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;}
+.sb .choices button.on{border-color:var(--gold);background:#fff7dd;}
+.sb .said{text-align:center;font-family:'Poppins';font-weight:600;font-size:15px;min-height:22px;margin-top:6px;}
+.levels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.lvl{border:3px solid var(--line);border-radius:16px;padding:8px 14px;text-align:center;cursor:pointer;background:#fff;min-width:120px;font-weight:700;}
+.lvl .e{font-size:30px;display:block;}.lvl.on{border-color:var(--gold);background:#fff7dd;}.lvl .fr{font-size:12px;}
+.book{background:#fffdf5;border:3px solid var(--gold);border-radius:18px;padding:12px 16px;}
+.bline{margin:10px 0;}.bline .lbl{font-family:'Poppins';font-weight:700;font-size:20px;}
+.bline .said{font-family:'Poppins';font-size:20px;color:var(--pool1);font-weight:700;margin-left:6px;}
+.bline .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.bline .choices button{font-size:15px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;}
+.bline .choices button.on{border-color:var(--gold);background:#fff7dd;font-weight:700;}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0;}
+.stat{background:var(--soft);border-radius:18px;padding:14px 20px;text-align:center;min-width:150px;}
+.stat .v{font-family:'Poppins';font-size:38px;font-weight:800;color:var(--pool1);}.stat .k{font-size:14px;font-weight:600;}
+.cando{font-size:18px;margin:8px 0;padding:10px 14px;border-radius:14px;background:#f6fbfb;border:2px solid var(--line);cursor:pointer;}
+.cando.ok{background:#e7f8ee;border-color:var(--green);}.cando::before{content:"⬜ ";}.cando.ok::before{content:"✅ ";}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:12px;background:rgba(1,42,56,.55);backdrop-filter:blur(6px);z-index:60;}
+.nav button{font-family:'Poppins';font-weight:700;font-size:16px;border-radius:14px;padding:11px 22px;border:none;cursor:pointer;}
+.nav .prev-b{background:#fff;color:var(--pool1);}.nav .next-b{background:var(--gold);color:var(--ink);}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transition:.3s;z-index:80;pointer-events:none;font-family:'Poppins';}
+.toast.show{opacity:1;}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden;}
+.confetti i{position:absolute;top:-20px;font-size:26px;animation:fall 2.6s linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);}}
+@media(max-width:560px){h2.t{font-size:22px;}.card{padding:16px 14px;}.wheel{width:200px;height:200px;}}
+/* L15-16 additions */
+.pic .ex{display:block;font-size:12.5px;color:#4a6670;margin-top:4px;font-style:italic;}
+.pic.hide .ex{visibility:hidden;}
+.num{font-family:'Poppins';font-weight:800;color:var(--pool1);}
+.mx .e.num{font-size:40px;}
+.numstep{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.numstep button{font-family:'Poppins';font-weight:800;font-size:15px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:6px 10px;cursor:pointer;color:var(--ink);}
+.numstep .n{min-width:96px;text-align:center;font-family:'Poppins';font-weight:800;font-size:26px;color:var(--pool1);line-height:1.1;}
+.numstep .n small{display:block;font-size:13px;color:var(--ink);font-weight:700;}
+.sb .said .fr{font-size:13px;}
+.reveal .pic-under.many{flex-wrap:wrap;align-content:center;gap:4px;padding:14px;line-height:1.05;}
+.flash .n{font-size:58px;font-weight:800;color:var(--gold);line-height:1;}
+.cert{margin:14px auto;max-width:560px;background:linear-gradient(135deg,#fffdf5,#fff3c9);border:4px double var(--gold);border-radius:20px;padding:16px 20px;text-align:center;font-family:'Poppins';}
+.cert .ttl{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#a07800;font-weight:800;}
+.cert .nm{font-size:34px;font-weight:800;color:var(--deep);margin:4px 0;}
+.cert .sub{font-size:16px;font-weight:600;}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="hud">
+  <div class="who"><span>🐱</span> Mimi &amp; Elina</div>
+  <div class="dots" id="dots"></div>
+  <div class="score" title="Tutor: tap ⭐ each time Elina says a full sentence">⭐ <span id="starN">0</span><button id="starPlus" aria-label="Add a star">+1</button></div>
+  <button class="pill on" id="frBtn">🇫🇷 FR</button>
+  <button class="pill on" id="sndBtn">🔊</button>
+</div>
+
+<!-- 1 MISSION -->
+<section class="slide active">
+<div class="card">
+  <div class="top"><span class="kicker">Lesson 34 · All About Me Show · Episode 34</span><span class="mins">1 min</span></div>
+  <h2 class="t">The All About Me Show 🎤</h2><span class="fr">Le spectacle « Tout sur moi »</span>
+  <div class="bibi"><div class="b">🐱</div><p>Hi Elina! Today is a very big day: it is the last lesson of our English course, and there is a show… the All About Me Show! The star of the show is you! Me, I want to do a little show too, but I am shy on stage. You are the expert! Can you help me?<span class="fr">Salut Elina ! Aujourd'hui, c'est un très grand jour : c'est la dernière leçon de notre cours d'anglais, et il y a un spectacle… le spectacle « Tout sur moi » ! La star du spectacle, c'est toi ! Moi aussi, je veux faire un petit spectacle, mais je suis timide sur scène. C'est toi l'experte ! Tu peux m'aider ?</span></p></div>
+  <div class="big-goal"><small>Today I can… / Aujourd'hui, je peux…</small>do my own show, all about me: "Hello! My name is Elina. I like…, but I don't like… Yesterday, I… Tomorrow, I am going to… because…"<span class="fr">faire mon propre spectacle, tout sur moi : « Bonjour ! Je m'appelle Elina. J'aime…, mais je n'aime pas… Hier, j'ai… Demain, je vais… parce que… »</span></div>
+  <p class="lead">Every full sentence you say = ⭐. Can you get <b>40 stars</b> today?<span class="fr">Chaque phrase complète = une étoile ⭐. Tu peux gagner 40 étoiles aujourd'hui ?</span></p>
+  <details class="tutor"><summary>Tutor notes · how this lesson runs (≈45 min)</summary><div class="in">
+    <b>Zoom setup:</b> you share the screen and click everything; Elina only talks. Tap <b>⭐ +1</b> in the top bar each time she says a full English sentence (it's the score for the whole lesson). Each slide shows its target minutes.<br>
+    <b>Pattern of the day:</b> nothing new today: this is <b>her</b> show, built from the whole year. Who she is ("My name is…", "I am … years old", Lesson 25), her world ("In my family, there is…", "My friend is… and…", "In my room, there is a… on the…", Lessons 21–22), what she likes and can do ("I like…, but I don't like…", "I can…, but I can't…", Lessons 17 and 27), and her story ("Yesterday, first I…, then I…", "Tomorrow, I am going to… because…", Lessons 30–33). <b>The page never says anything about her</b>: every card is a question from Mimi and a sentence starter, and she finishes it with her own true answer. If she needs a word, give it to her and let her say the whole sentence. The <b>stretch</b> on the Big talk slide is the show itself: a short talk that she leads, six to eight sentences, with no questions from you.<br>
+    <b>French-speaker traps:</b> "I have … years" (j'ai … ans) → I <b>am</b> … years old; "My name it's…" → My name <b>is</b>…; "I like the dogs" (j'aime les chiens) → I like dogs, with no "the"; "My friend, he have…" → he <b>has</b>…; "Yesterday, I play" → I play<b>ed</b>; "Tomorrow, I go to…" → Tomorrow, I <b>am going to</b>…; "I am going to the beach because is fun" → because <b>it</b> is fun; "In my family, we are four" → there are four people in my family.<br>
+    <b>Fun fact for her:</b> more than one billion people in the world speak English. Now Elina is one of them!<br>
+    <b>Correcting:</b> never "No." Repeat it back correctly ("Yes! I <i>am</i> … years old.") and let her say it again for the star.
+  </div></details>
+</div>
+</section>
+
+<!-- 2 WARM-UP -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Warm-Up · On discute</span><span class="mins">3 min</span></div>
+  <h2 class="t">👋 Let's Catch Up!</h2><span class="fr">On discute un peu !</span>
+  <p class="lead">Answer with a full sentence. Then ask me back!<span class="fr">Réponds avec une phrase complète. Puis pose-moi la question !</span></p>
+  <div class="qgrid" id="warmQs">
+    <div class="qcard" data-st="w1"><button class="spk" data-a="w1">🔊</button><div class="tx">😊 How are you today?<span class="fr">Comment tu vas aujourd'hui ?</span></div></div>
+    <div class="qcard" data-st="w2"><button class="spk" data-a="w2">🔊</button><div class="tx">🗺️ Can you tell me the story of Mimi's big adventure?<span class="fr">Tu peux me raconter la grande aventure de Mimi ?</span></div></div>
+    <div class="qcard" data-st="w3"><button class="spk" data-a="w3">🔊</button><div class="tx">🏖️ What are you going to do this summer?<span class="fr">Qu'est-ce que tu vas faire cet été ?</span></div></div>
+    <div class="qcard" data-st="w4"><button class="spk" data-a="w4">🔊</button><div class="tx">⭐ What is your favorite English lesson?<span class="fr">Quelle est ta leçon d'anglais préférée ?</span></div></div>
+  </div>
+  <p style="font-weight:700;margin:10px 0 4px;">💬 Answer starters <span class="fr inl">Pour commencer ta réponse</span> · <span id="stWhich" style="color:var(--pool1)">tap a question</span></p>
+  <div class="starters" id="warmStarters"></div>
+  <div class="askback">🔁 <b>Your turn:</b> "And you? What are you going to do this summer?" · "What is your favorite lesson?"<span class="fr">À toi : « Et toi ? Qu'est-ce que tu vas faire cet été ? » · « Quelle est ta leçon préférée ? »</span></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    Push for full sentences ("The beach." → "I am going to go to the beach because I like swimming."). Questions 2 and 3 bring back the last two lessons: the four-step story with first, then, after that, finally (Lesson 33) and "I am going to… because…" (Lesson 32). If she did My English Book page 33, start by asking her to read you her own adventure. Question 4 looks back at the whole year: take your time, it is a nice moment. She must ask you at least one question back. ⭐ for each full sentence.
+  </div></details>
+</div>
+</section>
+
+<!-- 3 REMEMBER WHEEL -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Remember? · Spin the wheel</span><span class="mins">2 min</span></div>
+  <h2 class="t">🎡 Spin &amp; Answer!</h2><span class="fr">Fais tourner la roue et réponds !</span>
+  <p class="lead">Six questions from our last lessons!<span class="fr">Six questions de nos dernières leçons !</span></p>
+  <div class="wheel-wrap"><div class="pointer">👉</div><div class="wheel" id="wheel"></div><div class="wq" id="wq">Press SPIN!<span class="fr">Appuie sur SPIN !</span></div></div>
+  <div class="row center"><button class="btn gold" id="spinWheel">🎡 SPIN!</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">🗺️ and 🧶 are Mimi's adventure (L33: "First, Mimi found a map." / "Finally, Mimi went home with her treasure.") · 🏖️ and 🌅 "I am going to… because…" (L32) · 🎉 "First, I…, then I…" (L30–31) · 🛍️ "I would like…, please. How much is it?" (L29). The wheel picks at random; spin again when a question comes back. ⭐ for each full sentence; a second ⭐ when she asks you the question back.</div></details>
+</div>
+</section>
+
+<!-- 4 STORY -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Listen · Story time</span><span class="mins">3 min</span></div>
+  <h2 class="t">🐱 Mimi's All About Me Show</h2><span class="fr">Le spectacle de Mimi : « Tout sur moi »</span>
+  <p class="lead">Listen and watch the pictures. Look at the time on each picture!<span class="fr">Écoute et regarde les images. Regarde le moment de la journée sur chaque image !</span></p>
+  <div class="row"><button class="btn gold" id="playStory">▶ Play the story</button></div>
+  <div class="story" id="story"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Mimi goes first, to show how a show works. Play it once just listening, then tap each picture and have her repeat Mimi's sentences (⭐ each). After each picture, turn it to her with a question, and accept any true answer: picture 1, "And you? What is your name? How old are you?"; picture 2, "Where do you live? What is in your room?"; picture 3, "Who is your friend?"; picture 4, "What do you like? What don't you like?"; picture 5, "What are you going to do tomorrow?" Point out the three times in Mimi's show: now (I am, I live, I like), before (Yesterday, I played), later (Tomorrow, I am going to).</div></details>
+</div>
+</section>
+
+<!-- 5 STORY CHECK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Did you understand? · Story quiz</span><span class="mins">3 min</span></div>
+  <h2 class="t">🤔 Mimi Quiz</h2><span class="fr">Le quiz de Mimi</span>
+  <p class="lead">Say the answer in a sentence first. Then choose!<span class="fr">Dis la réponse avec une phrase d'abord. Puis choisis !</span></p>
+  <div id="storyQuiz"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She says the full answer before you click ("She is three years old." / "She is going to nap all day."). Careful with question 3: Mimi doesn't like water, so she is not going to swim! Last question has no wrong answer: it is the plan for her own show.</div></details>
+</div>
+</section>
+
+<!-- 6a WORDS -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">New words · 16 show cards</span><span class="mins">3 min</span></div>
+  <h2 class="t">🎤 My Show Cards</h2><span class="fr">Mes cartes pour le spectacle</span>
+  <p class="lead">Tap a picture: Mimi asks you a question. Answer with the words on the card, <b>all about YOU</b>: <b>"My name is Elina."</b><span class="fr">Touche une image : Mimi te pose une question. Réponds avec les mots de la carte, pour parler <b>de TOI</b> : « My name is Elina. » (Je m'appelle Elina.)</span></p>
+  <div class="pics" id="wordPics"></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn ghost" id="hideWords">🙈 Hide the words <span class="fr inl">Cacher les mots</span></button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Each card has the start of a sentence; the voice asks the question that goes with it. She answers with a full sentence about herself (⭐ each). Every answer is hers: there is no right or wrong, only true for her. If she doesn't have a pet, the card gives her the other way: "I don't have a pet, but I like…" If a word is missing (a job, a place, a food), give it to her in English and she says the whole sentence again. Round 2: press <b>Hide the words</b>, tap a picture, and she answers the question from memory. These 16 cards are her whole show: the next games use them, so take the time she needs here.</div></details>
+</div>
+</section>
+
+<!-- 6b FLASH -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Game · Flash</span><span class="mins">2 min</span></div>
+  <h2 class="t">⚡ Flash Game!</h2><span class="fr">Le jeu Flash !</span>
+  <div class="qgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+    <div class="qcard" style="cursor:default">1️⃣ <div class="tx">I press FLASH.<span class="fr">J'appuie sur FLASH.</span></div></div>
+    <div class="qcard" style="cursor:default">2️⃣ <div class="tx">A picture shows for 3 seconds.<span class="fr">Une image apparaît 3 secondes.</span></div></div>
+    <div class="qcard" style="cursor:default">3️⃣ <div class="tx">Say it fast: "I am … years old!" (YOUR own sentence.) Then Mimi asks the question: "How old are you?"<span class="fr">Dis vite : « I am … years old ! » (TA phrase à toi : j'ai … ans !) Puis Mimi pose la question : « How old are you ? »</span></div></div>
+    <div class="qcard" style="cursor:default">4️⃣ <div class="tx">Then we check the answer!<span class="fr">Puis on vérifie la réponse !</span></div></div>
+  </div>
+  <div class="flash" id="flash"><span class="e">⚡</span>Ready?<span class="fr" style="color:#d9ccff">Prête ?</span></div>
+  <div class="ptsbig" id="flashCount">Round 0</div>
+  <div class="row center" style="margin-top:8px;"><button class="btn gold" id="flashGo">⚡ FLASH!</button><button class="btn" id="flashGot">✅ She said it! ⭐</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Play 8–10 rounds. The picture is the clue: she says HER sentence for that card before the picture hides (the cake → "I am … years old!", the rocket → "One day, I am going to…"). Press <b>She said it!</b> (adds a star). Then the page shows and asks Mimi's question, and she answers once more, a little faster. Any true sentence that fits the picture is right.</div></details>
+</div>
+</section>
+
+<!-- 7 SENTENCE CHAIN -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Build long sentences · Chain challenge</span><span class="mins">4 min</span></div>
+  <h2 class="t">🔗 The Yesterday and Tomorrow Chain</h2><span class="fr">La chaîne d'hier et de demain</span>
+  <p class="lead">What did YOU do yesterday? Tell me, and I tap it. Tap only what is <b>true for you</b>! Each time, say the <b>whole chain again</b> from the start and add one more. The little words come on their own: <b>first, then, after that… and finally!</b><span class="fr">Qu'est-ce que TU as fait hier ? Dis-le-moi, et je touche la carte. On touche seulement ce qui est <b>vrai pour toi</b> ! À chaque fois, redis <b>toute la chaîne</b> depuis le début et ajoute une chose. Les petits mots arrivent tout seuls : first, then, after that… and finally (d'abord, ensuite, après ça… et enfin) !</span></p>
+  <div class="lvlbar" id="chainLv"></div>
+  <div class="starters"><span class="starter">first <span class="fr">d'abord</span></span><span class="starter">then <span class="fr">ensuite</span></span><span class="starter">after that <span class="fr">après ça</span></span><span class="starter">next <span class="fr">après</span></span><span class="starter">and finally <span class="fr">et enfin</span></span></div>
+  <div class="chainbox" id="chainBox"></div>
+  <div class="pics" id="chainPics"></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn" id="chainFinish">🏁 Finish the chain <span class="fr inl">Terminer</span></button><button class="btn gold" id="chainRead">🔊 Hear my chain</button><button class="btn ghost" id="chainUndo">↶ Undo</button><button class="btn ghost" id="chainReset">↺ New chain</button><button class="btn ghost" id="chainMode"></button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    It's a memory game about her real day: she tells you what she did yesterday, in order; you click what she says. Only true things: if something she did is not on a card, she says it anyway and you give her a ⭐ with the +1 button. When she's finished, press <b>Finish the chain</b>: <b>and finally</b> comes before the last thing; she says the whole chain from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Three true things is a fine chain. Then switch to <b>tomorrow</b>: the same game with "Tomorrow, first I am going to…, then I am going to…" These two chains are part 4 of her show.
+  </div></details>
+</div>
+</section>
+
+<!-- 8 SORT -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">When? · Sort the show cards</span><span class="mins">3 min</span></div>
+  <h2 class="t">⏰ Before, Now, or Later?</h2><span class="fr">Avant, maintenant ou plus tard ?</span>
+  <p class="lead">Look at the card. Is it about <b>before</b>, <b>now</b>, or <b>later</b>? Tell me, and I put it in the box. Then Mimi asks the question: answer about YOU!<span class="fr">Regarde la carte. Elle parle d'<b>avant</b>, de <b>maintenant</b> ou de <b>plus tard</b> ? Dis-le-moi, et je la place dans la boîte. Puis Mimi pose la question : réponds en parlant de TOI !</span></p>
+  <div class="card-now"><div class="big" id="sortNow"></div></div>
+  <div class="row center"><button class="btn ghost" id="sortStart">↺ Start over</button></div>
+  <div class="board" id="sortBoard"></div>
+  <div class="msg" id="sortMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is her matching game, and it is real thinking: the words of each card tell her the time. "Yesterday", "last", "played" and "went" are about before; "tomorrow", "this summer", "one day" and "I am going to" are about later; all the others are about now. No timer. She says "before", "now" or "later" (or "It is about now."), you tap the box, the voice asks Mimi's question, and she answers about herself (⭐ each). If the box doesn't work, the page shows her the clue words; she tries again.</div></details>
+</div>
+</section>
+
+<!-- 9 FIX BIBI -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Think! · Fix Mimi's mistakes</span><span class="mins">4 min</span></div>
+  <h2 class="t">🕵️ Mimi Is Mixed Up!</h2><span class="fr">Mimi s'est trompée !</span>
+  <div class="bibi"><div class="b">🐱</div><p id="fixIntro"></p></div>
+  <div class="stepper"><span class="st on" id="fs1">1 · Find the intruder <span class="fr inl">l'intrus</span></span><span class="st" id="fs2">2 · Put it in order <span class="fr inl">dans l'ordre</span></span><span class="st" id="fs3">3 · Tell it! <span class="fr inl">raconte</span></span></div>
+  <div class="mixed" id="mixed"></div>
+  <div class="order-row" id="fixSlots"></div>
+  <div class="msg" id="fixMsg"></div>
+  <div class="row center"><button class="btn ghost" id="fixReset">↺ Try again</button><button class="btn gold" id="fixNext">➡ Round 2: the timeline</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    <b>Step 1:</b> she names the intruder and says <b>why</b> ("I don't go to sleep on the stage!" / "Blueday is not a real day!"). Click it. <b>Step 2:</b> she puts the cards in order; click the cards in her order. Round 1 is how to do a show, from first to last; round 2 goes from before to later (yesterday, today, tomorrow, next week). The page checks and explains. <b>Step 3:</b> she tells it ("First, I walk onto the stage. Then I say hello and my name…") and, in round 2, she makes the three sentences true for her: "Yesterday, I … Today, I am … Tomorrow, I am going to …" ⭐ for the reason and for each sentence.
+  </div></details>
+</div>
+</section>
+
+<!-- 10 TRUE OR SILLY -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">True or silly? · Spin</span><span class="mins">3 min</span></div>
+  <h2 class="t">🎰 True or Silly?</h2><span class="fr">Vrai ou rigolo ?</span>
+  <p class="lead">Spin! Read the sentence. Is it <b>true</b> or <b>silly</b>? If it's silly, fix it: <b>"No! A penguin can't fly, but it can swim!"</b><span class="fr">Lis la phrase. C'est vrai ou rigolo ? Si c'est rigolo, corrige-la : « Non ! Un manchot ne peut pas voler, mais il peut nager ! »</span></p>
+  <div class="slots"><div class="reel" id="r1"><span class="e">🐧</span>A penguin<span class="fr">Un manchot</span></div><div class="reel" id="r2"><span class="e">✈️</span>can fly.<span class="fr">peut voler.</span></div></div>
+  <div class="row center"><button class="btn gold" id="spin">🎰 SPIN!</button><button class="btn ghost" id="sayIt">🔊 Hear it</button></div>
+  <div class="row center" style="margin-top:8px;"><button class="btn" data-v="true">✅ True! <span class="fr inl">Vrai !</span></button><button class="btn red" data-v="silly">🤪 That's silly! <span class="fr inl">Rigolo !</span></button></div>
+  <div class="msg" id="verdict"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">A quiz on the whole year. She reads it aloud and decides. Every TRUE sentence is a real fact: a week has seven days, "merci" is "thank you" in English, Tuesday comes after Monday, twenty and thirty make fifty, a monkey can climb a tree, and Elina can speak English! She <b>fixes silly ones in a full sentence</b> (⭐): a year has twelve months, people pay with dollars in the USA, a cow says moo. Then swap: she makes up a silly sentence about herself ("I am a cat!") and you fix it.</div></details>
+</div>
+</section>
+
+<!-- 11 SOUND SPOT -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Sound spot · the M of I am</span><span class="mins">2 min</span></div>
+  <h2 class="t">😋 The Yummy Sound: M</h2><span class="fr">Le son « miam » : M</span>
+  <div class="tongue">At the end of <b>I am, name, home</b>, and <b>mom</b>, close your lips: "mmm", like when something is yummy! Your lips must touch. In the other words, your lips stay open and your tongue goes up behind your teeth: "nnn".<span class="fr">À la fin de I am, name, home et mom, ferme les lèvres : « mmm », comme quand c'est délicieux ! Tes lèvres doivent se toucher. Dans les autres mots, tes lèvres restent ouvertes et ta langue monte derrière tes dents : « nnn ».</span></div>
+  <p class="lead">Listen. Which one did you hear: the word with <b>M</b> or the word with <b>N</b>? Then say both!<span class="fr">Écoute. Lequel tu as entendu : le mot avec M ou le mot avec N ? Puis dis les deux !</span></p>
+  <div class="pairs">
+    <div class="pair"><button class="th" data-a="m_am">am</button><button data-a="m_an">an</button></div>
+    <div class="pair"><button class="th" data-a="m_some">some</button><button data-a="m_sun">sun</button></div>
+    <div class="pair"><button class="th" data-a="m_team">team</button><button data-a="m_teen">teen</button></div>
+    <div class="pair"><button class="th" data-a="m_them">them</button><button data-a="m_then">then</button></div>
+  </div>
+  <div class="twister">My name is Mimi, and I am at home with my mom! 🏡<span class="fr">Je m'appelle Mimi, et je suis à la maison avec ma maman !</span></div>
+  <div class="row center"><button class="btn gold" data-a="snd_twister">🔊 Hear it</button><button class="btn ghost" id="mystery">🎲 Mystery word</button></div>
+  <div class="msg" id="thMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">In French, a vowel with M or N after it often turns into one nose sound (as in "an" or "on"), so "I am" can come out with no M at all. In English, the M is a real sound: the lips close. It matters today because her show is full of it: I a<b>m</b>, my na<b>m</b>e, my mo<b>m</b>, at ho<b>m</b>e, fro<b>m</b>. The purple word in each pair ends with M. Press <b>Mystery word</b>: it plays one word; she says which one. Then she says one and <b>you</b> guess: watch her lips. Finish with the twister: slow, normal, fast. ("Them" and "then" bring back the TH of Lesson 5; "some" and "sun" have the same vowel.)</div></details>
+</div>
+</section>
+
+<!-- 12 PICTURE REVEAL -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Game · Picture reveal</span><span class="mins">3 min</span></div>
+  <h2 class="t">🧩 What's Behind the Squares?</h2><span class="fr">Qu'est-ce qui se cache derrière les carrés ?</span>
+  <p class="lead">I take away one square at a time. Guess with a full sentence: <b>"I think it's the birthday cake! I am … years old."</b> Fewer squares gone = more points!<span class="fr">J'enlève un carré à la fois. Devine avec une phrase complète. Moins de carrés enlevés = plus de points !</span></p>
+  <div class="reveal" id="reveal"><div class="pic-under" id="revealPic">🎂</div><div class="tiles" id="tiles"></div></div>
+  <div class="ptsbig" id="revealPts">Points for this round: 9</div>
+  <div class="row center" style="margin-top:8px;"><button class="btn gold" id="revealNew">🎲 New picture</button><button class="btn" id="revealGot">✅ She got it!</button><button class="btn ghost" id="revealAll">👀 Show all</button></div>
+  <div class="msg" id="revealMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Click squares one by one until she guesses the card and says HER sentence for it. Then press <b>She got it!</b> (points = squares still covering; stars added): the page asks Mimi's question, and she answers it again or adds one more sentence ("…and my birthday is in…"). Any true sentence that fits the picture is right.</div></details>
+</div>
+</section>
+
+<!-- 13 WOULD YOU RATHER -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Your opinion · Would you rather?</span><span class="mins">3 min</span></div>
+  <h2 class="t">🤷 Would You Rather…?</h2><span class="fr">Tu préfères… ?</span>
+  <p class="lead">Choose one and say <b>why</b> with <b>because</b>. Then ask me!<span class="fr">Choisis et dis <b>pourquoi</b> avec « because » (parce que). Puis pose-moi la question !</span></p>
+  <div class="mcq" style="text-align:center;"><div class="q" style="justify-content:center;"><button class="spk" id="wyrSpk">🔊</button><span id="wyrQ"></span></div><span class="fr" id="wyrQfr"></span></div>
+  <div class="wyr"><div class="side" id="wyrA"></div><div class="or">OR</div><div class="side" id="wyrB"></div></div>
+  <div class="because">I'd rather ___ because ___.<span class="fr">Je préfère ___ parce que ___.</span></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn gold" id="wyrNext">➡ Next question</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is critical thinking: there is no right answer, but there must be a <b>reason</b>. Model one first ("I'd rather tell a story because I like adventures!"). After each answer she asks you the same question. The last question is a real one for her: what does she want to do with her English now? ⭐ for each "because" sentence.</div></details>
+</div>
+</section>
+
+<!-- 14 BIG TALK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Big talk · My show</span><span class="mins">3 min</span></div>
+  <h2 class="t">🎤 The All About Me Show!</h2><span class="fr">Le spectacle « Tout sur moi » !</span>
+  <p class="lead">This is YOUR show! Choose one card for each part: Mimi asks, and you answer with your own sentences. Then do the whole show with <b>no questions and no stopping</b>! Part 4 is <b>the big one</b>: two or three sentences in a row, with <b>first, then</b>, or <b>because</b>.<span class="fr">C'est TON spectacle ! Choisis une carte pour chaque partie : Mimi pose la question, et tu réponds avec tes phrases à toi. Puis fais tout le spectacle <b>sans questions et sans t'arrêter</b> ! La partie 4, c'est <b>la grande</b> : deux ou trois phrases à la suite, avec first, then (d'abord, ensuite) ou because (parce que).</span></p>
+  <div class="storyboard" id="storyboard"></div>
+  <p style="font-weight:700;margin:14px 0 2px;text-align:center;">🎭 Voice challenge: Elina says it again in a funny voice! Tap the voice for each round.<span class="fr">Défi des voix : Elina le redit avec une voix rigolote ! Touche la voix pour chaque tour.</span></p>
+  <div class="levels" id="levels">
+    <div class="lvl"><span class="e">🤫</span>Whisper<span class="fr">en chuchotant</span></div>
+    <div class="lvl"><span class="e">🙂</span>Normal<span class="fr">normal</span></div>
+    <div class="lvl"><span class="e">🌟</span>Star of the show voice (big and proud)<span class="fr">voix de star du spectacle (forte et fière)</span></div>
+    <div class="lvl"><span class="e">📺</span>TV host voice<span class="fr">voix de présentatrice télé</span></div>
+  </div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is the goal of the lesson, of Stage 3 and of the whole course: <b>a short talk that she leads</b>. The words on each box are sentence starters; the cards are the things she can choose to talk about. Round 1, the rehearsal: she picks one card in each part, the voice asks Mimi's question, and she answers with one or two full sentences. <b>Part 4 is the stretch</b>: two or three linked sentences ("Yesterday, first I played outside, then I watched a movie. It was fun! Tomorrow, I am going to read because I love stories."). Round 2, the show: scroll up so the page is hidden (or she stands up), you are the audience, and she does all four parts with no questions and no stopping: six to eight sentences. Clap! Then ask her two real questions, like a person in the audience, and let her ask you two. If she wants a third round, she picks a funny voice. Nothing here is a script: every sentence is hers. ⭐ per sentence.</div></details>
+</div>
+</section>
+
+<!-- 15 BOOK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">My English Book · Page 34</span><span class="mins">2 min</span></div>
+  <h2 class="t">✍️ My Last Page: All About Me</h2><span class="fr">Ma dernière page : tout sur moi</span>
+  <p class="lead">This is the last page of your English Book! Say your three sentences. I tap your choice and it goes in your book!<span class="fr">C'est la dernière page de ton livre d'anglais ! Dis tes trois phrases. Je touche ton choix et il va dans ton livre !</span></p>
+  <div class="book" id="book"></div>
+  <div class="row" style="margin-top:10px;"><button class="btn gold" id="readBook">🔊 Read my page</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She says each sentence; you tap the matching choice. There is no logic trap on this page: all three lines are her own opinion, so every choice is right if it is true for her. Ask "Why?" after each one, and she adds <b>because</b> ("My favorite English lesson is the lesson at the zoo because I like penguins."). Then she reads the whole page aloud once (⭐ ×3). It saves in this browser with her other pages.</div></details>
+</div>
+</section>
+
+<!-- 16 CEREMONY -->
+<section class="slide">
+<div class="card" style="text-align:center;">
+  <div class="top"><span class="kicker">Ceremony · Course complete!</span><span class="mins">1 min</span></div>
+  <h2 class="t">🏆 Congratulations, Expert Elina!</h2><span class="fr">Félicitations, experte Elina !</span>
+  <div class="bibi" style="text-align:left;"><div class="b">🐱</div><p>Elina, you did it! Thirty-four lessons of English! At the start, you said hello and your name. Now you can ask questions, tell a story, and do a whole show, all about you. I am so proud of you! Thank you for helping me every time: you are my expert, and you are my friend. Keep speaking English: with your family, with your toys, and with every cat you meet. Goodbye, Elina, and bravo! Meow! 💛<span class="fr">Elina, tu as réussi ! Trente-quatre leçons d'anglais ! Au début, tu disais bonjour et ton prénom. Maintenant, tu sais poser des questions, raconter une histoire et faire tout un spectacle pour parler de toi. Je suis tellement fière de toi ! Merci de m'avoir aidée à chaque fois : tu es mon experte, et tu es mon amie. Continue à parler anglais : avec ta famille, avec tes jouets et avec tous les chats que tu rencontres. Au revoir, Elina, et bravo ! Miaou ! 💛</span></p></div>
+  <div class="cert">
+    <div class="ttl">Certificate · Certificat</div>
+    <div class="nm">Elina</div>
+    <div class="sub">English Explorer · 34 lessons of English!<span class="fr">Exploratrice de l'anglais · 34 leçons d'anglais !</span></div>
+    <div class="sub">You have finished English lessons with KingCretot Experience.<span class="fr">Tu as terminé tes leçons d'anglais avec KingCretot Experience.</span></div>
+    <div class="sub" style="margin-top:6px;font-size:14px;">KingCretot Experience · Jonathan &amp; Mimi 🐱</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v" id="stStars">0</div><div class="k">⭐ sentences / phrases</div></div>
+    <div class="stat"><div class="v" id="stMedal">—</div><div class="k">🏅 medal / médaille</div></div>
+  </div>
+  <div style="text-align:left;">
+    <div class="cando">I can say who I am and talk about my family, my friends, and my room.<span class="fr">Je peux dire qui je suis et parler de ma famille, de mes amis et de ma chambre.</span></div>
+    <div class="cando">I can say what I like and what I can do: "I like…, but I don't like…"<span class="fr">Je peux dire ce que j'aime et ce que je sais faire : « I like…, but I don't like… »</span></div>
+    <div class="cando">I can say what I did and what I am going to do, with first, then, and because.<span class="fr">Je peux dire ce que j'ai fait et ce que je vais faire, avec first, then et because.</span></div>
+    <div class="cando">I can do a whole show in English, all about me!<span class="fr">Je peux faire tout un spectacle en anglais pour parler de moi !</span></div>
+  </div>
+  <div class="row center" style="margin-top:12px;"><button class="btn gold" id="medal">🥇 Open your medal!</button></div>
+  <details class="tutor" style="text-align:left;"><summary>Tutor: before you go</summary><div class="in">This is the last lesson of the course: read her certificate out loud with her, then press the medal button together. To tell her mom in French: Elina has finished her 34 English lessons. She can give her "All About Me" show to the family (four parts: who I am, my world, what I like and what I can do, what I did and what I am going to do), and her English Book pages stay saved in this browser. Keeping English alive at home can be very small: one question a day in English ("What did you do today?" "What are you going to do tomorrow?").</div></details>
+</div>
+</section>
+
+</div>
+<div class="nav"><button class="prev-b" id="prevB">⬅ Back</button><button class="next-b" id="nextB">Next ➡</button></div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+/* ---------- audio: basic browser voice (text-to-speech) only ---------- */
+var TEXT={}; // key -> English text the browser voice reads
+var sound=true,queue=[];
+function T(k,t){TEXT[k]=t;return k;}
+function stopAll(){queue=[];if(window.speechSynthesis)speechSynthesis.cancel();}
+function tts(t,done){if(!t||!window.speechSynthesis){done&&done();return;}var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;var v=speechSynthesis.getVoices().filter(function(v){return /en-US/.test(v.lang);});var p=v.filter(function(x){return /Samantha|Google US|Aria|Jenny/i.test(x.name);});if(p[0])u.voice=p[0];else if(v[0])u.voice=v[0];u.onend=function(){done&&done();};u.onerror=function(){done&&done();};speechSynthesis.speak(u);}
+function playKey(k,done){if(!sound){done&&done();return;}tts(TEXT[k]||'',done);}
+function play(keys,onEach){stopAll();queue=keys.slice();(function next(){if(!queue.length)return;var k=queue.shift();onEach&&onEach(k);playKey(k,function(){setTimeout(next,250);});})();}
+window.KCE_AUDIO_TEXT=TEXT;
+
+/* ---------- lesson data ---------- */
+var CONFETTI=['🎤','🌟','🎉','⭐','🐱','✨'];
+var BOOK_KEY='elina_book_l34';
+var PRAISE='Congratulations, Elina! You finished the whole course! You are an English explorer!';
+var VOICE_TOAST='Do your show for Mimi!';
+
+/* the 16 show cards. w = the sentence starter she finishes about herself; s = Mimi's question (read by the voice);
+   t = the time of the sentence (the sorting game): past, now or future. Nothing about Elina herself is stored here. */
+var G=[{"z": "me", "em": "🙋", "name": "Who I am", "fr": "qui je suis"}, {"z": "world", "em": "💛", "name": "My family, my friends, my pets, and my room", "fr": "ma famille, mes amis, mes animaux et ma chambre"}, {"z": "like", "em": "😍", "name": "What I like and what I can do", "fr": "ce que j'aime et ce que je sais faire"}, {"z": "past", "em": "⏪", "name": "What I did", "fr": "ce que j'ai fait"}, {"z": "future", "em": "⏩", "name": "What I am going to do", "fr": "ce que je vais faire"}];
+var A=[
+ {"k": "a_name", "e": "📛", "w": "My name is…", "fr": "Je m'appelle…", "s": "What is your name?", "sfr": "Comment tu t'appelles ?", "z": "me", "t": "now"},
+ {"k": "a_age", "e": "🎂", "w": "I am … years old.", "fr": "J'ai … ans.", "s": "How old are you?", "sfr": "Tu as quel âge ?", "z": "me", "t": "now"},
+ {"k": "a_live", "e": "🏠", "w": "I live in…", "fr": "J'habite à…", "s": "Where do you live?", "sfr": "Où est-ce que tu habites ?", "z": "me", "t": "now"},
+ {"k": "a_wear", "e": "👕", "w": "Today, I am wearing a… and a…", "fr": "Aujourd'hui, je porte un(e)… et un(e)…", "s": "What are you wearing today?", "sfr": "Qu'est-ce que tu portes aujourd'hui ?", "z": "me", "t": "now"},
+ {"k": "a_family", "e": "💞", "w": "In my family, there is…", "fr": "Dans ma famille, il y a…", "s": "Who is in your family?", "sfr": "Qui est dans ta famille ?", "z": "world", "t": "now"},
+ {"k": "a_friend", "e": "🧒", "w": "My friend is… and…", "fr": "Mon ami(e) est… et…", "s": "Who is your friend? Tell me about your friend!", "sfr": "Qui est ton ami ou ton amie ? Parle-moi de ton ami ou de ton amie !", "z": "world", "t": "now"},
+ {"k": "a_pet", "e": "🐾", "w": "I have a… · I don't have a pet, but I like…", "fr": "J'ai un(e)… · Je n'ai pas d'animal, mais j'aime…", "s": "Do you have a pet?", "sfr": "Tu as un animal de compagnie ?", "z": "world", "t": "now"},
+ {"k": "a_room", "e": "🛏️", "w": "In my room, there is a… on the…", "fr": "Dans ma chambre, il y a un(e)… sur…", "s": "What is in your room?", "sfr": "Qu'est-ce qu'il y a dans ta chambre ?", "z": "world", "t": "now"},
+ {"k": "a_like", "e": "😍", "w": "I like…, but I don't like…", "fr": "J'aime…, mais je n'aime pas…", "s": "What do you like? What don't you like?", "sfr": "Qu'est-ce que tu aimes ? Qu'est-ce que tu n'aimes pas ?", "z": "like", "t": "now"},
+ {"k": "a_can", "e": "💪", "w": "I can…, but I can't…", "fr": "Je sais…, mais je ne sais pas…", "s": "What can you do? What can't you do?", "sfr": "Qu'est-ce que tu sais faire ? Qu'est-ce que tu ne sais pas faire ?", "z": "like", "t": "now"},
+ {"k": "a_yest", "e": "📺", "w": "Yesterday, I played…", "fr": "Hier, j'ai joué…", "s": "What did you do yesterday?", "sfr": "Qu'est-ce que tu as fait hier ?", "z": "past", "t": "past"},
+ {"k": "a_wkend", "e": "🎉", "w": "Last weekend, first I…, then I…", "fr": "Le week-end dernier, d'abord j'ai…, ensuite j'ai…", "s": "What did you do last weekend?", "sfr": "Qu'est-ce que tu as fait le week-end dernier ?", "z": "past", "t": "past"},
+ {"k": "a_went", "e": "🚗", "w": "Last week, I went to…", "fr": "La semaine dernière, je suis allée…", "s": "Where did you go last week?", "sfr": "Où est-ce que tu es allée la semaine dernière ?", "z": "past", "t": "past"},
+ {"k": "a_tom", "e": "🌅", "w": "Tomorrow, I am going to…", "fr": "Demain, je vais…", "s": "What are you going to do tomorrow?", "sfr": "Qu'est-ce que tu vas faire demain ?", "z": "future", "t": "future"},
+ {"k": "a_summer", "e": "🏖️", "w": "This summer, I am going to… because…", "fr": "Cet été, je vais… parce que…", "s": "What are you going to do this summer?", "sfr": "Qu'est-ce que tu vas faire cet été ?", "z": "future", "t": "future"},
+ {"k": "a_oneday", "e": "🚀", "w": "One day, I am going to…", "fr": "Un jour, je vais…", "s": "What are you going to do one day, when you grow up?", "sfr": "Qu'est-ce que tu vas faire un jour, quand tu seras grande ?", "z": "future", "t": "future"}
+];
+
+/* warm-up: questions 2 and 3 bring back Lessons 33 and 32 */
+var WST={"w1": ["How are you today?", [["I'm great, thanks!", "Ça va super, merci !"], ["I'm happy because…", "Je suis contente parce que…"], ["I'm excited because…", "Je suis tout excitée parce que…"]]], "w2": ["Can you tell me the story of Mimi's big adventure?", [["First, Mimi found a map.", "D'abord, Mimi a trouvé une carte."], ["Then she walked to the park. After that, she climbed a tall tree.", "Ensuite, elle a marché jusqu'au parc. Après ça, elle a grimpé dans un grand arbre."], ["Finally, she went home.", "Enfin, elle est rentrée à la maison."]]], "w3": ["What are you going to do this summer?", [["This summer, I am going to…", "Cet été, je vais…"], ["I am going to… because…", "Je vais… parce que…"], ["First, I am going to…, then I am going to…", "D'abord, je vais…, ensuite je vais…"]]], "w4": ["What is your favorite English lesson?", [["My favorite lesson is the lesson about…", "Ma leçon préférée, c'est la leçon sur…"], ["I like the lesson about… because…", "J'aime la leçon sur… parce que…"], ["I like Mimi's stories because…", "J'aime les histoires de Mimi parce que…"]]]};
+
+/* wheel: Lessons 33 and 32 twice each, then Lessons 30-31 and 29 */
+var W=[
+ ["🗺️", "In Mimi's big adventure, what did Mimi find first?", "Dans la grande aventure de Mimi, qu'est-ce que Mimi a trouvé d'abord ?", "First, Mimi found …", "D'abord, Mimi a trouvé …"],
+ ["🧶", "How does Mimi's adventure end?", "Comment se termine l'aventure de Mimi ?", "Finally, Mimi went … with her …", "Enfin, Mimi est rentrée … avec son …"],
+ ["🏖️", "You are at the beach! What are you going to do?", "Tu es à la plage ! Qu'est-ce que tu vas faire ?", "I am going to … because …", "Je vais … parce que …"],
+ ["🌅", "What are you going to do tomorrow? Why?", "Qu'est-ce que tu vas faire demain ? Pourquoi ?", "Tomorrow, I am going to … because …", "Demain, je vais … parce que …"],
+ ["🎉", "What did you do last weekend? First? And then?", "Qu'est-ce que tu as fait le week-end dernier ? D'abord ? Et ensuite ?", "First, I …, then I … because it was sunny.", "D'abord, j'ai …, ensuite j'ai … parce qu'il faisait beau."],
+ ["🛍️", "You are at the toy shop! What would you like?", "Tu es au magasin de jouets ! Qu'est-ce que tu voudrais ?", "I would like …, please. How much is it?", "Je voudrais …, s'il vous plaît. Ça coûte combien ?"]
+];
+
+/* story: Mimi's own show, the model (everything she says about herself comes from earlier lessons) */
+var S=[
+ ["s1", "dusk", "🌆 evening · le soir", "🎤", "Hello, everybody! Welcome to my show! My name is Mimi. I am three years old, and I am a cat.", "Bonjour, tout le monde ! Bienvenue à mon spectacle ! Je m'appelle Mimi. J'ai trois ans, et je suis un chat."],
+ ["s2", "dusk", "🌆 evening · le soir", "🏡", "I live in a house with a garden. In my room, there is a teddy bear on my bed.", "J'habite dans une maison avec un jardin. Dans ma chambre, il y a un ours en peluche sur mon lit."],
+ ["s3", "dusk", "🌆 evening · le soir", "🐞", "My friend Dot is a ladybug. She is kind and funny, and she can fly!", "Mon amie Dot est une coccinelle. Elle est gentille et drôle, et elle sait voler !"],
+ ["s4", "dusk", "🌆 evening · le soir", "🐟", "I like fish and milk, but I don't like water. Yesterday, I played with my ball of yarn.", "J'aime le poisson et le lait, mais je n'aime pas l'eau. Hier, j'ai joué avec ma pelote de laine."],
+ ["s5", "night", "🌙 night · la nuit", "😴", "Tomorrow, I am going to nap all day because a show is a lot of work! Thank you! Now it is your turn, Elina.", "Demain, je vais faire la sieste toute la journée parce qu'un spectacle, c'est beaucoup de travail ! Merci ! Maintenant, c'est ton tour, Elina."]
+];
+var Q=[
+ ["q1", "How old is Mimi?", "Mimi a quel âge ?", [["3️⃣ She is three years old.", "Elle a trois ans.", 1, "Yes! \"She is three years old.\" Mimi says: \"I am three years old.\"", "Oui ! « She is three years old. » Mimi dit : « I am three years old. »"], ["🔟 She is ten years old.", "Elle a dix ans.", 0, "Not quite: listen again. Mimi says: \"I am three years old.\"", "Pas tout à fait : écoute encore. Mimi dit : « I am three years old. »"], ["👵 She is fifty years old.", "Elle a cinquante ans.", 0, "Hmm, fifty is very old for a cat! Mimi says: \"I am three years old.\"", "Hmm, cinquante ans, c'est très vieux pour un chat ! Mimi dit : « I am three years old. »"]]],
+ ["q2", "Who is Dot?", "Qui est Dot ?", [["🐟 She is Mimi's fish.", "C'est le poisson de Mimi.", 0, "Not quite: Mimi likes fish… for dinner! Dot is Mimi's friend. She is a ladybug.", "Pas tout à fait : Mimi aime le poisson… pour le dîner ! Dot est l'amie de Mimi. C'est une coccinelle."], ["🐞 She is Mimi's friend. She is a ladybug.", "C'est l'amie de Mimi. C'est une coccinelle.", 1, "Yes! Dot is a ladybug. She is kind and funny, and she can fly.", "Oui ! Dot est une coccinelle. Elle est gentille et drôle, et elle sait voler."], ["🧸 She is Mimi's teddy bear.", "C'est l'ours en peluche de Mimi.", 0, "Not quite: the teddy bear is on Mimi's bed. Dot is Mimi's friend. She is a ladybug.", "Pas tout à fait : l'ours en peluche est sur le lit de Mimi. Dot est l'amie de Mimi. C'est une coccinelle."]]],
+ ["q3", "What is Mimi going to do tomorrow?", "Qu'est-ce que Mimi va faire demain ?", [["🏊 She is going to swim.", "Elle va nager.", 0, "Hmm, think: Mimi doesn't like water! She is going to nap all day.", "Hmm, réfléchis : Mimi n'aime pas l'eau ! Elle va faire la sieste toute la journée."], ["🧶 She is going to play with her yarn.", "Elle va jouer avec sa pelote de laine.", 0, "Not quite: that was yesterday. \"Yesterday, I played with my ball of yarn.\" Tomorrow, she is going to nap all day.", "Pas tout à fait : ça, c'était hier. « Yesterday, I played with my ball of yarn. » Demain, elle va faire la sieste toute la journée."], ["😴 She is going to nap all day.", "Elle va faire la sieste toute la journée.", 1, "Yes! \"She is going to nap all day because a show is a lot of work.\"", "Oui ! « She is going to nap all day because a show is a lot of work. »"]]],
+ ["q4", "It is YOUR show now! What do you want to talk about first?", "Maintenant, c'est TON spectacle ! De quoi tu veux parler en premier ?", [["💞 My family because…", "ma famille parce que…", 1, "Great idea! Tell me why, then start: \"In my family, there is…\"", "Bonne idée ! Dis-moi pourquoi, puis commence : « In my family, there is… »"], ["🧒 My friends because…", "mes amis parce que…", 1, "Great idea! Tell me why, then start: \"My friend is… and…\"", "Bonne idée ! Dis-moi pourquoi, puis commence : « My friend is… and… »"], ["😍 What I like because…", "ce que j'aime parce que…", 1, "Great idea! Tell me why, then start: \"I like…, but I don't like…\"", "Bonne idée ! Dis-moi pourquoi, puis commence : « I like…, but I don't like… »"], ["🚀 What I am going to do because…", "ce que je vais faire parce que…", 1, "Great idea! Tell me why, then start: \"I am going to…\"", "Bonne idée ! Dis-moi pourquoi, puis commence : « I am going to… »"]]]
+];
+
+/* sentence chain: her real yesterday, then her tomorrow (she taps only what is true for her) */
+var CHAIN=[
+ {"id": "yest", "em": "⏪", "name": "yesterday", "namefr": "hier", "frame": "Yesterday,", "fr": "Hier,", "pool": [{"k": "ch_y_school", "e": "🏫", "w": "went to school", "fr": "je suis allée à l'école", "c": "I went to school"}, {"k": "ch_y_out", "e": "🌳", "w": "played outside", "fr": "j'ai joué dehors", "c": "I played outside"}, {"k": "ch_y_game", "e": "🎲", "w": "played a game", "fr": "j'ai joué à un jeu", "c": "I played a game"}, {"k": "ch_y_tv", "e": "📺", "w": "watched TV", "fr": "j'ai regardé la télé", "c": "I watched TV"}, {"k": "ch_y_cook", "e": "🍳", "w": "cooked with my family", "fr": "j'ai cuisiné avec ma famille", "c": "I cooked with my family"}, {"k": "ch_y_help", "e": "🧹", "w": "helped at home", "fr": "j'ai aidé à la maison", "c": "I helped at home"}, {"k": "ch_y_walk", "e": "🐾", "w": "walked outside", "fr": "j'ai marché dehors", "c": "I walked outside"}, {"k": "ch_y_park", "e": "🏞️", "w": "went to the park", "fr": "je suis allée au parc", "c": "I went to the park"}]},
+ {"id": "tom", "em": "⏩", "name": "tomorrow", "namefr": "demain", "frame": "Tomorrow,", "fr": "Demain,", "pool": [{"k": "ch_t_school", "e": "🏫", "w": "go to school", "fr": "aller à l'école", "c": "I am going to go to school"}, {"k": "ch_t_out", "e": "🌳", "w": "play outside", "fr": "jouer dehors", "c": "I am going to play outside"}, {"k": "ch_t_read", "e": "📖", "w": "read a book", "fr": "lire un livre", "c": "I am going to read a book"}, {"k": "ch_t_draw", "e": "🎨", "w": "draw a picture", "fr": "faire un dessin", "c": "I am going to draw a picture"}, {"k": "ch_t_tv", "e": "📺", "w": "watch TV", "fr": "regarder la télé", "c": "I am going to watch TV"}, {"k": "ch_t_help", "e": "🧹", "w": "help at home", "fr": "aider à la maison", "c": "I am going to help at home"}, {"k": "ch_t_english", "e": "🗣️", "w": "speak English", "fr": "parler anglais", "c": "I am going to speak English"}]}
+];
+var CHAIN_UNIT='things',CHAIN_END='!';
+var CON=[["c_first", "first", "d'abord"], ["c_then", "then", "ensuite"], ["c_after", "after that", "après ça"], ["c_next", "next", "après"], ["c_finally", "and finally", "et enfin"]];
+
+/* sorting: the time of each card (before, now, later) */
+var TM={past:{en:'before',fr:'avant',clue:'"Yesterday", "last", "played", and "went" are about before.',cluefr:'« Yesterday », « last », « played » et « went » parlent d\'avant.'},now:{en:'now',fr:'maintenant',clue:'There is no "yesterday" and no "going to" here: it is about now.',cluefr:'Ici, il n\'y a pas de « yesterday » et pas de « going to » : ça parle de maintenant.'},future:{en:'later',fr:'plus tard',clue:'"Tomorrow", "this summer", "one day", and "I am going to" are about later.',cluefr:'« Tomorrow », « this summer », « one day » et « I am going to » parlent de plus tard.'}};
+var SORT={zones:[{id:'past',cls:'a',em:'⏪',name:'Before: yesterday, last week',fr:'avant : hier, la semaine dernière'},{id:'now',cls:'m',em:'▶️',name:'Now: today, every day',fr:'maintenant : aujourd\'hui, tous les jours'},{id:'future',cls:'e',em:'⏩',name:'Later: tomorrow, this summer, one day',fr:'plus tard : demain, cet été, un jour'}],
+ ok:function(it){return [it.t];},
+ right:function(it,ok){var t=TM[it.t];return '✅ Yes! "'+it.w+'" is about '+t.en+'. Now answer Mimi: '+it.s+'<span class="fr">Oui ! Ça parle de : '+t.fr+'. Maintenant, réponds à Mimi : '+it.sfr+'</span>';},
+ wrong:function(it,z){var t=TM[it.t];return '🤔 Hmm… Look at the words: "'+it.w+'" '+t.clue+' Try again!<span class="fr">Regarde bien les mots. '+t.cluefr+' Essaie encore !</span>';},
+ doneMsg:'Now tell me three things about YOU: one about before, one about now, and one about later!<span class="fr">Maintenant, dis-moi trois choses sur TOI : une sur avant, une sur maintenant et une sur plus tard !</span>'};
+
+/* critical thinking: intruder + one order (round 1 = how to do a show, round 2 = the timeline) */
+var FIX=[
+ {"cards": [{"k": "f_stage", "e": "🚶", "w": "walk onto the stage", "fr": "monter sur scène", "s": "walk onto the stage"}, {"k": "f_hello", "e": "👋", "w": "say hello and my name", "fr": "dire bonjour et mon prénom", "s": "say hello and my name"}, {"k": "f_tell", "e": "🎤", "w": "tell everyone about me", "fr": "parler de moi à tout le monde", "s": "tell everyone about me"}, {"k": "f_bow", "e": "🙇", "w": "say thank you and bow", "fr": "dire merci et saluer", "s": "say thank you and bow"}, {"k": "f_sleep", "e": "😴", "w": "go to sleep on the stage", "fr": "m'endormir sur scène", "s": "go to sleep on the stage"}], "intruder": "f_sleep", "order": ["f_stage", "f_hello", "f_tell", "f_bow"], "labels": [["First", "d'abord"], ["Then", "ensuite"], ["After that", "après ça"], ["Finally", "enfin"]], "intro": "How do I do a show? My cards are mixed up, and one card is <b>not</b> for a show. Which one? Why?", "introfr": "Comment on fait un spectacle ? Mes cartes sont mélangées, et une carte n'est <b>pas</b> pour un spectacle. Laquelle ? Pourquoi ?", "why": "I don't go to sleep on the stage! I sleep in my bed, after the show.", "whyfr": "Je ne m'endors pas sur scène ! Je dors dans mon lit, après le spectacle.", "belongs": "is something I do in a show.", "belongsfr": "est une chose que je fais dans un spectacle.", "hint": "Think: you walk onto the stage first. You say hello before you talk about you. And \"thank you\" comes at the very end!", "hintfr": "Réfléchis : on monte d'abord sur scène. On dit bonjour avant de parler de soi. Et « thank you » (merci), c'est tout à la fin !", "done": "You are ready for the stage! Now tell it: \"First, I walk onto the stage. Then I say hello and my name. After that, I tell everyone about me. Finally, I say thank you and bow.\"", "donefr": "Tu es prête pour la scène ! Maintenant, raconte : « D'abord, je monte sur scène. Ensuite, je dis bonjour et mon prénom. Après ça, je parle de moi à tout le monde. Enfin, je dis merci et je salue. »", "nextBtn": "➡ Round 2: the timeline", "back": "⬅ Back to round 1: the show"},
+ {"cards": [{"k": "f_yest", "e": "⏪", "w": "Yesterday, I played.", "fr": "Hier, j'ai joué.", "s": "Yesterday, I played."}, {"k": "f_today", "e": "▶️", "w": "Today, I am playing.", "fr": "Aujourd'hui, je joue.", "s": "Today, I am playing."}, {"k": "f_tom", "e": "⏩", "w": "Tomorrow, I am going to play.", "fr": "Demain, je vais jouer.", "s": "Tomorrow, I am going to play."}, {"k": "f_week", "e": "📅", "w": "Next week, I am going to play.", "fr": "La semaine prochaine, je vais jouer.", "s": "Next week, I am going to play."}, {"k": "f_blue", "e": "🔵", "w": "On Blueday, I play.", "fr": "Le « bleudi », je joue.", "s": "On Blueday, I play."}], "intruder": "f_blue", "order": ["f_yest", "f_today", "f_tom", "f_week"], "labels": [["Before", "avant"], ["Now", "maintenant"], ["Soon", "bientôt"], ["Later", "plus tard"]], "intro": "Here is my timeline, from before to later. Put it in order! But one card has a day that is <b>not</b> real. Which one? Why?", "introfr": "Voici ma ligne du temps, d'avant à plus tard. Mets-la dans l'ordre ! Mais une carte a un jour qui n'existe <b>pas</b>. Laquelle ? Pourquoi ?", "why": "Blueday is not a real day! Blue is a color. Now put the timeline in order.", "whyfr": "« Blueday », ce n'est pas un vrai jour ! « Blue » (bleu), c'est une couleur. Maintenant, mets la ligne du temps dans l'ordre.", "belongs": "has a real time word.", "belongsfr": "a un vrai mot pour dire quand.", "hint": "Think about time: yesterday is before today. Tomorrow is one day after today. And next week is later!", "hintfr": "Pense au temps : hier, c'est avant aujourd'hui. Demain, c'est un jour après aujourd'hui. Et la semaine prochaine, c'est plus tard !", "done": "Now make it true for YOU: \"Yesterday, I … Today, I am … Tomorrow, I am going to …\"", "donefr": "Maintenant, dis-le pour TOI, avec des choses vraies : « Yesterday, I … Today, I am … Tomorrow, I am going to … »", "nextBtn": "➡ Round 2: the timeline", "back": "⬅ Back to round 1: the show"}
+];
+
+/* true or silly: a quiz on the whole year; every TRUE sentence is a real fact */
+var TS=[
+ ["📅", "A week", "Une semaine", "7️⃣", "has seven days.", "a sept jours.", true, "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday: seven days!", "Lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche : sept jours !"],
+ ["🗓️", "A year", "Une année", "🔟", "has ten months.", "a dix mois.", false, "A year has twelve months.", "Une année a douze mois."],
+ ["🐧", "A penguin", "Un manchot", "✈️", "can fly.", "peut voler.", false, "A penguin can't fly, but it can swim very fast!", "Un manchot ne peut pas voler, mais il peut nager très vite !"],
+ ["🐒", "A monkey", "Un singe", "🌳", "can climb a tree.", "peut grimper aux arbres.", true, "Monkeys are great climbers.", "Les singes sont de très bons grimpeurs."],
+ ["🇫🇷", "The French word \"merci\"", "Le mot français « merci »", "🇺🇸", "is \"thank you\" in English.", "se dit « thank you » en anglais.", true, "\"Merci\" is \"thank you\". Thank you, Elina!", "« Merci » se dit « thank you ». Thank you, Elina !"],
+ ["🇺🇸", "In the USA,", "Aux États-Unis,", "💶", "people pay with euros.", "on paie avec des euros.", false, "In the USA, people pay with dollars. In France, people pay with euros.", "Aux États-Unis, on paie avec des dollars. En France, on paie avec des euros."],
+ ["📅", "After Monday", "Après lundi", "2️⃣", "comes Tuesday.", "vient mardi.", true, "Monday, then Tuesday!", "Lundi, puis mardi !"],
+ ["🐄", "A cow", "Une vache", "🐱", "says meow.", "fait « miaou ».", false, "A cow says moo. A cat says meow!", "Une vache fait « meuh ». C'est le chat qui fait « miaou » !"],
+ ["🔢", "Twenty and thirty", "Vingt et trente", "5️⃣", "make fifty.", "font cinquante.", true, "Twenty and thirty make fifty. You can count to fifty!", "Vingt et trente font cinquante. Tu sais compter jusqu'à cinquante !"],
+ ["🐞", "A ladybug", "Une coccinelle", "🐘", "is bigger than an elephant.", "est plus grande qu'un éléphant.", false, "A ladybug is very small. An elephant is very big!", "Une coccinelle est toute petite. Un éléphant est très grand !"],
+ ["🌟", "Elina", "Elina", "🗣️", "can speak English.", "sait parler anglais.", true, "Yes, you can! You can do a whole show in English.", "Oui, c'est vrai ! Tu sais faire tout un spectacle en anglais."],
+ ["🌟", "Elina", "Elina", "🐱", "is a cat.", "est un chat.", false, "Elina is a girl. Mimi is the cat!", "Elina est une fille. C'est Mimi, le chat !"]
+];
+
+/* sound spot: final M (am) against final N (an) */
+var SND={"m_am": "am", "m_an": "an", "m_some": "some", "m_sun": "sun", "m_team": "team", "m_teen": "teen", "m_them": "them", "m_then": "then"};
+var TWISTER="My name is Mimi, and I am at home with my mom!";
+
+/* would you rather */
+var WY=[
+ ["wy1", "Would you rather be the star of the show or watch the show?", "Tu préfères être la star du spectacle ou regarder le spectacle ?", ["🌟", "be the star", "être la star"], ["👀", "watch the show", "regarder le spectacle"]],
+ ["wy2", "In your show, would you rather sing a song or tell a story?", "Dans ton spectacle, tu préfères chanter une chanson ou raconter une histoire ?", ["🎵", "sing a song", "chanter une chanson"], ["📖", "tell a story", "raconter une histoire"]],
+ ["wy3", "Would you rather talk about your family or about your friends?", "Tu préfères parler de ta famille ou de tes amis ?", ["💞", "about my family", "de ma famille"], ["🧒", "about my friends", "de mes amis"]],
+ ["wy4", "Would you rather talk about yesterday or about tomorrow?", "Tu préfères parler d'hier ou de demain ?", ["⏪", "about yesterday", "d'hier"], ["⏩", "about tomorrow", "de demain"]],
+ ["wy5", "Would you rather do your show for Mimi or for your family?", "Tu préfères faire ton spectacle pour Mimi ou pour ta famille ?", ["🐱", "for Mimi", "pour Mimi"], ["🏠", "for my family", "pour ma famille"]],
+ ["wy6", "Would you rather read a book in English or watch a cartoon in English?", "Tu préfères lire un livre en anglais ou regarder un dessin animé en anglais ?", ["📚", "read a book", "lire un livre"], ["📺", "watch a cartoon", "regarder un dessin animé"]]
+];
+
+/* big talk = THE SHOW. Each box label holds her sentence starters; each choice is a thing she can talk about,
+   and the voice asks Mimi's question for it. Part 4 is the stretch: two or three linked sentences. */
+var SB=[
+ {"em": "👋", "lab": "Part 1 · Hello!<br><span style=\"font-weight:600;font-size:13px;line-height:1.5;display:inline-block;\">My name is…<br>I am … years old.<br>I live in…</span>", "fr": "Bonjour ! Je m'appelle… J'ai … ans. J'habite à…", "opts": [{"e": "🎂", "w": "my name + my age", "wfr": "mon prénom + mon âge", "s": "Hello! What is your name? How old are you?", "sfr": "Bonjour ! Comment tu t'appelles ? Tu as quel âge ?"}, {"e": "🏠", "w": "my name + where I live", "wfr": "mon prénom + où j'habite", "s": "Hello! What is your name? Where do you live?", "sfr": "Bonjour ! Comment tu t'appelles ? Où est-ce que tu habites ?"}, {"e": "👕", "w": "my name + what I am wearing", "wfr": "mon prénom + ce que je porte", "s": "Hello! What is your name? What are you wearing today?", "sfr": "Bonjour ! Comment tu t'appelles ? Qu'est-ce que tu portes aujourd'hui ?"}]},
+ {"em": "💛", "lab": "Part 2 · My world<br><span style=\"font-weight:600;font-size:13px;line-height:1.5;display:inline-block;\">In my family, there is…<br>My friend is… and…<br>I have a…<br>In my room, there is…</span>", "fr": "Mon monde : Dans ma famille, il y a… Mon ami(e) est… et… J'ai un(e)… Dans ma chambre, il y a…", "opts": [{"e": "💞", "w": "my family", "wfr": "ma famille", "s": "Who is in your family?", "sfr": "Qui est dans ta famille ?"}, {"e": "🧒", "w": "my friend", "wfr": "mon ami(e)", "s": "Who is your friend? Tell me about your friend!", "sfr": "Qui est ton ami ou ton amie ? Parle-moi de ton ami ou de ton amie !"}, {"e": "🐾", "w": "pets", "wfr": "les animaux", "s": "Do you have a pet? What animals do you like?", "sfr": "Tu as un animal de compagnie ? Quels animaux tu aimes ?"}, {"e": "🛏️", "w": "my room", "wfr": "ma chambre", "s": "What is in your room? Where is it?", "sfr": "Qu'est-ce qu'il y a dans ta chambre ? Où est-ce que c'est ?"}]},
+ {"em": "😍", "lab": "Part 3 · What I like<br><span style=\"font-weight:600;font-size:13px;line-height:1.5;display:inline-block;\">I like…, but I don't like…<br>I can…, but I can't…</span>", "fr": "Ce que j'aime : J'aime…, mais je n'aime pas… Je sais…, mais je ne sais pas…", "opts": [{"e": "🍕", "w": "food", "wfr": "ce que je mange", "s": "What food do you like? What food don't you like?", "sfr": "Qu'est-ce que tu aimes manger ? Qu'est-ce que tu n'aimes pas manger ?"}, {"e": "🐶", "w": "animals", "wfr": "les animaux", "s": "What animals do you like? What animals don't you like?", "sfr": "Quels animaux tu aimes ? Quels animaux tu n'aimes pas ?"}, {"e": "⚽", "w": "games", "wfr": "les jeux", "s": "What games do you like? What games don't you like?", "sfr": "Quels jeux tu aimes ? Quels jeux tu n'aimes pas ?"}, {"e": "💪", "w": "I can", "wfr": "je sais", "s": "What can you do? What can't you do?", "sfr": "Qu'est-ce que tu sais faire ? Qu'est-ce que tu ne sais pas faire ?"}]},
+ {"em": "🌟", "lab": "Part 4 · The big one<br><span style=\"font-weight:600;font-size:13px;line-height:1.5;display:inline-block;\">Yesterday, first I…, then I…<br>It was fun!<br>Tomorrow, I am going to… because…</span>", "fr": "La grande partie : Hier, d'abord j'ai…, ensuite j'ai… C'était amusant ! Demain, je vais… parce que…", "opts": [{"e": "⏪", "w": "yesterday", "wfr": "hier", "s": "What did you do yesterday? What did you do first? And then?", "sfr": "Qu'est-ce que tu as fait hier ? Qu'est-ce que tu as fait d'abord ? Et ensuite ?"}, {"e": "🎉", "w": "last weekend", "wfr": "le week-end dernier", "s": "What did you do last weekend? What did you do first? And then?", "sfr": "Qu'est-ce que tu as fait le week-end dernier ? Qu'est-ce que tu as fait d'abord ? Et ensuite ?"}, {"e": "⏩", "w": "tomorrow", "wfr": "demain", "s": "What are you going to do tomorrow? Why?", "sfr": "Qu'est-ce que tu vas faire demain ? Pourquoi ?"}, {"e": "🏖️", "w": "this summer", "wfr": "cet été", "s": "What are you going to do this summer? Why?", "sfr": "Qu'est-ce que tu vas faire cet été ? Pourquoi ?"}]}
+];
+
+/* My English Book, last page: three opinions she taps */
+var BOOK=[
+ {"id": "b1", "lbl": "⭐ My favorite English lesson is", "say": "My favorite English lesson is", "lblfr": "Ma leçon d'anglais préférée, c'est…", "opts": [{"e": "🐾", "w": "the lesson about pets", "fr": "la leçon sur les animaux de compagnie", "said": "the lesson about pets."}, {"e": "🎭", "w": "the lesson about costumes", "fr": "la leçon sur les déguisements", "said": "the lesson about costumes."}, {"e": "🥚", "w": "the egg hunt", "fr": "la chasse aux œufs", "said": "the egg hunt."}, {"e": "🐧", "w": "the lesson at the zoo", "fr": "la leçon au zoo", "said": "the lesson at the zoo."}, {"e": "🛍️", "w": "the lesson at the shop", "fr": "la leçon au magasin", "said": "the lesson at the shop."}, {"e": "🏖️", "w": "the lesson about the beach", "fr": "la leçon sur la plage", "said": "the lesson about the beach."}, {"e": "🗺️", "w": "Mimi's big adventure", "fr": "la grande aventure de Mimi", "said": "Mimi's big adventure."}, {"e": "🎤", "w": "my show", "fr": "mon spectacle", "said": "my show."}]},
+ {"id": "b2", "lbl": "💪 In English, I can", "say": "In English, I can", "lblfr": "En anglais, je sais…", "opts": [{"e": "❓", "w": "ask questions", "fr": "poser des questions", "said": "ask questions."}, {"e": "📖", "w": "tell a story", "fr": "raconter une histoire", "said": "tell a story."}, {"e": "🔢", "w": "count to fifty", "fr": "compter jusqu'à cinquante", "said": "count to fifty."}, {"e": "🙋", "w": "talk about myself", "fr": "parler de moi", "said": "talk about myself."}, {"e": "🎤", "w": "do a whole show", "fr": "faire tout un spectacle", "said": "do a whole show."}]},
+ {"id": "b3", "lbl": "🚀 This summer, I am going to", "say": "This summer, I am going to", "lblfr": "Cet été, je vais…", "opts": [{"e": "🗣️", "w": "speak English with my family", "fr": "parler anglais avec ma famille", "said": "speak English with my family."}, {"e": "🎵", "w": "sing songs in English", "fr": "chanter des chansons en anglais", "said": "sing songs in English."}, {"e": "📚", "w": "read a book in English", "fr": "lire un livre en anglais", "said": "read a book in English."}, {"e": "📺", "w": "watch a cartoon in English", "fr": "regarder un dessin animé en anglais", "said": "watch a cartoon in English."}, {"e": "🧸", "w": "teach English to my toys", "fr": "apprendre l'anglais à mes jouets", "said": "teach English to my toys."}]}
+];
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},1500);}
+function confetti(){var c=$('confetti');var em=CONFETTI;for(var i=0;i<40;i++){var s=document.createElement('i');s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*.8)+'s';c.appendChild(s);}setTimeout(function(){c.innerHTML='';},3600);}
+function frs(t){return t?'<span class="fr">'+t+'</span>':'';}
+var stars=0;function addStars(n){stars+=n;$('starN').textContent=stars;}
+$('starPlus').onclick=function(){addStars(1);toast('⭐ +1');};
+$('frBtn').onclick=function(){document.body.classList.toggle('no-fr');this.classList.toggle('on');};
+$('sndBtn').onclick=function(){sound=!sound;this.classList.toggle('on',sound);this.textContent=sound?'🔊':'🔇';if(!sound)stopAll();};
+document.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();play([b.dataset.a]);});});
+
+/* ---------- vocabulary lookup ---------- */
+A.forEach(function(a){T(a.k,a.s);});
+var BY={};A.forEach(function(a){BY[a.k]=a;});
+
+/* ---------- slides ---------- */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,dots=$('dots');
+slides.forEach(function(_,i){var d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.onclick=function(){go(i);};dots.appendChild(d);});
+function go(n){if(n<0||n>=slides.length)return;stopAll();$('toast').classList.remove('show');slides[cur].classList.remove('active');dots.children[cur].classList.remove('active');dots.children[cur].classList.add('done');cur=n;slides[cur].classList.add('active');dots.children[cur].classList.add('active');dots.children[cur].classList.remove('done');$('prevB').style.visibility=cur===0?'hidden':'visible';$('nextB').style.visibility=cur===slides.length-1?'hidden':'visible';window.scrollTo({top:0,behavior:'smooth'});if(cur===slides.length-1)ceremony();}
+window.goTo=go;$('prevB').onclick=function(){go(cur-1);};$('nextB').onclick=function(){go(cur+1);};$('prevB').style.visibility='hidden';
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+document.querySelectorAll('.qcard').forEach(function(q){q.addEventListener('click',function(){q.classList.toggle('asked');});});
+
+/* ---------- warm-up ---------- */
+for(var wk in WST)T(wk,WST[wk][0]);
+function showStarters(k){var w=WST[k];$('stWhich').textContent=w[0];$('warmStarters').innerHTML=w[1].map(function(x){return '<span class="starter">'+x[0]+'<span class="fr">'+x[1]+'</span></span>';}).join('');document.querySelectorAll('#warmQs .qcard').forEach(function(c){c.style.outline=c.dataset.st===k?'3px solid var(--gold)':'';});}
+document.querySelectorAll('#warmQs .qcard').forEach(function(c){c.addEventListener('click',function(){showStarters(c.dataset.st);});});showStarters('w1');
+
+/* ---------- wheel (review of earlier lessons) ---------- */
+W.forEach(function(w,i){T('r'+(i+1),w[1]);var s=document.createElement('span');var ang=i*60+30;s.textContent=w[0];s.style.transform='rotate('+ang+'deg) translate(0,-95px) rotate(-'+ang+'deg) translate(-50%,-50%)';$('wheel').appendChild(s);});
+var rot=0;
+$('spinWheel').onclick=function(){var pick=Math.floor(Math.random()*6),th=pick*60+30;rot=rot-(rot%360)+1440+((270-th)%360+360)%360;$('wheel').style.transform='rotate('+rot+'deg)';var w=W[pick];$('wq').innerHTML='…';setTimeout(function(){$('wq').innerHTML=w[0]+' '+w[1]+'<span class="fr">'+w[2]+'</span><span class="s">'+w[3]+frs(w[4])+'</span>';play(['r'+(pick+1)]);},3000);};
+
+/* ---------- story ---------- */
+S.forEach(function(p){T(p[0],p[4]);var d=document.createElement('div');d.className='panel '+p[1];d.id='p_'+p[0];d.innerHTML='<span class="tag">'+p[2]+'</span><div class="sc">'+p[3]+'</div><p>'+p[4]+'</p><span class="fr">'+p[5]+'</span>';d.onclick=function(){play([p[0]],hl);};$('story').appendChild(d);});
+function hl(k){document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('playing',x.id==='p_'+k);});}
+$('playStory').onclick=function(){play(S.map(function(p){return p[0];}),hl);};
+
+/* ---------- story quiz ---------- */
+Q.forEach(function(q){T(q[0],q[1]);var d=document.createElement('div');d.className='mcq';d.innerHTML='<div class="q"><button class="spk">🔊</button>'+q[1]+'</div><span class="fr">'+q[2]+'</span><div class="opts"></div><div class="why"></div>';d.querySelector('.spk').onclick=function(){play([q[0]]);};var o=d.querySelector('.opts'),why=d.querySelector('.why');q[3].forEach(function(op){var b=document.createElement('button');b.className='opt';b.innerHTML=op[0]+'<span class="fr">'+op[1]+'</span>';b.onclick=function(){b.classList.add(op[2]?'ok':'no');why.className='why show '+(op[2]?'good':'bad');why.innerHTML=(op[2]?'✅ ':'💡 ')+op[3]+'<span class="fr">'+op[4]+'</span>';};o.appendChild(b);});$('storyQuiz').appendChild(d);});
+
+/* ---------- words (grouped) + flash ---------- */
+G.forEach(function(g){var h=document.createElement('div');h.style.cssText='grid-column:1/-1;font-family:Poppins;font-weight:800;font-size:17px;color:var(--pool1);margin-top:6px;';h.innerHTML=g.em+' '+g.name+' <span class="fr inl">'+g.fr+'</span>';$('wordPics').appendChild(h);A.filter(function(a){return a.z===g.z;}).forEach(function(a){var d=document.createElement('div');d.className='pic';d.innerHTML='<div class="e">'+a.e+'</div><div class="w">'+a.w+'</div><span class="fr">'+a.fr+'</span>';d.onclick=function(){play([a.k]);};$('wordPics').appendChild(d);});});
+$('hideWords').onclick=function(){var h=this.dataset.h!=='1';this.dataset.h=h?'1':'0';this.innerHTML=h?'👀 Show the words <span class="fr inl">Montrer les mots</span>':'🙈 Hide the words <span class="fr inl">Cacher les mots</span>';document.querySelectorAll('#wordPics .pic').forEach(function(p){p.classList.toggle('hide',h);});};
+var flashBag=[],flashT=null,flashT2=null;
+var flashN=0;$('flashGot').onclick=function(){addStars(1);toast('⭐ +1');};
+$('flashGo').onclick=function(){flashN++;$('flashCount').textContent='Round '+flashN;if(!flashBag.length)flashBag=shuffle(A);var a=flashBag.pop();var f=$('flash');clearTimeout(flashT);clearTimeout(flashT2);f.innerHTML='<span class="e">'+a.e+'</span>';flashT=setTimeout(function(){f.innerHTML='<span class="e">⏳</span>Say it! / Dis-le !';flashT2=setTimeout(function(){f.innerHTML='<span class="e">'+a.e+'</span><span style="font-size:17px">'+a.s+'</span><span class="fr" style="color:#d9ccff">'+(a.sfr||a.fr)+'</span>';play([a.k]);},2500);},3000);};
+
+/* ---------- chain ---------- */
+var CBY={};CHAIN.forEach(function(m){m.pool.forEach(function(it){CBY[it.k]=it;T(it.k,it.c);});T('cm_'+m.id,m.frame);});
+CON.forEach(function(c){if(c[0])T(c[0],c[1]);});
+var chainMi=0,chain=[],chainDone=false;
+function conAt(i){if(i===0)return CON[0];if(chainDone&&i===chain.length-1)return CON[4];return CON[[1,2,3,1][(i-1)%4]];}
+function renderChainLv(){var l=$('chainLv');l.innerHTML='';[3,4,5].forEach(function(n,i){var sp=document.createElement('span');sp.className='lv'+(chain.length>=n&&chainDone?' done':'')+(!chainDone&&chain.length<n&&(i===0||chain.length>=n-1)?' on':'');sp.textContent='⭐ '+n+' '+CHAIN_UNIT;l.appendChild(sp);});}
+function renderChain(){var b=$('chainBox');var m=CHAIN[chainMi];if(!chain.length){b.innerHTML='<span style="color:#9aa">'+m.em+' '+m.frame+' … tap what she says first</span><span class="fr">'+m.fr+'… touche ce qu\'elle dit en premier</span>';}else{var html=m.em+' <b>'+m.frame+'</b> ';chain.forEach(function(k,i){var c=conAt(i)[1];html+=(c?'<span class="c">'+c+'</span> ':'')+CBY[k].c+(i<chain.length-1?', ':(chainDone?CHAIN_END:' …'));});b.innerHTML=html;}
+ var p=$('chainPics');p.innerHTML='';m.pool.forEach(function(it){var k=it.k;var d=document.createElement('div');d.className='pic'+(chain.indexOf(k)>=0||chainDone?' used':'');d.innerHTML='<div class="e">'+it.e+'</div><div class="w">'+it.w+'</div><span class="fr">'+it.fr+'</span>';d.onclick=function(){if(chainDone||chain.indexOf(k)>=0||chain.length>=6)return;chain.push(k);renderChain();renderChainLv();};p.appendChild(d);});
+ $('chainFinish').disabled=chain.length<2||chainDone;}
+function modeBtn(){var nx=CHAIN[(chainMi+1)%CHAIN.length];$('chainMode').innerHTML=nx.em+' Switch to: '+nx.name+' <span class="fr inl">'+nx.namefr+'</span>';}
+$('chainFinish').onclick=function(){if(chain.length<2)return;chainDone=true;renderChain();renderChainLv();addStars(chain.length>=5?3:chain.length>=4?2:1);toast('🔗 Now say the WHOLE chain! / Redis toute la chaîne !');};
+$('chainUndo').onclick=function(){if(chainDone){chainDone=false;}else chain.pop();renderChain();renderChainLv();};
+$('chainReset').onclick=function(){chain=[];chainDone=false;renderChainLv();renderChain();};
+$('chainMode').onclick=function(){chainMi=(chainMi+1)%CHAIN.length;modeBtn();chain=[];chainDone=false;renderChainLv();renderChain();};
+$('chainRead').onclick=function(){if(!chain.length)return;var keys=['cm_'+CHAIN[chainMi].id];chain.forEach(function(k,i){var c=conAt(i);if(c[0])keys.push(c[0]);keys.push(k);});play(keys);};
+modeBtn();renderChainLv();renderChain();
+
+/* ---------- sorting (no race) ---------- */
+SORT.zones.forEach(function(z){var d=document.createElement('div');d.className='zone '+z.cls;d.dataset.z=z.id;d.innerHTML='<h4>'+z.em+' '+z.name+'</h4><span class="fr">'+z.fr+'</span>';$('sortBoard').appendChild(d);});
+var ZBY={};SORT.zones.forEach(function(z){ZBY[z.id]=z;});
+var sortBag=[],sortCur=null;
+function nextSort(){if(!sortBag.length){sortCur=null;$('sortNow').innerHTML='<div class="e">🎉</div>All done!<span class="fr">Fini !</span>';$('sortMsg').innerHTML=SORT.doneMsg;document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('target');});return;}sortCur=sortBag.pop();$('sortNow').innerHTML='<div class="e">'+sortCur.e+'</div>'+sortCur.w+'<span class="fr">'+sortCur.fr+'</span>';document.querySelectorAll('.zone').forEach(function(z){z.classList.add('target');});}
+function startSort(){sortBag=shuffle(A);document.querySelectorAll('.zone .chip').forEach(function(c){c.remove();});$('sortMsg').textContent='';nextSort();}
+$('sortStart').onclick=startSort;
+document.querySelectorAll('.zone').forEach(function(z){z.onclick=function(){if(!sortCur)return;var it=sortCur,ok=SORT.ok(it);if(ok.indexOf(z.dataset.z)<0){$('sortMsg').innerHTML=SORT.wrong(it,ZBY[z.dataset.z]);return;}var c=document.createElement('span');c.className='chip';c.textContent=it.e+' '+it.w;z.appendChild(c);addStars(1);play([it.k]);$('sortMsg').innerHTML=SORT.right(it,ok);nextSort();};});
+startSort();
+
+/* ---------- critical thinking: intruder + order ---------- */
+var FBY={};FIX.forEach(function(r,ri){r.cards.forEach(function(c){FBY[c.k]=c;T(c.k,c.s);});r.labels.forEach(function(l,i){T('fl'+ri+'_'+i,l[0]);});});
+var fixR=0,fixStep=1,fixOrder=[],fixCards=[];
+function stepUI(){[1,2,3].forEach(function(i){$('fs'+i).className='st'+(i===fixStep?' on':'')+(i<fixStep?' ok':'');});}
+function renderFix(){var r=FIX[fixR];$('fixIntro').innerHTML=r.intro+'<span class="fr">'+r.introfr+'</span>';var m=$('mixed');m.innerHTML='';fixCards.forEach(function(k){var a=FBY[k];var d=document.createElement('div');d.className='mx'+(fixStep>1&&k===r.intruder?' out':'')+(fixOrder.indexOf(k)>=0?' placed':'');d.innerHTML='<div class="e">'+a.e+'</div><div class="w">'+a.w+'</div><span class="fr">'+a.fr+'</span>';d.onclick=function(){clickFix(k);};m.appendChild(d);});
+ var s=$('fixSlots');s.innerHTML='';if(fixStep>=2){r.labels.forEach(function(l,i){var k=fixOrder[i];var d=document.createElement('div');d.className='oslot';d.innerHTML='<div class="lab">'+l[0]+'<span class="fr" style="font-size:12px">'+l[1]+'</span></div>'+(k?'<div class="e">'+FBY[k].e+'</div><div class="w">'+FBY[k].s+'</div>':'<div class="e" style="opacity:.25">?</div>');s.appendChild(d);});}stepUI();}
+function clickFix(k){var r=FIX[fixR];if(fixStep===1){if(k===r.intruder){fixStep=2;$('fixMsg').innerHTML='✅ Yes! '+r.why+'<span class="fr">'+r.whyfr+'</span>';addStars(1);}else{$('fixMsg').innerHTML='🤔 Hmm, "'+FBY[k].w+'" '+r.belongs+' Look again!<span class="fr">« '+FBY[k].fr+' » '+r.belongsfr+' Regarde encore !</span>';}renderFix();return;}
+ if(fixStep===2){if(k===r.intruder||fixOrder.indexOf(k)>=0)return;fixOrder.push(k);play(['fl'+fixR+'_'+(fixOrder.length-1),k]);renderFix();if(fixOrder.length===4)checkFix();}}
+function same(a,b){return a.join('|')===b.join('|');}
+function checkFix(){var r=FIX[fixR];var good=same(fixOrder,r.order)||(r.alts||[]).some(function(o){return same(fixOrder,o);});
+ if(good){fixStep=3;$('fixMsg').innerHTML='🎉 '+r.done+'<span class="fr">'+r.donefr+'</span>';addStars(2);confetti();}else{$('fixMsg').innerHTML='💡 '+r.hint+' <br>Press "Try again".<span class="fr">'+r.hintfr+' Appuie sur « Try again ».</span>';}renderFix();}
+function startFix(r){fixR=r;fixStep=1;fixOrder=[];fixCards=shuffle(FIX[r].cards.map(function(c){return c.k;}));$('fixMsg').textContent='';renderFix();}
+$('fixReset').onclick=function(){if(fixStep===1){startFix(fixR);return;}fixOrder=[];fixStep=2;$('fixMsg').textContent='';renderFix();};
+$('fixNext').onclick=function(){startFix(fixR?0:1);this.innerHTML=fixR?FIX[0].back:FIX[1].nextBtn;};
+startFix(0);
+
+/* ---------- true or silly (every fact checked) ---------- */
+TS.forEach(function(t,i){T('ts'+i,t[1]+' '+t[4]);});
+var last=null,tsBag=[];
+$('spin').onclick=function(){if(!tsBag.length)tsBag=shuffle(TS.map(function(_,i){return i;}));var fin=tsBag.pop();var n=0;$('verdict').textContent='';var iv=setInterval(function(){var i=++n>12?fin:Math.floor(Math.random()*TS.length),t=TS[i];$('r1').innerHTML='<span class="e">'+t[0]+'</span>'+t[1]+'<span class="fr">'+t[2]+'</span>';$('r2').innerHTML='<span class="e">'+t[3]+'</span>'+t[4]+'<span class="fr">'+t[5]+'</span>';if(n>12){clearInterval(iv);last=i;$('verdict').innerHTML='Read it! True or silly?<span class="fr">Lis-la ! Vrai ou rigolo ?</span>';}},70);};
+$('sayIt').onclick=function(){if(last!==null)play(['ts'+last]);};
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){if(last===null){$('verdict').innerHTML='Press SPIN first!<span class="fr">Appuie d\'abord sur SPIN !</span>';return;}var t=TS[last],said=b.dataset.v==='true',right=said===t[6];if(right)addStars(1);$('verdict').innerHTML=(right?'✅ Yes! ':'🤔 Not quite! ')+(t[6]?'It\'s TRUE. ':'It\'s SILLY! ')+t[7]+(t[6]?'':' Now say the true sentence!')+'<span class="fr">'+(right?'Oui ! ':'Pas tout à fait ! ')+(t[6]?'C\'est VRAI. ':'C\'est RIGOLO ! ')+t[8]+(t[6]?'':' Maintenant, dis la phrase vraie !')+'</span>';};});
+
+/* ---------- sound spot ---------- */
+for(var sk in SND)T(sk,SND[sk]);T('snd_twister',TWISTER);
+var myst=null;$('mystery').onclick=function(){var ks=Object.keys(SND);myst=ks[Math.floor(Math.random()*ks.length)];play([myst]);$('thMsg').innerHTML='Which word? Say it! <button class="btn ghost" id="thShow" style="padding:4px 10px;font-size:14px">Show</button><span class="fr">Quel mot ? Dis-le !</span>';$('thShow').onclick=function(){$('thMsg').innerHTML='It was: <b>'+SND[myst]+'</b><span class="fr">C\'était : '+SND[myst]+'</span>';};};
+
+/* ---------- picture reveal ---------- */
+var revBag=[],revCur=null,revPts=9;
+function newReveal(){if(!revBag.length)revBag=shuffle(A);revCur=revBag.pop();$('revealPic').textContent=revCur.e;var t=$('tiles');t.innerHTML='';revPts=9;$('revealPts').textContent='Points for this round: 9';$('revealMsg').textContent='';for(var i=0;i<9;i++){var d=document.createElement('div');d.className='tile';d.textContent=i+1;d.onclick=function(){if(this.classList.contains('gone'))return;this.classList.add('gone');revPts--;$('revealPts').textContent='Points for this round: '+revPts;};t.appendChild(d);}}
+$('revealNew').onclick=newReveal;
+$('revealAll').onclick=function(){document.querySelectorAll('.tile').forEach(function(t){t.classList.add('gone');});$('revealMsg').innerHTML=revCur.s+'<span class="fr">'+(revCur.sfr||revCur.fr)+'</span>';play([revCur.k]);};
+$('revealGot').onclick=function(){var p=Math.max(1,revPts);addStars(p);$('revealAll').click();toast('⭐ +'+p+'!');};
+newReveal();
+
+/* ---------- would you rather ---------- */
+WY.forEach(function(w){T(w[0],w[1]);});
+var wyI=0;function renderWY(){var w=WY[wyI];$('wyrQ').textContent=w[1];$('wyrQfr').textContent=w[2];[['wyrA',w[3]],['wyrB',w[4]]].forEach(function(p){var el=$(p[0]);el.className='side';el.innerHTML='<span class="e">'+p[1][0]+'</span>'+p[1][1]+'<span class="fr">'+p[1][2]+'</span>';el.onclick=function(){$('wyrA').classList.remove('on');$('wyrB').classList.remove('on');el.classList.add('on');};});}
+$('wyrSpk').onclick=function(){play([WY[wyI][0]]);};$('wyrNext').onclick=function(){wyI=(wyI+1)%WY.length;renderWY();};renderWY();
+
+/* ---------- big talk storyboard ---------- */
+SB.forEach(function(c,ci){var d=document.createElement('div');d.className='sb';d.innerHTML='<div class="lab">'+c.em+' '+c.lab+'<span class="fr">'+c.fr+'</span></div><div class="choices"></div><div class="said"></div>';var ch=d.querySelector('.choices'),said=d.querySelector('.said');c.opts.forEach(function(o,oi){var key='sb'+ci+'_'+oi;T(key,o.s);var b=document.createElement('button');b.innerHTML=o.e+'<div style="font-size:11px">'+o.w+'</div>'+(o.wfr?'<span class="fr" style="font-size:10px">'+o.wfr+'</span>':'');b.title=o.w;b.onclick=function(){ch.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');said.innerHTML=o.s+'<span class="fr" style="font-size:13px;font-weight:500">'+o.sfr+'</span>';play([key]);};ch.appendChild(b);});$('storyboard').appendChild(d);});
+document.querySelectorAll('.lvl').forEach(function(l){l.onclick=function(){document.querySelectorAll('.lvl').forEach(function(x){x.classList.remove('on');});l.classList.add('on');toast('🎭 Round: '+l.childNodes[1].textContent.trim()+'! '+VOICE_TOAST+' ⭐');};});
+
+/* ---------- book (tap choices, saved in this browser) ---------- */
+var book={};try{book=JSON.parse(localStorage.getItem(BOOK_KEY)||'{}');}catch(e){}
+BOOK.forEach(function(l){l.opts.forEach(function(o,oi){T(l.id+'_'+oi,l.say+' '+o.said);});var d=document.createElement('div');d.className='bline';d.innerHTML='<span class="lbl">'+l.lbl+'</span><span class="said"></span><span class="fr">'+l.lblfr+'</span><div class="choices"></div>';var said=d.querySelector('.said'),ch=d.querySelector('.choices');function show(i){said.textContent=(i!==undefined&&l.opts[i])?l.opts[i].said:'…';}show(book[l.id]);l.opts.forEach(function(o,oi){var b=document.createElement('button');b.innerHTML=o.e+' '+o.w+'<span class="fr" style="font-size:11.5px">'+o.fr+'</span>';if(book[l.id]===oi)b.classList.add('on');b.onclick=function(){ch.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');book[l.id]=oi;show(oi);try{localStorage.setItem(BOOK_KEY,JSON.stringify(book));}catch(e){}};ch.appendChild(b);});$('book').appendChild(d);});
+$('readBook').onclick=function(){var keys=[];BOOK.forEach(function(l){if(book[l.id]!==undefined&&l.opts[book[l.id]])keys.push(l.id+'_'+book[l.id]);});play(keys);};
+
+/* ---------- ceremony ---------- */
+T('praise',PRAISE);
+function ceremony(){$('stStars').textContent=stars;$('stMedal').textContent=stars>=40?'🥇':stars>=25?'🥈':'🥉';}
+document.querySelectorAll('.cando').forEach(function(c){c.onclick=function(){c.classList.toggle('ok');};});
+$('medal').onclick=function(){confetti();play(['praise']);ceremony();toast((stars>=40?'🥇 Gold':stars>=25?'🥈 Silver':'🥉 Bronze')+' medal!');};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+})();
+</script>
+<div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body>
+</html>

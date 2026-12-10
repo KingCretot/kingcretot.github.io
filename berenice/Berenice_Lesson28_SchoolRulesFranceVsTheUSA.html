@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="google" content="notranslate">
+<title>Bérénice • Lesson 28 — School Rules: France vs. the USA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#F4B400; --sun-deep:#A6821B;
+  --sky:#0F8B8D; --sky-deep:#0A5F60;
+  --coral:#E8573C; --coral-deep:#8E1B20;
+  --leaf:#4A9C5D; --leaf-deep:#2F5233;
+  --grape:#7c3aed; --pink:#E85D9A; --orange:#F28C28;
+  --cream:#fff8ea; --ink:#25324a;
+  --good:#22c55e; --bad:#ef4444;
+  --kce-navy:#0A1F3D; --kce-navyband:#0A2540; --kce-gold:#C9A84C; --kce-blue:#0047BA; --kce-red:#DB2F30;
+  --accent:#0F8B8D; --accent-deep:#0A5F60;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',Arial,sans-serif;font-size:20px;line-height:1.5;color:var(--ink);
+  background:radial-gradient(circle at 6% 10%,rgba(242,140,40,.20) 0,transparent 40%),radial-gradient(circle at 94% 85%,rgba(124,58,237,.14) 0,transparent 42%),linear-gradient(180deg,#fff4e3 0%,#fff 100%);min-height:100vh;overflow-x:hidden}
+.kce-mast{background:var(--kce-navyband);display:flex;align-items:center;gap:12px;padding:12px 20px}
+.kce-mono{width:34px;height:34px;flex:none;border:2px solid var(--kce-gold);display:flex;align-items:center;justify-content:center;color:var(--kce-gold);font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:15px}
+.kce-word{color:var(--kce-gold);font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:700;line-height:1}
+.kce-tag{font-size:7px;letter-spacing:2px;color:#fff;margin-top:3px;font-weight:700}
+.kce-tag .g{color:var(--kce-gold)} .kce-tag .r{color:var(--kce-red)}
+.kce-band{height:3px;display:flex}.kce-band i{flex:1}.kce-band .b1{background:var(--kce-blue)}.kce-band .b2{background:var(--kce-gold)}.kce-band .b3{background:var(--kce-red)}
+.stage{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.hud{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--accent);border-radius:22px;padding:10px 18px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.hud-brand{font-family:'Caprasimo',Georgia,serif;font-size:21px;color:var(--accent-deep)}
+.hud-stat{font-weight:700;font-size:18px;background:var(--cream);padding:6px 14px;border-radius:12px;border:2px solid var(--sun);color:#8a5a00}
+.hud-spacer{flex:1}
+.pill{border:none;border-radius:50px;padding:8px 16px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:13px;cursor:pointer}
+.pill.fr-toggle{background:#ede9fe;color:var(--grape)}
+.pill.star-btn{background:var(--sun);color:var(--kce-navy)}
+.namedate{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px;font-family:Arial,sans-serif;font-size:15px;color:var(--kce-navy);background:#fff;border:2px dashed var(--kce-gold);border-radius:12px;padding:8px 16px}
+.namedate b{font-family:Georgia,serif}
+.progress{height:10px;background:#eee;border-radius:99px;margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--pink),var(--grape));transition:width .5s}
+.slide{display:none;background:#fff;border:3px solid var(--accent);border-radius:26px;padding:24px 28px;margin-top:14px;box-shadow:0 12px 34px rgba(0,0,0,.07);animation:slideIn .45s ease;position:relative}
+.slide.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.slide-count{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:13px;color:#7a869a;text-transform:uppercase;letter-spacing:1px}
+.minutes{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:13px;background:#e0f2f1;color:var(--sky-deep);padding:4px 12px;border-radius:99px}
+.slide-title{font-family:'Caprasimo',Georgia,serif;font-size:36px;color:var(--accent-deep);text-align:center;line-height:1.15}
+.slide-sub{text-align:center;font-size:19px;color:#4b5563;margin-top:4px}
+.fr{color:#7c5cc4;font-style:italic;font-weight:500;font-size:.78em;display:block;margin-top:3px;line-height:1.35}
+body.hide-fr .fr{display:none!important}
+.goal{margin:18px auto 0;max-width:760px;background:linear-gradient(135deg,#fff3d6,#ffe4ef);border:3px solid var(--sun);border-radius:20px;padding:18px 22px;text-align:center}
+.goal .big{font-family:'Caprasimo',Georgia,serif;font-size:26px;color:var(--coral-deep)}
+.emoji-row{font-size:54px;text-align:center;margin:14px 0 4px;letter-spacing:8px}
+.how{max-width:760px;margin:16px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.how div{background:var(--cream);border-radius:16px;padding:12px 14px;font-size:17px;text-align:center;border:2px solid #f3dfb5}
+/* chat */
+.chat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:16px}
+.chat-card{border:3px solid var(--sky);border-radius:18px;padding:14px 16px;background:#f3fbfb;cursor:pointer;transition:transform .15s}
+.chat-card:hover{transform:translateY(-2px)}
+.chat-card h4{font-family:'Caprasimo',Georgia,serif;font-size:22px;color:var(--sky-deep);font-weight:400}
+.starters{display:none;margin-top:10px;gap:8px;flex-direction:column}
+.chat-card.open .starters{display:flex}
+.starter{background:#fff;border:2px solid var(--sky);border-radius:12px;padding:8px 12px;font-weight:700;font-size:17px}
+.starter .fr{font-weight:500}
+.askback{display:inline-block;margin-top:8px;background:var(--sun);color:var(--kce-navy);font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;font-family:'Poppins',Arial,sans-serif}
+.tap-hint{font-size:14px;color:#7a869a;margin-top:6px}
+/* vocab */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.vcard{perspective:800px;height:170px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+.vfront{border:3px solid var(--orange);background:#fff7ed}
+.vfront .em{font-size:56px;line-height:1.1}
+.vfront .w{font-weight:800;font-size:19px;margin-top:6px}
+.vback{transform:rotateY(180deg);background:linear-gradient(135deg,#ede9fe,#fce7f3);border:3px solid var(--grape);font-size:16px}
+.vback .ex{font-weight:700;color:var(--ink)}
+/* wheel */
+.wheel-wrap{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:4px;padding:12px 4px 8px;overflow:hidden}
+.wheel-box{position:relative;width:420px;height:420px;max-width:90vw;max-height:90vw}
+.wheel-box canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform 4.2s cubic-bezier(.12,.8,.2,1)}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid var(--kce-navy);z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid var(--kce-gold);display:flex;align-items:center;justify-content:center;font-size:30px;z-index:2}
+.wheel-q{flex:1;min-width:min(300px,100%);max-width:520px;background:linear-gradient(135deg,#fff3d6,#e0f2fe);border:3px solid var(--sun);border-radius:22px;padding:22px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.wheel-q .q{font-family:'Caprasimo',Georgia,serif;font-size:27px;color:var(--kce-navy);line-height:1.25}
+.wheel-q .st{margin-top:10px;font-size:17px;font-weight:700;color:var(--sky-deep)}
+.big-btn{display:inline-block;border:none;border-radius:16px;padding:14px 28px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--orange),var(--coral));box-shadow:0 6px 16px rgba(232,87,60,.35)}
+.big-btn:disabled{opacity:.5;cursor:default}
+.center{text-align:center;margin-top:14px}
+/* builder */
+.builder-pic{font-size:64px;text-align:center;margin-top:10px}
+.builder-prompt{text-align:center;font-weight:700;font-size:19px}
+.answer-line{min-height:70px;border:3px dashed var(--grape);border-radius:16px;margin:14px 0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#faf5ff}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{border:3px solid var(--sky);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:20px;cursor:pointer;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.tile.used{visibility:hidden}
+.answer-line .tile{border-color:var(--grape);background:#fff}
+.row-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.sm-btn{border:none;border-radius:12px;padding:10px 18px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:15px;cursor:pointer;background:#e5e7eb;color:var(--ink)}
+.sm-btn.go{background:var(--leaf);color:#fff}
+.feedback{text-align:center;font-weight:800;font-size:19px;min-height:30px;margin-top:10px}
+.feedback.ok{color:#15803d}.feedback.no{color:#b91c1c}
+.round-tag{text-align:center;font-family:'Poppins',Arial,sans-serif;font-weight:700;color:#7a869a;font-size:14px;margin-top:6px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* mcq */
+.mcq-scene{font-size:62px;text-align:center;margin-top:8px}
+.mcq-q{font-family:'Caprasimo',Georgia,serif;font-size:25px;color:var(--kce-navy);text-align:center;margin:8px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.opt{border:3px solid var(--sky);background:#fff;border-radius:16px;padding:14px 16px;font-size:19px;font-weight:700;cursor:pointer;text-align:left;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.opt.right{background:#dcfce7;border-color:var(--good)}
+.opt.wrong{background:#fee2e2;border-color:var(--bad)}
+.explain{margin-top:12px;background:var(--cream);border-left:6px solid var(--sun);border-radius:12px;padding:12px 16px;font-size:18px;display:none}
+.explain.show{display:block}
+/* this or that */
+.tot-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}
+.tot{border:3px solid var(--pink);background:#fff0f6;border-radius:20px;padding:18px;text-align:center;cursor:pointer;font-weight:800;font-size:20px;transition:transform .15s}
+.tot .em{font-size:52px;display:block}
+.tot.pick{background:var(--pink);color:#fff;transform:scale(1.04)}
+.tot.pick .fr{color:#fff}
+.vs{font-family:'Caprasimo',Georgia,serif;font-size:30px;color:var(--grape)}
+.say-box{margin-top:14px;text-align:center;background:#ecfeff;border:2px solid var(--sky);border-radius:14px;padding:12px;font-weight:700;font-size:19px}
+/* memory */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto}
+.mem{height:110px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12);padding:6px;user-select:none}
+.mem .face{display:none}
+.mem.open,.mem.done{background:#fff;color:var(--ink);border-color:var(--sky)}
+.mem.open .face,.mem.done .face{display:block}
+.mem.open .back,.mem.done .back{display:none}
+.mem.done{border-color:var(--good);background:#dcfce7}
+.mem .face.e{font-size:46px}
+/* true or silly */
+.tos-card{max-width:760px;margin:16px auto 0;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:3px solid var(--orange);border-radius:22px;padding:22px;text-align:center}
+.tos-card .em{font-size:56px}
+.tos-card .st{font-family:'Caprasimo',Georgia,serif;font-size:26px;color:var(--kce-navy);margin-top:6px}
+.tos-btns{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.tos-btns button{min-width:170px}
+.btn-true{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+.btn-silly{background:linear-gradient(135deg,#a855f7,#7c3aed)!important}
+/* sort */
+.sort-item{max-width:760px;margin:14px auto 0;background:#fff;border:3px solid var(--kce-navy);border-radius:18px;padding:16px;text-align:center;font-weight:800;font-size:22px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.bucket{border-radius:18px;padding:14px;text-align:center;cursor:pointer;color:#fff;font-weight:800;font-size:19px;border:none;font-family:'Quicksand',Arial,sans-serif}
+.bucket small{display:block;font-weight:600;font-size:14px;opacity:.95;margin-top:4px}
+.bucket .cnt{display:block;font-size:14px;margin-top:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:2px}
+.rule-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.rule{border-radius:16px;padding:12px 14px;color:#fff;font-size:17px}
+.rule b{font-size:20px;display:block}
+/* day plan */
+.plan-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.plan-col{border:3px solid var(--sun);border-radius:18px;padding:12px;background:#fffbeb}
+.plan-col h4{font-family:'Caprasimo',Georgia,serif;font-weight:400;font-size:21px;color:var(--sun-deep);text-align:center;margin-bottom:8px}
+.chip{display:block;width:100%;text-align:left;border:2px solid #f3dfb5;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.chip.sel{background:var(--sun);border-color:var(--sun-deep)}
+.story{margin-top:16px;background:linear-gradient(135deg,#e0f2fe,#ede9fe);border:3px solid var(--grape);border-radius:20px;padding:18px 22px;font-size:21px;font-weight:700;line-height:1.6;display:none}
+.story.show{display:block}
+.story .conn{color:var(--coral-deep)}
+/* talk */
+.check-list{max-width:760px;margin:16px auto 0;display:flex;flex-direction:column;gap:10px}
+.check{display:flex;align-items:center;gap:14px;border:3px solid var(--leaf);border-radius:16px;padding:12px 16px;background:#f0fdf4;cursor:pointer;font-weight:700;font-size:19px}
+.check .box{width:34px;height:34px;flex:none;border-radius:10px;border:3px solid var(--leaf);display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff}
+.check.done{background:#bbf7d0}
+/* 2 truths */
+.ttl-list{max-width:760px;margin:14px auto 0;display:flex;flex-direction:column;gap:10px}
+/* victory */
+.victory{text-align:center;padding:10px}
+.medal{font-size:110px;line-height:1.1;margin-top:8px}
+.victory .score{font-family:'Caprasimo',Georgia,serif;font-size:34px;color:var(--accent-deep);margin-top:6px}
+.tiers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tiers div{background:var(--cream);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;border:2px solid #f3dfb5}
+.tiers div.on{background:var(--sun);border-color:var(--sun-deep)}
+/* tutor */
+details.tutor{margin-top:18px;background:#f1f5f9;border-radius:12px;padding:8px 14px;font-size:15px;font-family:Arial,sans-serif;color:#334155}
+details.tutor summary{cursor:pointer;font-weight:700;color:var(--kce-navy)}
+details.tutor p{margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.nav-btn{background:linear-gradient(135deg,var(--accent),var(--accent-deep));border:none;color:#fff;padding:13px 26px;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.5px}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.nav-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nav-dots button{width:14px;height:14px;border-radius:50%;border:none;background:#d1d5db;cursor:pointer;padding:0}
+.nav-dots button.on{background:var(--accent)}
+footer{margin-top:22px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#64748b;line-height:1.6}
+footer .prov{color:var(--kce-navy);font-weight:700}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-120px);background:var(--kce-navy);color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;font-size:19px;z-index:50;transition:transform .35s;font-family:'Poppins',Arial,sans-serif}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media(max-width:700px){.slide{padding:18px 14px}.wheel-q .q{font-size:22px}.slide-title{font-size:28px}.tot-row{grid-template-columns:1fr}.vs{text-align:center}.mem-grid{grid-template-columns:repeat(3,1fr)}.wheel-box{width:320px;height:320px}}
+</style>
+</head>
+<body class="notranslate " translate="no">
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="kce-mast">
+  <div class="kce-mono">KC</div>
+  <div>
+    <div class="kce-word">KingCretot Experience</div>
+    <div class="kce-tag">EDUCATE. <span class="g">EMPOWER.</span> <span class="r">EXCEL.</span></div>
+  </div>
+</div>
+<div class="kce-band"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<div class="stage">
+  <div class="hud">
+    <div class="hud-brand" id="hudBrand"></div>
+    <div class="hud-stat">⭐ <span id="stars">0</span> stars</div>
+    <div class="hud-spacer"></div>
+    <button class="pill star-btn" id="starBtn" title="Tutor: tap for every full English sentence">+1 ⭐ Full sentence</button>
+    <button class="pill fr-toggle" id="frBtn">FR: ON</button>
+  </div>
+  <div class="namedate"><span><b>Name:</b> <span id="stuName"></span></span><span><b>Date:</b> <span id="today"></span></span><span><b>Lesson:</b> <span id="lessonName"></span></span></div>
+  <div class="progress"><i id="prog"></i></div>
+
+  <div id="slides"></div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn">◀ Back</button>
+    <div class="nav-dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn">Next ▶</button>
+  </div>
+
+  <footer>
+    KingCretot Experience, LLC · PO Box 2322, Arcadia, FL 34265 · kingcretot.com · kce@kingcretot.com<br>
+    <span class="prov">Approved Provider: Step Up For Students · Arizona ESA · West Virginia Hope Scholarship</span>
+  </footer>
+</div>
+
+<script>
+const L = {"brand": "Bérénice • Lesson 28", "student": "Bérénice", "lesson": "Lesson 28 — School Rules: France vs. the USA", "slides": [{"type": "intro", "min": 2, "title": "🏫 School Rules: France vs. the USA 🗽", "sub": "Season Two, Episode 28 — today's guest crossed an ocean, got 11 out of 20 on her first test… and thought her year was over.", "subFr": "Saison 2, épisode 28 — l'invitée du jour a traversé un océan, a eu 11 sur 20 à son premier contrôle… et a cru que son année était fichue.", "emojis": "🏫🇫🇷🇺🇸📏🚌", "goal": "I can compare school rules in France and the USA with have to, don't have to and are allowed to, and argue which rule should change.", "goalFr": "Je peux comparer les règles scolaires en France et aux États-Unis avec have to, don't have to et are allowed to, et défendre mon avis sur la règle qu'il faudrait changer.", "how": [["⭐ Detailed answer = star", "Réponse détaillée = étoile"], ["🧠 Beat the grammar challenges", "Réussis les défis de grammaire"], ["🎙️ Stretch turn: argue for 60 to 90 seconds — and answer the other side", "Défi : argumente pendant 60 à 90 secondes — et réponds à l'avis contraire"]], "tutor": "Guest: Tessa Whitfield, 16, from Madison, Wisconsin, USA — she is spending a school year as an exchange student at a lycée in Nantes, where she lives with a host family. AT HER HIGH SCHOOL IN MADISON: classes start at 8:00 and end at 3:15; lunch lasts 25 minutes and students aren't allowed to leave campus; she has to carry a hall pass to leave class; students have to follow a dress code (no hats in class) but they don't have to wear a uniform; she is allowed to choose electives (she takes photography) and she plays on the school softball team; she got her driver's license at 16 and drives to school. IN NANTES: some days she has class until 6:00 p.m.; the lunch break lasts an hour and a half and she eats a hot meal in the cafeteria; she is allowed to leave school during a free period (her host parents signed a form); she isn't allowed to drive (her exchange program forbids it); school sports are much smaller at her lycée: there is a sports association (the UNSS, on Wednesday afternoons), but no big school teams that everyone comes to watch — her host sister plays handball at a club in town. Her first history test came back with 11 out of 20: she thought it was a disaster (at home, 55 percent is a failing grade) until her host sister told her that 11 was fine. Her opinion: French schools should make much more room for clubs and teams, and American schools should give students a real lunch break. Her line: “Every school has rules. The interesting question is why.” Targets: have to / has to (obligation), don't have to (NO obligation — it is NOT “mustn't”), are allowed to / aren't allowed to (permission), should (opinion about a rule). IMPORTANT: Tessa's two schools are invented, so everything about them is “at her school.” The general facts are on the True or Silly slide and are worded with “many” and “most” on purpose: rules change from one school and one state to the next. Ask Bérénice about HER school every time. Stage 2, “Argue it”: the stretch turn on the “On Air” slide is a 60–90 second argument with an answer to the other side. The warm-up brings back Episodes 24–27. FR lines are ON by default."}, {"type": "chat", "min": 4, "title": "💬 Warm-Up Chat", "sub": "Tap a question for answer starters. Then ask Jonathan back!", "subFr": "Touche une question pour des débuts de réponse. Puis pose-la à Jonathan !", "items": [{"q": "How are you today? What was the best moment of your week — and the most boring one?", "fr": "Comment vas-tu aujourd'hui ? Quel a été le meilleur moment de ta semaine — et le plus ennuyeux ?", "starters": [["The best moment was… It was even better than…", "Le meilleur moment, c'était… C'était encore mieux que…"], ["The most boring moment was…", "Le moment le plus ennuyeux, c'était…"], ["Honestly, the hardest day was…", "Honnêtement, la journée la plus difficile, c'était…"]]}, {"q": "At your school, what is recycled and what is thrown away? What should your school do better?", "fr": "Dans ton établissement, qu'est-ce qui est recyclé et qu'est-ce qui est jeté ? Qu'est-ce qu'il devrait mieux faire ?", "starters": [["At my school, paper is… but… are thrown away.", "Dans mon établissement, le papier est… mais… sont jetés."], ["I think we ought to…", "Je pense que nous devrions…"], ["The school should…", "L'établissement devrait…"]]}, {"q": "School cafeteria food: good or bad? Give me your main reason — and one more.", "fr": "La nourriture de la cantine : bonne ou mauvaise ? Donne-moi ta raison principale — et une autre.", "starters": [["The main reason is that… What's more, …", "La raison principale, c'est que… En plus, …"], ["On the other hand, …", "D'un autre côté, …"]]}, {"q": "Which school rule was invented by someone who has never been a student, in your opinion?", "fr": "À ton avis, quelle règle de l'école a été inventée par quelqu'un qui n'a jamais été élève ?", "starters": [["I think the rule about… was invented by…", "Je pense que la règle sur… a été inventée par…"], ["The strangest rule at my school is…", "La règle la plus étrange de mon établissement, c'est…"]]}], "tutor": "Recycling on purpose: Q1 = superlatives (Episode 25); Q2 = present passive + should / ought to (Episode 27); Q3 = the main reason is… / what's more… / on the other hand… (Episode 26); Q4 = “was invented by” (Episode 24) and it opens today's topic. She asks you each question back. Keep it quick: the debate at the end needs the time."}, {"type": "vocab", "min": 4, "title": "🏫 School Rules Vocabulary", "sub": "Tap to flip. Read the example, then make your own sentence about YOUR school!", "subFr": "Touche pour retourner. Lis l'exemple, puis fais ta propre phrase sur TON établissement !", "items": [{"e": "🌍", "w": "an exchange student", "ex": "Tessa is an exchange student in Nantes this year.", "fr": "un(e) élève en échange scolaire"}, {"e": "🏡", "w": "a host family", "ex": "Her host family lives ten minutes from the lycée.", "fr": "une famille d'accueil"}, {"e": "📏", "w": "a rule", "ex": "Every school has rules — but not the same ones.", "fr": "une règle"}, {"e": "🧐", "w": "strict", "ex": "Tessa's school in Madison is strict about leaving class.", "fr": "strict(e) / sévère"}, {"e": "🔒", "w": "have to", "ex": "In Madison, she has to carry a hall pass to leave class.", "fr": "devoir / être obligé(e) de"}, {"e": "✅", "w": "be allowed to", "ex": "In Nantes, she is allowed to leave school during a free period.", "fr": "avoir le droit de / être autorisé(e) à"}, {"e": "🧢", "w": "a dress code", "ex": "Her American school has a dress code: no hats in class.", "fr": "un code vestimentaire"}, {"e": "🎫", "w": "a hall pass", "ex": "A hall pass shows that a teacher let you leave the room.", "fr": "un laissez-passer pour circuler dans les couloirs"}, {"e": "🕙", "w": "a free period", "ex": "On Tuesdays, Tessa has a free period at ten.", "fr": "une heure libre / une heure de permanence"}, {"e": "📷", "w": "an elective", "ex": "Photography is the elective that Tessa chose in Madison.", "fr": "une option / une matière facultative"}, {"e": "😬", "w": "get in trouble", "ex": "If you leave campus at lunch, you get in trouble.", "fr": "avoir des ennuis / se faire punir"}, {"e": "⚖️", "w": "fair", "ex": "Is it fair to have the same rules for a 12-year-old and a 17-year-old?", "fr": "juste / équitable"}], "tutor": "“Have to” is said “HAF-tuh”; “has to” is “HAS-tuh.” “Allowed” has two syllables: uh-LOWD (it rhymes with “loud”). “Be allowed to” is a passive, like in Episode 27: someone allows you. “Fair” = juste, équitable (not “blond” here!). An “elective” is a class you choose; a “free period” is an hour with no class. “Grade” has two meanings in American English: a mark on a test (11 out of 20) and a school year (tenth grade)."}, {"type": "wheel", "min": 5, "title": "🎡 Spin the School Rules Wheel!", "sub": "Spin, then answer in at least FIVE sentences: the rule, your opinion, your main reason, an example, and what the other side would say.", "subFr": "Fais tourner, puis réponds en au moins CINQ phrases : la règle, ton avis, ta raison principale, un exemple et ce que dirait l'avis contraire.", "hub": "🏫", "items": [{"e": "⏰", "q": "What do you have to do every morning before your first class? Which part would you love to skip?", "st": "Every morning, I have to… I'd love to skip…", "fr": "Que dois-tu faire chaque matin avant ton premier cours ? Quelle partie aimerais-tu supprimer ?"}, {"e": "🕙", "q": "What are students allowed to do during a free period at your school? Is it enough freedom?", "st": "During a free period, we're allowed to… but we aren't allowed to…", "fr": "Qu'est-ce que les élèves ont le droit de faire pendant une heure libre dans ton établissement ? Est-ce assez de liberté ?"}, {"e": "🚫", "q": "What is one thing you aren't allowed to do at school that should be allowed, in your opinion?", "st": "We aren't allowed to… I think it should be allowed because…", "fr": "Quelle est une chose que tu n'as pas le droit de faire à l'école et qui devrait être autorisée, à ton avis ?"}, {"e": "🕕", "q": "In Nantes, Tessa has class until 6 p.m. some days. In Madison, her school day ends at 3:15. Which day would you choose?", "st": "I'd choose… The main reason is that…", "fr": "À Nantes, Tessa a cours jusqu'à 18 h certains jours. À Madison, sa journée se termine à 15 h 15. Quelle journée choisirais-tu ?"}, {"e": "🚗", "q": "In most U.S. states, teens can get a driver's license at 16. In France, you have to be 17. Which rule is better?", "st": "I think… is the better rule because…", "fr": "Dans la plupart des États américains, on peut avoir le permis à 16 ans. En France, il faut avoir 17 ans. Quelle règle est la meilleure ?"}, {"e": "🏠", "q": "At home, what do you have to do — and what don't you have to do anymore, now that you're older?", "st": "At home, I have to… but I don't have to… anymore.", "fr": "À la maison, qu'es-tu obligée de faire — et qu'est-ce que tu n'es plus obligée de faire, maintenant que tu es plus grande ?"}, {"e": "🥪", "q": "A 25-minute lunch or a 90-minute lunch break: which is better for students? Why?", "st": "A… lunch is better because… What's more, …", "fr": "Un déjeuner de 25 minutes ou une pause déjeuner de 90 minutes : qu'est-ce qui est le mieux pour les élèves ? Pourquoi ?"}, {"e": "🥎", "q": "In many American high schools, school life is built around sports teams, bands and clubs. Should French schools give them as much room?", "st": "I think French schools should… On the other hand, …", "fr": "Dans beaucoup de lycées américains, la vie de l'établissement tourne autour des équipes de sport, des orchestres et des clubs. Les établissements français devraient-ils leur donner autant de place ?"}, {"e": "🧢", "q": "Should a school be allowed to tell students what to wear? Where is the limit?", "st": "A school should be allowed to… but it shouldn't…", "fr": "Un établissement devrait-il avoir le droit de dire aux élèves comment s'habiller ? Où est la limite ?"}, {"e": "👨‍👩‍👧", "q": "What's a rule in your family that your friends don't have at home? Is it fair?", "st": "In my family, we have to… My friends don't have to…", "fr": "Quelle règle existe dans ta famille mais pas chez tes amis ? Est-elle juste ?"}, {"e": "🌍", "q": "Imagine you're an exchange student in the USA for a year. Which rule would be the hardest for you?", "st": "The hardest rule for me would be… because in France, I'm allowed to…", "fr": "Imagine que tu es en échange scolaire aux États-Unis pendant un an. Quelle règle serait la plus difficile pour toi ?"}, {"e": "🔤", "q": "Grades out of 20, or letters from A to F: which system is fairer? Why?", "st": "I think… is fairer. The main reason is that…", "fr": "Des notes sur 20 ou des lettres de A à F : quel système est le plus juste ? Pourquoi ?"}], "tutor": "Each question shows up once before any repeats. FIVE sentences minimum: rule → opinion → main reason → example → the other side. Count on your fingers. Listen for “have to” + base verb, “don't have to” for “it's not necessary,” and “allowed TO.” When a question compares the two countries, remind her that rules change from school to school — she can say “at my school” and “at Tessa's school.” For the grades question: many American schools give letters, A (the best) to F (failing), with no E. Push back on one answer per spin so that she defends it."}, {"type": "sort", "min": 5, "title": "🧠 Have To, Don't Have To, or Not Allowed?", "sub": "Read the sentence. What fills the blank? Is it required, is it your choice, or is it forbidden?", "subFr": "Lis la phrase. Qu'est-ce qui va dans le trou ? C'est obligatoire, c'est toi qui choisis, ou c'est interdit ?", "how": "Ask yourself: Is it required — no choice? → HAVE TO · Is it not necessary — you choose? → DON'T HAVE TO · Is it forbidden? → AREN'T ALLOWED TO", "howFr": "Demande-toi : c'est obligatoire — pas le choix ? → HAVE TO · Ce n'est pas nécessaire — c'est toi qui choisis ? → DON'T HAVE TO · C'est interdit ? → AREN'T ALLOWED TO", "buckets": [{"name": "🔒 HAVE TO / HAS TO", "rule": "It's required. No choice.", "fr": "C'est obligatoire. Pas le choix.", "ex": "I have to be at school at eight.", "c": "#0F8B8D"}, {"name": "🆓 DON'T / DOESN'T HAVE TO", "rule": "It's not necessary. You choose.", "fr": "Ce n'est pas nécessaire. C'est toi qui choisis.", "ex": "I don't have to eat in the cafeteria.", "c": "#7c3aed"}, {"name": "⛔ AREN'T / ISN'T ALLOWED TO", "rule": "It's forbidden.", "fr": "C'est interdit.", "ex": "We aren't allowed to run in the hall.", "c": "#E8573C"}], "items": [{"s": "In Madison, Tessa ___ carry a hall pass to leave class: it's the rule.", "b": 0, "why": "It's the rule, so she has no choice → has to.", "fr": "À Madison, Tessa ___ avoir un laissez-passer pour sortir de cours : c'est le règlement.", "whyFr": "C'est le règlement, donc elle n'a pas le choix → has to."}, {"s": "At her school in Madison, students ___ wear a uniform: they choose their own clothes.", "b": 1, "why": "A uniform isn't necessary; they choose → don't have to.", "fr": "Dans son lycée de Madison, les élèves ___ porter un uniforme : ils choisissent leurs vêtements.", "whyFr": "L'uniforme n'est pas nécessaire ; ils choisissent → don't have to."}, {"s": "In Madison, students ___ leave campus at lunch: it's forbidden, and they get in trouble if they do.", "b": 2, "why": "It's forbidden → aren't allowed to.", "fr": "À Madison, les élèves ___ quitter l'établissement à midi : c'est interdit, et ils ont des ennuis s'ils le font.", "whyFr": "C'est interdit → aren't allowed to."}, {"s": "At Tessa's American school, students ___ follow the dress code: hats stay in the locker. No choice!", "b": 0, "why": "“No choice!” = it's required → have to.", "fr": "Dans le lycée américain de Tessa, les élèves ___ respecter le code vestimentaire : les casquettes restent dans le casier. Pas le choix !", "whyFr": "« No choice! » = c'est obligatoire → have to."}, {"s": "In Nantes, Tessa ___ stay at school during a free period: she can go out or stay, as she likes.", "b": 1, "why": "She can stay or go: staying isn't necessary → doesn't have to.", "fr": "À Nantes, Tessa ___ rester au lycée pendant une heure libre : elle peut sortir ou rester, comme elle veut.", "whyFr": "Elle peut rester ou sortir : rester n'est pas nécessaire → doesn't have to."}, {"s": "This year, Tessa ___ drive: her exchange program forbids it.", "b": 2, "why": "The program forbids it → isn't allowed to.", "fr": "Cette année, Tessa ___ conduire : son organisme d'échange l'interdit.", "whyFr": "Son organisme l'interdit → isn't allowed to."}, {"s": "Tomorrow is a school day, so I ___ get up at 6:30 — I have no choice.", "b": 0, "why": "“I have no choice” → have to.", "fr": "Demain, il y a cours, donc je ___ me lever à 6 h 30 — je n'ai pas le choix.", "whyFr": "« I have no choice » → have to."}, {"s": "It's Sunday! I ___ get up early — I can sleep until ten if I want.", "b": 1, "why": "Getting up early isn't necessary today; I choose → don't have to.", "fr": "C'est dimanche ! Je ___ me lever tôt — je peux dormir jusqu'à dix heures si je veux.", "whyFr": "Se lever tôt n'est pas nécessaire aujourd'hui ; c'est moi qui choisis → don't have to."}, {"s": "During a test, students ___ look at their phones: it's against the rules.", "b": 2, "why": "“Against the rules” = forbidden → aren't allowed to.", "fr": "Pendant un contrôle, les élèves ___ regarder leur téléphone : c'est contraire au règlement.", "whyFr": "« Against the rules » = interdit → aren't allowed to."}], "hint": "Clues: “it's the rule,” “no choice” → HAVE TO. “They choose,” “as she likes,” “if I want” → DON'T HAVE TO. “Forbidden,” “forbids it,” “against the rules” → AREN'T ALLOWED TO.", "hintFr": "Indices : « it's the rule », « no choice » → HAVE TO. « They choose », « as she likes », « if I want » → DON'T HAVE TO. « Forbidden », « forbids it », « against the rules » → AREN'T ALLOWED TO.", "doneMsg": "🏫 Rule master! Now tell Jonathan three true things about your school: one thing you have to do, one thing you don't have to do, and one thing you aren't allowed to do.", "doneMsgFr": "🏫 Experte du règlement ! Maintenant, dis à Jonathan trois choses vraies sur ton établissement : une chose que tu es obligée de faire, une chose que tu n'es pas obligée de faire et une chose que tu n'as pas le droit de faire.", "tutor": "THE trap for French speakers: “don't have to” does NOT mean « ne pas devoir ». “You don't have to come” = tu n'es pas obligée de venir (your choice). “You aren't allowed to come” / “you mustn't come” = tu n'as pas le droit de venir. Americans rarely say ‘mustn't’; they say ‘can't’ or ‘aren't allowed to’. Have her read each full sentence aloud with the right form: has to / doesn't have to / isn't allowed to after he, she or Tessa."}, {"type": "builder", "min": 4, "title": "🧩 Sentence Builder Pro", "sub": "Tap the words in the right order. Then say whether it's true at YOUR school, too.", "subFr": "Touche les mots dans le bon ordre. Puis dis si c'est vrai dans TON établissement aussi.", "rounds": [{"e": "🎫", "p": "Tessa — required — carry a hall pass — to leave class", "fr": "Tessa — obligatoire — avoir un laissez-passer — pour sortir de cours", "a": "Tessa has to carry a hall pass to leave class.", "afr": "Tessa doit avoir un laissez-passer pour sortir de cours."}, {"e": "👕", "p": "She — not necessary — wear a uniform — at her school", "fr": "Elle — pas nécessaire — porter un uniforme — dans son lycée", "a": "She doesn't have to wear a uniform at her school.", "afr": "Elle n'est pas obligée de porter un uniforme dans son lycée."}, {"e": "🚫", "p": "Students — forbidden — leave campus — at lunch", "fr": "Les élèves — interdit — quitter l'établissement — à midi", "a": "Students aren't allowed to leave campus at lunch.", "afr": "Les élèves n'ont pas le droit de quitter l'établissement à midi."}, {"e": "🕙", "p": "In France — she — permitted — leave — during a free period", "fr": "En France — elle — autorisé — sortir — pendant une heure libre", "a": "In France, she is allowed to leave during a free period.", "afr": "En France, elle a le droit de sortir pendant une heure libre."}, {"e": "📱", "p": "Question — you — permitted — use your phone — at school?", "fr": "Question — tu — autorisé — utiliser ton téléphone — à l'école ?", "a": "Are you allowed to use your phone at school?", "afr": "As-tu le droit d'utiliser ton téléphone à l'école ?"}, {"e": "🥪", "p": "I think — American schools — should — a longer lunch break", "fr": "Je pense — les écoles américaines — devraient — une pause déjeuner plus longue", "a": "I think American schools should have a longer lunch break.", "afr": "Je pense que les écoles américaines devraient avoir une pause déjeuner plus longue."}], "tutor": "First try = 2 ⭐. Rounds 1–4 retell Tessa's two schools (has to / doesn't have to / aren't allowed to / is allowed to); round 5 is the question form; round 6 is the opinion with “should” and a comparative from Episode 25. After each one, ask: “And at your school?” — she answers with a full sentence."}, {"type": "mcq", "min": 5, "title": "🛠️ Story Check & Fix the Mistake", "sub": "Two questions about Tessa's story, then five grammar traps. Think before you tap!", "subFr": "Deux questions sur l'histoire de Tessa, puis cinq pièges de grammaire. Réfléchis avant de toucher !", "items": [{"e": "📝", "q": "Tessa got 11 out of 20 on her first history test in France. Why did she think it was a disaster?", "o": ["She hadn't studied at all.", "At her school in Madison, 55 percent is a failing grade — she didn't know that 11 out of 20 is fine in France.", "The test was in English."], "c": 1, "why": "11 out of 20 is 55 percent. At her American school that means failing, but her host sister told her that 11 was fine.", "no": {"0": "The story doesn't say that — the problem was how she read the grade.", "2": "It was a history test at a French lycée, in French."}, "fr": "Tessa a eu 11 sur 20 à son premier contrôle d'histoire en France. Pourquoi a-t-elle cru que c'était une catastrophe ?", "ofr": ["Elle n'avait pas révisé du tout.", "Dans son lycée de Madison, 55 %, c'est en dessous de la moyenne — elle ne savait pas que 11 sur 20, c'est correct en France.", "Le contrôle était en anglais."], "whyFr": "11 sur 20, c'est 55 %. Dans son lycée américain, c'est insuffisant, mais sa sœur d'accueil lui a dit que 11, c'était correct."}, {"e": "💭", "q": "Tessa says: “Every school has rules. The interesting question is why.” What does she mean?", "o": ["Rules are boring, so nobody should follow them.", "French rules are better than American rules.", "It's more interesting to understand the reason for a rule than just to follow it."], "c": 2, "why": "She compares her two schools and asks what each rule is for. That's the start of a good argument!", "no": {"0": "She doesn't say that rules are boring — she finds the reasons interesting.", "1": "She likes things in both schools: French lunch breaks, American clubs and teams."}, "fr": "Tessa dit : « Every school has rules. The interesting question is why. » Que veut-elle dire ?", "ofr": ["Les règles sont ennuyeuses, donc personne ne devrait les suivre.", "Les règles françaises sont meilleures que les règles américaines.", "Il est plus intéressant de comprendre la raison d'une règle que de simplement la suivre."], "whyFr": "Elle compare ses deux lycées et se demande à quoi sert chaque règle. C'est le début d'un bon argument !"}, {"e": "👕", "q": "At Tessa's school in Madison, a uniform is not necessary: students choose their clothes. Which sentence says that?", "o": ["Students don't have to wear a uniform.", "Students mustn't wear a uniform.", "Students aren't allowed to wear a uniform."], "c": 0, "why": "“Don't have to” = it isn't necessary. The other two mean that a uniform is forbidden!", "no": {"1": "“Mustn't” means it's forbidden — but nobody forbids uniforms there.", "2": "“Aren't allowed to” means it's forbidden — here it's just not necessary."}, "fr": "Dans le lycée de Tessa à Madison, l'uniforme n'est pas nécessaire : les élèves choisissent leurs vêtements. Quelle phrase dit cela ?", "ofr": ["", "", ""], "whyFr": "« Don't have to » = ce n'est pas nécessaire. Les deux autres veulent dire que l'uniforme est interdit !"}, {"e": "🎫", "q": "Which sentence is correct?", "o": ["She have to carry a hall pass.", "She has to carrying a hall pass.", "She has to carry a hall pass."], "c": 2, "why": "She → has to, and then the base verb: carry.", "no": {"0": "With he, she or it: has to.", "1": "After “has to,” the verb stays in its base form: carry."}, "fr": "Quelle phrase est correcte ?", "ofr": ["", "", ""], "whyFr": "She → has to, puis le verbe de base : carry."}, {"e": "📱", "q": "Which sentence is correct?", "o": ["We are not allowed use our phones in class.", "We aren't allowed to use our phones in class.", "We don't allowed to use our phones in class."], "c": 1, "why": "Be + allowed + TO + base verb: we aren't allowed to use.", "no": {"0": "Don't forget “to”: allowed TO use.", "2": "“Allowed” goes with “be”: we aren't allowed, not “we don't allowed.”"}, "fr": "Quelle phrase est correcte ?", "ofr": ["", "", ""], "whyFr": "Be + allowed + TO + verbe de base : we aren't allowed to use."}, {"e": "❓", "q": "You want to ask an American student about uniforms. Which question is correct?", "o": ["Do you have to wear a uniform?", "Have you to wear a uniform?", "Do you must wear a uniform?"], "c": 0, "why": "The question is made with “do”: Do you have to…?", "no": {"1": "In American English, the question needs “do”: Do you have to…?", "2": "“Must” never takes “do” — and for a rule, ask with “have to.”"}, "fr": "Tu veux interroger un élève américain sur l'uniforme. Quelle question est correcte ?", "ofr": ["", "", ""], "whyFr": "La question se forme avec « do » : Do you have to…?"}, {"e": "🥪", "q": "Which sentence is correct?", "o": ["Schools should to give students a longer lunch.", "Schools should give students a longer lunch.", "Schools should giving students a longer lunch."], "c": 1, "why": "Should + base verb, with no “to”: should give.", "no": {"0": "No “to” after “should.”", "2": "After “should,” the verb stays in its base form: give."}, "fr": "Quelle phrase est correcte ?", "ofr": ["", "", ""], "whyFr": "Should + verbe de base, sans « to » : should give."}], "tutor": "Q1: in many American schools, a grade below 60 percent is failing, so 11 out of 20 looked terrible to Tessa. Q3 is the key trap: don't have to = not necessary; mustn't / aren't allowed to = forbidden. Q4–Q7: after “have to,” “allowed to” and “should,” the verb never changes; note “should” takes NO “to.” After each trap, she makes one true sentence about her own school with the same pattern."}, {"type": "tot", "min": 3, "title": "⚖️ This or That: School Rules Edition", "sub": "Pick one — and defend your choice with your main reason and one more!", "subFr": "Choisis — et défends ton choix avec ta raison principale et une autre !", "frame": "I'd choose… The main reason is that… What's more, … / You have to…, but you're allowed to…", "frameFr": "Je choisirais… La raison principale, c'est que… En plus, … / On est obligé de…, mais on a le droit de…", "items": [{"a": ["👔", "A school with a uniform and no homework", "Un établissement avec uniforme et sans devoirs"], "b": ["📚", "A school with no uniform and homework every night", "Un établissement sans uniforme et avec des devoirs tous les soirs"]}, {"a": ["🕒", "School from 8 to 3 with a 25-minute lunch", "Cours de 8 h à 15 h avec 25 minutes pour déjeuner"], "b": ["🕕", "School from 8 to 6 with a 90-minute lunch break", "Cours de 8 h à 18 h avec une pause déjeuner de 90 minutes"]}, {"a": ["🚗", "Be allowed to drive at 16", "Avoir le droit de conduire à 16 ans"], "b": ["🚌", "Ride every bus and train for free until you're 18", "Prendre tous les bus et tous les trains gratuitement jusqu'à 18 ans"]}, {"a": ["🔢", "Grades out of 20", "Des notes sur 20"], "b": ["🔤", "Letter grades from A to F", "Des notes en lettres, de A à F"]}, {"a": ["📷", "Choose three electives, but have no free periods", "Choisir trois options, mais sans aucune heure libre"], "b": ["🕙", "Have no electives, but two free periods a day", "N'avoir aucune option, mais deux heures libres par jour"]}, {"a": ["🧐", "A strict school with fair rules", "Un établissement strict aux règles justes"], "b": ["😎", "A relaxed school where the rules keep changing", "Un établissement détendu où les règles changent sans arrêt"]}], "tutor": "No right answer. She must use the frame: the main reason first, then “What's more.” Take the other side every time (“On the other hand…”) and let her answer you in one more sentence: that back-and-forth is the rehearsal for the “On Air” slide."}, {"type": "tos", "min": 3, "title": "🗽 True or Silly? School in France and the USA", "sub": "Real fact about school in France or the USA — or totally silly?", "subFr": "Vrai fait sur l'école en France ou aux États-Unis — ou complètement faux ?", "items": [{"e": "📵", "s": "In France, a law has banned students from using cell phones in elementary and middle schools since 2018.", "fr": "En France, une loi interdit aux élèves d'utiliser leur téléphone portable à l'école primaire et au collège depuis 2018.", "t": true, "why": "The 2018 law covered elementary and middle schools. Since September 2026, a new law has banned phones in lycées too; each lycée writes the exceptions into its own rules.", "whyFr": "La loi de 2018 concernait les écoles et les collèges. Depuis la rentrée 2026, une nouvelle loi interdit aussi le portable au lycée ; chaque lycée précise les exceptions dans son règlement intérieur."}, {"e": "🎓", "s": "In the United States, every student has to pass the same national exam at the end of high school, like the bac in France.", "fr": "Aux États-Unis, tous les élèves doivent réussir le même examen national à la fin du lycée, comme le bac en France.", "t": false, "why": "There is no national exam like the bac. Each state sets its own rules for the high school diploma.", "whyFr": "Il n'existe pas d'examen national comme le bac. Chaque État fixe ses propres règles pour le diplôme de fin de lycée."}, {"e": "👔", "s": "Most public schools in the United States require students to wear a uniform.", "fr": "La plupart des écoles publiques américaines obligent les élèves à porter un uniforme.", "t": false, "why": "Most American public schools don't require a uniform, but many have a dress code.", "whyFr": "La plupart des écoles publiques américaines n'imposent pas d'uniforme, mais beaucoup ont un code vestimentaire."}, {"e": "🚗", "s": "In France, you have to be at least 17 to get a regular driver's license. In most U.S. states, teens can get one at 16, often with limits.", "fr": "En France, il faut avoir au moins 17 ans pour obtenir le permis de conduire. Dans la plupart des États américains, on peut l'avoir à 16 ans, souvent avec des restrictions.", "t": true, "why": "In the U.S., each state decides the age, and new drivers under 18 often have limits, like no late-night driving.", "whyFr": "Aux États-Unis, chaque État fixe l'âge, et les jeunes conducteurs de moins de 18 ans ont souvent des restrictions, comme l'interdiction de conduire tard le soir."}, {"e": "🇺🇸", "s": "Many American schools start the day with the Pledge of Allegiance, but students don't have to say it.", "fr": "Beaucoup d'écoles américaines commencent la journée par le serment d'allégeance au drapeau, mais les élèves ne sont pas obligés de le réciter.", "t": true, "why": "In 1943, the Supreme Court decided that public schools aren't allowed to force students to say it.", "whyFr": "En 1943, la Cour suprême a décidé que les écoles publiques n'ont pas le droit de forcer les élèves à le réciter."}, {"e": "🔢", "s": "In France, the school years count up: after sixième comes septième, then huitième.", "fr": "En France, les classes se comptent dans l'ordre croissant : après la sixième vient la septième, puis la huitième.", "t": false, "why": "French middle school counts down: sixième, cinquième, quatrième, troisième. American grades count up, from first grade to twelfth grade.", "whyFr": "Au collège, on compte à rebours : sixième, cinquième, quatrième, troisième. Aux États-Unis, on compte dans l'ordre croissant, du « first grade » au « twelfth grade »."}, {"e": "🧑‍🎓", "s": "In an American high school, a ninth grader is called a freshman and a twelfth grader is called a senior.", "fr": "Dans un lycée américain, un élève de « ninth grade » s'appelle un « freshman » et un élève de « twelfth grade » un « senior ».", "t": true, "why": "The four years are freshman, sophomore, junior and senior. Most seniors are 17 or 18.", "whyFr": "Les quatre années s'appellent freshman, sophomore, junior et senior. La plupart des « seniors » ont 17 ou 18 ans."}], "done": "🗽 You know both systems! Which fact surprised you the most?", "doneFr": "🗽 Tu connais les deux systèmes ! Quel fait t'a le plus surprise ?", "tutor": "These cards are worded carefully (“many,” “most,” “often”) because school rules in the United States are set by each state and each school district, and French schools also write their own house rules. After each card, ask: “Is it the same at your school?” Driving card: France lowered the age for a regular license from 18 to 17 in 2024. Phone card: the 2018 law covered elementary and middle schools; since September 2026 the ban also applies in lycées, with exceptions written by each school — ask her what the rule is at her own school today."}, {"type": "plan", "min": 4, "title": "🗣️ Build Your Argument: One Rule to Change", "sub": "Pick one option per part. Read your argument — then say it in your OWN words and add one example from your school!", "subFr": "Choisis une option par partie. Lis ton argument — puis redis-le avec TES mots et ajoute un exemple de ton établissement !", "parts": [{"icon": "📣", "label": "My position", "fr": "Ma position", "conn": "I think students should be allowed to", "connFr": "Je pense que les élèves devraient avoir le droit de", "opts": [["🚪", "leave school during a free period.", "sortir de l'établissement pendant une heure libre."], ["📷", "choose two of their classes.", "choisir deux de leurs matières."], ["📱", "use their phones at lunch.", "utiliser leur téléphone à midi."], ["😴", "start later one day a week.", "commencer plus tard un jour par semaine."]]}, {"icon": "💡", "label": "My main reason", "fr": "Ma raison principale", "conn": "The main reason is that", "connFr": "La raison principale, c'est que", "opts": [["🕊️", "teenagers learn better when they have some freedom.", "les adolescents apprennent mieux quand ils ont un peu de liberté."], ["🧭", "you have to practice making your own decisions.", "il faut s'entraîner à prendre ses propres décisions."], ["🤝", "a rule works better when students understand it.", "une règle fonctionne mieux quand les élèves la comprennent."], ["🌍", "school should prepare us for real life.", "l'école devrait nous préparer à la vraie vie."]]}, {"icon": "↔️", "label": "The other side", "fr": "L'avis contraire", "conn": "On the other hand, I know that", "connFr": "D'un autre côté, je sais bien que", "opts": [["🛟", "teachers have to keep everyone safe.", "les professeurs doivent assurer la sécurité de tous."], ["🙃", "some students would break the rules.", "certains élèves ne respecteraient pas les règles."], ["👪", "parents don't always agree.", "les parents ne sont pas toujours d'accord."], ["🌪️", "a school with no rules would be chaos.", "un établissement sans règles, ce serait le chaos."]]}, {"icon": "🏁", "label": "My answer", "fr": "Ma réponse", "conn": "Even so, a fair school should", "connFr": "Malgré tout, un établissement juste devrait", "opts": [["❓", "explain the reason for every rule.", "expliquer la raison de chaque règle."], ["🤲", "trust its students a little more.", "faire un peu plus confiance à ses élèves."], ["🗳️", "let students vote on one rule a year.", "laisser les élèves voter sur une règle par an."], ["🧪", "try the new rule for a month.", "tester la nouvelle règle pendant un mois."]]}], "tutor": "This is the skeleton of a Stage 2 argument: position → main reason → the other side → your answer. It's the rehearsal for the “On Air” slide. After she reads it, hide the screen: she says the four moves again in her own words, with one real example. Time her: “That was 25 seconds — on air, you'll go three times longer.”"}, {"type": "ttl", "min": 3, "title": "😎 Two Truths and a Lie", "sub": "Practice round first — find Tessa's lie!", "subFr": "D'abord un entraînement — trouve le mensonge de Tessa !", "example": {"who": "Tessa Whitfield, 16, from Madison, Wisconsin", "lines": ["At my school in Madison, I have to carry a hall pass to leave class.", "This year in France, I'm allowed to drive to school.", "In Nantes, I don't have to stay at school during a free period."], "lie": 1, "why": "Her exchange program forbids it: this year, Tessa isn't allowed to drive. She only drives at home in Madison. That's the lie!", "linesFr": ["Dans mon lycée de Madison, je dois avoir un laissez-passer pour sortir de cours.", "Cette année, en France, j'ai le droit d'aller au lycée en voiture.", "À Nantes, je ne suis pas obligée de rester au lycée pendant une heure libre."], "whyFr": "Son organisme d'échange l'interdit : cette année, Tessa n'a pas le droit de conduire. Elle ne conduit que chez elle, à Madison. C'est le mensonge !"}, "turn": "Your turn! Tell Jonathan 3 rules from your life — school, home or your club (2 true, 1 lie): one with “I have to…”, one with “I don't have to…”, and one with “I'm allowed to…” or “I'm not allowed to…”", "turnFr": "À toi ! Donne à Jonathan 3 règles de ta vie — école, maison ou club (2 vraies, 1 fausse) : une avec « I have to… », une avec « I don't have to… » et une avec « I'm allowed to… » ou « I'm not allowed to… »", "tutor": "The lie contradicts the story: Tessa's exchange program doesn't allow her to drive this year (she drives at home in Madison). For her own three rules, ask one “why” question about each before you guess: “Why do you have to…?” Swap: give her three rules from YOUR school days and let her find the lie."}, {"type": "talk", "min": 4, "title": "🎤 On Air: The Great School Debate", "sub": "You're the guest! Choose ONE side: “French schools should copy one American rule” or “American schools should copy one French rule.” Argue for 60 to 90 seconds. Line 5 is your STRETCH: answer the other side. Can you check all six?", "subFr": "C'est toi l'invitée ! Choisis UN camp : « Les écoles françaises devraient copier une règle américaine » ou « Les écoles américaines devraient copier une règle française ». Argumente pendant 60 à 90 secondes. La ligne 5 est ton DÉFI : réponds à l'avis contraire. Peux-tu tout cocher ?", "items": [["State your position: “I believe that French schools should…” or “I believe that American schools should…”", "Annonce ta position : « I believe that French schools should… » ou « I believe that American schools should… »"], ["Compare the two schools: “At Tessa's school in Madison, students have to…, but in Nantes, they don't have to…”", "Compare les deux lycées : « At Tessa's school in Madison, students have to…, but in Nantes, they don't have to… »"], ["Give your main reason and one more: “The main reason is that… What's more, …”", "Donne ta raison principale et une autre : « The main reason is that… What's more, … »"], ["Give an example with “are allowed to” or “aren't allowed to,” from Tessa's story or from your own school.", "Donne un exemple avec « are allowed to » ou « aren't allowed to », tiré de l'histoire de Tessa ou de ton établissement."], ["STRETCH — answer the other side: “Some people say that… On the other hand, … That's why…”", "DÉFI — réponds à l'avis contraire : « Some people say that… On the other hand, … That's why… »"], ["Keep going for 60 to 90 seconds — then finish strong: “So, in my opinion, the fairest rule is…”", "Tiens 60 à 90 secondes — puis termine en beauté : « So, in my opinion, the fairest rule is… »"]], "tutor": "STRETCH TURN (Stage 2, “Argue it”): one argued position, 60–90 seconds. Give her 30 seconds of silent thinking time with the checklist on screen. Start a timer and do not interrupt, even for mistakes; tap the lines as she hits them (+1 ⭐ each), and tap line 6 only if she passes 60 seconds. She may use Tessa's two schools or her own school as examples. Then YOU take the other side with one real counter-argument (“But a long lunch means you get home at six!”) and she answers in two more sentences. Afterwards: tell her the time, two things she did well, and replay one sentence to fix (most likely “don't have to” used for “not allowed”)."}, {"type": "victory", "min": 1, "title": "🏆 Great Episode, Bérénice!", "sub": "Episode 28 — that's a wrap!", "subFr": "Épisode 28 — c'est dans la boîte !", "tiers": [[0, "🌟", "Rookie"], [18, "🥉", "Bronze"], [30, "🥈", "Silver"], [42, "🥇", "Gold"]], "msg": "See you next time! Next episode: “Dream Jobs” — meet a guest who discovered a job she had never heard of… and it's all about noise.", "msgFr": "À la prochaine ! Prochain épisode : « Dream Jobs » — tu vas rencontrer une invitée qui a découvert un métier dont elle n'avait jamais entendu parler… et où tout est question de bruit.", "tutor": "Next episode: “Dream Jobs” — relative clauses (who / which / that) to describe jobs, and “hope to” / “would like to” for the future. Ask her to come with one job she finds interesting and one job she would never do."}]};
+let stars = 0;
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fr = s => s ? `<span class="fr">${esc(s)}</span>` : '';
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function addStars(n, msg){
+  stars += n; $('#stars').textContent = stars;
+  if (msg) toast(msg);
+  if (n > 0) confetti(n >= 2 ? 90 : 45);
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1400); }
+
+/* confetti */
+const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], anim = null;
+function sizeCv(){ cv.width = innerWidth; cv.height = innerHeight; } addEventListener('resize', sizeCv); sizeCv();
+function confetti(n){
+  const cols = ['#F4B400','#E8573C','#7c3aed','#0F8B8D','#E85D9A','#22c55e','#F28C28'];
+  for (let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:6+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6,life:110});
+  if (!anim) anim = requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.r+=.1; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
+  parts = parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  anim = parts.length ? requestAnimationFrame(tick) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+
+/* ---------- slide builders ---------- */
+function head(s, i){
+  return `<div class="slide-top"><span class="slide-count">Slide ${i+1} of ${L.slides.length}</span><span class="minutes">⏱ about ${s.min} min</span></div>
+  <div class="slide-title">${s.title}</div>${s.sub ? `<div class="slide-sub">${s.sub}${fr(s.subFr)}</div>` : ''}`;
+}
+function tutor(s){ return s.tutor ? `<details class="tutor"><summary>Tutor notes</summary><p>${s.tutor}</p></details>` : ''; }
+
+const B = {};
+B.intro = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="emoji-row">${s.emojis}</div>
+  <div class="goal"><div>🎯 Today's goal</div><div class="big">${esc(s.goal)}</div>${fr(s.goalFr)}</div>
+  <div class="how">${s.how.map(h=>`<div>${h[0]}${fr(h[1])}</div>`).join('')}</div>`);
+};
+B.chat = (s, box) => {
+  const g = el('div','chat-grid');
+  s.items.forEach(it=>{
+    const c = el('div','chat-card', `<h4>${esc(it.q)}</h4>${fr(it.fr)}<div class="tap-hint">Tap to see answer starters</div>
+      <div class="starters">${it.starters.map(st=>`<div class="starter">${esc(st[0])}${fr(st[1])}</div>`).join('')}<span class="askback">🔁 Ask me back!</span></div>`);
+    c.addEventListener('click', ()=>c.classList.toggle('open'));
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+};
+B.vocab = (s, box) => {
+  const g = el('div','vocab-grid'); let seen = new Set();
+  s.items.forEach((it,k)=>{
+    const c = el('div','vcard', `<div class="vinner"><div class="vface vfront"><div class="em">${it.e}</div><div class="w">${esc(it.w)}</div></div>
+      <div class="vface vback"><div class="ex">${esc(it.ex)}</div>${fr(it.fr)}</div></div>`);
+    c.addEventListener('click', ()=>{ c.classList.toggle('flip'); if(!seen.has(k)){ seen.add(k); if(seen.size===s.items.length) addStars(1,'All words explored! +1 ⭐'); } });
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+};
+B.wheel = (s, box) => {
+  const wrap = el('div','wheel-wrap');
+  wrap.innerHTML = `<div class="wheel-box"><div class="pointer"></div><canvas width="840" height="840"></canvas><div class="hub">${s.hub||'🎡'}</div></div>
+    <div class="wheel-q"><div class="q">Tap SPIN to get a question!</div><div class="st"></div><div class="fr-line"></div></div>`;
+  box.appendChild(wrap);
+  box.insertAdjacentHTML('beforeend', `<div class="center"><button class="big-btn">🎡 SPIN!</button></div><div class="round-tag">Questions asked: <span class="asked">0</span> of ${s.items.length}</div>`);
+  const canvas = $('canvas', wrap), ctx = canvas.getContext('2d'), n = s.items.length;
+  const cols = ['#F28C28','#E85D9A','#7c3aed','#0F8B8D','#F4B400','#E8573C','#4A9C5D','#0047BA'];
+  const R = 420, seg = 2*Math.PI/n;
+  for (let i=0;i<n;i++){
+    ctx.beginPath(); ctx.moveTo(R,R); ctx.arc(R,R,R-4,i*seg-Math.PI/2,(i+1)*seg-Math.PI/2); ctx.closePath();
+    ctx.fillStyle = cols[i%cols.length]; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.stroke();
+    ctx.save(); ctx.translate(R,R); ctx.rotate(i*seg+seg/2-Math.PI/2);
+    ctx.font = '64px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(s.items[i].e, R*0.68, 0);
+    ctx.fillStyle='#fff'; ctx.font='bold 34px Poppins, Arial'; ctx.fillText(String(i+1), R*0.40, 0);
+    ctx.restore();
+  }
+  let rot = 0, used = new Set(), spinning = false;
+  const btn = $('.big-btn', box), qEl = $('.q', wrap), stEl = $('.st', wrap), frEl = $('.fr-line', wrap);
+  btn.addEventListener('click', ()=>{
+    if (spinning) return;
+    let pool = [...Array(n).keys()].filter(i=>!used.has(i)); if (!pool.length){ used.clear(); pool=[...Array(n).keys()]; }
+    const pick = pool[Math.floor(Math.random()*pool.length)]; used.add(pick);
+    const centerDeg = (pick+0.5)*360/n;
+    const curr = ((rot % 360)+360)%360;
+    let delta = (360 - centerDeg) - curr; if (delta < 0) delta += 360;
+    rot += 360*5 + delta;
+    spinning = true; btn.disabled = true; qEl.textContent = '…'; stEl.textContent=''; frEl.innerHTML='';
+    canvas.style.transform = `rotate(${rot}deg)`;
+    setTimeout(()=>{
+      const it = s.items[pick];
+      qEl.textContent = `${it.e} ${it.q}`; stEl.textContent = it.st ? `Start with: “${it.st}”` : ''; frEl.innerHTML = fr(it.fr);
+      $('.asked', box).textContent = used.size; spinning = false; btn.disabled = false;
+    }, 4300);
+  });
+};
+B.builder = (s, box) => {
+  const area = el('div'); box.appendChild(area); let r = 0, tries = 0;
+  function render(){
+    if (r >= s.rounds.length){ area.innerHTML = `<div class="goal"><div class="big">🏆 Sentence Master!</div><div>You built all ${s.rounds.length} sentences.</div></div>`; return; }
+    const rd = s.rounds[r], words = rd.a.split(' '); tries = 0;
+    area.innerHTML = `<div class="round-tag">Sentence ${r+1} of ${s.rounds.length}</div><div class="builder-pic">${rd.e}</div>
+      <div class="builder-prompt">${esc(rd.p)}${fr(rd.fr)}</div><div class="answer-line"></div><div class="tiles"></div>
+      <div class="row-btns"><button class="sm-btn undo">↩ Undo</button><button class="sm-btn clear">✖ Clear</button><button class="sm-btn go check">✔ Check</button></div>
+      <div class="feedback"></div>`;
+    const line = $('.answer-line', area), tiles = $('.tiles', area), fb = $('.feedback', area); const chosen = [];
+    let order = shuffle(words.map((w,i)=>({w,i}))); if (words.length>2 && order.every((o,k)=>o.i===k)) order.reverse();
+    order.forEach(o=>{
+      const t = el('button','tile', esc(o.w));
+      t.addEventListener('click', ()=>{ if (t.classList.contains('used')) return; t.classList.add('used'); const c = el('button','tile', esc(o.w)); c.addEventListener('click',()=>{ c.remove(); t.classList.remove('used'); chosen.splice(chosen.indexOf(o),1); }); line.appendChild(c); chosen.push(o); });
+      tiles.appendChild(t);
+    });
+    $('.undo', area).onclick = ()=>{ const o = chosen.pop(); if(!o) return; line.lastChild.remove(); [...tiles.children].find(t=>t.classList.contains('used') && t.textContent===o.w)?.classList.remove('used'); };
+    $('.clear', area).onclick = ()=>{ chosen.length=0; line.innerHTML=''; [...tiles.children].forEach(t=>t.classList.remove('used')); };
+    $('.check', area).onclick = ()=>{
+      if (!chosen.length){ fb.className='feedback no'; fb.innerHTML = 'Tap the words first!' + fr('Touche d’abord les mots !'); return; }
+      const got = chosen.map(o=>o.w).join(' ');
+      const finish = (ok)=>{ ['.check','.undo','.clear'].forEach(sel=>$(sel,area).style.display='none'); tiles.style.display='none';
+        if (!ok){ line.innerHTML = words.map(w=>`<span class="tile" style="border-color:var(--good);background:#dcfce7">${esc(w)}</span>`).join(''); }
+        fb.className = 'feedback ' + (ok ? 'ok' : ''); if (!ok) fb.style.color = 'var(--grape)';
+        fb.innerHTML = (ok ? '✅ Perfect! Now say it out loud! 🎤' : '👀 Here is the right sentence. Read it out loud! 🎤') + fr(rd.afr);
+        const nx = el('button','sm-btn go', r+1 < s.rounds.length ? 'Next sentence ▶' : 'Finish ▶'); nx.onclick = ()=>{ r++; render(); }; $('.row-btns',area).appendChild(nx); };
+      if (got === rd.a){ addStars(2,'First try! +2 ⭐'); finish(true); }
+      else { line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake'); setTimeout(()=>finish(false), 450); }
+    };
+  }
+  render();
+};
+B.mcq = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    if (q >= s.items.length){ area.innerHTML = `<div class="goal"><div class="big">🎉 Quiz complete!</div></div>`; return; }
+    const it = s.items[q]; let first = true;
+    area.innerHTML = `<div class="round-tag">Question ${q+1} of ${s.items.length}</div>${it.e?`<div class="mcq-scene">${it.e}</div>`:''}<div class="mcq-q">${esc(it.q)}${fr(it.fr)}</div><div class="opts"></div><div class="explain"></div><div class="center"></div>`;
+    const opts = $('.opts', area), ex = $('.explain', area);
+    it.o.forEach((o,k)=>{
+      const b = el('button','opt', esc(o) + (it.ofr ? fr(it.ofr[k]) : ''));
+      b.onclick = ()=>{
+        if (area._done) return;
+        if (k === it.c){ b.classList.add('right'); area._done = true; ex.innerHTML = '✅ ' + esc(it.why || 'Correct!') + fr(it.whyFr); ex.classList.add('show'); addStars(first?1:0, first?'+1 ⭐':'');
+          const nx = el('button','big-btn', q+1<s.items.length?'Next question ▶':'Finish ▶'); nx.onclick=()=>{ q++; area._done=false; render(); }; $('.center',area).appendChild(nx); }
+        else { b.classList.add('wrong'); first = false; ex.innerHTML = '❌ ' + esc((it.no && it.no[k]) || 'Not quite — try again!') + fr('Pas tout à fait… Essaie encore !'); ex.classList.add('show'); }
+      };
+      opts.appendChild(b);
+    });
+  }
+  render();
+};
+B.tot = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    const it = s.items[q];
+    area.innerHTML = `<div class="round-tag">Round ${q+1} of ${s.items.length}</div><div class="tot-row">
+      <div class="tot" data-k="0"><span class="em">${it.a[0]}</span>${esc(it.a[1])}${fr(it.a[2])}</div><div class="vs">OR</div>
+      <div class="tot" data-k="1"><span class="em">${it.b[0]}</span>${esc(it.b[1])}${fr(it.b[2])}</div></div>
+      <div class="say-box">🎤 ${esc(s.frame)}${fr(s.frameFr)}</div>
+      <div class="row-btns"><button class="sm-btn prev">◀ Previous</button><button class="sm-btn go next">${q+1<s.items.length?'Next round ▶':'Start over ↺'}</button></div>`;
+    area.querySelectorAll('.tot').forEach(t=>t.onclick=()=>{ area.querySelectorAll('.tot').forEach(x=>x.classList.remove('pick')); t.classList.add('pick'); });
+    $('.next',area).onclick=()=>{ q=(q+1)%s.items.length; render(); };
+    $('.prev',area).onclick=()=>{ q=(q-1+s.items.length)%s.items.length; render(); };
+  }
+  render();
+};
+B.memory = (s, box) => {
+  const area = el('div'); box.appendChild(area);
+  function render(){
+    let cards = []; s.pairs.forEach((p,k)=>{ cards.push({k,html:`<span class="face e">${p[0]}</span>`}); cards.push({k,html:`<span class="face">${esc(p[1])}</span>`}); });
+    cards = shuffle(cards); let open = [], found = 0, moves = 0, lock = false;
+    area.innerHTML = `<div class="round-tag">Pairs found: <span class="pf">0</span> of ${s.pairs.length} · Tries: <span class="mv">0</span></div><div class="mem-grid"></div><div class="center"></div>`;
+    const g = $('.mem-grid', area);
+    cards.forEach((c,ci)=>{
+      const m = el('div','mem', `<span class="back" style="font-size:34px">${ci+1}</span>${c.html}`);
+      m.onclick = ()=>{
+        if (lock || m.classList.contains('open') || m.classList.contains('done')) return;
+        m.classList.add('open'); open.push({m,c});
+        if (open.length === 2){
+          moves++; $('.mv',area).textContent = moves; const [a,b] = open;
+          if (a.c.k === b.c.k){ a.m.classList.replace('open','done'); b.m.classList.replace('open','done'); open = []; found++; $('.pf',area).textContent = found; toast('Match! Say the word! 🎤');
+            if (found === s.pairs.length){ addStars(2,'All pairs! +2 ⭐'); const again = el('button','big-btn','Play again ↺'); again.onclick = render; $('.center',area).appendChild(again); } }
+          else { lock = true; setTimeout(()=>{ a.m.classList.remove('open'); b.m.classList.remove('open'); open = []; lock = false; }, 950); }
+        }
+      };
+      g.appendChild(m);
+    });
+  }
+  render();
+};
+B.tos = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    if (q >= s.items.length){ area.innerHTML = `<div class="goal"><div class="big">${esc(s.done||'🌟 Great job!')}</div>${fr(s.doneFr)}</div>`; return; }
+    const it = s.items[q];
+    area.innerHTML = `<div class="round-tag">Card ${q+1} of ${s.items.length}</div><div class="tos-card"><div class="em">${it.e}</div><div class="st">${esc(it.s)}</div>${fr(it.fr)}
+      <div class="tos-btns"><button class="big-btn btn-true" data-v="1">✅ TRUE</button><button class="big-btn btn-silly" data-v="0">🤪 SILLY</button></div>
+      <div class="explain"></div><div class="center"></div></div>`;
+    let done = false;
+    area.querySelectorAll('.tos-btns button').forEach(b=>b.onclick=()=>{
+      if (done) return; done = true; const ok = (b.dataset.v==='1') === it.t; const ex = $('.explain',area);
+      ex.innerHTML = (ok?'✅ Yes! ':'❌ Oops! ') + `It's <b>${it.t?'TRUE':'SILLY'}</b>. ` + esc(it.why) + fr(it.whyFr); ex.classList.add('show'); if (ok) addStars(1,'+1 ⭐');
+      const nx = el('button','big-btn', q+1<s.items.length?'Next card ▶':'Finish ▶'); nx.onclick=()=>{ q++; render(); }; $('.center',area).appendChild(nx);
+    });
+  }
+  render();
+};
+B.sort = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="say-box" style="margin-top:10px">${esc(s.how)}${fr(s.howFr)}</div>`);
+  const area = el('div'); box.appendChild(area); let q = 0; const items = shuffle(s.items); const counts = s.buckets.map(()=>0);
+  function render(){
+    if (q >= items.length){ area.innerHTML = `<div class="goal"><div class="big">🧠 Grammar Boss!</div><div>${esc(s.doneMsg)}</div>${fr(s.doneMsgFr)}</div>`; return; }
+    const it = items[q]; let first = true;
+    area.innerHTML = `<div class="round-tag">Sentence ${q+1} of ${items.length}</div><div class="sort-item">${esc(it.s)}${fr(it.fr)}</div>
+      <div class="buckets">${s.buckets.map((b,k)=>`<button class="bucket" data-k="${k}" style="background:${b.c}">${esc(b.name)}<small>${esc(b.rule)}</small><small style="opacity:.9;font-style:italic">${esc(b.fr)}</small><span class="cnt">e.g. “${esc(b.ex)}” · ${counts[k]} sorted</span></button>`).join('')}</div><div class="explain"></div><div class="center"></div>`;
+    let done = false;
+    area.querySelectorAll('.bucket').forEach(btn=>btn.onclick=()=>{
+      if (done) return; const k = +btn.dataset.k; const ex = $('.explain',area);
+      if (k === it.b){ done = true; counts[k]++; ex.innerHTML = '✅ ' + esc(it.why) + fr(it.whyFr); ex.classList.add('show'); addStars(first?1:0, first?'+1 ⭐':'');
+        const nx = el('button','big-btn','Next ▶'); nx.onclick=()=>{ q++; render(); }; $('.center',area).appendChild(nx); }
+      else { first = false; ex.innerHTML = '❌ ' + esc(s.hint) + fr(s.hintFr); ex.classList.add('show'); btn.classList.add('shake'); }
+    });
+  }
+  render();
+};
+B.plan = (s, box) => {
+  const sel = {}, selFr = {}; const cols = el('div','plan-cols');
+  s.parts.forEach((p,k)=>{
+    const c = el('div','plan-col', `<h4>${p.icon} ${esc(p.label)}</h4>${fr(p.fr)}`);
+    p.opts.forEach(o=>{ const ch = el('button','chip', `${o[0]} ${esc(o[1])}${fr(o[2])}`); ch.onclick=()=>{ c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); ch.classList.add('sel'); sel[k]=o[1]; selFr[k]=o[2]; }; c.appendChild(ch); });
+    cols.appendChild(c);
+  });
+  box.appendChild(cols);
+  box.insertAdjacentHTML('beforeend', `<div class="center"><button class="big-btn make">✨ Make my story!</button> <button class="sm-btn rnd">🎲 Surprise me</button></div><div class="story"></div>`);
+  const story = $('.story', box);
+  function make(){
+    if (Object.keys(sel).length < s.parts.length){ toast('Pick one for each part!'); return; }
+    story.innerHTML = s.parts.map((p,k)=>`<span class="conn">${esc(p.conn)}</span> ${esc(sel[k])}`).join(' ') + fr(s.parts.map((p,k)=>`${p.connFr} ${selFr[k]}`).join(' ')) + `<div style="margin-top:10px;font-size:17px;color:var(--sky-deep)">🎤 Now read your story out loud — then tell it again without looking!</div>`;
+    story.classList.add('show'); addStars(1,'Great story! +1 ⭐');
+  }
+  $('.make', box).onclick = make;
+  $('.rnd', box).onclick = ()=>{ s.parts.forEach((p,k)=>{ const col = cols.children[k]; const chips = col.querySelectorAll('.chip'); const i = Math.floor(Math.random()*chips.length); chips[i].click(); }); make(); };
+};
+B.talk = (s, box) => {
+  const list = el('div','check-list');
+  s.items.forEach(it=>{ const c = el('div','check', `<span class="box"></span><span>${esc(it[0])}${fr(it[1])}</span>`); c.onclick=()=>{ if(c.classList.contains('done')) return; c.classList.add('done'); $('.box',c).textContent='✔'; addStars(1,'+1 ⭐'); }; list.appendChild(c); });
+  box.appendChild(list);
+};
+B.ttl = (s, box) => {
+  const area = el('div'); box.appendChild(area);
+  const ex = s.example;
+  area.innerHTML = `<div class="sort-item" style="border-color:var(--grape)">Practice round: ${esc(ex.who)} says…</div><div class="ttl-list">${ex.lines.map((l,k)=>`<button class="opt" data-k="${k}">${esc(l)}${fr(ex.linesFr[k])}</button>`).join('')}</div><div class="explain"></div>
+    <div class="goal" style="margin-top:18px"><div class="big">🎤 Your turn!</div><div>${esc(s.turn)}</div>${fr(s.turnFr)}
+    <div class="row-btns"><button class="sm-btn go fool">😎 ${esc(L.student.split(' ')[0])} fooled Jonathan! (+2 ⭐)</button><button class="sm-btn found">🔎 Jonathan found the lie (+1 ⭐)</button></div></div>`;
+  let done = false;
+  area.querySelectorAll('.ttl-list .opt').forEach(b=>b.onclick=()=>{ if(done) return; const k=+b.dataset.k; const e=$('.explain',area);
+    if (k===ex.lie){ done=true; b.classList.add('right'); e.innerHTML='✅ '+esc(ex.why)+fr(ex.whyFr); addStars(1,'+1 ⭐'); } else { b.classList.add('wrong'); e.innerHTML='❌ That one is true! Look again.'+fr('Ça, c’est vrai ! Regarde encore.'); } e.classList.add('show'); });
+  $('.fool',area).onclick=()=>addStars(2,'Sneaky! +2 ⭐');
+  $('.found',area).onclick=()=>addStars(1,'Good try! +1 ⭐');
+};
+B.victory = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="victory"><div class="medal" id="medal">🏅</div><div class="score">You earned <span id="finalStars">0</span> stars!</div>
+    <div class="tiers">${s.tiers.map(t=>`<div data-min="${t[0]}">${t[1]} ${esc(t[2])} · ${t[0]}+ ⭐</div>`).join('')}</div>
+    <div class="goal" style="margin-top:18px"><div class="big">${esc(s.msg)}</div>${fr(s.msgFr)}</div></div>`);
+};
+function updateVictory(){
+  const f = $('#finalStars'); if (!f) return; f.textContent = stars;
+  const s = L.slides.find(x=>x.type==='victory'); let medal = '🌟';
+  document.querySelectorAll('.tiers div').forEach(d=>d.classList.remove('on'));
+  s.tiers.forEach((t,k)=>{ if (stars >= t[0]) { medal = t[1]; } });
+  const on = [...document.querySelectorAll('.tiers div')].filter(d=>stars >= +d.dataset.min).pop(); if (on) on.classList.add('on');
+  $('#medal').textContent = medal;
+}
+
+/* ---------- build ---------- */
+const host = $('#slides'); const dots = $('#dots');
+L.slides.forEach((s,i)=>{
+  const sec = el('section','slide'); sec.innerHTML = head(s,i); B[s.type](s, sec); sec.insertAdjacentHTML('beforeend', tutor(s)); host.appendChild(sec);
+  const d = el('button'); d.title = `Slide ${i+1}`; d.onclick = ()=>go(i); dots.appendChild(d);
+});
+let cur = 0;
+function go(i){
+  cur = Math.max(0, Math.min(L.slides.length-1, i));
+  document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('active', k===cur));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on', k===cur));
+  $('#prevBtn').disabled = cur===0; $('#nextBtn').disabled = cur===L.slides.length-1;
+  $('#prog').style.width = ((cur+1)/L.slides.length*100)+'%';
+  if (L.slides[cur].type === 'victory'){ updateVictory(); confetti(140); }
+  scrollTo({top:0,behavior:'smooth'});
+}
+$('#prevBtn').onclick = ()=>go(cur-1); $('#nextBtn').onclick = ()=>go(cur+1);
+$('#starBtn').onclick = ()=>addStars(1,'Full sentence! +1 ⭐');
+const frBtn = $('#frBtn');
+function syncFr(){ frBtn.textContent = document.body.classList.contains('hide-fr') ? 'FR: OFF' : 'FR: ON'; }
+frBtn.onclick = ()=>{ document.body.classList.toggle('hide-fr'); syncFr(); }; syncFr();
+$('#hudBrand').textContent = L.brand; $('#stuName').textContent = L.student; $('#lessonName').textContent = L.lesson;
+const d = new Date(); $('#today').textContent = String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear();
+go(0);
+</script>
+<div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body>
+</html>
