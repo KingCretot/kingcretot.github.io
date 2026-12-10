@@ -6,10 +6,10 @@ template engine (allowed by ee_validate.py --final) that insert the block above 
 import re, sys
 REPO = '/home/claude/kgh/'
 S = {
- 'elina':    ('elina/Elina_Lesson34_AllAboutMeShow.html', 'Elina', '34 lessons', '34 leçons', 'English Explorer', "Exploratrice de l'anglais"),
- 'berenice': ('berenice/Berenice_Lesson34_SeasonFinaleYoureTheHost.html', 'Bérénice', '34 episodes', '34 épisodes', 'Talk Show Host', 'Animatrice de talk-show'),
- 'camille':  ('camille/Camille_Lesson30_ShowAndTell.html', 'Camille', '30 lessons', '30 leçons', 'English Storyteller', 'Conteuse en anglais'),
- 'hugo':     ('hugo/Hugo_Lesson30_ThePressConference.html', 'Hugo', '30 lessons', '30 leçons', 'Champion of the Year', "Champion de l'année"),
+ 'elina':    ('elina/Elina_Lesson34_AllAboutMeShow.html', 'Elina Blot', '34 lessons', '34 leçons', 'English Explorer', "Exploratrice de l'anglais"),
+ 'berenice': ('berenice/Berenice_Lesson34_SeasonFinaleYoureTheHost.html', 'Bérénice Blot', '34 episodes', '34 épisodes', 'Talk Show Host', 'Animatrice de talk-show'),
+ 'camille':  ('camille/Camille_Lesson30_ShowAndTell.html', 'Camille Carreau', '30 lessons', '30 leçons', 'English Storyteller', 'Conteuse en anglais'),
+ 'hugo':     ('hugo/Hugo_Lesson30_ThePressConference.html', 'Hugo Carreau', '30 lessons', '30 leçons', 'Champion of the Year', "Champion de l'année"),
 }
 CSS = (
 ".kcert{box-sizing:border-box;margin:18px auto 8px;max-width:700px;background:#fff;border:3px solid #0A1F3D;border-radius:6px;padding:10px;text-align:center;color:#0A1F3D;font-family:Arial,Helvetica,sans-serif;line-height:1.35}"
