@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="google" content="notranslate">
+<title>Hugo • Lesson 28 — The Big Debate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#F4B400; --sun-deep:#A6821B;
+  --sky:#0F8B8D; --sky-deep:#0A5F60;
+  --coral:#E8573C; --coral-deep:#8E1B20;
+  --leaf:#4A9C5D; --leaf-deep:#2F5233;
+  --grape:#7c3aed; --pink:#E85D9A; --orange:#F28C28;
+  --cream:#fff8ea; --ink:#25324a;
+  --good:#22c55e; --bad:#ef4444;
+  --kce-navy:#0A1F3D; --kce-navyband:#0A2540; --kce-gold:#C9A84C; --kce-blue:#0047BA; --kce-red:#DB2F30;
+  --accent:#0F8B8D; --accent-deep:#0A5F60;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',Arial,sans-serif;font-size:20px;line-height:1.5;color:var(--ink);
+  background:radial-gradient(circle at 6% 10%,rgba(242,140,40,.20) 0,transparent 40%),radial-gradient(circle at 94% 85%,rgba(124,58,237,.14) 0,transparent 42%),linear-gradient(180deg,#fff4e3 0%,#fff 100%);min-height:100vh;overflow-x:hidden}
+.kce-mast{background:var(--kce-navyband);display:flex;align-items:center;gap:12px;padding:12px 20px}
+.kce-mono{width:34px;height:34px;flex:none;border:2px solid var(--kce-gold);display:flex;align-items:center;justify-content:center;color:var(--kce-gold);font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:15px}
+.kce-word{color:var(--kce-gold);font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:700;line-height:1}
+.kce-tag{font-size:7px;letter-spacing:2px;color:#fff;margin-top:3px;font-weight:700}
+.kce-tag .g{color:var(--kce-gold)} .kce-tag .r{color:var(--kce-red)}
+.kce-band{height:3px;display:flex}.kce-band i{flex:1}.kce-band .b1{background:var(--kce-blue)}.kce-band .b2{background:var(--kce-gold)}.kce-band .b3{background:var(--kce-red)}
+.stage{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.hud{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--accent);border-radius:22px;padding:10px 18px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.hud-brand{font-family:'Caprasimo',Georgia,serif;font-size:21px;color:var(--accent-deep)}
+.hud-stat{font-weight:700;font-size:18px;background:var(--cream);padding:6px 14px;border-radius:12px;border:2px solid var(--sun);color:#8a5a00}
+.hud-spacer{flex:1}
+.pill{border:none;border-radius:50px;padding:8px 16px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:13px;cursor:pointer}
+.pill.fr-toggle{background:#ede9fe;color:var(--grape)}
+.pill.star-btn{background:var(--sun);color:var(--kce-navy)}
+.namedate{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px;font-family:Arial,sans-serif;font-size:15px;color:var(--kce-navy);background:#fff;border:2px dashed var(--kce-gold);border-radius:12px;padding:8px 16px}
+.namedate b{font-family:Georgia,serif}
+.progress{height:10px;background:#eee;border-radius:99px;margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--pink),var(--grape));transition:width .5s}
+.slide{display:none;background:#fff;border:3px solid var(--accent);border-radius:26px;padding:24px 28px;margin-top:14px;box-shadow:0 12px 34px rgba(0,0,0,.07);animation:slideIn .45s ease;position:relative}
+.slide.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.slide-count{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:13px;color:#7a869a;text-transform:uppercase;letter-spacing:1px}
+.minutes{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:13px;background:#e0f2f1;color:var(--sky-deep);padding:4px 12px;border-radius:99px}
+.slide-title{font-family:'Caprasimo',Georgia,serif;font-size:36px;color:var(--accent-deep);text-align:center;line-height:1.15}
+.slide-sub{text-align:center;font-size:19px;color:#4b5563;margin-top:4px}
+.fr{color:#7c5cc4;font-style:italic;font-weight:500;font-size:.78em;display:block;margin-top:3px;line-height:1.35}
+body.hide-fr .fr{display:none!important}
+.goal{margin:18px auto 0;max-width:760px;background:linear-gradient(135deg,#fff3d6,#ffe4ef);border:3px solid var(--sun);border-radius:20px;padding:18px 22px;text-align:center}
+.goal .big{font-family:'Caprasimo',Georgia,serif;font-size:26px;color:var(--coral-deep)}
+.emoji-row{font-size:54px;text-align:center;margin:14px 0 4px;letter-spacing:8px}
+.how{max-width:760px;margin:16px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.how div{background:var(--cream);border-radius:16px;padding:12px 14px;font-size:17px;text-align:center;border:2px solid #f3dfb5}
+/* chat */
+.chat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:16px}
+.chat-card{border:3px solid var(--sky);border-radius:18px;padding:14px 16px;background:#f3fbfb;cursor:pointer;transition:transform .15s}
+.chat-card:hover{transform:translateY(-2px)}
+.chat-card h4{font-family:'Caprasimo',Georgia,serif;font-size:22px;color:var(--sky-deep);font-weight:400}
+.starters{display:none;margin-top:10px;gap:8px;flex-direction:column}
+.chat-card.open .starters{display:flex}
+.starter{background:#fff;border:2px solid var(--sky);border-radius:12px;padding:8px 12px;font-weight:700;font-size:17px}
+.starter .fr{font-weight:500}
+.askback{display:inline-block;margin-top:8px;background:var(--sun);color:var(--kce-navy);font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;font-family:'Poppins',Arial,sans-serif}
+.tap-hint{font-size:14px;color:#7a869a;margin-top:6px}
+/* vocab */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.vcard{perspective:800px;height:170px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+.vfront{border:3px solid var(--orange);background:#fff7ed}
+.vfront .em{font-size:56px;line-height:1.1}
+.vfront .w{font-weight:800;font-size:19px;margin-top:6px}
+.vback{transform:rotateY(180deg);background:linear-gradient(135deg,#ede9fe,#fce7f3);border:3px solid var(--grape);font-size:16px}
+.vback .ex{font-weight:700;color:var(--ink)}
+/* wheel */
+.wheel-wrap{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:4px;padding:12px 4px 8px;overflow:hidden}
+.wheel-box{position:relative;width:420px;height:420px;max-width:90vw;max-height:90vw}
+.wheel-box canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform 4.2s cubic-bezier(.12,.8,.2,1)}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid var(--kce-navy);z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid var(--kce-gold);display:flex;align-items:center;justify-content:center;font-size:30px;z-index:2}
+.wheel-q{flex:1;min-width:min(300px,100%);max-width:520px;background:linear-gradient(135deg,#fff3d6,#e0f2fe);border:3px solid var(--sun);border-radius:22px;padding:22px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.wheel-q .q{font-family:'Caprasimo',Georgia,serif;font-size:27px;color:var(--kce-navy);line-height:1.25}
+.wheel-q .st{margin-top:10px;font-size:17px;font-weight:700;color:var(--sky-deep)}
+.big-btn{display:inline-block;border:none;border-radius:16px;padding:14px 28px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--orange),var(--coral));box-shadow:0 6px 16px rgba(232,87,60,.35)}
+.big-btn:disabled{opacity:.5;cursor:default}
+.center{text-align:center;margin-top:14px}
+/* builder */
+.builder-pic{font-size:64px;text-align:center;margin-top:10px}
+.builder-prompt{text-align:center;font-weight:700;font-size:19px}
+.answer-line{min-height:70px;border:3px dashed var(--grape);border-radius:16px;margin:14px 0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#faf5ff}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{border:3px solid var(--sky);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:20px;cursor:pointer;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.tile.used{visibility:hidden}
+.answer-line .tile{border-color:var(--grape);background:#fff}
+.row-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.sm-btn{border:none;border-radius:12px;padding:10px 18px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:15px;cursor:pointer;background:#e5e7eb;color:var(--ink)}
+.sm-btn.go{background:var(--leaf);color:#fff}
+.feedback{text-align:center;font-weight:800;font-size:19px;min-height:30px;margin-top:10px}
+.feedback.ok{color:#15803d}.feedback.no{color:#b91c1c}
+.round-tag{text-align:center;font-family:'Poppins',Arial,sans-serif;font-weight:700;color:#7a869a;font-size:14px;margin-top:6px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* mcq */
+.mcq-scene{font-size:62px;text-align:center;margin-top:8px}
+.mcq-q{font-family:'Caprasimo',Georgia,serif;font-size:25px;color:var(--kce-navy);text-align:center;margin:8px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.opt{border:3px solid var(--sky);background:#fff;border-radius:16px;padding:14px 16px;font-size:19px;font-weight:700;cursor:pointer;text-align:left;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.opt.right{background:#dcfce7;border-color:var(--good)}
+.opt.wrong{background:#fee2e2;border-color:var(--bad)}
+.explain{margin-top:12px;background:var(--cream);border-left:6px solid var(--sun);border-radius:12px;padding:12px 16px;font-size:18px;display:none}
+.explain.show{display:block}
+/* this or that */
+.tot-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}
+.tot{border:3px solid var(--pink);background:#fff0f6;border-radius:20px;padding:18px;text-align:center;cursor:pointer;font-weight:800;font-size:20px;transition:transform .15s}
+.tot .em{font-size:52px;display:block}
+.tot.pick{background:var(--pink);color:#fff;transform:scale(1.04)}
+.tot.pick .fr{color:#fff}
+.vs{font-family:'Caprasimo',Georgia,serif;font-size:30px;color:var(--grape)}
+.say-box{margin-top:14px;text-align:center;background:#ecfeff;border:2px solid var(--sky);border-radius:14px;padding:12px;font-weight:700;font-size:19px}
+/* memory */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto}
+.mem{height:110px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12);padding:6px;user-select:none}
+.mem .face{display:none}
+.mem.open,.mem.done{background:#fff;color:var(--ink);border-color:var(--sky)}
+.mem.open .face,.mem.done .face{display:block}
+.mem.open .back,.mem.done .back{display:none}
+.mem.done{border-color:var(--good);background:#dcfce7}
+.mem .face.e{font-size:46px}
+/* true or silly */
+.tos-card{max-width:760px;margin:16px auto 0;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:3px solid var(--orange);border-radius:22px;padding:22px;text-align:center}
+.tos-card .em{font-size:56px}
+.tos-card .st{font-family:'Caprasimo',Georgia,serif;font-size:26px;color:var(--kce-navy);margin-top:6px}
+.tos-btns{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.tos-btns button{min-width:170px}
+.btn-true{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+.btn-silly{background:linear-gradient(135deg,#a855f7,#7c3aed)!important}
+/* sort */
+.sort-item{max-width:760px;margin:14px auto 0;background:#fff;border:3px solid var(--kce-navy);border-radius:18px;padding:16px;text-align:center;font-weight:800;font-size:22px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.bucket{border-radius:18px;padding:14px;text-align:center;cursor:pointer;color:#fff;font-weight:800;font-size:19px;border:none;font-family:'Quicksand',Arial,sans-serif}
+.bucket small{display:block;font-weight:600;font-size:14px;opacity:.95;margin-top:4px}
+.bucket .cnt{display:block;font-size:14px;margin-top:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:2px}
+.rule-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.rule{border-radius:16px;padding:12px 14px;color:#fff;font-size:17px}
+.rule b{font-size:20px;display:block}
+/* day plan */
+.plan-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.plan-col{border:3px solid var(--sun);border-radius:18px;padding:12px;background:#fffbeb}
+.plan-col h4{font-family:'Caprasimo',Georgia,serif;font-weight:400;font-size:21px;color:var(--sun-deep);text-align:center;margin-bottom:8px}
+.chip{display:block;width:100%;text-align:left;border:2px solid #f3dfb5;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.chip.sel{background:var(--sun);border-color:var(--sun-deep)}
+.story{margin-top:16px;background:linear-gradient(135deg,#e0f2fe,#ede9fe);border:3px solid var(--grape);border-radius:20px;padding:18px 22px;font-size:21px;font-weight:700;line-height:1.6;display:none}
+.story.show{display:block}
+.story .conn{color:var(--coral-deep)}
+/* talk */
+.check-list{max-width:760px;margin:16px auto 0;display:flex;flex-direction:column;gap:10px}
+.check{display:flex;align-items:center;gap:14px;border:3px solid var(--leaf);border-radius:16px;padding:12px 16px;background:#f0fdf4;cursor:pointer;font-weight:700;font-size:19px}
+.check .box{width:34px;height:34px;flex:none;border-radius:10px;border:3px solid var(--leaf);display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff}
+.check.done{background:#bbf7d0}
+/* 2 truths */
+.ttl-list{max-width:760px;margin:14px auto 0;display:flex;flex-direction:column;gap:10px}
+/* victory */
+.victory{text-align:center;padding:10px}
+.medal{font-size:110px;line-height:1.1;margin-top:8px}
+.victory .score{font-family:'Caprasimo',Georgia,serif;font-size:34px;color:var(--accent-deep);margin-top:6px}
+.tiers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tiers div{background:var(--cream);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;border:2px solid #f3dfb5}
+.tiers div.on{background:var(--sun);border-color:var(--sun-deep)}
+/* tutor */
+details.tutor{margin-top:18px;background:#f1f5f9;border-radius:12px;padding:8px 14px;font-size:15px;font-family:Arial,sans-serif;color:#334155}
+details.tutor summary{cursor:pointer;font-weight:700;color:var(--kce-navy)}
+details.tutor p{margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.nav-btn{background:linear-gradient(135deg,var(--accent),var(--accent-deep));border:none;color:#fff;padding:13px 26px;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.5px}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.nav-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nav-dots button{width:14px;height:14px;border-radius:50%;border:none;background:#d1d5db;cursor:pointer;padding:0}
+.nav-dots button.on{background:var(--accent)}
+footer{margin-top:22px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#64748b;line-height:1.6}
+footer .prov{color:var(--kce-navy);font-weight:700}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-120px);background:var(--kce-navy);color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;font-size:19px;z-index:50;transition:transform .35s;font-family:'Poppins',Arial,sans-serif}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media(max-width:700px){.slide{padding:18px 14px}.wheel-q .q{font-size:22px}.slide-title{font-size:28px}.tot-row{grid-template-columns:1fr}.vs{text-align:center}.mem-grid{grid-template-columns:repeat(3,1fr)}.wheel-box{width:320px;height:320px}}
+</style>
+</head>
+<body class="notranslate " translate="no">
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="kce-mast">
+  <div class="kce-mono">KC</div>
+  <div>
+    <div class="kce-word">KingCretot Experience</div>
+    <div class="kce-tag">EDUCATE. <span class="g">EMPOWER.</span> <span class="r">EXCEL.</span></div>
+  </div>
+</div>
+<div class="kce-band"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<div class="stage">
+  <div class="hud">
+    <div class="hud-brand" id="hudBrand"></div>
+    <div class="hud-stat">⭐ <span id="stars">0</span> stars</div>
+    <div class="hud-spacer"></div>
+    <button class="pill star-btn" id="starBtn" title="Tutor: tap for every full English sentence">+1 ⭐ Full sentence</button>
+    <button class="pill fr-toggle" id="frBtn">FR: ON</button>
+  </div>
+  <div class="namedate"><span><b>Name:</b> <span id="stuName"></span></span><span><b>Date:</b> <span id="today"></span></span><span><b>Lesson:</b> <span id="lessonName"></span></span></div>
+  <div class="progress"><i id="prog"></i></div>
+
+  <div id="slides"></div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn">◀ Back</button>
+    <div class="nav-dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn">Next ▶</button>
+  </div>
+
+  <footer>
+    KingCretot Experience, LLC · PO Box 2322, Arcadia, FL 34265 · kingcretot.com · kce@kingcretot.com<br>
+    <span class="prov">Approved Provider: Step Up For Students · Arizona ESA · West Virginia Hope Scholarship</span>
+  </footer>
+</div>
+
+<script>
+const L = {"brand": "Hugo • Lesson 28", "student": "Hugo Carreau", "lesson": "Lesson 28 — The Big Debate", "slides": [{"type": "intro", "min": 2, "title": "🗣️ The Big Debate ⚖️", "sub": "One topic, two sides, one winner. Build your speech step by step!", "subFr": "Un sujet, deux camps, un gagnant. Construis ton discours étape par étape !", "emojis": "🗣️⚖️🏫⚽🏆", "goal": "I can argue for or against an idea in a short speech with firstly, secondly, however, and in conclusion.", "goalFr": "Je peux défendre ou critiquer une idée dans un petit discours avec firstly, secondly, however et in conclusion.", "how": [["⭐ Full sentence = star", "Phrase complète = étoile"], ["🪜 Firstly → Secondly → However → In conclusion", "Firstly → Secondly → However → In conclusion"], ["😎 Fool Jonathan with a fake opinion", "Piège Jonathan avec une fausse opinion"]], "tutor": "Lesson 28 opens Stage 3 (persuade). Stage 3 target: a short talk that HE leads, four linked sentences or more, in a clear order. Today's tools: Firstly, / Secondly, / What's more, (one more reason) · However, / On the other hand, (the other side) · In conclusion, / To conclude, (the final decision). Lesson 20 gave him one long sentence with because and although; today each idea gets its own sentence and a signpost word. Stretch moment (slide 12, line 6): a closing statement of three sentences. Recycled from Lessons 26 and 27 in the warm-up, on slide 8 and on slide 10: going to, persuading, and People say that… / It is true that… / Actually… French traps: “at first” (au début) is not “firstly” (premièrement); “on the other hand,” never “in the other hand”; “I am in favor OF”; “I think so,” never “I think yes”; « assister à » = attend; and an “argument” is also a fight between two people. Say the comma after each signpost word: a short pause makes him sound like a speaker."}, {"type": "chat", "min": 4, "title": "💬 Warm-Up Chat", "sub": "Tap a question for answer starters. Then ask Jonathan back!", "subFr": "Touche une question pour des débuts de réponse. Puis pose-la à Jonathan !", "items": [{"q": "Hey Hugo! What are you going to do this weekend? Persuade me that it's a great plan!", "fr": "Salut Hugo ! Que vas-tu faire ce week-end ? Persuade-moi que c'est un super programme !", "starters": [["I'm going to… You should try it because…", "Je vais… Tu devrais essayer parce que…"], ["I'm not going to… because… I'm going to… instead.", "Je ne vais pas… parce que… Je vais plutôt…"]]}, {"q": "People say that goalkeepers are the craziest players on a team. Myth or fact?", "fr": "On dit que les gardiens de but sont les joueurs les plus fous d'une équipe. Mythe ou réalité ?", "starters": [["People say that…, and it is true that… Actually,…", "On dit que…, et c'est vrai que… En réalité,…"], ["I think it's a myth because…", "Je pense que c'est un mythe parce que…"]]}, {"q": "Imagine your own club again. Who are you going to recruit first: a striker, a defender, or a goalkeeper?", "fr": "Imagine de nouveau ton propre club. Qui vas-tu recruter en premier : un attaquant, un défenseur ou un gardien ?", "starters": [["I'm going to recruit a… first because…", "Je vais d'abord recruter un… parce que…"], ["People say that strikers win games. Actually, I think…", "On dit que ce sont les attaquants qui font gagner les matchs. En réalité, je pense que…"]]}, {"q": "Do you ever argue about soccer with your friends? Who usually wins?", "fr": "Est-ce qu'il t'arrive de te chamailler avec tes amis à propos de foot ? Qui gagne, en général ?", "starters": [["Yes, we argue about… I usually win because…", "Oui, on se chamaille à propos de… En général, je gagne parce que…"], ["Not really. We usually agree that…", "Pas vraiment. En général, on est d'accord pour dire que…"]]}], "tutor": "Recycling. Question 1 = Lesson 26 (going to + persuading). Questions 2 and 3 = Lesson 27 (People say that…, It is true that…, Actually…) with words from Lessons 18 and 22 (goalkeeper, striker, defender). Question 4 leads into today: “argue” is the verb, “an argument” is the noun. After each answer, point to “Ask me back!”"}, {"type": "vocab", "min": 5, "title": "⚖️ Debate Vocabulary", "sub": "Tap to flip. Read the example, then make your own sentence!", "subFr": "Touche pour retourner. Lis l'exemple, puis fais ta propre phrase !", "items": [{"e": "📌", "w": "topic", "ex": "Today's topic is homework: are you for or against it?", "fr": "un sujet"}, {"e": "💬", "w": "argument", "ex": "That's a strong argument, but I have a better one.", "fr": "un argument (attention : « an argument », c'est aussi une dispute)"}, {"e": "🆚", "w": "opponent", "ex": "My opponent spoke first, and then it was my turn.", "fr": "un adversaire"}, {"e": "👥", "w": "audience", "ex": "The audience clapped at the end of my speech.", "fr": "le public"}, {"e": "🧑‍⚖️", "w": "judge", "ex": "The judge listens to both sides and picks the winner.", "fr": "un juge"}, {"e": "👍", "w": "in favor of", "ex": "I'm in favor of a longer lunch break.", "fr": "pour / en faveur de"}, {"e": "👎", "w": "against", "ex": "She is against homework on weekends.", "fr": "contre"}, {"e": "🚫", "w": "ban", "ex": "Some coaches ban phones in the locker room.", "fr": "interdire"}, {"e": "✅", "w": "allow", "ex": "Many parents allow one hour of gaming on school days.", "fr": "autoriser / permettre"}, {"e": "🤝", "w": "fair", "ex": "It's not fair: the other team had more time than us!", "fr": "juste / équitable"}, {"e": "👀", "w": "point of view", "ex": "From my point of view, uniforms are a good idea.", "fr": "un point de vue"}, {"e": "🗳️", "w": "vote", "ex": "At the end of the debate, the audience votes.", "fr": "voter"}], "tutor": "False friends: “audience” = le public (the people who listen), and “an argument” is a reason in a debate AND a fight with words (“I had an argument with my brother”). “In favor of” takes OF: in favor of the rule. “Allow” takes a person + to: “The coach allows us to drink water.” Ask him for one sentence with “in favor of” and one with “against.” Locker room comes back from Lesson 22."}, {"type": "wheel", "min": 6, "title": "🎡 Spin the Debate Wheel!", "sub": "Spin, then give a mini-speech of at least FOUR sentences: your side, Firstly…, However…, In conclusion…", "subFr": "Fais tourner, puis fais un mini-discours d'au moins QUATRE phrases : ton camp, Firstly…, However…, In conclusion…", "hub": "⚖️", "items": [{"e": "👔", "q": "Should students wear a school uniform?", "st": "I'm in favor of / against uniforms. Firstly,… However,… In conclusion,…", "fr": "Les élèves devraient-ils porter un uniforme ?"}, {"e": "⏰", "q": "Should school start at 9 a.m. instead of 8 a.m.?", "st": "I'm in favor of a later start. Firstly,… However,… In conclusion,…", "fr": "Les cours devraient-ils commencer à 9 h au lieu de 8 h ?"}, {"e": "📝", "q": "Should students give grades to their teachers?", "st": "I think students should / shouldn't… Firstly,… However,…", "fr": "Les élèves devraient-ils noter leurs professeurs ?"}, {"e": "🥅", "q": "Should a tied final go straight to penalty kicks, with no extra time?", "st": "I'm in favor of / against that rule. Firstly,… However,…", "fr": "Une finale à égalité devrait-elle passer directement aux tirs au but, sans prolongation ?"}, {"e": "📅", "q": "Should the school week be only four days long?", "st": "From my point of view,… Firstly,… However,…", "fr": "La semaine d'école devrait-elle durer seulement quatre jours ?"}, {"e": "🎸", "q": "Should every student learn a musical instrument at school?", "st": "I'm against / in favor of it. Firstly,… However,…", "fr": "Tous les élèves devraient-ils apprendre un instrument de musique à l'école ?"}, {"e": "🏃", "q": "Should there be P.E. every day at school?", "st": "I think there should / shouldn't be… Firstly,… However,…", "fr": "Devrait-on avoir EPS tous les jours au collège ?"}, {"e": "🌙", "q": "Should 12-year-olds be allowed to choose their own bedtime?", "st": "I think parents should allow… Firstly,… However,…", "fr": "Les enfants de 12 ans devraient-ils avoir le droit de choisir l'heure à laquelle ils se couchent ?"}, {"e": "🦁", "q": "Should zoos be banned?", "st": "I'm in favor of / against a ban. Firstly,… However,…", "fr": "Faut-il interdire les zoos ?"}, {"e": "🍔", "q": "Should the school cafeteria serve burgers and fries every Friday?", "st": "I'm in favor of it. Firstly,… However, it is true that…", "fr": "La cantine devrait-elle servir des burgers et des frites tous les vendredis ?"}, {"e": "🗳️", "q": "Should 12-year-olds be allowed to vote for the mayor of their town?", "st": "I think they should / shouldn't vote. Firstly,… However,…", "fr": "Les enfants de 12 ans devraient-ils avoir le droit de voter pour élire le maire de leur ville ?"}, {"e": "🎭", "q": "Should a player who fakes a foul get a red card?", "st": "I think it's fair / not fair. Firstly,… However,…", "fr": "Un joueur qui simule une faute devrait-il recevoir un carton rouge ?"}], "tutor": "Stage 3 raises the bar again: FOUR sentences, each with its own job. Count them on your fingers: his side · Firstly + a reason · However + the other side · In conclusion + his decision. If he joins everything with “and,” stop him and ask for the signpost word. After his mini-speech, take the other side for 20 seconds so he hears a real opponent, then ask: “Did I change your mind?”"}, {"type": "sort", "min": 5, "title": "🧠 Same Way, Other Way, or the End?", "sub": "Read both sentences. What does the second one do? Choose the word for the blank, then say it all.", "subFr": "Lis les deux phrases. Que fait la deuxième ? Choisis le mot qui manque, puis dis le tout.", "how": "Ask yourself: Does the second sentence push the SAME way? → SECONDLY / WHAT'S MORE · Does it push the OTHER way? → HOWEVER · Is it the speaker's final decision? → IN CONCLUSION", "howFr": "Demande-toi : la deuxième phrase va-t-elle dans le MÊME sens ? → SECONDLY / WHAT'S MORE · Va-t-elle dans l'AUTRE sens ? → HOWEVER · Est-ce la décision finale de l'orateur ? → IN CONCLUSION", "buckets": [{"name": "➕ SECONDLY / WHAT'S MORE", "rule": "One more reason for the same side.", "fr": "Une raison de plus pour le même camp.", "ex": "Firstly, it is cheap. Secondly, it is easy.", "c": "#0F8B8D"}, {"name": "↩️ HOWEVER", "rule": "The other side: a contrast.", "fr": "L'autre camp : un contraste.", "ex": "It is cheap. However, it is ugly.", "c": "#E8573C"}, {"name": "🏁 IN CONCLUSION", "rule": "The end: the speaker's final decision.", "fr": "La fin : la décision finale de l'orateur.", "ex": "In conclusion, I vote yes.", "c": "#7c3aed"}], "items": [{"s": "Firstly, a uniform saves time in the morning. ___, it costs less than fashionable clothes.", "b": 0, "why": "Saving time and costing less are two reasons FOR uniforms → Secondly, / What's more,", "fr": "Premièrement, un uniforme fait gagner du temps le matin. ___, il coûte moins cher que des vêtements à la mode.", "whyFr": "Gagner du temps et coûter moins cher, ce sont deux raisons POUR l'uniforme → Secondly, / What's more,"}, {"s": "Tired students cannot focus in class. ___, they forget what they learn.", "b": 0, "why": "Two problems that go the same way → What's more, / Secondly,", "fr": "Les élèves fatigués n'arrivent pas à se concentrer en classe. ___, ils oublient ce qu'ils apprennent.", "whyFr": "Deux problèmes qui vont dans le même sens → What's more, / Secondly,"}, {"s": "A longer lunch break gives us time to eat slowly. ___, it gives us time to play soccer.", "b": 0, "why": "Two good things about a longer break → What's more, / Secondly,", "fr": "Une pause déjeuner plus longue nous laisse le temps de manger lentement. ___, elle nous laisse le temps de jouer au foot.", "whyFr": "Deux avantages d'une pause plus longue → What's more, / Secondly,"}, {"s": "Penalty kicks are exciting for the audience. ___, the players do not get as tired as in extra time.", "b": 0, "why": "Exciting AND less tiring: two reasons for penalty kicks → What's more, / Secondly,", "fr": "Les tirs au but sont passionnants pour le public. ___, les joueurs se fatiguent moins qu'en prolongation.", "whyFr": "Passionnants ET moins fatigants : deux raisons pour les tirs au but → What's more, / Secondly,"}, {"s": "A uniform is cheap and practical. ___, many students find it boring.", "b": 1, "why": "Good news, then bad news: the second sentence goes the other way → However,", "fr": "Un uniforme, c'est pratique et pas cher. ___, beaucoup d'élèves le trouvent ennuyeux.", "whyFr": "Une bonne nouvelle, puis une mauvaise : la deuxième phrase va dans l'autre sens → However,"}, {"s": "Starting school at nine sounds great. ___, the school day would finish later.", "b": 1, "why": "A good point, then a downside → However,", "fr": "Commencer les cours à neuf heures, ça a l'air génial. ___, la journée finirait plus tard.", "whyFr": "Un point positif, puis un inconvénient → However,"}, {"s": "As a fan, I love penalty kicks. ___, they are not always fair for the better team.", "b": 1, "why": "“I love them” against “not always fair”: a contrast → However,", "fr": "En tant que supporter, j'adore les tirs au but. ___, ils ne sont pas toujours justes pour la meilleure équipe.", "whyFr": "« Je les adore » face à « pas toujours justes » : un contraste → However,"}, {"s": "My opponent says that homework is useless. ___, a little practice helps before a test.", "b": 1, "why": "The speaker answers the opponent with the opposite idea → However,", "fr": "Mon adversaire dit que les devoirs ne servent à rien. ___, un peu d'entraînement aide avant un contrôle.", "whyFr": "L'orateur répond à son adversaire par l'idée contraire → However,"}, {"s": "It costs less, it saves time, and students like it. ___, the school should say yes.", "b": 2, "why": "Three reasons, and then the final decision → In conclusion,", "fr": "Ça coûte moins cher, ça fait gagner du temps et ça plaît aux élèves. ___, le collège devrait dire oui.", "whyFr": "Trois raisons, puis la décision finale → In conclusion,"}, {"s": "I have listened to both sides, and now I must decide. ___, I vote against the ban.", "b": 2, "why": "“Now I must decide”: here comes the final decision → In conclusion,", "fr": "J'ai écouté les deux camps, et maintenant je dois décider. ___, je vote contre l'interdiction.", "whyFr": "« Maintenant je dois décider » : voici la décision finale → In conclusion,"}, {"s": "I have given you my two reasons and my answer to the other side. ___, weekends should be free of homework.", "b": 2, "why": "The reasons are finished; this is the end of the speech → In conclusion,", "fr": "Je vous ai donné mes deux raisons et ma réponse à l'autre camp. ___, les week-ends devraient être sans devoirs.", "whyFr": "Les raisons sont terminées ; c'est la fin du discours → In conclusion,"}, {"s": "So, what is my final point of view? ___, every school needs a longer break.", "b": 2, "why": "He asks for his own final point of view and gives it → In conclusion,", "fr": "Alors, quel est mon point de vue final ? ___, tous les collèges ont besoin d'une pause plus longue.", "whyFr": "Il demande son propre point de vue final et le donne → In conclusion,"}], "hint": "Read the MEANING. Same direction → Secondly / What's more. Opposite direction → However. The final decision → In conclusion.", "hintFr": "Lis le SENS. Même direction → Secondly / What's more. Direction opposée → However. La décision finale → In conclusion.", "doneMsg": "⚖️ You can steer a speech! Now choose one card and add the next sentence yourself.", "doneMsgFr": "⚖️ Tu sais piloter un discours ! Maintenant, choisis une carte et ajoute toi-même la phrase suivante.", "tutor": "He names the bucket, you tap it, then he reads both sentences with the signpost word and a pause at the comma. In the first bucket both “Secondly,” and “What's more,” are right; let him alternate. The cards have no clue word: he has to compare the two ideas. When he hesitates, ask: “Is the second sentence good news or bad news for the same side?” The cards come in random order."}, {"type": "builder", "min": 5, "title": "🧩 Sentence Builder: Speech Edition", "sub": "Tap the words in the right order. Then say it like a speaker in front of an audience!", "subFr": "Touche les mots dans le bon ordre. Puis dis-le comme un orateur devant un public !", "rounds": [{"e": "😴", "p": "Firstly — tired students — cannot focus — in class", "fr": "Premièrement — élèves fatigués — ne pas pouvoir se concentrer — en classe", "a": "Firstly, tired students cannot focus in class.", "afr": "Premièrement, les élèves fatigués n'arrivent pas à se concentrer en classe."}, {"e": "📚", "p": "Secondly — I — against — homework — on the weekend", "fr": "Deuxièmement — je — contre — les devoirs — le week-end", "a": "Secondly, I am against homework on the weekend.", "afr": "Deuxièmement, je suis contre les devoirs le week-end."}, {"e": "🆚", "p": "However — my opponent — have — a different point of view", "fr": "Cependant — mon adversaire — avoir — un point de vue différent", "a": "However, my opponent has a different point of view.", "afr": "Cependant, mon adversaire a un point de vue différent."}, {"e": "👔", "p": "I — in favor of — uniforms — because — save money", "fr": "Je — pour — les uniformes — parce que — faire économiser de l'argent", "a": "I am in favor of uniforms because they save money.", "afr": "Je suis pour les uniformes parce qu'ils font économiser de l'argent."}, {"e": "🧑‍⚖️", "p": "Which argument — the judge — find — the strongest?", "fr": "Quel argument — le juge — trouver — le plus fort ?", "a": "Which argument did the judge find the strongest?", "afr": "Quel argument le juge a-t-il trouvé le plus fort ?"}, {"e": "🏁", "p": "In conclusion — schools — should — allow — longer breaks", "fr": "En conclusion — les collèges — devoir — autoriser — des pauses plus longues", "a": "In conclusion, schools should allow longer breaks.", "afr": "En conclusion, les collèges devraient autoriser des pauses plus longues."}], "tutor": "First try = 2 ⭐. The signpost word has a capital letter and a comma, so it always goes first. Round 5 recycles the superlative (Lesson 18) and a past question with “did.” After each sentence, ask him for the NEXT sentence of the speech: after “Firstly,” he gives a “Secondly,”; after “However,” he answers the opponent. Rounds 1, 2, 3 and 6 read in a row make a tiny speech."}, {"type": "mcq", "min": 5, "title": "🛠️ Fix the Mistake!", "sub": "French speakers often make these mistakes. Which sentence is correct in American English?", "subFr": "Les francophones font souvent ces erreurs. Quelle phrase est correcte en anglais américain ?", "items": [{"e": "1️⃣", "q": "You start your speech with your first reason. Which sentence is correct?", "o": ["At first, uniforms save money.", "Firstly, uniforms save money.", "In first, uniforms save money."], "c": 1, "why": "“Firstly,” (or “First,”) introduces reason number one.", "no": {"0": "“At first” means « au début », when things changed later: “At first, I was nervous.”", "2": "“In first” doesn't exist. Say “Firstly,” or “First,”."}, "fr": "Tu commences ton discours par ta première raison. Quelle phrase est correcte ?", "ofr": ["", "", ""], "whyFr": "Premièrement, les uniformes font économiser de l'argent. — « Firstly, » (ou « First, ») présente la raison numéro un."}, {"e": "↩️", "q": "How do you say « D'un autre côté, c'est cher »?", "o": ["In the other hand, it is expensive.", "On the other side, it is expensive.", "On the other hand, it is expensive."], "c": 2, "why": "The expression is “on the other hand.”", "no": {"0": "It's ON the other hand, not “in.”", "1": "English says “hand” here: on the other hand."}, "fr": "Comment dit-on « D'un autre côté, c'est cher » ?", "ofr": ["", "", ""], "whyFr": "D'un autre côté, c'est cher. — L'expression est « on the other hand »."}, {"e": "👍", "q": "How do you say « Je suis pour cette règle »?", "o": ["I am in favor of this rule.", "I am in favor to this rule.", "I am on favor of this rule."], "c": 0, "why": "in favor OF + noun.", "no": {"1": "The preposition is OF: in favor of.", "2": "It starts with IN: in favor of."}, "fr": "Comment dit-on « Je suis pour cette règle » ?", "ofr": ["", "", ""], "whyFr": "Je suis pour cette règle. — in favor OF + nom."}, {"e": "🤔", "q": "Jonathan asks: “Is homework useful?” How do you answer « Je pense que oui »?", "o": ["I think yes.", "I think so.", "I think that yes."], "c": 1, "why": "English says “I think so” (and “I don't think so”).", "no": {"0": "French trap! « Je pense que oui » = I think so.", "2": "No “that yes” in English: I think so."}, "fr": "Jonathan demande : « Is homework useful? » Comment réponds-tu « Je pense que oui » ?", "ofr": ["", "", ""], "whyFr": "Je pense que oui. — L'anglais dit « I think so » (et « I don't think so »)."}, {"e": "🎟️", "q": "How do you say « J'ai assisté à un débat au collège »?", "o": ["I assisted to a debate at school.", "I assisted a debate at school.", "I attended a debate at school."], "c": 2, "why": "« Assister à » = attend. “Assist” means help.", "no": {"0": "False friend! “Assist” means help. « Assister à » = attend.", "1": "“I assisted a debate” would mean you helped it. Say “attended.”"}, "fr": "Comment dit-on « J'ai assisté à un débat au collège » ?", "ofr": ["", "", ""], "whyFr": "J'ai assisté à un débat au collège. — « Assister à » = attend. « Assist » veut dire aider."}, {"e": "🚫", "q": "Your conclusion is a piece of advice. Which sentence is correct?", "o": ["Schools should ban homework on weekends.", "Schools should to ban homework on weekends.", "Schools should banning homework on weekends."], "c": 0, "why": "should + base verb: should ban.", "no": {"1": "No “to” after “should”: should ban.", "2": "After “should,” use the base verb, not -ing."}, "fr": "Ta conclusion est un conseil. Quelle phrase est correcte ?", "ofr": ["", "", ""], "whyFr": "Les écoles devraient interdire les devoirs le week-end. — should + verbe de base : should ban."}, {"e": "🏁", "q": "How do you say « Pour conclure, je vote contre »?", "o": ["For conclude, I vote against.", "To conclude, I vote against it.", "For to conclude, I vote against it."], "c": 1, "why": "“To conclude,” or “In conclusion,” — and “against” needs an object: against it.", "no": {"0": "« Pour » + verb = TO + verb: To conclude. And say “against it.”", "2": "Never “for to.” Just: To conclude,"}, "fr": "Comment dit-on « Pour conclure, je vote contre » ?", "ofr": ["", "", ""], "whyFr": "Pour conclure, je vote contre. — « To conclude, » ou « In conclusion, » — et « against » a besoin d'un complément : against it."}], "tutor": "Ask him to say the correct sentence out loud, then make a new one with the same rule on another topic from the wheel. Question 1 is the big one: “at first” tells a story (At first I was against uniforms, but then…), “firstly” counts reasons."}, {"type": "tot", "min": 4, "title": "⚖️ Take a Side!", "sub": "Pick one and defend it in three steps. Then Jonathan is your opponent!", "subFr": "Choisis et défends ton choix en trois étapes. Ensuite, Jonathan est ton adversaire !", "frame": "I choose… Firstly,… What's more,… However, it is true that…", "frameFr": "Je choisis… Premièrement,… De plus,… Cependant, c'est vrai que…", "items": [{"a": ["👔", "A school with uniforms and no homework", "Un collège avec uniforme et sans devoirs"], "b": ["📚", "A school with no uniforms and homework every day", "Un collège sans uniforme et avec des devoirs tous les jours"]}, {"a": ["🌅", "Start school at 7 a.m. and finish at noon", "Commencer les cours à 7 h et finir à midi"], "b": ["🌇", "Start school at 10 a.m. and finish at 5 p.m.", "Commencer les cours à 10 h et finir à 17 h"]}, {"a": ["🧑‍⚖️", "Be the judge of a big debate", "Être le juge d'un grand débat"], "b": ["🎤", "Be the star speaker in a big debate", "Être l'orateur vedette d'un grand débat"]}, {"a": ["🥅", "A tied final decided by penalty kicks", "Une finale à égalité qui se joue aux tirs au but"], "b": ["🔁", "A tied final played again the next day", "Une finale à égalité rejouée le lendemain"]}, {"a": ["📣", "A coach who is strict but fair", "Un entraîneur sévère mais juste"], "b": ["😄", "A coach who is fun but always picks his favorite players", "Un entraîneur sympa mais qui choisit toujours ses joueurs préférés"]}, {"a": ["🗳️", "All the students vote for the class rules", "Tous les élèves votent pour choisir les règles de la classe"], "b": ["👑", "One class president decides every rule", "Un seul délégué décide de toutes les règles"]}], "tutor": "Three steps out loud: Firstly (a reason), What's more (a second reason), However, it is true that… (he admits one good point for the other choice: Lesson 27's “It is true that…” comes back here). Then you defend the other choice in the same three steps, and he decides who would get the judge's vote."}, {"type": "tos", "min": 3, "title": "🏛️ True or Silly? Debate Facts", "sub": "Real fact — or totally silly? Be the judge!", "subFr": "Vrai — ou complètement farfelu ? C'est toi le juge !", "items": [{"e": "📚", "s": "In France, written homework has been officially banned in elementary school since 1956.", "fr": "En France, les devoirs écrits sont officiellement interdits à l'école primaire depuis 1956.", "t": true, "why": "An official 1956 rule says so — although many teachers still give a little!", "whyFr": "Un texte officiel de 1956 le dit — même si beaucoup de professeurs en donnent encore un peu !"}, {"e": "🏛️", "s": "The word “democracy” comes from an old English word.", "fr": "Le mot « démocratie » vient d'un vieux mot anglais.", "t": false, "why": "It comes from Greek: “demos” (the people) and “kratos” (power).", "whyFr": "Il vient du grec : « demos » (le peuple) et « kratos » (le pouvoir)."}, {"e": "📺", "s": "The first TV debate between the two main candidates for U.S. president took place in 1960.", "fr": "Le premier débat télévisé entre les deux principaux candidats à la présidence des États-Unis a eu lieu en 1960.", "t": true, "why": "John F. Kennedy and Richard Nixon debated on TV in September 1960. France had its first one in 1974.", "whyFr": "John F. Kennedy et Richard Nixon ont débattu à la télévision en septembre 1960. La France a eu le sien en 1974."}, {"e": "📢", "s": "In a school debate competition, the team that speaks the loudest wins.", "fr": "Dans un concours de débat scolaire, l'équipe qui parle le plus fort gagne.", "t": false, "why": "The judges score the arguments, the evidence, and how clearly you speak — not the volume!", "whyFr": "Les juges notent les arguments, les preuves et la clarté — pas le volume !"}, {"e": "🇬🇧", "s": "In a London park, there is a famous corner where anyone can stand up and give a speech.", "fr": "Dans un parc de Londres, il y a un coin célèbre où n'importe qui peut se lever et faire un discours.", "t": true, "why": "It is called Speakers' Corner, in Hyde Park. People have given speeches there since the 1800s.", "whyFr": "Il s'appelle Speakers' Corner, à Hyde Park. On y fait des discours depuis le XIXe siècle."}, {"e": "👔", "s": "In the United States, students wear a uniform in every public school.", "fr": "Aux États-Unis, les élèves portent un uniforme dans toutes les écoles publiques.", "t": false, "why": "Most American public schools have no uniform. Students choose their clothes, with a few rules.", "whyFr": "La plupart des écoles publiques américaines n'ont pas d'uniforme. Les élèves choisissent leurs vêtements, avec quelques règles."}, {"e": "🏆", "s": "Many American high schools have a debate team that competes against other schools.", "fr": "Beaucoup de lycées américains ont une équipe de débat qui affronte d'autres lycées.", "t": true, "why": "Debate teams travel to tournaments and win trophies, just like sports teams.", "whyFr": "Les équipes de débat se déplacent pour des tournois et gagnent des trophées, exactement comme les équipes de sport."}], "done": "🏛️ The judge has spoken!", "doneFr": "🏛️ Le juge a tranché !", "tutor": "After each card, one opinion question: “Is that fair?” / “Are you in favor of that?” The homework card is a good mini-debate: the 1956 rule is about WRITTEN homework in elementary school only (lessons to learn are allowed), and middle school is not concerned. Evidence and tournament come back from Lessons 7 and 12."}, {"type": "plan", "min": 4, "title": "🎙️ Speech Lab: No Homework on Weekends!", "sub": "Choose one for each part and read your speech. Then give the OPPOSITE speech in your own words!", "subFr": "Choisis une option par partie et lis ton discours. Ensuite, fais le discours OPPOSÉ avec tes mots !", "parts": [{"icon": "1️⃣", "label": "Reason one", "fr": "Première raison", "conn": "I am in favor of weekends without homework. Firstly,", "connFr": "Je suis pour les week-ends sans devoirs. Premièrement,", "opts": [["😴", "students need time to rest.", "les élèves ont besoin de temps pour se reposer."], ["👨‍👩‍👦", "families want to spend time together.", "les familles veulent passer du temps ensemble."], ["⚽", "kids need time for sports and hobbies.", "les jeunes ont besoin de temps pour le sport et les loisirs."], ["🧠", "tired students cannot focus on Monday.", "les élèves fatigués n'arrivent pas à se concentrer le lundi."]]}, {"icon": "2️⃣", "label": "Reason two", "fr": "Deuxième raison", "conn": "Secondly,", "connFr": "Deuxièmement,", "opts": [["😀", "a free weekend makes students happier.", "un week-end libre rend les élèves plus heureux."], ["💪", "most students already work hard all week.", "la plupart des élèves travaillent déjà dur toute la semaine."], ["📖", "kids can read for fun when they have free time.", "les jeunes peuvent lire pour le plaisir quand ils ont du temps libre."], ["🌙", "homework on Sunday night is stressful.", "les devoirs du dimanche soir, c'est stressant."]]}, {"icon": "↩️", "label": "The other side", "fr": "L'autre camp", "conn": "However, it is true that", "connFr": "Cependant, c'est vrai que", "opts": [["✏️", "some students need more practice.", "certains élèves ont besoin de plus d'entraînement."], ["👩‍🏫", "teachers want us to remember the lessons.", "les professeurs veulent que nous retenions les leçons."], ["📝", "a little review can help before a test.", "une petite révision peut aider avant un contrôle."], ["🆚", "my opponent has one or two good arguments.", "mon adversaire a un ou deux bons arguments."]]}, {"icon": "🏁", "label": "Conclusion", "fr": "Conclusion", "conn": "In conclusion,", "connFr": "En conclusion,", "opts": [["🎉", "I believe that weekends should be free.", "je crois que les week-ends devraient être libres."], ["🗳️", "I ask the audience to vote for my idea.", "je demande au public de voter pour mon idée."], ["🤝", "the fair solution is a weekend with no homework.", "la solution juste, c'est un week-end sans devoirs."], ["🚫", "schools should ban homework on weekends.", "les collèges devraient interdire les devoirs le week-end."]]}], "tutor": "Four signposted sentences plus the opening = today's target on one screen. He reads the speech once, then gives it again without reading. Then the real thinking: he is the OPPONENT and argues AGAINST free weekends with the same four signposts and his own ideas (you can lend him one from “The other side”). Tap “Surprise me” for a second speech to react to. The speaker says “us” and “my idea”: he is playing a role, so no real family fact is needed."}, {"type": "ttl", "min": 4, "title": "😎 Two Truths and a Lie", "sub": "Practice round first — find Wyatt's lie! Use what you learned today.", "subFr": "D'abord un entraînement — trouve le mensonge de Wyatt ! Utilise ce que tu as appris aujourd'hui.", "example": {"who": "Wyatt, 13, from Omaha", "lines": ["I'm on my school's debate team, and our last topic was the four-day school week.", "I am against school uniforms. In conclusion, every student should wear one.", "I was nervous in front of the audience. However, the judge voted for my team."], "lie": 1, "why": "If he is AGAINST uniforms, his conclusion can't be that every student should wear one. His speech fights with itself — that's the lie!", "linesFr": ["Je fais partie de l'équipe de débat de mon collège, et notre dernier sujet était la semaine de quatre jours.", "Je suis contre les uniformes. En conclusion, tous les élèves devraient en porter un.", "J'étais stressé devant le public. Cependant, le juge a voté pour mon équipe."], "whyFr": "S'il est CONTRE les uniformes, sa conclusion ne peut pas être que tous les élèves devraient en porter un. Son discours se contredit — voilà le mensonge !"}, "turn": "Your turn! Give Jonathan 3 opinions with a reason (2 true, 1 lie). Use “Firstly,” “However,” or “In conclusion,” in each one.", "turnFr": "À toi ! Donne à Jonathan 3 opinions avec une raison (2 vraies, 1 fausse). Utilise « Firstly, », « However, » ou « In conclusion, » dans chacune.", "tutor": "His three opinions can be about school, soccer, food, games: two he really believes, one he does not. Ask a follow-up for each (“Why? Give me a second reason.”): the fake opinion usually has the weakest reasons. Guess, then tap the right button. Swap and give him three of yours."}, {"type": "talk", "min": 3, "title": "🎤 The Big Debate", "sub": "Topic: “Students should choose all their school subjects.” Pick your side and speak for one minute. Line 6 is your stretch. Can you check all six?", "subFr": "Sujet : « Les élèves devraient choisir toutes leurs matières. » Choisis ton camp et parle pendant une minute. La ligne 6 est ton défi. Peux-tu tout cocher ?", "items": [["Name the topic and your side: “I am in favor of… / I am against…”", "Annonce le sujet et ton camp : « I am in favor of… / I am against… »"], ["Give your first reason with “Firstly,”", "Donne ta première raison avec « Firstly, »"], ["Add a second reason with “Secondly,” or “What's more,”", "Ajoute une deuxième raison avec « Secondly, » ou « What's more, »"], ["Give the other side: “However, it is true that…” — then answer it.", "Donne l'autre camp : « However, it is true that… » — puis réponds-y."], ["Use two words from today: fair, allow, ban, opponent, point of view…", "Utilise deux mots du jour : fair, allow, ban, opponent, point of view…"], ["⭐ Stretch: a closing statement of THREE sentences: “In conclusion,… That is why… So I ask you to vote…”", "⭐ Défi : une conclusion en TROIS phrases : « In conclusion,… That is why… So I ask you to vote… »"]], "tutor": "Tap each line when he does it (+1 ⭐). Stage 3 starts here: he leads a whole speech on his own; do not feed him lines. The stretch is longer than anything in Stage 2: three linked sentences in a row to close (model, if he needs one: “In conclusion, students work harder when they choose. That is why schools should allow more choice. So I ask you to vote for my side.”). Then you give a 20-second speech for the other side and he answers with one “However,…” Note 2–3 mistakes (watch for “at first,” “in the other hand,” “I am agree”) and fix them at the end."}, {"type": "victory", "min": 1, "title": "🏆 Debate Won, Hugo!", "sub": "Firstly, you had reasons. Secondly, you answered your opponent. In conclusion: great speech!", "subFr": "Premièrement, tu avais des raisons. Deuxièmement, tu as répondu à ton adversaire. En conclusion : super discours !", "tiers": [[0, "🌟", "Rookie"], [18, "🥉", "Bronze"], [30, "🥈", "Silver"], [42, "🥇", "Gold"]], "msg": "See you next week! Next time: Pitch It — you have one minute to sell me your best idea!", "msgFr": "À la semaine prochaine ! La prochaine fois : « Pitch It » — tu as une minute pour me vendre ta meilleure idée !", "tutor": "First lesson of Stage 3 (persuade). Next lesson: Pitch It, a one-minute pitch. Before he leaves, ask him to think of one product, app or idea he would love to sell; he will pitch it next time."}]};
+let stars = 0;
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fr = s => s ? `<span class="fr">${esc(s)}</span>` : '';
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function addStars(n, msg){
+  stars += n; $('#stars').textContent = stars;
+  if (msg) toast(msg);
+  if (n > 0) confetti(n >= 2 ? 90 : 45);
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1400); }
+
+/* confetti */
+const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], anim = null;
+function sizeCv(){ cv.width = innerWidth; cv.height = innerHeight; } addEventListener('resize', sizeCv); sizeCv();
+function confetti(n){
+  const cols = ['#F4B400','#E8573C','#7c3aed','#0F8B8D','#E85D9A','#22c55e','#F28C28'];
+  for (let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:6+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6,life:110});
+  if (!anim) anim = requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.r+=.1; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
+  parts = parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  anim = parts.length ? requestAnimationFrame(tick) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+
+/* ---------- slide builders ---------- */
+function head(s, i){
+  return `<div class="slide-top"><span class="slide-count">Slide ${i+1} of ${L.slides.length}</span><span class="minutes">⏱ about ${s.min} min</span></div>
+  <div class="slide-title">${s.title}</div>${s.sub ? `<div class="slide-sub">${s.sub}${fr(s.subFr)}</div>` : ''}`;
+}
+function tutor(s){ return s.tutor ? `<details class="tutor"><summary>Tutor notes</summary><p>${s.tutor}</p></details>` : ''; }
+
+const B = {};
+B.intro = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="emoji-row">${s.emojis}</div>
+  <div class="goal"><div>🎯 Today's goal</div><div class="big">${esc(s.goal)}</div>${fr(s.goalFr)}</div>
+  <div class="how">${s.how.map(h=>`<div>${h[0]}${fr(h[1])}</div>`).join('')}</div>`);
+};
+B.chat = (s, box) => {
+  const g = el('div','chat-grid');
+  s.items.forEach(it=>{
+    const c = el('div','chat-card', `<h4>${esc(it.q)}</h4>${fr(it.fr)}<div class="tap-hint">Tap to see answer starters</div>
+      <div class="starters">${it.starters.map(st=>`<div class="starter">${esc(st[0])}${fr(st[1])}</div>`).join('')}<span class="askback">🔁 Ask me back!</span></div>`);
+    c.addEventListener('click', ()=>c.classList.toggle('open'));
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+};
+B.vocab = (s, box) => {
+  const g = el('div','vocab-grid'); let seen = new Set();
+  s.items.forEach((it,k)=>{
+    const c = el('div','vcard', `<div class="vinner"><div class="vface vfront"><div class="em">${it.e}</div><div class="w">${esc(it.w)}</div></div>
+      <div class="vface vback"><div class="ex">${esc(it.ex)}</div>${fr(it.fr)}</div></div>`);
+    c.addEventListener('click', ()=>{ c.classList.toggle('flip'); if(!seen.has(k)){ seen.add(k); if(seen.size===s.items.length) addStars(1,'All words explored! +1 ⭐'); } });
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+};
+B.wheel = (s, box) => {
+  const wrap = el('div','wheel-wrap');
+  wrap.innerHTML = `<div class="wheel-box"><div class="pointer"></div><canvas width="840" height="840"></canvas><div class="hub">${s.hub||'🎡'}</div></div>
+    <div class="wheel-q"><div class="q">Tap SPIN to get a question!</div><div class="st"></div><div class="fr-line"></div></div>`;
+  box.appendChild(wrap);
+  box.insertAdjacentHTML('beforeend', `<div class="center"><button class="big-btn">🎡 SPIN!</button></div><div class="round-tag">Questions asked: <span class="asked">0</span> of ${s.items.length}</div>`);
+  const canvas = $('canvas', wrap), ctx = canvas.getContext('2d'), n = s.items.length;
+  const cols = ['#F28C28','#E85D9A','#7c3aed','#0F8B8D','#F4B400','#E8573C','#4A9C5D','#0047BA'];
+  const R = 420, seg = 2*Math.PI/n;
+  for (let i=0;i<n;i++){
+    ctx.beginPath(); ctx.moveTo(R,R); ctx.arc(R,R,R-4,i*seg-Math.PI/2,(i+1)*seg-Math.PI/2); ctx.closePath();
+    ctx.fillStyle = cols[i%cols.length]; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.stroke();
+    ctx.save(); ctx.translate(R,R); ctx.rotate(i*seg+seg/2-Math.PI/2);
+    ctx.font = '64px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(s.items[i].e, R*0.68, 0);
+    ctx.fillStyle='#fff'; ctx.font='bold 34px Poppins, Arial'; ctx.fillText(String(i+1), R*0.40, 0);
+    ctx.restore();
+  }
+  let rot = 0, used = new Set(), spinning = false;
+  const btn = $('.big-btn', box), qEl = $('.q', wrap), stEl = $('.st', wrap), frEl = $('.fr-line', wrap);
+  btn.addEventListener('click', ()=>{
+    if (spinning) return;
+    let pool = [...Array(n).keys()].filter(i=>!used.has(i)); if (!pool.length){ used.clear(); pool=[...Array(n).keys()]; }
+    const pick = pool[Math.floor(Math.random()*pool.length)]; used.add(pick);
+    const centerDeg = (pick+0.5)*360/n;
+    const curr = ((rot % 360)+360)%360;
+    let delta = (360 - centerDeg) - curr; if (delta < 0) delta += 360;
+    rot += 360*5 + delta;
+    spinning = true; btn.disabled = true; qEl.textContent = '…'; stEl.textContent=''; frEl.innerHTML='';
+    canvas.style.transform = `rotate(${rot}deg)`;
+    setTimeout(()=>{
+      const it = s.items[pick];
+      qEl.textContent = `${it.e} ${it.q}`; stEl.textContent = it.st ? `Start with: “${it.st}”` : ''; frEl.innerHTML = fr(it.fr);
+      $('.asked', box).textContent = used.size; spinning = false; btn.disabled = false;
+    }, 4300);
+  });
+};
+B.builder = (s, box) => {
+  const area = el('div'); box.appendChild(area); let r = 0, tries = 0;
+  function render(){
+    if (r >= s.rounds.length){ area.innerHTML = `<div class="goal"><div class="big">🏆 Sentence Master!</div><div>You built all ${s.rounds.length} sentences.</div></div>`; return; }
+    const rd = s.rounds[r], words = rd.a.split(' '); tries = 0;
+    area.innerHTML = `<div class="round-tag">Sentence ${r+1} of ${s.rounds.length}</div><div class="builder-pic">${rd.e}</div>
+      <div class="builder-prompt">${esc(rd.p)}${fr(rd.fr)}</div><div class="answer-line"></div><div class="tiles"></div>
+      <div class="row-btns"><button class="sm-btn undo">↩ Undo</button><button class="sm-btn clear">✖ Clear</button><button class="sm-btn go check">✔ Check</button></div>
+      <div class="feedback"></div>`;
+    const line = $('.answer-line', area), tiles = $('.tiles', area), fb = $('.feedback', area); const chosen = [];
+    let order = shuffle(words.map((w,i)=>({w,i}))); if (words.length>2 && order.every((o,k)=>o.i===k)) order.reverse();
+    order.forEach(o=>{
+      const t = el('button','tile', esc(o.w));
+      t.addEventListener('click', ()=>{ if (t.classList.contains('used')) return; t.classList.add('used'); const c = el('button','tile', esc(o.w)); c.addEventListener('click',()=>{ c.remove(); t.classList.remove('used'); chosen.splice(chosen.indexOf(o),1); }); line.appendChild(c); chosen.push(o); });
+      tiles.appendChild(t);
+    });
+    $('.undo', area).onclick = ()=>{ const o = chosen.pop(); if(!o) return; line.lastChild.remove(); [...tiles.children].find(t=>t.classList.contains('used') && t.textContent===o.w)?.classList.remove('used'); };
+    $('.clear', area).onclick = ()=>{ chosen.length=0; line.innerHTML=''; [...tiles.children].forEach(t=>t.classList.remove('used')); };
+    $('.check', area).onclick = ()=>{
+      if (!chosen.length){ fb.className='feedback no'; fb.innerHTML = 'Tap the words first!' + fr('Touche d’abord les mots !'); return; }
+      const got = chosen.map(o=>o.w).join(' ');
+      const finish = (ok)=>{ ['.check','.undo','.clear'].forEach(sel=>$(sel,area).style.display='none'); tiles.style.display='none';
+        if (!ok){ line.innerHTML = words.map(w=>`<span class="tile" style="border-color:var(--good);background:#dcfce7">${esc(w)}</span>`).join(''); }
+        fb.className = 'feedback ' + (ok ? 'ok' : ''); if (!ok) fb.style.color = 'var(--grape)';
+        fb.innerHTML = (ok ? '✅ Perfect! Now say it out loud! 🎤' : '👀 Here is the right sentence. Read it out loud! 🎤') + fr(rd.afr);
+        const nx = el('button','sm-btn go', r+1 < s.rounds.length ? 'Next sentence ▶' : 'Finish ▶'); nx.onclick = ()=>{ r++; render(); }; $('.row-btns',area).appendChild(nx); };
+      if (got === rd.a){ addStars(2,'First try! +2 ⭐'); finish(true); }
+      else { line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake'); setTimeout(()=>finish(false), 450); }
+    };
+  }
+  render();
+};
+B.mcq = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    if (q >= s.items.length){ area.innerHTML = `<div class="goal"><div class="big">🎉 Quiz complete!</div></div>`; return; }
+    const it = s.items[q]; let first = true;
+    area.innerHTML = `<div class="round-tag">Question ${q+1} of ${s.items.length}</div>${it.e?`<div class="mcq-scene">${it.e}</div>`:''}<div class="mcq-q">${esc(it.q)}${fr(it.fr)}</div><div class="opts"></div><div class="explain"></div><div class="center"></div>`;
+    const opts = $('.opts', area), ex = $('.explain', area);
+    it.o.forEach((o,k)=>{
+      const b = el('button','opt', esc(o) + (it.ofr ? fr(it.ofr[k]) : ''));
+      b.onclick = ()=>{
+        if (area._done) return;
+        if (k === it.c){ b.classList.add('right'); area._done = true; ex.innerHTML = '✅ ' + esc(it.why || 'Correct!') + fr(it.whyFr); ex.classList.add('show'); addStars(first?1:0, first?'+1 ⭐':'');
+          const nx = el('button','big-btn', q+1<s.items.length?'Next question ▶':'Finish ▶'); nx.onclick=()=>{ q++; area._done=false; render(); }; $('.center',area).appendChild(nx); }
+        else { b.classList.add('wrong'); first = false; ex.innerHTML = '❌ ' + esc((it.no && it.no[k]) || 'Not quite — try again!') + fr('Pas tout à fait… Essaie encore !'); ex.classList.add('show'); }
+      };
+      opts.appendChild(b);
+    });
+  }
+  render();
+};
+B.tot = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    const it = s.items[q];
+    area.innerHTML = `<div class="round-tag">Round ${q+1} of ${s.items.length}</div><div class="tot-row">
+      <div class="tot" data-k="0"><span class="em">${it.a[0]}</span>${esc(it.a[1])}${fr(it.a[2])}</div><div class="vs">OR</div>
+      <div class="tot" data-k="1"><span class="em">${it.b[0]}</span>${esc(it.b[1])}${fr(it.b[2])}</div></div>
+      <div class="say-box">🎤 ${esc(s.frame)}${fr(s.frameFr)}</div>
+      <div class="row-btns"><button class="sm-btn prev">◀ Previous</button><button class="sm-btn go next">${q+1<s.items.length?'Next round ▶':'Start over ↺'}</button></div>`;
+    area.querySelectorAll('.tot').forEach(t=>t.onclick=()=>{ area.querySelectorAll('.tot').forEach(x=>x.classList.remove('pick')); t.classList.add('pick'); });
+    $('.next',area).onclick=()=>{ q=(q+1)%s.items.length; render(); };
+    $('.prev',area).onclick=()=>{ q=(q-1+s.items.length)%s.items.length; render(); };
+  }
+  render();
+};
+B.memory = (s, box) => {
+  const area = el('div'); box.appendChild(area);
+  function render(){
+    let cards = []; s.pairs.forEach((p,k)=>{ cards.push({k,html:`<span class="face e">${p[0]}</span>`}); cards.push({k,html:`<span class="face">${esc(p[1])}</span>`}); });
+    cards = shuffle(cards); let open = [], found = 0, moves = 0, lock = false;
+    area.innerHTML = `<div class="round-tag">Pairs found: <span class="pf">0</span> of ${s.pairs.length} · Tries: <span class="mv">0</span></div><div class="mem-grid"></div><div class="center"></div>`;
+    const g = $('.mem-grid', area);
+    cards.forEach((c,ci)=>{
+      const m = el('div','mem', `<span class="back" style="font-size:34px">${ci+1}</span>${c.html}`);
+      m.onclick = ()=>{
+        if (lock || m.classList.contains('open') || m.classList.contains('done')) return;
+        m.classList.add('open'); open.push({m,c});
+        if (open.length === 2){
+          moves++; $('.mv',area).textContent = moves; const [a,b] = open;
+          if (a.c.k === b.c.k){ a.m.classList.replace('open','done'); b.m.classList.replace('open','done'); open = []; found++; $('.pf',area).textContent = found; toast('Match! Say the word! 🎤');
+            if (found === s.pairs.length){ addStars(2,'All pairs! +2 ⭐'); const again = el('button','big-btn','Play again ↺'); again.onclick = render; $('.center',area).appendChild(again); } }
+          else { lock = true; setTimeout(()=>{ a.m.classList.remove('open'); b.m.classList.remove('open'); open = []; lock = false; }, 950); }
+        }
+      };
+      g.appendChild(m);
+    });
+  }
+  render();
+};
+B.tos = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    if (q >= s.items.length){ area.innerHTML = `<div class="goal"><div class="big">${esc(s.done||'🌟 Great job!')}</div>${fr(s.doneFr)}</div>`; return; }
+    const it = s.items[q];
+    area.innerHTML = `<div class="round-tag">Card ${q+1} of ${s.items.length}</div><div class="tos-card"><div class="em">${it.e}</div><div class="st">${esc(it.s)}</div>${fr(it.fr)}
+      <div class="tos-btns"><button class="big-btn btn-true" data-v="1">✅ TRUE</button><button class="big-btn btn-silly" data-v="0">🤪 SILLY</button></div>
+      <div class="explain"></div><div class="center"></div></div>`;
+    let done = false;
+    area.querySelectorAll('.tos-btns button').forEach(b=>b.onclick=()=>{
+      if (done) return; done = true; const ok = (b.dataset.v==='1') === it.t; const ex = $('.explain',area);
+      ex.innerHTML = (ok?'✅ Yes! ':'❌ Oops! ') + `It's <b>${it.t?'TRUE':'SILLY'}</b>. ` + esc(it.why) + fr(it.whyFr); ex.classList.add('show'); if (ok) addStars(1,'+1 ⭐');
+      const nx = el('button','big-btn', q+1<s.items.length?'Next card ▶':'Finish ▶'); nx.onclick=()=>{ q++; render(); }; $('.center',area).appendChild(nx);
+    });
+  }
+  render();
+};
+B.sort = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="say-box" style="margin-top:10px">${esc(s.how)}${fr(s.howFr)}</div>`);
+  const area = el('div'); box.appendChild(area); let q = 0; const items = shuffle(s.items); const counts = s.buckets.map(()=>0);
+  function render(){
+    if (q >= items.length){ area.innerHTML = `<div class="goal"><div class="big">🧠 Grammar Boss!</div><div>${esc(s.doneMsg)}</div>${fr(s.doneMsgFr)}</div>`; return; }
+    const it = items[q]; let first = true;
+    area.innerHTML = `<div class="round-tag">Sentence ${q+1} of ${items.length}</div><div class="sort-item">${esc(it.s)}${fr(it.fr)}</div>
+      <div class="buckets">${s.buckets.map((b,k)=>`<button class="bucket" data-k="${k}" style="background:${b.c}">${esc(b.name)}<small>${esc(b.rule)}</small><small style="opacity:.9;font-style:italic">${esc(b.fr)}</small><span class="cnt">e.g. “${esc(b.ex)}” · ${counts[k]} sorted</span></button>`).join('')}</div><div class="explain"></div><div class="center"></div>`;
+    let done = false;
+    area.querySelectorAll('.bucket').forEach(btn=>btn.onclick=()=>{
+      if (done) return; const k = +btn.dataset.k; const ex = $('.explain',area);
+      if (k === it.b){ done = true; counts[k]++; ex.innerHTML = '✅ ' + esc(it.why) + fr(it.whyFr); ex.classList.add('show'); addStars(first?1:0, first?'+1 ⭐':'');
+        const nx = el('button','big-btn','Next ▶'); nx.onclick=()=>{ q++; render(); }; $('.center',area).appendChild(nx); }
+      else { first = false; ex.innerHTML = '❌ ' + esc(s.hint) + fr(s.hintFr); ex.classList.add('show'); btn.classList.add('shake'); }
+    });
+  }
+  render();
+};
+B.plan = (s, box) => {
+  const sel = {}, selFr = {}; const cols = el('div','plan-cols');
+  s.parts.forEach((p,k)=>{
+    const c = el('div','plan-col', `<h4>${p.icon} ${esc(p.label)}</h4>${fr(p.fr)}`);
+    p.opts.forEach(o=>{ const ch = el('button','chip', `${o[0]} ${esc(o[1])}${fr(o[2])}`); ch.onclick=()=>{ c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); ch.classList.add('sel'); sel[k]=o[1]; selFr[k]=o[2]; }; c.appendChild(ch); });
+    cols.appendChild(c);
+  });
+  box.appendChild(cols);
+  box.insertAdjacentHTML('beforeend', `<div class="center"><button class="big-btn make">✨ Make my story!</button> <button class="sm-btn rnd">🎲 Surprise me</button></div><div class="story"></div>`);
+  const story = $('.story', box);
+  function make(){
+    if (Object.keys(sel).length < s.parts.length){ toast('Pick one for each part!'); return; }
+    story.innerHTML = s.parts.map((p,k)=>`<span class="conn">${esc(p.conn)}</span> ${esc(sel[k])}`).join(' ') + fr(s.parts.map((p,k)=>`${p.connFr} ${selFr[k]}`).join(' ')) + `<div style="margin-top:10px;font-size:17px;color:var(--sky-deep)">🎤 Now read your story out loud — then tell it again without looking!</div>`;
+    story.classList.add('show'); addStars(1,'Great story! +1 ⭐');
+  }
+  $('.make', box).onclick = make;
+  $('.rnd', box).onclick = ()=>{ s.parts.forEach((p,k)=>{ const col = cols.children[k]; const chips = col.querySelectorAll('.chip'); const i = Math.floor(Math.random()*chips.length); chips[i].click(); }); make(); };
+};
+B.talk = (s, box) => {
+  const list = el('div','check-list');
+  s.items.forEach(it=>{ const c = el('div','check', `<span class="box"></span><span>${esc(it[0])}${fr(it[1])}</span>`); c.onclick=()=>{ if(c.classList.contains('done')) return; c.classList.add('done'); $('.box',c).textContent='✔'; addStars(1,'+1 ⭐'); }; list.appendChild(c); });
+  box.appendChild(list);
+};
+B.ttl = (s, box) => {
+  const area = el('div'); box.appendChild(area);
+  const ex = s.example;
+  area.innerHTML = `<div class="sort-item" style="border-color:var(--grape)">Practice round: ${esc(ex.who)} says…</div><div class="ttl-list">${ex.lines.map((l,k)=>`<button class="opt" data-k="${k}">${esc(l)}${fr(ex.linesFr[k])}</button>`).join('')}</div><div class="explain"></div>
+    <div class="goal" style="margin-top:18px"><div class="big">🎤 Your turn!</div><div>${esc(s.turn)}</div>${fr(s.turnFr)}
+    <div class="row-btns"><button class="sm-btn go fool">😎 Hugo fooled Jonathan! (+2 ⭐)</button><button class="sm-btn found">🔎 Jonathan found the lie (+1 ⭐)</button></div></div>`;
+  let done = false;
+  area.querySelectorAll('.ttl-list .opt').forEach(b=>b.onclick=()=>{ if(done) return; const k=+b.dataset.k; const e=$('.explain',area);
+    if (k===ex.lie){ done=true; b.classList.add('right'); e.innerHTML='✅ '+esc(ex.why)+fr(ex.whyFr); addStars(1,'+1 ⭐'); } else { b.classList.add('wrong'); e.innerHTML='❌ That one is true! Look again.'+fr('Ça, c’est vrai ! Regarde encore.'); } e.classList.add('show'); });
+  $('.fool',area).onclick=()=>addStars(2,'Sneaky! +2 ⭐');
+  $('.found',area).onclick=()=>addStars(1,'Good try! +1 ⭐');
+};
+B.victory = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="victory"><div class="medal" id="medal">🏅</div><div class="score">You earned <span id="finalStars">0</span> stars!</div>
+    <div class="tiers">${s.tiers.map(t=>`<div data-min="${t[0]}">${t[1]} ${esc(t[2])} · ${t[0]}+ ⭐</div>`).join('')}</div>
+    <div class="goal" style="margin-top:18px"><div class="big">${esc(s.msg)}</div>${fr(s.msgFr)}</div></div>`);
+};
+function updateVictory(){
+  const f = $('#finalStars'); if (!f) return; f.textContent = stars;
+  const s = L.slides.find(x=>x.type==='victory'); let medal = '🌟';
+  document.querySelectorAll('.tiers div').forEach(d=>d.classList.remove('on'));
+  s.tiers.forEach((t,k)=>{ if (stars >= t[0]) { medal = t[1]; } });
+  const on = [...document.querySelectorAll('.tiers div')].filter(d=>stars >= +d.dataset.min).pop(); if (on) on.classList.add('on');
+  $('#medal').textContent = medal;
+}
+
+/* ---------- build ---------- */
+const host = $('#slides'); const dots = $('#dots');
+L.slides.forEach((s,i)=>{
+  const sec = el('section','slide'); sec.innerHTML = head(s,i); B[s.type](s, sec); sec.insertAdjacentHTML('beforeend', tutor(s)); host.appendChild(sec);
+  const d = el('button'); d.title = `Slide ${i+1}`; d.onclick = ()=>go(i); dots.appendChild(d);
+});
+let cur = 0;
+function go(i){
+  cur = Math.max(0, Math.min(L.slides.length-1, i));
+  document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('active', k===cur));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on', k===cur));
+  $('#prevBtn').disabled = cur===0; $('#nextBtn').disabled = cur===L.slides.length-1;
+  $('#prog').style.width = ((cur+1)/L.slides.length*100)+'%';
+  if (L.slides[cur].type === 'victory'){ updateVictory(); confetti(140); }
+  scrollTo({top:0,behavior:'smooth'});
+}
+$('#prevBtn').onclick = ()=>go(cur-1); $('#nextBtn').onclick = ()=>go(cur+1);
+$('#starBtn').onclick = ()=>addStars(1,'Full sentence! +1 ⭐');
+const frBtn = $('#frBtn');
+function syncFr(){ frBtn.textContent = document.body.classList.contains('hide-fr') ? 'FR: OFF' : 'FR: ON'; }
+frBtn.onclick = ()=>{ document.body.classList.toggle('hide-fr'); syncFr(); }; syncFr();
+$('#hudBrand').textContent = L.brand; $('#stuName').textContent = L.student; $('#lessonName').textContent = L.lesson;
+const d = new Date(); $('#today').textContent = String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear();
+go(0);
+</script>
+<div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body>
+</html>

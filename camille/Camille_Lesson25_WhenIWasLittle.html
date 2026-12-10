@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="google" content="notranslate">
+<title>Camille • Lesson 25 — When I Was Little</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Quicksand:wght@400;500;600;700&family=Poppins:wght@500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#F4B400; --sun-deep:#A6821B;
+  --sky:#0F8B8D; --sky-deep:#0A5F60;
+  --coral:#E8573C; --coral-deep:#8E1B20;
+  --leaf:#4A9C5D; --leaf-deep:#2F5233;
+  --grape:#7c3aed; --pink:#E85D9A; --orange:#F28C28;
+  --cream:#fff8ea; --ink:#25324a;
+  --good:#22c55e; --bad:#ef4444;
+  --kce-navy:#0A1F3D; --kce-navyband:#0A2540; --kce-gold:#C9A84C; --kce-blue:#0047BA; --kce-red:#DB2F30;
+  --accent:#E85D9A; --accent-deep:#9D174D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',Arial,sans-serif;font-size:20px;line-height:1.5;color:var(--ink);
+  background:radial-gradient(circle at 6% 10%,rgba(242,140,40,.20) 0,transparent 40%),radial-gradient(circle at 94% 85%,rgba(124,58,237,.14) 0,transparent 42%),linear-gradient(180deg,#fff4e3 0%,#fff 100%);min-height:100vh;overflow-x:hidden}
+.kce-mast{background:var(--kce-navyband);display:flex;align-items:center;gap:12px;padding:12px 20px}
+.kce-mono{width:34px;height:34px;flex:none;border:2px solid var(--kce-gold);display:flex;align-items:center;justify-content:center;color:var(--kce-gold);font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:15px}
+.kce-word{color:var(--kce-gold);font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:700;line-height:1}
+.kce-tag{font-size:7px;letter-spacing:2px;color:#fff;margin-top:3px;font-weight:700}
+.kce-tag .g{color:var(--kce-gold)} .kce-tag .r{color:var(--kce-red)}
+.kce-band{height:3px;display:flex}.kce-band i{flex:1}.kce-band .b1{background:var(--kce-blue)}.kce-band .b2{background:var(--kce-gold)}.kce-band .b3{background:var(--kce-red)}
+.stage{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.hud{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--accent);border-radius:22px;padding:10px 18px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.hud-brand{font-family:'Caprasimo',Georgia,serif;font-size:21px;color:var(--accent-deep)}
+.hud-stat{font-weight:700;font-size:18px;background:var(--cream);padding:6px 14px;border-radius:12px;border:2px solid var(--sun);color:#8a5a00}
+.hud-spacer{flex:1}
+.pill{border:none;border-radius:50px;padding:8px 16px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:13px;cursor:pointer}
+.pill.fr-toggle{background:#ede9fe;color:var(--grape)}
+.pill.star-btn{background:var(--sun);color:var(--kce-navy)}
+.namedate{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px;font-family:Arial,sans-serif;font-size:15px;color:var(--kce-navy);background:#fff;border:2px dashed var(--kce-gold);border-radius:12px;padding:8px 16px}
+.namedate b{font-family:Georgia,serif}
+.progress{height:10px;background:#eee;border-radius:99px;margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--pink),var(--grape));transition:width .5s}
+.slide{display:none;background:#fff;border:3px solid var(--accent);border-radius:26px;padding:24px 28px;margin-top:14px;box-shadow:0 12px 34px rgba(0,0,0,.07);animation:slideIn .45s ease;position:relative}
+.slide.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.slide-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.slide-count{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:13px;color:#7a869a;text-transform:uppercase;letter-spacing:1px}
+.minutes{font-family:'Poppins',Arial,sans-serif;font-weight:700;font-size:13px;background:#e0f2f1;color:var(--sky-deep);padding:4px 12px;border-radius:99px}
+.slide-title{font-family:'Caprasimo',Georgia,serif;font-size:36px;color:var(--accent-deep);text-align:center;line-height:1.15}
+.slide-sub{text-align:center;font-size:19px;color:#4b5563;margin-top:4px}
+.fr{color:#7c5cc4;font-style:italic;font-weight:500;font-size:.78em;display:block;margin-top:3px;line-height:1.35}
+body.hide-fr .fr{display:none!important}
+.goal{margin:18px auto 0;max-width:760px;background:linear-gradient(135deg,#fff3d6,#ffe4ef);border:3px solid var(--sun);border-radius:20px;padding:18px 22px;text-align:center}
+.goal .big{font-family:'Caprasimo',Georgia,serif;font-size:26px;color:var(--coral-deep)}
+.emoji-row{font-size:54px;text-align:center;margin:14px 0 4px;letter-spacing:8px}
+.how{max-width:760px;margin:16px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.how div{background:var(--cream);border-radius:16px;padding:12px 14px;font-size:17px;text-align:center;border:2px solid #f3dfb5}
+/* chat */
+.chat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:16px}
+.chat-card{border:3px solid var(--sky);border-radius:18px;padding:14px 16px;background:#f3fbfb;cursor:pointer;transition:transform .15s}
+.chat-card:hover{transform:translateY(-2px)}
+.chat-card h4{font-family:'Caprasimo',Georgia,serif;font-size:22px;color:var(--sky-deep);font-weight:400}
+.starters{display:none;margin-top:10px;gap:8px;flex-direction:column}
+.chat-card.open .starters{display:flex}
+.starter{background:#fff;border:2px solid var(--sky);border-radius:12px;padding:8px 12px;font-weight:700;font-size:17px}
+.starter .fr{font-weight:500}
+.askback{display:inline-block;margin-top:8px;background:var(--sun);color:var(--kce-navy);font-weight:800;font-size:14px;padding:5px 12px;border-radius:99px;font-family:'Poppins',Arial,sans-serif}
+.tap-hint{font-size:14px;color:#7a869a;margin-top:6px}
+/* vocab */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.vcard{perspective:800px;height:170px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+.vfront{border:3px solid var(--orange);background:#fff7ed}
+.vfront .em{font-size:56px;line-height:1.1}
+.vfront .w{font-weight:800;font-size:19px;margin-top:6px}
+.vback{transform:rotateY(180deg);background:linear-gradient(135deg,#ede9fe,#fce7f3);border:3px solid var(--grape);font-size:16px}
+.vback .ex{font-weight:700;color:var(--ink)}
+/* wheel */
+.wheel-wrap{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:4px;padding:12px 4px 8px;overflow:hidden}
+.wheel-box{position:relative;width:420px;height:420px;max-width:90vw;max-height:90vw}
+.wheel-box canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform 4.2s cubic-bezier(.12,.8,.2,1)}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:38px solid var(--kce-navy);z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid var(--kce-gold);display:flex;align-items:center;justify-content:center;font-size:30px;z-index:2}
+.wheel-q{flex:1;min-width:min(300px,100%);max-width:520px;background:linear-gradient(135deg,#fff3d6,#e0f2fe);border:3px solid var(--sun);border-radius:22px;padding:22px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.wheel-q .q{font-family:'Caprasimo',Georgia,serif;font-size:27px;color:var(--kce-navy);line-height:1.25}
+.wheel-q .st{margin-top:10px;font-size:17px;font-weight:700;color:var(--sky-deep)}
+.big-btn{display:inline-block;border:none;border-radius:16px;padding:14px 28px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--orange),var(--coral));box-shadow:0 6px 16px rgba(232,87,60,.35)}
+.big-btn:disabled{opacity:.5;cursor:default}
+.center{text-align:center;margin-top:14px}
+/* builder */
+.builder-pic{font-size:64px;text-align:center;margin-top:10px}
+.builder-prompt{text-align:center;font-weight:700;font-size:19px}
+.answer-line{min-height:70px;border:3px dashed var(--grape);border-radius:16px;margin:14px 0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#faf5ff}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{border:3px solid var(--sky);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:20px;cursor:pointer;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.tile.used{visibility:hidden}
+.answer-line .tile{border-color:var(--grape);background:#fff}
+.row-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.sm-btn{border:none;border-radius:12px;padding:10px 18px;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:15px;cursor:pointer;background:#e5e7eb;color:var(--ink)}
+.sm-btn.go{background:var(--leaf);color:#fff}
+.feedback{text-align:center;font-weight:800;font-size:19px;min-height:30px;margin-top:10px}
+.feedback.ok{color:#15803d}.feedback.no{color:#b91c1c}
+.round-tag{text-align:center;font-family:'Poppins',Arial,sans-serif;font-weight:700;color:#7a869a;font-size:14px;margin-top:6px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* mcq */
+.mcq-scene{font-size:62px;text-align:center;margin-top:8px}
+.mcq-q{font-family:'Caprasimo',Georgia,serif;font-size:25px;color:var(--kce-navy);text-align:center;margin:8px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.opt{border:3px solid var(--sky);background:#fff;border-radius:16px;padding:14px 16px;font-size:19px;font-weight:700;cursor:pointer;text-align:left;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.opt.right{background:#dcfce7;border-color:var(--good)}
+.opt.wrong{background:#fee2e2;border-color:var(--bad)}
+.explain{margin-top:12px;background:var(--cream);border-left:6px solid var(--sun);border-radius:12px;padding:12px 16px;font-size:18px;display:none}
+.explain.show{display:block}
+/* this or that */
+.tot-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}
+.tot{border:3px solid var(--pink);background:#fff0f6;border-radius:20px;padding:18px;text-align:center;cursor:pointer;font-weight:800;font-size:20px;transition:transform .15s}
+.tot .em{font-size:52px;display:block}
+.tot.pick{background:var(--pink);color:#fff;transform:scale(1.04)}
+.tot.pick .fr{color:#fff}
+.vs{font-family:'Caprasimo',Georgia,serif;font-size:30px;color:var(--grape)}
+.say-box{margin-top:14px;text-align:center;background:#ecfeff;border:2px solid var(--sky);border-radius:14px;padding:12px;font-weight:700;font-size:19px}
+/* memory */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto}
+.mem{height:110px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12);padding:6px;user-select:none}
+.mem .face{display:none}
+.mem.open,.mem.done{background:#fff;color:var(--ink);border-color:var(--sky)}
+.mem.open .face,.mem.done .face{display:block}
+.mem.open .back,.mem.done .back{display:none}
+.mem.done{border-color:var(--good);background:#dcfce7}
+.mem .face.e{font-size:46px}
+/* true or silly */
+.tos-card{max-width:760px;margin:16px auto 0;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:3px solid var(--orange);border-radius:22px;padding:22px;text-align:center}
+.tos-card .em{font-size:56px}
+.tos-card .st{font-family:'Caprasimo',Georgia,serif;font-size:26px;color:var(--kce-navy);margin-top:6px}
+.tos-btns{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.tos-btns button{min-width:170px}
+.btn-true{background:linear-gradient(135deg,#22c55e,#15803d)!important}
+.btn-silly{background:linear-gradient(135deg,#a855f7,#7c3aed)!important}
+/* sort */
+.sort-item{max-width:760px;margin:14px auto 0;background:#fff;border:3px solid var(--kce-navy);border-radius:18px;padding:16px;text-align:center;font-weight:800;font-size:22px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.bucket{border-radius:18px;padding:14px;text-align:center;cursor:pointer;color:#fff;font-weight:800;font-size:19px;border:none;font-family:'Quicksand',Arial,sans-serif}
+.bucket small{display:block;font-weight:600;font-size:14px;opacity:.95;margin-top:4px}
+.bucket .cnt{display:block;font-size:14px;margin-top:6px;background:rgba(255,255,255,.25);border-radius:8px;padding:2px}
+.rule-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.rule{border-radius:16px;padding:12px 14px;color:#fff;font-size:17px}
+.rule b{font-size:20px;display:block}
+/* day plan */
+.plan-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.plan-col{border:3px solid var(--sun);border-radius:18px;padding:12px;background:#fffbeb}
+.plan-col h4{font-family:'Caprasimo',Georgia,serif;font-weight:400;font-size:21px;color:var(--sun-deep);text-align:center;margin-bottom:8px}
+.chip{display:block;width:100%;text-align:left;border:2px solid #f3dfb5;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Quicksand',Arial,sans-serif;color:var(--ink)}
+.chip.sel{background:var(--sun);border-color:var(--sun-deep)}
+.story{margin-top:16px;background:linear-gradient(135deg,#e0f2fe,#ede9fe);border:3px solid var(--grape);border-radius:20px;padding:18px 22px;font-size:21px;font-weight:700;line-height:1.6;display:none}
+.story.show{display:block}
+.story .conn{color:var(--coral-deep)}
+/* talk */
+.check-list{max-width:760px;margin:16px auto 0;display:flex;flex-direction:column;gap:10px}
+.check{display:flex;align-items:center;gap:14px;border:3px solid var(--leaf);border-radius:16px;padding:12px 16px;background:#f0fdf4;cursor:pointer;font-weight:700;font-size:19px}
+.check .box{width:34px;height:34px;flex:none;border-radius:10px;border:3px solid var(--leaf);display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff}
+.check.done{background:#bbf7d0}
+/* 2 truths */
+.ttl-list{max-width:760px;margin:14px auto 0;display:flex;flex-direction:column;gap:10px}
+/* victory */
+.victory{text-align:center;padding:10px}
+.medal{font-size:110px;line-height:1.1;margin-top:8px}
+.victory .score{font-family:'Caprasimo',Georgia,serif;font-size:34px;color:var(--accent-deep);margin-top:6px}
+.tiers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tiers div{background:var(--cream);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;border:2px solid #f3dfb5}
+.tiers div.on{background:var(--sun);border-color:var(--sun-deep)}
+/* tutor */
+details.tutor{margin-top:18px;background:#f1f5f9;border-radius:12px;padding:8px 14px;font-size:15px;font-family:Arial,sans-serif;color:#334155}
+details.tutor summary{cursor:pointer;font-weight:700;color:var(--kce-navy)}
+details.tutor p{margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.nav-btn{background:linear-gradient(135deg,var(--accent),var(--accent-deep));border:none;color:#fff;padding:13px 26px;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.5px}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.nav-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nav-dots button{width:14px;height:14px;border-radius:50%;border:none;background:#d1d5db;cursor:pointer;padding:0}
+.nav-dots button.on{background:var(--accent)}
+footer{margin-top:22px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#64748b;line-height:1.6}
+footer .prov{color:var(--kce-navy);font-weight:700}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%) translateY(-120px);background:var(--kce-navy);color:#fff;padding:12px 22px;border-radius:14px;font-weight:800;font-size:19px;z-index:50;transition:transform .35s;font-family:'Poppins',Arial,sans-serif}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media(max-width:700px){.slide{padding:18px 14px}.wheel-q .q{font-size:22px}.slide-title{font-size:28px}.tot-row{grid-template-columns:1fr}.vs{text-align:center}.mem-grid{grid-template-columns:repeat(3,1fr)}.wheel-box{width:320px;height:320px}}
+</style>
+</head>
+<body class="notranslate " translate="no">
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="kce-mast">
+  <div class="kce-mono">KC</div>
+  <div>
+    <div class="kce-word">KingCretot Experience</div>
+    <div class="kce-tag">EDUCATE. <span class="g">EMPOWER.</span> <span class="r">EXCEL.</span></div>
+  </div>
+</div>
+<div class="kce-band"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<div class="stage">
+  <div class="hud">
+    <div class="hud-brand" id="hudBrand"></div>
+    <div class="hud-stat">⭐ <span id="stars">0</span> stars</div>
+    <div class="hud-spacer"></div>
+    <button class="pill star-btn" id="starBtn" title="Tutor: tap for every full English sentence">+1 ⭐ Full sentence</button>
+    <button class="pill fr-toggle" id="frBtn">FR: ON</button>
+  </div>
+  <div class="namedate"><span><b>Name:</b> <span id="stuName"></span></span><span><b>Date:</b> <span id="today"></span></span><span><b>Lesson:</b> <span id="lessonName"></span></span></div>
+  <div class="progress"><i id="prog"></i></div>
+
+  <div id="slides"></div>
+
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn">◀ Back</button>
+    <div class="nav-dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn">Next ▶</button>
+  </div>
+
+  <footer>
+    KingCretot Experience, LLC · PO Box 2322, Arcadia, FL 34265 · kingcretot.com · kce@kingcretot.com<br>
+    <span class="prov">Approved Provider: Step Up For Students · Arizona ESA · West Virginia Hope Scholarship</span>
+  </footer>
+</div>
+
+<script>
+const L = {"brand": "Camille • Lesson 25", "student": "Camille Carreau", "lesson": "Lesson 25 — When I Was Little", "slides": [{"type": "intro", "min": 2, "title": "🧸 When I Was Little! 🍼", "sub": "Let's travel back in time! What were you like when you were little? Only YOU know the answers!", "subFr": "On remonte le temps ! Comment étais-tu quand tu étais petite ? Toi seule connais les réponses !", "emojis": "🧸🍼👶🚲🎈", "goal": "I can talk about when I was little: I was…, I could…, I couldn't…", "goalFr": "Je peux parler de quand j'étais petite : I was…, I could…, I couldn't…", "how": [["⭐ Every full sentence = a star!", "Chaque phrase complète = une étoile !"], ["🧸 Then and now: I couldn't… Now I can…", "Avant et maintenant : I couldn't… Now I can…"], ["🏅 Collect stars for a medal", "Collectionne les étoiles pour une médaille"]], "tutor": "Stage 2 (Lessons 23–27): tell what happened. Stage 2 sentence target: three linked past sentences. Today's pattern: was (I, he, she, it) and were (you, we, they); wasn't / weren't; Were you…? and could / couldn't + the simple verb, the past of can / can't from her sports lesson. French-speaker traps: 'I had five years' (English says 'I was five'); 'we was'; 'I could to swim'; 'I couldn't swam'; 'I didn't can'. In French she will think 'je savais nager': in English that is 'I could swim'. IMPORTANT: this page never says what she was like as a child. Every fact about her comes from her; the models are about Lily, Max and a dragon. Do not suggest facts for her. If she doesn't know or doesn't want to say, 'I don't remember' and 'I think I was…' are good answers, and she can ask at home for next time. The warm-up brings back Lesson 23 (verbs with -ed) and Lesson 24 (went, saw, ate, had). Tap +1 ⭐ for every full sentence."}, {"type": "chat", "min": 4, "title": "💬 Warm-Up Chat", "sub": "Tap a question to see answer starters.", "subFr": "Touche une question pour voir des débuts de réponse.", "items": [{"q": "Hi! Was today a good day or a so-so day?", "fr": "Bonjour ! Aujourd'hui, c'était une bonne journée ou une journée moyenne ?", "starters": [["It was a good day because…", "C'était une bonne journée parce que…"], ["It was so-so because…", "C'était moyen parce que…"], ["And you? Was your day good?", "Et toi ? Ta journée était bonne ?"]]}, {"q": "Where did you go this week, and what did you see there?", "fr": "Où es-tu allée cette semaine, et qu'est-ce que tu y as vu ?", "starters": [["I went to… and I saw…", "Je suis allée à… et j'ai vu…"], ["I didn't go anywhere special, but I…", "Je ne suis allée nulle part de spécial, mais j'ai…"]]}, {"q": "What did you play, watch, or listen to yesterday?", "fr": "À quoi as-tu joué, qu'as-tu regardé ou écouté hier ?", "starters": [["Yesterday, I played…", "Hier, j'ai joué…"], ["I watched… and I listened to…", "J'ai regardé… et j'ai écouté…"]]}, {"q": "Do you have a photo of you as a baby? What can you see in it?", "fr": "As-tu une photo de toi bébé ? Qu'est-ce qu'on y voit ?", "starters": [["Yes, I do. In the photo, I am…", "Oui. Sur la photo, je suis…"], ["I'm not sure, but I think…", "Je ne suis pas sûre, mais je crois que…"], ["No, I don't, but I know that…", "Non, mais je sais que…"]]}], "tutor": "Question 1 lets her hear 'was' three times before the lesson starts. Question 2 brings back Lesson 24 (went, saw); question 3 brings back Lesson 23 (played, watched, listened). Question 4 opens today's topic: whatever she answers is fine. After each answer, point to 'Ask me back!'"}, {"type": "vocab", "min": 5, "title": "🍼 Little Kid Words", "sub": "Tap a card to flip it. Say the word, then read the sentence!", "subFr": "Touche une carte pour la retourner. Dis le mot, puis lis la phrase !", "items": [{"e": "👶", "w": "a baby", "ex": "When Lily was a baby, she was very small.", "fr": "un bébé"}, {"e": "🧒", "w": "a toddler", "ex": "A toddler is a little child who is learning to walk.", "fr": "un tout-petit (1 à 3 ans)"}, {"e": "🍼", "w": "a bottle", "ex": "The baby was hungry, so she had a bottle of milk.", "fr": "un biberon"}, {"e": "🛏️", "w": "a crib", "ex": "The baby was asleep in her crib.", "fr": "un lit de bébé"}, {"e": "😴", "w": "a nap", "ex": "The toddlers were tired, so they had a nap.", "fr": "une sieste"}, {"e": "🧱", "w": "blocks", "ex": "Max could build tall towers with his blocks.", "fr": "des cubes"}, {"e": "🚲", "w": "training wheels", "ex": "Lily couldn't ride a bike without training wheels.", "fr": "des petites roues (de vélo)"}, {"e": "🦷", "w": "a baby tooth", "ex": "Lily was six when she lost her first baby tooth.", "fr": "une dent de lait"}, {"e": "😊", "w": "shy", "ex": "Max was shy when he was little.", "fr": "timide"}, {"e": "😭", "w": "cry", "ex": "Babies cry because they can't talk.", "fr": "pleurer"}, {"e": "🏫", "w": "preschool", "ex": "At preschool, the children could paint and sing.", "fr": "l'école maternelle"}, {"e": "💡", "w": "a nightlight", "ex": "Lily couldn't sleep without her nightlight.", "fr": "une veilleuse"}], "tutor": "The example sentences are about Lily and Max, never about her. After each card, ask HER with Were you…? / Could you…? / Did you have…?: 'Were you shy when you were little?' 'Did you have a nightlight?' She answers 'Yes, I was. / No, I wasn't.', 'Yes, I could. / No, I couldn't.', or 'I don't remember.' Point out was (I, he, she, it) and were (you, we, they) on cards 3 to 5."}, {"type": "wheel", "min": 6, "title": "🎡 Spin the Time Machine!", "sub": "Spin, read the question, and answer with two sentences.", "subFr": "Fais tourner la roue, lis la question et réponds avec deux phrases.", "hub": "🧸", "items": [{"e": "🧸", "q": "When you were little, what was your favorite toy?", "st": "When I was little, my favorite toy was… It was…", "fr": "Quand tu étais petite, quel était ton jouet préféré ?"}, {"e": "😱", "q": "What were you scared of when you were little? Are you still scared of it?", "st": "I was scared of… Now I am… / I wasn't scared of anything!", "fr": "De quoi avais-tu peur quand tu étais petite ? En as-tu encore peur ?"}, {"e": "🚲", "q": "Could you ride a bike when you were five?", "st": "Yes, I could. I… / No, I couldn't. I…", "fr": "Savais-tu faire du vélo à cinq ans ?"}, {"e": "🥦", "q": "What food did you NOT like when you were little? Do you like it now?", "st": "When I was little, I didn't like… Now I…", "fr": "Quel aliment n'aimais-tu PAS quand tu étais petite ? Tu l'aimes maintenant ?"}, {"e": "📺", "q": "What was your favorite story or cartoon when you were little?", "st": "My favorite… was… I liked it because…", "fr": "Quelle était ton histoire ou ton dessin animé préféré quand tu étais petite ?"}, {"e": "💪", "q": "What can you do now that you couldn't do when you were six?", "st": "When I was six, I couldn't… Now I can…", "fr": "Que sais-tu faire maintenant que tu ne savais pas faire à six ans ?"}, {"e": "👶", "q": "Were you a quiet baby or a loud baby? Guess, or ask at home!", "st": "I think I was a… baby because…", "fr": "Étais-tu un bébé calme ou un bébé bruyant ? Devine, ou demande à la maison !"}, {"e": "🍎", "q": "Who was your teacher in preschool or in first grade? What was she or he like?", "st": "My teacher was… She was… / He was…", "fr": "Qui était ta maîtresse ou ton maître en maternelle ou au CP ? Comment était-elle ou était-il ?"}, {"e": "🤸", "q": "What was your favorite game at recess when you were six?", "st": "My favorite game was… We played…", "fr": "Quel était ton jeu préféré à la récré quand tu avais six ans ?"}, {"e": "🚀", "q": "When you were little, what did you want to be when you grew up?", "st": "When I was little, I wanted to be… because…", "fr": "Quand tu étais petite, quel métier voulais-tu faire plus tard ?"}, {"e": "🗣️", "q": "Were you shy or talkative when you started school?", "st": "I was… when I started school. Now I am…", "fr": "Étais-tu timide ou bavarde quand tu as commencé l'école ?"}, {"e": "😄", "q": "Imagine Jonathan as a baby! What was he like? What couldn't he do?", "st": "I think you were… You couldn't…", "fr": "Imagine Jonathan bébé ! Comment était-il ? Que ne savait-il pas faire ?"}], "tutor": "Two sentences for every answer, as in the last lesson. Every answer is hers: never fill in a fact for her. If she doesn't remember, teach 'I don't remember, but I think I was…' and count it as a full answer. Listen for was / were and for could + the simple verb. The last question is a joke about you: play along and tell her if she guessed right."}, {"type": "builder", "min": 6, "title": "🧩 Build the Sentence!", "sub": "Tap the words in the right order. Then say the sentence out loud!", "subFr": "Touche les mots dans le bon ordre. Puis dis la phrase à voix haute !", "rounds": [{"e": "👶", "p": "Past: Lily — be — a very quiet baby", "fr": "Au passé : Lily — être — un bébé très calme", "a": "Lily was a very quiet baby.", "afr": "Lily était un bébé très calme."}, {"e": "😴", "p": "Past: The two toddlers — be — asleep — in their cribs", "fr": "Au passé : Les deux tout-petits — être — endormis — dans leurs lits de bébé", "a": "The two toddlers were asleep in their cribs.", "afr": "Les deux tout-petits dormaient dans leurs lits de bébé."}, {"e": "👟", "p": "Past: Max — can't — tie his shoes — without help", "fr": "Au passé : Max — ne pas savoir — faire ses lacets — sans aide", "a": "Max couldn't tie his shoes without help.", "afr": "Max ne savait pas faire ses lacets sans aide."}, {"e": "🎵", "p": "Past: Lily — can — sing — her favorite song — by heart", "fr": "Au passé : Lily — savoir — chanter — sa chanson préférée — par cœur", "a": "Lily could sing her favorite song by heart.", "afr": "Lily savait chanter sa chanson préférée par cœur."}, {"e": "🌙", "p": "Question: you — be — scared of the dark?", "fr": "Question : tu — avoir — peur du noir ?", "a": "Were you scared of the dark?", "afr": "Avais-tu peur du noir ?"}, {"e": "📖", "p": "Question: you — can — read — when you were five?", "fr": "Question : tu — savoir — lire — quand tu avais cinq ans ?", "a": "Could you read when you were five?", "afr": "Savais-tu lire quand tu avais cinq ans ?"}], "tutor": "Sentences 1 and 2: was (I, he, she, it) and were (you, we, they). Sentences 3 and 4: could / couldn't + the simple verb (tie, sing), never 'to'. Sentences 5 and 6 are questions for her: when she has built them, she answers them herself ('Yes, I was. / No, I wasn't.' 'Yes, I could. / No, I couldn't.'). All four models are about Lily and Max. After sentences 3 and 4, ask: 'And you? Could you…?' Her answer is hers."}, {"type": "mcq", "min": 4, "title": "🔍 Then and Now", "sub": "Read the story. Pick the best answer.", "subFr": "Lis l'histoire. Choisis la meilleure réponse.", "items": [{"e": "✍️📷", "q": "Lily is showing an old photo of herself. Which sentence is correct?", "o": ["In this photo, I had three years.", "In this photo, I was three years old.", "In this photo, I were three years old."], "c": 1, "why": "For age, English uses be: I was three years old.", "no": {"0": "That is the French way (j'avais trois ans). In English, you ARE an age: I was three.", "2": "With I, he, she, and it, say was. Were is for you, we, and they."}, "fr": "Lily montre une vieille photo d'elle. Quelle phrase est correcte ?", "ofr": ["Sur cette photo, j'avais trois ans. (« I had three years »)", "Sur cette photo, j'avais trois ans. (« I was three years old »)", "Sur cette photo, j'avais trois ans. (« I were three years old »)"], "whyFr": "Pour l'âge, l'anglais utilise be : I was three years old."}, {"e": "👧🌙💡", "q": "When Lily was little, she couldn't sleep in a dark room. What was on the table next to her bed every night?", "o": ["A nightlight.", "Her training wheels.", "A baby tooth."], "c": 0, "why": "She couldn't sleep in the dark, so she had a nightlight.", "no": {"1": "Training wheels are for a bike, not for a bedroom table!", "2": "A baby tooth can't help you sleep. What makes a little light?"}, "fr": "Quand Lily était petite, elle ne pouvait pas dormir dans une chambre toute noire. Qu'y avait-il sur la table à côté de son lit tous les soirs ?", "ofr": ["", "", ""], "whyFr": "Elle ne pouvait pas dormir dans le noir, alors elle avait une veilleuse."}, {"e": "✍️🏊", "q": "Max is talking about swimming. Which sentence is correct?", "o": ["When I was four, I couldn't to swim.", "When I was four, I didn't can swim.", "When I was four, I couldn't swim."], "c": 2, "why": "Couldn't + the simple verb: I couldn't swim.", "no": {"0": "After could and couldn't, there is no “to”: I couldn't swim.", "1": "The past of “can't” is couldn't — one word does it all."}, "fr": "Max parle de la natation. Quelle phrase est correcte ?", "ofr": ["Quand j'avais quatre ans, je ne savais pas nager. (« couldn't to swim »)", "Quand j'avais quatre ans, je ne savais pas nager. (« didn't can swim »)", "Quand j'avais quatre ans, je ne savais pas nager. (« couldn't swim »)"], "whyFr": "Couldn't + le verbe simple : I couldn't swim."}, {"e": "🧒🏼🍪📏", "q": "When Max was five, he couldn't reach the cookie jar on the top shelf. Now he is older, and he can. Why?", "o": ["Because the cookies are better now.", "Because he is taller now.", "Because he was taller when he was five."], "c": 1, "why": "Max was short when he was five. Now he is taller, so he can reach the shelf!", "no": {"0": "Better cookies don't make your arms longer!", "2": "He COULDN'T reach it when he was five, so he wasn't taller then."}, "fr": "Quand Max avait cinq ans, il ne pouvait pas attraper la boîte à biscuits sur l'étagère du haut. Maintenant, il est plus âgé, et il peut. Pourquoi ?", "ofr": ["Parce que les biscuits sont meilleurs maintenant.", "Parce qu'il est plus grand maintenant.", "Parce qu'il était plus grand quand il avait cinq ans."], "whyFr": "Max était petit quand il avait cinq ans. Maintenant, il est plus grand, alors il peut attraper la boîte !"}, {"e": "✍️👧👦", "q": "Lily and her little brother are looking at their baby photos. Which sentence is correct?", "o": ["We were so cute!", "We was so cute!", "We be so cute!"], "c": 0, "why": "With we, you, and they, say were: We were so cute!", "no": {"1": "Was is for I, he, she, and it. With we, say were.", "2": "For the past of “be,” say was or were."}, "fr": "Lily et son petit frère regardent leurs photos de bébé. Quelle phrase est correcte ?", "ofr": ["On était trop mignons ! (« We were »)", "On était trop mignons ! (« We was »)", "On était trop mignons ! (« We be »)"], "whyFr": "Avec we, you et they, on dit were : We were so cute!"}, {"e": "👶🚶‍♀️🏃‍♀️", "q": "When Lily was one, she couldn't walk: she could only crawl. When she was two, she could walk, but she couldn't run. When she was four, she could run and jump. What could Lily do when she was two?", "o": ["She could run and jump.", "She could only crawl.", "She could walk."], "c": 2, "why": "At two, she could walk, but she couldn't run yet.", "no": {"0": "That was when she was four. Look for “two.”", "1": "That was when she was one. Look for “two.”"}, "fr": "Quand Lily avait un an, elle ne savait pas marcher : elle savait seulement marcher à quatre pattes (crawl). À deux ans, elle savait marcher, mais elle ne savait pas courir. À quatre ans, elle savait courir et sauter. Que savait faire Lily à deux ans ?", "ofr": ["Elle savait courir et sauter.", "Elle savait seulement marcher à quatre pattes.", "Elle savait marcher."], "whyFr": "À deux ans, elle savait marcher, mais elle ne savait pas encore courir."}], "tutor": "She reads each one out loud. Questions 1, 3 and 5 are the three traps (I had three years / couldn't to / we was): she says the right sentence twice. Question 6 is a model of the stage target: three linked sentences, then and later. 'Crawl' is new (marcher à quatre pattes): mime it. After the quiz, ask what LILY could do at one, two and four; ask about Camille herself only with a question, and take whatever she says."}, {"type": "memory", "min": 4, "title": "🧠 Memory Match: Little Kid Words", "sub": "Find the picture and the word that go together. Say the word when you find a pair!", "subFr": "Trouve l'image et le mot qui vont ensemble. Dis le mot quand tu trouves une paire !", "pairs": [["🍼", "bottle"], ["🏫", "preschool"], ["🦷", "baby tooth"], ["😴", "nap"], ["💡", "nightlight"], ["😭", "cry"]], "tutor": "When she finds a pair, she asks YOU a question with it: 'Did you have a nightlight?' 'Were you happy at preschool?' 'Could you sleep without a nap?' You answer with the truth, and then you may ask her the same question back."}, {"type": "tot", "min": 4, "title": "⚖️ This or That? Little Kid Edition", "sub": "Think back! Which one did you like better when you were little? Only you know!", "subFr": "Souviens-toi ! Lequel aimais-tu le plus quand tu étais petite ? Toi seule le sais !", "frame": "When I was little, I liked… better than… because…", "frameFr": "Quand j'étais petite, j'aimais mieux… que… parce que…", "items": [{"a": ["🧸", "Stuffed animals", "Les peluches"], "b": ["🧱", "Blocks", "Les cubes"]}, {"a": ["🛁", "Bath time", "L'heure du bain"], "b": ["📖", "Story time", "L'heure de l'histoire"]}, {"a": ["😴", "Nap time", "L'heure de la sieste"], "b": ["🍪", "Snack time", "L'heure du goûter"]}, {"a": ["🎨", "Finger painting", "La peinture avec les doigts"], "b": ["🎵", "Singing songs", "Chanter des chansons"]}, {"a": ["🎈", "Balloons", "Les ballons de baudruche"], "b": ["🧼", "Soap bubbles", "Les bulles de savon"]}, {"a": ["🤗", "Being carried on someone's shoulders", "Être portée sur les épaules de quelqu'un"], "b": ["🏃", "Running everywhere on your own", "Courir partout toute seule"]}], "tutor": "She decides; you don't know the answer, so you can't correct the content, only the English. The frame holds a comparison (Stage 1) inside a past sentence (Stage 2). Ask for a second sentence with could or couldn't: 'I liked blocks better because I could build towers.' If she doesn't remember, 'I think I liked…' is a fine start. You answer too."}, {"type": "tos", "min": 3, "title": "🍼 True or Silly? Babies and Little Ones", "sub": "Is it TRUE or SILLY?", "subFr": "C'est VRAI ou C'est RIGOLO (faux) ?", "items": [{"e": "🦴", "s": "A baby has more bones than a grown-up.", "fr": "Un bébé a plus d'os qu'un adulte.", "t": true, "why": "A baby is born with about 300 bones and soft pieces of cartilage. As you grow, some of them join together: a grown-up has 206 bones.", "whyFr": "Un bébé naît avec environ 300 os et morceaux de cartilage. En grandissant, certains se soudent : un adulte a 206 os."}, {"e": "🦷", "s": "Most babies are born with all their teeth.", "fr": "La plupart des bébés naissent avec toutes leurs dents.", "t": false, "why": "Most babies are born with no teeth that you can see! The first baby tooth usually comes at about six months.", "whyFr": "La plupart des bébés naissent sans aucune dent visible ! La première dent de lait arrive en général vers six mois."}, {"e": "🐴", "s": "A baby horse can stand up and walk a few hours after it is born.", "fr": "Un bébé cheval peut se lever et marcher quelques heures après sa naissance.", "t": true, "why": "A baby horse is called a foal. A human baby needs about one year to walk!", "whyFr": "Un bébé cheval s'appelle un poulain. Un bébé humain a besoin d'environ un an pour marcher !"}, {"e": "🐱", "s": "Kittens are born with their eyes wide open.", "fr": "Les chatons naissent avec les yeux grands ouverts.", "t": false, "why": "Kittens are born with their eyes closed. They open them after one or two weeks.", "whyFr": "Les chatons naissent les yeux fermés. Ils les ouvrent au bout d'une ou deux semaines."}, {"e": "🦖", "s": "When Jonathan was little, there were still big dinosaurs on Earth.", "fr": "Quand Jonathan était petit, il y avait encore de grands dinosaures sur Terre.", "t": false, "why": "No way! The big dinosaurs died out about 66 million years ago — long, long before the first people.", "whyFr": "Pas du tout ! Les grands dinosaures ont disparu il y a environ 66 millions d'années — très, très longtemps avant les premiers humains."}, {"e": "🎼", "s": "When Mozart was five years old, he could already write music.", "fr": "Quand Mozart avait cinq ans, il savait déjà composer de la musique.", "t": true, "why": "Wolfgang Amadeus Mozart was born in 1756 in Salzburg, a city that is in Austria today. When he was six, he played for the empress in Vienna!", "whyFr": "Wolfgang Amadeus Mozart est né en 1756 à Salzbourg, une ville qui se trouve aujourd'hui en Autriche. À six ans, il a joué devant l'impératrice à Vienne !"}, {"e": "🦘", "s": "A baby kangaroo is called a joey, and it lives in its mother's pouch.", "fr": "Un bébé kangourou s'appelle un « joey », et il vit dans la poche de sa mère.", "t": true, "why": "When it is born, a joey is about two centimeters long — smaller than your thumb!", "whyFr": "À la naissance, un joey mesure environ deux centimètres — il est plus petit que ton pouce !"}], "done": "🍼 You know so much about little ones!", "doneFr": "🍼 Tu en sais beaucoup sur les tout-petits !", "tutor": "After each card, ask a question with could or was / were: 'Could you walk on the day you were born?' 'Could Mozart write music when he was five?' On the dinosaur card, play offended: 'I am not THAT old!' For the silly ones, she says the real fact in a full sentence."}, {"type": "plan", "min": 4, "title": "🐉 When Zigzag Was Little", "sub": "This story is about a dragon! Pick one thing for each part. Then it's your turn: tell YOUR story.", "subFr": "Cette histoire parle d'un dragon ! Choisis une idée pour chaque partie. Ensuite, à toi : raconte TON histoire.", "parts": [{"icon": "🥚", "label": "He was", "fr": "Il était", "conn": "When Zigzag the dragon was little, he was", "connFr": "Quand Zigzag le dragon était petit, il", "opts": [["🐱", "as small as a cat.", "était aussi petit qu'un chat."], ["😊", "very shy.", "était très timide."], ["🌙", "scared of the dark.", "avait peur du noir."], ["🍽️", "hungry all day long.", "avait faim toute la journée."]]}, {"icon": "✅", "label": "He could", "fr": "Il savait", "conn": "He could", "connFr": "Il savait", "opts": [["🔢", "count to ten.", "compter jusqu'à dix."], ["🎵", "sing lullabies.", "chanter des berceuses."], ["🐟", "swim like a fish.", "nager comme un poisson."], ["😗", "whistle.", "siffler."]]}, {"icon": "❌", "label": "He couldn't", "fr": "Il ne savait pas", "conn": "But he couldn't", "connFr": "Mais il ne savait pas", "opts": [["🦅", "fly.", "voler."], ["🔥", "breathe fire.", "cracher du feu."], ["🦁", "roar: he could only squeak!", "rugir : il savait seulement couiner !"], ["👟", "tie his shoes.", "faire ses lacets."]]}, {"icon": "🐲", "label": "Now he can", "fr": "Maintenant, il peut", "conn": "Now Zigzag is big, and he can", "connFr": "Maintenant, Zigzag est grand, et il peut", "opts": [["🏔️", "fly over the mountains.", "voler au-dessus des montagnes."], ["🥞", "cook pancakes with his fire.", "faire cuire des pancakes avec son feu."], ["🧒", "carry his friends on his back.", "porter ses amis sur son dos."], ["⚡", "roar like thunder.", "rugir comme le tonnerre."]]}], "tutor": "Zigzag is an invented dragon, so any choice works. She reads his story out loud, then tells it again without looking. THEN the real task, and the heart of this lesson: the same four parts about herself, with her own true facts: 'When I was little, I was… I could… But I couldn't… Now I am…, and I can…' Do not offer facts for her; wait, and help only with English words she asks for."}, {"type": "talk", "min": 3, "title": "🎤 Big Talk Challenge!", "sub": "Tell Jonathan about when you were little. Every fact comes from YOU! Line 5 is today's stretch: three sentences, then and now!", "subFr": "Raconte à Jonathan quand tu étais petite. Tout vient de TOI ! La ligne 5 est le défi du jour : trois phrases, avant et maintenant !", "items": [["Say 2 things about you as a little kid: When I was little, I was… and I was…", "Dis 2 choses sur toi quand tu étais petite : When I was little, I was… and I was…"], ["Say 2 things you could do: I could… and I could…", "Dis 2 choses que tu savais faire : I could… and I could…"], ["Say 2 things you couldn't do: I couldn't… and I couldn't…", "Dis 2 choses que tu ne savais pas faire : I couldn't… and I couldn't…"], ["Say what you liked, ate, or had when you were little: I liked… I ate… I had…", "Dis ce que tu aimais, mangeais ou avais quand tu étais petite : I liked… I ate… I had…"], ["Stretch: three sentences! Lily says: “When I was little, I was scared of the dark. I couldn't sleep without my nightlight, but I could sing all my songs. Now I am ten, and I can sleep in the dark!” Now say three sentences about YOU!", "Défi : trois phrases ! Lily dit : « When I was little, I was scared of the dark. I couldn't sleep without my nightlight, but I could sing all my songs. Now I am ten, and I can sleep in the dark! » À toi : trois phrases sur TOI !"], ["Ask Jonathan: “What were you like when you were little? Could you…?”", "Demande à Jonathan : « What were you like when you were little? Could you…? »"]], "tutor": "Tap each line when she does it (+1 ⭐ each). Line 5 is the stretch: three linked sentences that move from then to now (was → couldn't… but could → now… can). The model is Lily's, not hers: she reads it, then builds her own three sentences with her own facts. Take whatever she tells you as true; correct only the English, and only after she finishes. Line 4 brings back Lesson 23 (-ed) and Lesson 24 (ate, had)."}, {"type": "victory", "min": 1, "title": "🏆 Time Traveler, Camille!", "sub": "You can talk about then and now: I was, I could, I couldn't!", "subFr": "Tu sais parler d'avant et de maintenant : I was, I could, I couldn't !", "tiers": [[0, "🌟", "Star"], [15, "🥉", "Bronze"], [25, "🥈", "Silver"], [35, "🥇", "Gold"]], "msg": "See you next Friday! Next time, you are the detective: someone took the cake, and you ask the questions!", "msgFr": "À vendredi prochain ! La prochaine fois, c'est toi la détective : quelqu'un a pris le gâteau, et c'est toi qui poses les questions !", "tutor": "Check before next time: was (I, he, she, it) and were (you, we, they), and could + the simple verb with no 'to'. Next lesson: Who Took the Cake? — questions about the past (Did you…? Where were you?). If she wants, she can ask at home about herself as a baby and bring one new fact."}]};
+let stars = 0;
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fr = s => s ? `<span class="fr">${esc(s)}</span>` : '';
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function addStars(n, msg){
+  stars += n; $('#stars').textContent = stars;
+  if (msg) toast(msg);
+  if (n > 0) confetti(n >= 2 ? 90 : 45);
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1400); }
+
+/* confetti */
+const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], anim = null;
+function sizeCv(){ cv.width = innerWidth; cv.height = innerHeight; } addEventListener('resize', sizeCv); sizeCv();
+function confetti(n){
+  const cols = ['#F4B400','#E8573C','#7c3aed','#0F8B8D','#E85D9A','#22c55e','#F28C28'];
+  for (let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:6+Math.random()*6,c:cols[i%cols.length],r:Math.random()*6,life:110});
+  if (!anim) anim = requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.r+=.1; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
+  parts = parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+  anim = parts.length ? requestAnimationFrame(tick) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+
+/* ---------- slide builders ---------- */
+function head(s, i){
+  return `<div class="slide-top"><span class="slide-count">Slide ${i+1} of ${L.slides.length}</span><span class="minutes">⏱ about ${s.min} min</span></div>
+  <div class="slide-title">${s.title}</div>${s.sub ? `<div class="slide-sub">${s.sub}${fr(s.subFr)}</div>` : ''}`;
+}
+function tutor(s){ return s.tutor ? `<details class="tutor"><summary>Tutor notes</summary><p>${s.tutor}</p></details>` : ''; }
+
+const B = {};
+B.intro = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="emoji-row">${s.emojis}</div>
+  <div class="goal"><div>🎯 Today's goal</div><div class="big">${esc(s.goal)}</div>${fr(s.goalFr)}</div>
+  <div class="how">${s.how.map(h=>`<div>${h[0]}${fr(h[1])}</div>`).join('')}</div>`);
+};
+B.chat = (s, box) => {
+  const g = el('div','chat-grid');
+  s.items.forEach(it=>{
+    const c = el('div','chat-card', `<h4>${esc(it.q)}</h4>${fr(it.fr)}<div class="tap-hint">Tap to see answer starters</div>
+      <div class="starters">${it.starters.map(st=>`<div class="starter">${esc(st[0])}${fr(st[1])}</div>`).join('')}<span class="askback">🔁 Ask me back!</span></div>`);
+    c.addEventListener('click', ()=>c.classList.toggle('open'));
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+};
+B.vocab = (s, box) => {
+  const g = el('div','vocab-grid'); let seen = new Set();
+  s.items.forEach((it,k)=>{
+    const c = el('div','vcard', `<div class="vinner"><div class="vface vfront"><div class="em">${it.e}</div><div class="w">${esc(it.w)}</div></div>
+      <div class="vface vback"><div class="ex">${esc(it.ex)}</div>${fr(it.fr)}</div></div>`);
+    c.addEventListener('click', ()=>{ c.classList.toggle('flip'); if(!seen.has(k)){ seen.add(k); if(seen.size===s.items.length) addStars(1,'All words explored! +1 ⭐'); } });
+    g.appendChild(c);
+  });
+  box.appendChild(g);
+};
+B.wheel = (s, box) => {
+  const wrap = el('div','wheel-wrap');
+  wrap.innerHTML = `<div class="wheel-box"><div class="pointer"></div><canvas width="840" height="840"></canvas><div class="hub">${s.hub||'🎡'}</div></div>
+    <div class="wheel-q"><div class="q">Tap SPIN to get a question!</div><div class="st"></div><div class="fr-line"></div></div>`;
+  box.appendChild(wrap);
+  box.insertAdjacentHTML('beforeend', `<div class="center"><button class="big-btn">🎡 SPIN!</button></div><div class="round-tag">Questions asked: <span class="asked">0</span> of ${s.items.length}</div>`);
+  const canvas = $('canvas', wrap), ctx = canvas.getContext('2d'), n = s.items.length;
+  const cols = ['#F28C28','#E85D9A','#7c3aed','#0F8B8D','#F4B400','#E8573C','#4A9C5D','#0047BA'];
+  const R = 420, seg = 2*Math.PI/n;
+  for (let i=0;i<n;i++){
+    ctx.beginPath(); ctx.moveTo(R,R); ctx.arc(R,R,R-4,i*seg-Math.PI/2,(i+1)*seg-Math.PI/2); ctx.closePath();
+    ctx.fillStyle = cols[i%cols.length]; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=6; ctx.stroke();
+    ctx.save(); ctx.translate(R,R); ctx.rotate(i*seg+seg/2-Math.PI/2);
+    ctx.font = '64px serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(s.items[i].e, R*0.68, 0);
+    ctx.fillStyle='#fff'; ctx.font='bold 34px Poppins, Arial'; ctx.fillText(String(i+1), R*0.40, 0);
+    ctx.restore();
+  }
+  let rot = 0, used = new Set(), spinning = false;
+  const btn = $('.big-btn', box), qEl = $('.q', wrap), stEl = $('.st', wrap), frEl = $('.fr-line', wrap);
+  btn.addEventListener('click', ()=>{
+    if (spinning) return;
+    let pool = [...Array(n).keys()].filter(i=>!used.has(i)); if (!pool.length){ used.clear(); pool=[...Array(n).keys()]; }
+    const pick = pool[Math.floor(Math.random()*pool.length)]; used.add(pick);
+    const centerDeg = (pick+0.5)*360/n;
+    const curr = ((rot % 360)+360)%360;
+    let delta = (360 - centerDeg) - curr; if (delta < 0) delta += 360;
+    rot += 360*5 + delta;
+    spinning = true; btn.disabled = true; qEl.textContent = '…'; stEl.textContent=''; frEl.innerHTML='';
+    canvas.style.transform = `rotate(${rot}deg)`;
+    setTimeout(()=>{
+      const it = s.items[pick];
+      qEl.textContent = `${it.e} ${it.q}`; stEl.textContent = it.st ? `Start with: “${it.st}”` : ''; frEl.innerHTML = fr(it.fr);
+      $('.asked', box).textContent = used.size; spinning = false; btn.disabled = false;
+    }, 4300);
+  });
+};
+B.builder = (s, box) => {
+  const area = el('div'); box.appendChild(area); let r = 0, tries = 0;
+  function render(){
+    if (r >= s.rounds.length){ area.innerHTML = `<div class="goal"><div class="big">🏆 Sentence Master!</div><div>You built all ${s.rounds.length} sentences.</div></div>`; return; }
+    const rd = s.rounds[r], words = rd.a.split(' '); tries = 0;
+    area.innerHTML = `<div class="round-tag">Sentence ${r+1} of ${s.rounds.length}</div><div class="builder-pic">${rd.e}</div>
+      <div class="builder-prompt">${esc(rd.p)}${fr(rd.fr)}</div><div class="answer-line"></div><div class="tiles"></div>
+      <div class="row-btns"><button class="sm-btn undo">↩ Undo</button><button class="sm-btn clear">✖ Clear</button><button class="sm-btn go check">✔ Check</button></div>
+      <div class="feedback"></div>`;
+    const line = $('.answer-line', area), tiles = $('.tiles', area), fb = $('.feedback', area); const chosen = [];
+    let order = shuffle(words.map((w,i)=>({w,i}))); if (words.length>2 && order.every((o,k)=>o.i===k)) order.reverse();
+    order.forEach(o=>{
+      const t = el('button','tile', esc(o.w));
+      t.addEventListener('click', ()=>{ if (t.classList.contains('used')) return; t.classList.add('used'); const c = el('button','tile', esc(o.w)); c.addEventListener('click',()=>{ c.remove(); t.classList.remove('used'); chosen.splice(chosen.indexOf(o),1); }); line.appendChild(c); chosen.push(o); });
+      tiles.appendChild(t);
+    });
+    $('.undo', area).onclick = ()=>{ const o = chosen.pop(); if(!o) return; line.lastChild.remove(); [...tiles.children].find(t=>t.classList.contains('used') && t.textContent===o.w)?.classList.remove('used'); };
+    $('.clear', area).onclick = ()=>{ chosen.length=0; line.innerHTML=''; [...tiles.children].forEach(t=>t.classList.remove('used')); };
+    $('.check', area).onclick = ()=>{
+      if (!chosen.length){ fb.className='feedback no'; fb.innerHTML = 'Tap the words first!' + fr('Touche d’abord les mots !'); return; }
+      const got = chosen.map(o=>o.w).join(' ');
+      const finish = (ok)=>{ ['.check','.undo','.clear'].forEach(sel=>$(sel,area).style.display='none'); tiles.style.display='none';
+        if (!ok){ line.innerHTML = words.map(w=>`<span class="tile" style="border-color:var(--good);background:#dcfce7">${esc(w)}</span>`).join(''); }
+        fb.className = 'feedback ' + (ok ? 'ok' : ''); if (!ok) fb.style.color = 'var(--grape)';
+        fb.innerHTML = (ok ? '✅ Perfect! Now say it out loud! 🎤' : '👀 Here is the right sentence. Read it out loud! 🎤') + fr(rd.afr);
+        const nx = el('button','sm-btn go', r+1 < s.rounds.length ? 'Next sentence ▶' : 'Finish ▶'); nx.onclick = ()=>{ r++; render(); }; $('.row-btns',area).appendChild(nx); };
+      if (got === rd.a){ addStars(2,'First try! +2 ⭐'); finish(true); }
+      else { line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake'); setTimeout(()=>finish(false), 450); }
+    };
+  }
+  render();
+};
+B.mcq = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    if (q >= s.items.length){ area.innerHTML = `<div class="goal"><div class="big">🎉 Quiz complete!</div></div>`; return; }
+    const it = s.items[q]; let first = true;
+    area.innerHTML = `<div class="round-tag">Question ${q+1} of ${s.items.length}</div>${it.e?`<div class="mcq-scene">${it.e}</div>`:''}<div class="mcq-q">${esc(it.q)}${fr(it.fr)}</div><div class="opts"></div><div class="explain"></div><div class="center"></div>`;
+    const opts = $('.opts', area), ex = $('.explain', area);
+    it.o.forEach((o,k)=>{
+      const b = el('button','opt', esc(o) + (it.ofr ? fr(it.ofr[k]) : ''));
+      b.onclick = ()=>{
+        if (area._done) return;
+        if (k === it.c){ b.classList.add('right'); area._done = true; ex.innerHTML = '✅ ' + esc(it.why || 'Correct!') + fr(it.whyFr); ex.classList.add('show'); addStars(first?1:0, first?'+1 ⭐':'');
+          const nx = el('button','big-btn', q+1<s.items.length?'Next question ▶':'Finish ▶'); nx.onclick=()=>{ q++; area._done=false; render(); }; $('.center',area).appendChild(nx); }
+        else { b.classList.add('wrong'); first = false; ex.innerHTML = '❌ ' + esc((it.no && it.no[k]) || 'Not quite — try again!') + fr('Pas tout à fait… Essaie encore !'); ex.classList.add('show'); }
+      };
+      opts.appendChild(b);
+    });
+  }
+  render();
+};
+B.tot = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    const it = s.items[q];
+    area.innerHTML = `<div class="round-tag">Round ${q+1} of ${s.items.length}</div><div class="tot-row">
+      <div class="tot" data-k="0"><span class="em">${it.a[0]}</span>${esc(it.a[1])}${fr(it.a[2])}</div><div class="vs">OR</div>
+      <div class="tot" data-k="1"><span class="em">${it.b[0]}</span>${esc(it.b[1])}${fr(it.b[2])}</div></div>
+      <div class="say-box">🎤 ${esc(s.frame)}${fr(s.frameFr)}</div>
+      <div class="row-btns"><button class="sm-btn prev">◀ Previous</button><button class="sm-btn go next">${q+1<s.items.length?'Next round ▶':'Start over ↺'}</button></div>`;
+    area.querySelectorAll('.tot').forEach(t=>t.onclick=()=>{ area.querySelectorAll('.tot').forEach(x=>x.classList.remove('pick')); t.classList.add('pick'); });
+    $('.next',area).onclick=()=>{ q=(q+1)%s.items.length; render(); };
+    $('.prev',area).onclick=()=>{ q=(q-1+s.items.length)%s.items.length; render(); };
+  }
+  render();
+};
+B.memory = (s, box) => {
+  const area = el('div'); box.appendChild(area);
+  function render(){
+    let cards = []; s.pairs.forEach((p,k)=>{ cards.push({k,html:`<span class="face e">${p[0]}</span>`}); cards.push({k,html:`<span class="face">${esc(p[1])}</span>`}); });
+    cards = shuffle(cards); let open = [], found = 0, moves = 0, lock = false;
+    area.innerHTML = `<div class="round-tag">Pairs found: <span class="pf">0</span> of ${s.pairs.length} · Tries: <span class="mv">0</span></div><div class="mem-grid"></div><div class="center"></div>`;
+    const g = $('.mem-grid', area);
+    cards.forEach((c,ci)=>{
+      const m = el('div','mem', `<span class="back" style="font-size:34px">${ci+1}</span>${c.html}`);
+      m.onclick = ()=>{
+        if (lock || m.classList.contains('open') || m.classList.contains('done')) return;
+        m.classList.add('open'); open.push({m,c});
+        if (open.length === 2){
+          moves++; $('.mv',area).textContent = moves; const [a,b] = open;
+          if (a.c.k === b.c.k){ a.m.classList.replace('open','done'); b.m.classList.replace('open','done'); open = []; found++; $('.pf',area).textContent = found; toast('Match! Say the word! 🎤');
+            if (found === s.pairs.length){ addStars(2,'All pairs! +2 ⭐'); const again = el('button','big-btn','Play again ↺'); again.onclick = render; $('.center',area).appendChild(again); } }
+          else { lock = true; setTimeout(()=>{ a.m.classList.remove('open'); b.m.classList.remove('open'); open = []; lock = false; }, 950); }
+        }
+      };
+      g.appendChild(m);
+    });
+  }
+  render();
+};
+B.tos = (s, box) => {
+  const area = el('div'); box.appendChild(area); let q = 0;
+  function render(){
+    if (q >= s.items.length){ area.innerHTML = `<div class="goal"><div class="big">${esc(s.done||'🌟 Great job!')}</div>${fr(s.doneFr)}</div>`; return; }
+    const it = s.items[q];
+    area.innerHTML = `<div class="round-tag">Card ${q+1} of ${s.items.length}</div><div class="tos-card"><div class="em">${it.e}</div><div class="st">${esc(it.s)}</div>${fr(it.fr)}
+      <div class="tos-btns"><button class="big-btn btn-true" data-v="1">✅ TRUE</button><button class="big-btn btn-silly" data-v="0">🤪 SILLY</button></div>
+      <div class="explain"></div><div class="center"></div></div>`;
+    let done = false;
+    area.querySelectorAll('.tos-btns button').forEach(b=>b.onclick=()=>{
+      if (done) return; done = true; const ok = (b.dataset.v==='1') === it.t; const ex = $('.explain',area);
+      ex.innerHTML = (ok?'✅ Yes! ':'❌ Oops! ') + `It's <b>${it.t?'TRUE':'SILLY'}</b>. ` + esc(it.why) + fr(it.whyFr); ex.classList.add('show'); if (ok) addStars(1,'+1 ⭐');
+      const nx = el('button','big-btn', q+1<s.items.length?'Next card ▶':'Finish ▶'); nx.onclick=()=>{ q++; render(); }; $('.center',area).appendChild(nx);
+    });
+  }
+  render();
+};
+B.sort = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="say-box" style="margin-top:10px">${esc(s.how)}${fr(s.howFr)}</div>`);
+  const area = el('div'); box.appendChild(area); let q = 0; const items = shuffle(s.items); const counts = s.buckets.map(()=>0);
+  function render(){
+    if (q >= items.length){ area.innerHTML = `<div class="goal"><div class="big">🧠 Grammar Boss!</div><div>${esc(s.doneMsg)}</div>${fr(s.doneMsgFr)}</div>`; return; }
+    const it = items[q]; let first = true;
+    area.innerHTML = `<div class="round-tag">Sentence ${q+1} of ${items.length}</div><div class="sort-item">${esc(it.s)}${fr(it.fr)}</div>
+      <div class="buckets">${s.buckets.map((b,k)=>`<button class="bucket" data-k="${k}" style="background:${b.c}">${esc(b.name)}<small>${esc(b.rule)}</small><small style="opacity:.9;font-style:italic">${esc(b.fr)}</small><span class="cnt">e.g. “${esc(b.ex)}” · ${counts[k]} sorted</span></button>`).join('')}</div><div class="explain"></div><div class="center"></div>`;
+    let done = false;
+    area.querySelectorAll('.bucket').forEach(btn=>btn.onclick=()=>{
+      if (done) return; const k = +btn.dataset.k; const ex = $('.explain',area);
+      if (k === it.b){ done = true; counts[k]++; ex.innerHTML = '✅ ' + esc(it.why) + fr(it.whyFr); ex.classList.add('show'); addStars(first?1:0, first?'+1 ⭐':'');
+        const nx = el('button','big-btn','Next ▶'); nx.onclick=()=>{ q++; render(); }; $('.center',area).appendChild(nx); }
+      else { first = false; ex.innerHTML = '❌ ' + esc(s.hint) + fr(s.hintFr); ex.classList.add('show'); btn.classList.add('shake'); }
+    });
+  }
+  render();
+};
+B.plan = (s, box) => {
+  const sel = {}, selFr = {}; const cols = el('div','plan-cols');
+  s.parts.forEach((p,k)=>{
+    const c = el('div','plan-col', `<h4>${p.icon} ${esc(p.label)}</h4>${fr(p.fr)}`);
+    p.opts.forEach(o=>{ const ch = el('button','chip', `${o[0]} ${esc(o[1])}${fr(o[2])}`); ch.onclick=()=>{ c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')); ch.classList.add('sel'); sel[k]=o[1]; selFr[k]=o[2]; }; c.appendChild(ch); });
+    cols.appendChild(c);
+  });
+  box.appendChild(cols);
+  box.insertAdjacentHTML('beforeend', `<div class="center"><button class="big-btn make">✨ Make my story!</button> <button class="sm-btn rnd">🎲 Surprise me</button></div><div class="story"></div>`);
+  const story = $('.story', box);
+  function make(){
+    if (Object.keys(sel).length < s.parts.length){ toast('Pick one for each part!'); return; }
+    story.innerHTML = s.parts.map((p,k)=>`<span class="conn">${esc(p.conn)}</span> ${esc(sel[k])}`).join(' ') + fr(s.parts.map((p,k)=>`${p.connFr} ${selFr[k]}`).join(' ')) + `<div style="margin-top:10px;font-size:17px;color:var(--sky-deep)">🎤 Now read your story out loud — then tell it again without looking!</div>`;
+    story.classList.add('show'); addStars(1,'Great story! +1 ⭐');
+  }
+  $('.make', box).onclick = make;
+  $('.rnd', box).onclick = ()=>{ s.parts.forEach((p,k)=>{ const col = cols.children[k]; const chips = col.querySelectorAll('.chip'); const i = Math.floor(Math.random()*chips.length); chips[i].click(); }); make(); };
+};
+B.talk = (s, box) => {
+  const list = el('div','check-list');
+  s.items.forEach(it=>{ const c = el('div','check', `<span class="box"></span><span>${esc(it[0])}${fr(it[1])}</span>`); c.onclick=()=>{ if(c.classList.contains('done')) return; c.classList.add('done'); $('.box',c).textContent='✔'; addStars(1,'+1 ⭐'); }; list.appendChild(c); });
+  box.appendChild(list);
+};
+B.ttl = (s, box) => {
+  const area = el('div'); box.appendChild(area);
+  const ex = s.example;
+  area.innerHTML = `<div class="sort-item" style="border-color:var(--grape)">Practice round: ${esc(ex.who)} says…</div><div class="ttl-list">${ex.lines.map((l,k)=>`<button class="opt" data-k="${k}">${esc(l)}${fr(ex.linesFr[k])}</button>`).join('')}</div><div class="explain"></div>
+    <div class="goal" style="margin-top:18px"><div class="big">🎤 Your turn!</div><div>${esc(s.turn)}</div>${fr(s.turnFr)}
+    <div class="row-btns"><button class="sm-btn go fool">😎 Hugo fooled Jonathan! (+2 ⭐)</button><button class="sm-btn found">🔎 Jonathan found the lie (+1 ⭐)</button></div></div>`;
+  let done = false;
+  area.querySelectorAll('.ttl-list .opt').forEach(b=>b.onclick=()=>{ if(done) return; const k=+b.dataset.k; const e=$('.explain',area);
+    if (k===ex.lie){ done=true; b.classList.add('right'); e.innerHTML='✅ '+esc(ex.why)+fr(ex.whyFr); addStars(1,'+1 ⭐'); } else { b.classList.add('wrong'); e.innerHTML='❌ That one is true! Look again.'+fr('Ça, c’est vrai ! Regarde encore.'); } e.classList.add('show'); });
+  $('.fool',area).onclick=()=>addStars(2,'Sneaky! +2 ⭐');
+  $('.found',area).onclick=()=>addStars(1,'Good try! +1 ⭐');
+};
+B.victory = (s, box) => {
+  box.insertAdjacentHTML('beforeend', `<div class="victory"><div class="medal" id="medal">🏅</div><div class="score">You earned <span id="finalStars">0</span> stars!</div>
+    <div class="tiers">${s.tiers.map(t=>`<div data-min="${t[0]}">${t[1]} ${esc(t[2])} · ${t[0]}+ ⭐</div>`).join('')}</div>
+    <div class="goal" style="margin-top:18px"><div class="big">${esc(s.msg)}</div>${fr(s.msgFr)}</div></div>`);
+};
+function updateVictory(){
+  const f = $('#finalStars'); if (!f) return; f.textContent = stars;
+  const s = L.slides.find(x=>x.type==='victory'); let medal = '🌟';
+  document.querySelectorAll('.tiers div').forEach(d=>d.classList.remove('on'));
+  s.tiers.forEach((t,k)=>{ if (stars >= t[0]) { medal = t[1]; } });
+  const on = [...document.querySelectorAll('.tiers div')].filter(d=>stars >= +d.dataset.min).pop(); if (on) on.classList.add('on');
+  $('#medal').textContent = medal;
+}
+
+/* ---------- build ---------- */
+const host = $('#slides'); const dots = $('#dots');
+L.slides.forEach((s,i)=>{
+  const sec = el('section','slide'); sec.innerHTML = head(s,i); B[s.type](s, sec); sec.insertAdjacentHTML('beforeend', tutor(s)); host.appendChild(sec);
+  const d = el('button'); d.title = `Slide ${i+1}`; d.onclick = ()=>go(i); dots.appendChild(d);
+});
+let cur = 0;
+function go(i){
+  cur = Math.max(0, Math.min(L.slides.length-1, i));
+  document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('active', k===cur));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on', k===cur));
+  $('#prevBtn').disabled = cur===0; $('#nextBtn').disabled = cur===L.slides.length-1;
+  $('#prog').style.width = ((cur+1)/L.slides.length*100)+'%';
+  if (L.slides[cur].type === 'victory'){ updateVictory(); confetti(140); }
+  scrollTo({top:0,behavior:'smooth'});
+}
+$('#prevBtn').onclick = ()=>go(cur-1); $('#nextBtn').onclick = ()=>go(cur+1);
+$('#starBtn').onclick = ()=>addStars(1,'Full sentence! +1 ⭐');
+const frBtn = $('#frBtn');
+function syncFr(){ frBtn.textContent = document.body.classList.contains('hide-fr') ? 'FR: OFF' : 'FR: ON'; }
+frBtn.onclick = ()=>{ document.body.classList.toggle('hide-fr'); syncFr(); }; syncFr();
+$('#hudBrand').textContent = L.brand; $('#stuName').textContent = L.student; $('#lessonName').textContent = L.lesson;
+const d = new Date(); $('#today').textContent = String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+'/'+d.getFullYear();
+go(0);
+</script>
+<div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body>
+</html>
