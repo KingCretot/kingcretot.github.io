@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Elina's English — Lesson 23: At the Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#012a3d;--pool1:#00637a;--pool2:#00a7b5;--pool3:#5be0d8;--ink:#012a38;--gold:#ffcc4d;--coral:#ff6f6f;--violet:#6b4fc8;--green:#16a34a;--soft:#f2fbfb;--line:#d6eef0;}
+*{box-sizing:border-box;}html,body{margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 10% 15%,rgba(255,255,255,.18) 0,transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,255,255,.14) 0,transparent 45%),linear-gradient(160deg,var(--deep) 0%,var(--pool1) 42%,var(--pool2) 75%,var(--pool3) 100%);background-attachment:fixed;overflow-x:hidden;}
+h1,h2,h3{font-family:'Poppins',sans-serif;}
+#app{max-width:980px;margin:0 auto;padding:12px 14px 100px;}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(1,42,56,.5);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:16px;padding:8px 12px;margin-bottom:12px;position:relative;z-index:5;color:#fff;}
+.hud .who{font-weight:700;font-size:15px;white-space:nowrap;}.hud .who span{font-size:24px;vertical-align:middle;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1;min-width:120px;}
+.dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.35);cursor:pointer;padding:0;}
+.dot.active{background:var(--gold);transform:scale(1.35);}.dot.done{background:var(--pool3);}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.pill.on{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.score{display:flex;align-items:center;gap:6px;background:rgba(255,204,77,.18);border:1px solid var(--gold);border-radius:999px;padding:3px 4px 3px 10px;font-weight:800;font-size:15px;}
+.score button{width:32px;height:32px;border-radius:50%;border:none;background:var(--gold);color:var(--ink);font-weight:900;font-size:16px;cursor:pointer;line-height:1;}
+.timer-pill{font-variant-numeric:tabular-nums;}
+.slide{display:none;animation:pop .35s ease;}.slide.active{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.card{background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(1,42,56,.28);padding:22px 24px 20px;}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.kicker{display:inline-block;background:var(--soft);color:var(--pool1);font-weight:800;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;padding:5px 12px;border-radius:999px;}
+.mins{font-size:12px;font-weight:800;color:#7a8f95;background:#f4f7f7;border-radius:999px;padding:4px 10px;}
+h2.t{font-size:27px;margin:6px 0 2px;color:var(--deep);line-height:1.2;}
+.fr{display:block;color:var(--violet);font-style:italic;font-size:.9em;margin-top:2px;}
+span.fr.inl{display:inline;margin-left:6px;}
+body.no-fr .fr{display:none!important;}
+.lead{font-size:18px;margin:10px 0 12px;line-height:1.45;}
+.big-goal{background:linear-gradient(135deg,#fff7dd,#ffeeb3);border:3px solid var(--gold);border-radius:18px;padding:14px 18px;margin:12px 0;font-size:21px;font-weight:700;font-family:'Poppins';}
+.big-goal small{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#a07800;margin-bottom:4px;}
+.bibi{display:flex;gap:12px;align-items:flex-start;background:#eef9fa;border-radius:16px;padding:12px 14px;margin:10px 0;}
+.bibi .b{font-size:40px;line-height:1;flex:none;}.bibi p{margin:0;font-size:17px;line-height:1.5;}
+.btn{font-family:'Poppins';font-weight:700;font-size:16px;border:none;border-radius:14px;padding:11px 18px;cursor:pointer;background:var(--pool1);color:#fff;}
+.btn.gold{background:var(--gold);color:var(--ink);}.btn.ghost{background:#fff;color:var(--pool1);border:2px solid var(--pool1);}.btn.red{background:var(--coral);}
+.btn:active{transform:scale(.97);}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}.center{justify-content:center;}
+.spk{border:none;background:var(--soft);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px;flex:none;}
+details.tutor{margin-top:14px;border:2px dashed #b9c9cc;border-radius:14px;background:#fafcfc;}
+details.tutor summary{cursor:pointer;padding:9px 14px;font-weight:700;color:#4a6670;font-size:14px;list-style:none;}
+details.tutor summary::before{content:"🧑‍🏫 ";}details.tutor[open] summary{border-bottom:1px dashed #b9c9cc;}
+details.tutor .in{padding:10px 16px 12px;font-size:14.5px;line-height:1.55;}
+details.tutor .in b{color:var(--pool1);}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0;}
+.qcard{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:18px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:flex-start;}
+.qcard .tx{flex:1;}.qcard .s{display:block;font-size:14px;font-weight:500;color:#4a6670;margin-top:5px;}
+.qcard.asked{background:#e7f8ee;border-color:var(--green);}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.starter{background:#fff7dd;border:1.5px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;font-weight:600;}
+.starter .fr{font-size:13px;}
+.askback{background:#f1ecff;border:2px solid var(--violet);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;}
+/* wheel */
+.wheel-wrap{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.wheel{width:250px;height:250px;border-radius:50%;border:6px solid var(--gold);position:relative;transition:transform 3s cubic-bezier(.17,.67,.21,1);background:conic-gradient(#ffe7a3 0 60deg,#c9f1f3 60deg 120deg,#ffd6cc 120deg 180deg,#e4dcff 180deg 240deg,#d7f5da 240deg 300deg,#ffe1f0 300deg 360deg);}
+.wheel span{position:absolute;left:50%;top:50%;font-size:34px;transform-origin:0 0;}
+.pointer{font-size:38px;}
+.wq{flex:1;min-width:260px;background:var(--soft);border-radius:18px;padding:16px;font-size:22px;font-weight:700;font-family:'Poppins';min-height:120px;}
+.wq .s{display:block;font-size:15px;font-family:'Inter';font-weight:500;color:#4a6670;margin-top:8px;}
+/* story */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0;}
+.panel{border-radius:18px;padding:12px;text-align:center;cursor:pointer;position:relative;min-height:190px;border:3px solid transparent;}
+.panel.night{background:linear-gradient(180deg,#14305a,#2b5288);color:#fff;}.panel.night .fr{color:#d9ccff;}
+.panel.day{background:linear-gradient(180deg,#fff2c4,#ffd98a);}
+.panel.dusk{background:linear-gradient(180deg,#ffb38a,#7b4fa0);color:#fff;}.panel.dusk .fr{color:#ffe9ff;}
+.panel.playing{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,204,77,.5);}
+.panel .tag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:2px 8px;}
+.panel .sc{font-size:44px;line-height:1.1;margin:18px 0 8px;}.panel p{margin:0;font-size:16.5px;font-weight:700;line-height:1.35;}
+.mcq{background:var(--soft);border-radius:16px;padding:12px 14px;margin:10px 0;}
+.mcq .q{font-size:19px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.opt{font-family:'Poppins';font-weight:700;font-size:17px;padding:10px 16px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;text-align:center;}
+.opt .fr{font-size:13px;}
+.opt.ok{border-color:var(--green);background:#e7f8ee;}.opt.no{border-color:var(--coral);background:#fff0f0;opacity:.75;}
+.why{display:none;margin-top:8px;font-size:15.5px;padding:8px 12px;border-radius:10px;}
+.why.show{display:block;}.why.good{background:#e7f8ee;}.why.bad{background:#fff4e5;}
+/* words */
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+.pic{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;user-select:none;position:relative;}
+.pic .e{font-size:46px;line-height:1.1;}.pic .w{font-weight:700;font-size:16px;margin-top:4px;font-family:'Poppins';}.pic .fr{font-size:13px;}
+.pic.hide .w,.pic.hide .fr{visibility:hidden;}.pic.picked{border-color:var(--gold);background:#fff7dd;}.pic.used{opacity:.3;pointer-events:none;}
+.flash{width:260px;height:230px;margin:10px auto;border-radius:24px;background:#012a3d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid var(--gold);font-family:'Poppins';font-size:20px;text-align:center;}
+.flash .e{font-size:96px;line-height:1;}
+/* chain */
+.chainbox{background:#fffdf3;border:3px solid var(--gold);border-radius:18px;padding:14px 16px;margin:10px 0;font-family:'Poppins';font-size:21px;font-weight:600;min-height:70px;line-height:1.6;}
+.chainbox .c{color:var(--pool1);font-weight:800;}
+.lvlbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;}
+.lv{padding:6px 12px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;background:#fff;}
+.lv.on{background:var(--gold);border-color:var(--gold);}.lv.done{background:#e7f8ee;border-color:var(--green);}
+/* sort */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
+.zone{border-radius:16px;padding:10px;min-height:100px;cursor:pointer;border:3px dashed transparent;}
+.zone h4{margin:0 0 4px;font-size:17px;font-family:'Poppins';}.zone .fr{font-size:13px;}
+.zone.m{background:#fff4cf;}.zone.a{background:#dff5ff;}.zone.e{background:#ffe2d6;}.zone.n{background:#1d2f57;color:#fff;}.zone.n .fr{color:#d9ccff;}
+.zone.target{border-color:var(--pool1);}
+.chip{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px;margin:3px;font-size:14px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.card-now{display:flex;gap:14px;align-items:center;justify-content:center;margin:8px 0;}
+.card-now .big{width:200px;padding:12px;border-radius:20px;background:#012a3d;color:#fff;text-align:center;border:4px solid var(--gold);font-family:'Poppins';}
+.card-now .big .e{font-size:64px;}.card-now .big .fr{color:#d9ccff;}
+/* fix bibi */
+.mixed{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.mx{width:150px;border-radius:18px;border:3px solid var(--line);background:#fff;padding:10px;text-align:center;cursor:pointer;}
+.mx .e{font-size:44px;}.mx .w{font-weight:700;font-family:'Poppins';font-size:15px;}.mx .fr{font-size:12.5px;}
+.mx.out{border-color:var(--coral);background:#fff0f0;text-decoration:line-through;}
+.mx.placed{opacity:.3;pointer-events:none;}
+.order-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.oslot{width:150px;min-height:120px;border-radius:16px;border:3px dashed #9cc;background:#f7fdfd;text-align:center;padding:8px;}
+.oslot .lab{font-weight:800;color:var(--pool1);font-size:15px;font-family:'Poppins';}.oslot .e{font-size:38px;}.oslot .w{font-weight:600;font-size:14px;}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px;}
+.st{padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#f4f7f7;color:#7a8f95;}
+.st.on{background:var(--pool1);color:#fff;}.st.ok{background:#e7f8ee;color:var(--green);}
+.msg{min-height:26px;font-weight:700;font-size:17px;text-align:center;margin:8px 0;}
+/* silly */
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0;}
+.reel{background:#012a3d;color:#fff;border-radius:16px;padding:14px 18px;min-width:190px;text-align:center;font-family:'Poppins';font-weight:700;font-size:21px;border:4px solid var(--gold);}
+.reel .e{font-size:40px;display:block;}.reel .fr{color:#d9ccff;font-size:14px;}
+/* TH */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.pair{display:flex;gap:8px;}
+.pair button{flex:1;font-family:'Poppins';font-weight:700;font-size:20px;padding:10px;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;}
+.pair button.th{border-color:var(--violet);}
+.tongue{background:#f1ecff;border-radius:16px;padding:12px 16px;font-size:17px;margin:10px 0;}
+.twister{font-family:'Poppins';font-size:22px;font-weight:700;text-align:center;background:#fff7dd;border-radius:16px;padding:12px;margin:10px 0;}
+/* reveal */
+.reveal{position:relative;width:300px;height:300px;margin:10px auto;border-radius:20px;overflow:hidden;background:#fff;border:5px solid var(--gold);}
+.reveal .pic-under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);}
+.tile{background:linear-gradient(135deg,#00637a,#012a3d);border:2px solid #5be0d8;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Poppins';font-weight:800;font-size:26px;cursor:pointer;transition:opacity .3s;}
+.tile.gone{opacity:0;pointer-events:none;}
+.ptsbig{text-align:center;font-family:'Poppins';font-weight:800;font-size:20px;color:var(--pool1);}
+/* wyr */
+.wyr{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0;}
+.wyr .side{border-radius:20px;padding:16px;text-align:center;cursor:pointer;border:4px solid var(--line);font-family:'Poppins';font-weight:700;font-size:19px;background:#fff;}
+.wyr .side .e{font-size:60px;display:block;}.wyr .side.on{border-color:var(--gold);background:#fff7dd;}
+.wyr .or{align-self:center;font-family:'Poppins';font-weight:800;font-size:22px;color:var(--coral);}
+.because{background:#f1ecff;border-radius:14px;padding:10px 14px;font-size:18px;font-weight:600;text-align:center;}
+@media(max-width:560px){.wyr{grid-template-columns:1fr;}.wyr .or{text-align:center;}}
+/* storyboard / book */
+.storyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;}
+.sb{background:var(--soft);border-radius:16px;padding:10px;border:2px solid var(--line);}
+.sb .lab{font-weight:800;color:var(--pool1);font-family:'Poppins';text-align:center;}.sb .lab .fr{font-size:13px;}
+.sb .choices{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;}
+.sb .choices button{font-size:26px;padding:4px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;}
+.sb .choices button.on{border-color:var(--gold);background:#fff7dd;}
+.sb .said{text-align:center;font-family:'Poppins';font-weight:600;font-size:15px;min-height:22px;margin-top:6px;}
+.levels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+.lvl{border:3px solid var(--line);border-radius:16px;padding:8px 14px;text-align:center;cursor:pointer;background:#fff;min-width:120px;font-weight:700;}
+.lvl .e{font-size:30px;display:block;}.lvl.on{border-color:var(--gold);background:#fff7dd;}.lvl .fr{font-size:12px;}
+.book{background:#fffdf5;border:3px solid var(--gold);border-radius:18px;padding:12px 16px;}
+.bline{margin:10px 0;}.bline .lbl{font-family:'Poppins';font-weight:700;font-size:20px;}
+.bline .said{font-family:'Poppins';font-size:20px;color:var(--pool1);font-weight:700;margin-left:6px;}
+.bline .choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.bline .choices button{font-size:15px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;}
+.bline .choices button.on{border-color:var(--gold);background:#fff7dd;font-weight:700;}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0;}
+.stat{background:var(--soft);border-radius:18px;padding:14px 20px;text-align:center;min-width:150px;}
+.stat .v{font-family:'Poppins';font-size:38px;font-weight:800;color:var(--pool1);}.stat .k{font-size:14px;font-weight:600;}
+.cando{font-size:18px;margin:8px 0;padding:10px 14px;border-radius:14px;background:#f6fbfb;border:2px solid var(--line);cursor:pointer;}
+.cando.ok{background:#e7f8ee;border-color:var(--green);}.cando::before{content:"⬜ ";}.cando.ok::before{content:"✅ ";}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:12px;background:rgba(1,42,56,.55);backdrop-filter:blur(6px);z-index:60;}
+.nav button{font-family:'Poppins';font-weight:700;font-size:16px;border-radius:14px;padding:11px 22px;border:none;cursor:pointer;}
+.nav .prev-b{background:#fff;color:var(--pool1);}.nav .next-b{background:var(--gold);color:var(--ink);}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transition:.3s;z-index:80;pointer-events:none;font-family:'Poppins';}
+.toast.show{opacity:1;}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden;}
+.confetti i{position:absolute;top:-20px;font-size:26px;animation:fall 2.6s linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);}}
+@media(max-width:560px){h2.t{font-size:22px;}.card{padding:16px 14px;}.wheel{width:200px;height:200px;}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="hud">
+  <div class="who"><span>🐱</span> Mimi &amp; Elina</div>
+  <div class="dots" id="dots"></div>
+  <div class="score" title="Tutor: tap ⭐ each time Elina says a full sentence">⭐ <span id="starN">0</span><button id="starPlus" aria-label="Add a star">+1</button></div>
+  <button class="pill on" id="frBtn">🇫🇷 FR</button>
+  <button class="pill on" id="sndBtn">🔊</button>
+</div>
+
+<!-- 1 MISSION -->
+<section class="slide active">
+<div class="card">
+  <div class="top"><span class="kicker">Lesson 23 · At the Park · Episode 23</span><span class="mins">1 min</span></div>
+  <h2 class="t">Mimi at the Park 🌳</h2><span class="fr">Mimi au parc</span>
+  <div class="bibi"><div class="b">🐱</div><p>Hi Elina! This evening, I am at the park with my friends. Everybody is playing! I want to ask my friends, "What are you doing?", but I don't know how to answer in English. You are the expert! Can you help me?<span class="fr">Salut Elina ! Ce soir, je suis au parc avec mes amis. Tout le monde joue ! Je veux demander à mes amis « What are you doing? » (Qu'est-ce que tu fais ?), mais je ne sais pas répondre en anglais. C'est toi l'experte ! Tu peux m'aider ?</span></p></div>
+  <div class="big-goal"><small>Today I can… / Aujourd'hui, je peux…</small>ask and answer at the park: "What are you doing? I am flying a kite."<span class="fr">poser une question et répondre, au parc : « Qu'est-ce que tu fais ? Je fais voler un cerf-volant. »</span></div>
+  <p class="lead">Every full sentence you say = ⭐. Can you get <b>40 stars</b> today?<span class="fr">Chaque phrase complète = une étoile ⭐. Tu peux gagner 40 étoiles aujourd'hui ?</span></p>
+  <details class="tutor"><summary>Tutor notes · how this lesson runs (≈45 min)</summary><div class="in">
+    <b>Zoom setup:</b> you share the screen and click everything; Elina only talks. Tap <b>⭐ +1</b> in the top bar each time she says a full English sentence (it's the score for the whole lesson). Each slide shows its target minutes.<br>
+    <b>Pattern of the day:</b> the question <b>"What are you doing?"</b> and the full answer <b>"I am ___ing."</b> (am / is / are + the action + <b>-ing</b>: something that is happening right now). This lesson opens Stage 2, "I can ask and answer": from today, Elina asks the question herself and answers in a full sentence. The wheel brings back Lessons 21–22. The <b>stretch sentence</b> on the Big talk slide is a question and an answer in two parts: "What are you doing? I am flying a kite, and Mia is riding a bike."<br>
+    <b>French-speaker traps:</b> "I flying a kite" → <b>I am flying</b> (never drop am / is / are); "I am fly a kite" → <b>flying</b> (the -ing is the bell sound NG of Lesson 12); "What do you do?" for right now → <b>What are you doing?</b>; "She is climb" → <b>She is climbing</b>; "We is playing" → <b>We are playing</b>; "I am playing to catch" → <b>playing catch</b>. French has one present ("je lis") for "I read" and "I am reading": tell her that English uses <b>-ing</b> for what is happening <b>right now</b>. "Go" and "slow" said with a French "o" → long O (Sound spot).<br>
+    <b>Fun fact for her:</b> in the USA, "playing catch" is a very simple game: two friends throw a ball and catch it. And the game called football in France is "soccer" in American English!<br>
+    <b>Correcting:</b> never "No." Repeat it back correctly ("Yes! You <i>are flying</i> a kite!") and let her say it again for the star.
+  </div></details>
+</div>
+</section>
+
+<!-- 2 WARM-UP -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Warm-Up · On discute</span><span class="mins">3 min</span></div>
+  <h2 class="t">👋 Let's Catch Up!</h2><span class="fr">On discute un peu !</span>
+  <p class="lead">Answer with a full sentence. Then ask me back!<span class="fr">Réponds avec une phrase complète. Puis pose-moi la question !</span></p>
+  <div class="qgrid" id="warmQs">
+    <div class="qcard" data-st="w1"><button class="spk" data-a="w1">🔊</button><div class="tx">😊 How are you today?<span class="fr">Comment tu vas aujourd'hui ?</span></div></div>
+    <div class="qcard" data-st="w2"><button class="spk" data-a="w2">🔊</button><div class="tx">👫 Who is your best friend? What is your friend like?<span class="fr">Qui est ton meilleur ami ou ta meilleure amie ? Comment est-il ou est-elle ?</span></div></div>
+    <div class="qcard" data-st="w3"><button class="spk" data-a="w3">🔊</button><div class="tx">🌳 Is there a park near your house?<span class="fr">Est-ce qu'il y a un parc près de chez toi ?</span></div></div>
+    <div class="qcard" data-st="w4"><button class="spk" data-a="w4">🔊</button><div class="tx">🎈 What do you like to do at the park?<span class="fr">Qu'est-ce que tu aimes faire au parc ?</span></div></div>
+  </div>
+  <p style="font-weight:700;margin:10px 0 4px;">💬 Answer starters <span class="fr inl">Pour commencer ta réponse</span> · <span id="stWhich" style="color:var(--pool1)">tap a question</span></p>
+  <div class="starters" id="warmStarters"></div>
+  <div class="askback">🔁 <b>Your turn:</b> "And you? Is there a park near your house?" · "What do you like to do at the park?"<span class="fr">À toi : « Et toi ? Est-ce qu'il y a un parc près de chez toi ? » · « Qu'est-ce que tu aimes faire au parc ? »</span></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    Push for full sentences ("Kind." → "She is kind and funny."). The second card brings back last lesson: "She is … and …" / "He can …". If she did My English Book page 22, start by asking her to tell you about her best friend. The third card brings back <b>There is</b> from Lesson 21. She must ask you at least one question back. ⭐ for each full sentence.
+  </div></details>
+</div>
+</section>
+
+<!-- 3 REMEMBER WHEEL -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Remember? · Spin the wheel</span><span class="mins">2 min</span></div>
+  <h2 class="t">🎡 Spin &amp; Answer!</h2><span class="fr">Fais tourner la roue et réponds !</span>
+  <p class="lead">Six questions from Lessons 19 to 22. Can you answer each one in a full sentence?<span class="fr">Six questions des leçons 19 à 22. Tu peux répondre à chacune avec une phrase complète ?</span></p>
+  <div class="wheel-wrap"><div class="pointer">👉</div><div class="wheel" id="wheel"></div><div class="wq" id="wq">Press SPIN!<span class="fr">Appuie sur SPIN !</span></div></div>
+  <div class="row center"><button class="btn gold" id="spinWheel">🎡 SPIN!</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">🛏️ and 🪑 "There is a … on / under / next to …" (L21) · 👧 "She is … and …" (L22) · 🏊 "He can … I can …" (L22) · 🎩 "I am wearing a … and a …" (L20: she already knows one -ing sentence, so point it out: "wearing, flying, riding: the same ending!") · 🎲 "Let's play …!" (L19). ⭐ for each full sentence; a second ⭐ when she joins two things with <b>and</b> or <b>but</b>.</div></details>
+</div>
+</section>
+
+<!-- 4 STORY -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Listen · Story time</span><span class="mins">3 min</span></div>
+  <h2 class="t">🐱 Mimi at the Park</h2><span class="fr">Mimi au parc</span>
+  <p class="lead">Listen and watch the pictures. Look at the time on each picture!<span class="fr">Écoute et regarde les images. Regarde le moment de la journée sur chaque image !</span></p>
+  <div class="row"><button class="btn gold" id="playStory">▶ Play the story</button></div>
+  <div class="story" id="story"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Play it once just listening, then tap each picture and have her repeat Mimi's sentences (⭐ each). Point to the time tag: evening → evening → evening → evening → morning. On pictures 2 and 3, you are Mimi and she is the friend: you ask "What are you doing?", she answers "I am flying a kite!" Then swap. Picture 4 has <b>We are</b>: two friends answer together.</div></details>
+</div>
+</section>
+
+<!-- 5 STORY CHECK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Did you understand? · Story quiz</span><span class="mins">3 min</span></div>
+  <h2 class="t">🤔 Mimi Quiz</h2><span class="fr">Le quiz de Mimi</span>
+  <p class="lead">Say the answer in a sentence first. Then choose!<span class="fr">Dis la réponse avec une phrase d'abord. Puis choisis !</span></p>
+  <div id="storyQuiz"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She says the full answer before you click ("She is flying a kite." / "He is riding a bike."). Listen for <b>is</b> + <b>-ing</b>: "She flying" and "She is fly" both need a gentle repeat. Last question has no wrong answer: it's her opinion with <b>because</b>.</div></details>
+</div>
+</section>
+
+<!-- 6a WORDS -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">New words · 16 things to do at the park</span><span class="mins">3 min</span></div>
+  <h2 class="t">🖼️ What Are You Doing?</h2><span class="fr">Qu'est-ce que tu fais ?</span>
+  <p class="lead">Tap a picture to hear it. I ask: <b>"What are you doing?"</b> You answer: <b>"I am flying a kite."</b> With a friend, say: <b>"We are playing catch."</b><span class="fr">Touche une image pour l'écouter. Je demande : « What are you doing? » (Qu'est-ce que tu fais ?) Tu réponds : « I am flying a kite. » (Je fais voler un cerf-volant.) Avec un ami, dis : « We are playing catch. » (On joue à la balle.)</span></p>
+  <div class="pics" id="wordPics"></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn ghost" id="hideWords">🙈 Hide the words <span class="fr inl">Cacher les mots</span></button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Round 1: tap each card, she repeats the sentence (⭐ each) and mimes the action. Before each card, ask "What are you doing?" so that she hears the question sixteen times. Round 2: press <b>Hide the words</b>, point to a picture, and now <b>she</b> asks you "What are you doing?"; you answer wrong on purpose sometimes ("I am sleeping!") and she corrects you. Note the pictures: 🧗 climbing, 🥤 drinking juice, 🤾 playing catch (two friends throw a ball), 🏁 having a race, 👫 holding hands, 🙈 playing hide-and-seek. If she names a picture another way ("a flag", "a monkey"), accept it and give her the words: "Yes, a flag! We are having a race."</div></details>
+</div>
+</section>
+
+<!-- 6b FLASH -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Game · Flash</span><span class="mins">2 min</span></div>
+  <h2 class="t">⚡ Flash Game!</h2><span class="fr">Le jeu Flash !</span>
+  <div class="qgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+    <div class="qcard" style="cursor:default">1️⃣ <div class="tx">I press FLASH.<span class="fr">J'appuie sur FLASH.</span></div></div>
+    <div class="qcard" style="cursor:default">2️⃣ <div class="tx">A picture shows for 3 seconds.<span class="fr">Une image apparaît 3 secondes.</span></div></div>
+    <div class="qcard" style="cursor:default">3️⃣ <div class="tx">Say it fast: "I am flying a kite!"<span class="fr">Dis vite : « I am flying a kite! »</span></div></div>
+    <div class="qcard" style="cursor:default">4️⃣ <div class="tx">Then we check the answer!<span class="fr">Puis on vérifie la réponse !</span></div></div>
+  </div>
+  <div class="flash" id="flash"><span class="e">⚡</span>Ready?<span class="fr" style="color:#d9ccff">Prête ?</span></div>
+  <div class="ptsbig" id="flashCount">Round 0</div>
+  <div class="row center" style="margin-top:8px;"><button class="btn gold" id="flashGo">⚡ FLASH!</button><button class="btn" id="flashGot">✅ She said it! ⭐</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Play 8–10 rounds. Ask "What are you doing?" as the picture appears. If she says "I am ___ing." (or "We are ___ing." for the six friend pictures) before the page shows the sentence, press <b>She said it!</b> (adds a star). Make it harder: she says it again about Mia ("She is flying a kite.").</div></details>
+</div>
+</section>
+
+<!-- 7 SENTENCE CHAIN -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Build long sentences · Chain challenge</span><span class="mins">4 min</span></div>
+  <h2 class="t">🔗 The Busy Park Chain</h2><span class="fr">La chaîne du parc</span>
+  <p class="lead">Mia is very busy at the park! Choose one action at a time. Each time, say the <b>whole chain again</b> from the start and add one more. We finish with <b>"and finally"</b>!<span class="fr">Mia fait plein de choses au parc ! Choisis une action à la fois. À chaque fois, redis <b>toute la chaîne</b> depuis le début et ajoute une action. On termine avec « and finally » !</span></p>
+  <div class="lvlbar" id="chainLv"></div>
+  <div class="starters"><span class="starter">first <span class="fr">d'abord</span></span><span class="starter">then <span class="fr">ensuite</span></span><span class="starter">next <span class="fr">après</span></span><span class="starter">after that <span class="fr">puis</span></span><span class="starter">and finally <span class="fr">et enfin</span></span></div>
+  <div class="chainbox" id="chainBox"></div>
+  <div class="pics" id="chainPics"></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn" id="chainFinish">🏁 Finish the chain <span class="fr inl">Terminer</span></button><button class="btn gold" id="chainRead">🔊 Hear my chain</button><button class="btn ghost" id="chainUndo">↶ Undo</button><button class="btn ghost" id="chainReset">↺ New chain</button><button class="btn ghost" id="chainMode"></button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    It's a memory game: she chooses the next action; you click what she says. Every part is <b>she is</b> + the action with <b>-ing</b>. Connectors appear on their own: <b>first → then → next → after that</b>. When she's finished, press <b>Finish the chain</b>: the last one becomes <b>and finally</b>, and she says the whole chain from the start (stars: 3–4 = 1–2 ⭐, 5+ = 3 ⭐). Goal: 5 actions with no help. Then switch to <b>Leo</b>: the same game with <b>he is</b>.
+  </div></details>
+</div>
+</section>
+
+<!-- 8 SORT -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Alone or with a friend? · Sort the actions</span><span class="mins">3 min</span></div>
+  <h2 class="t">🗂️ I Am… or We Are…?</h2><span class="fr">« I am » ou « We are » ?</span>
+  <p class="lead">Look at the card. Can you do it <b>all alone</b>, or do you <b>need a friend</b>? Say the whole sentence: <b>"I am reading a book."</b> or <b>"We are playing catch."</b> Then I put it where you say.<span class="fr">Regarde la carte. Tu peux le faire <b>toute seule</b>, ou il te faut <b>un ami</b> ? Dis toute la phrase : « I am reading a book. » (Je lis un livre.) ou « We are playing catch. » (On joue à la balle.) Puis je la place où tu dis.</span></p>
+  <div class="card-now"><div class="big" id="sortNow"></div></div>
+  <div class="row center"><button class="btn ghost" id="sortStart">↺ Start over</button></div>
+  <div class="board" id="sortBoard"></div>
+  <div class="msg" id="sortMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is her matching game, with a thinking step: can one child do it alone? Ten cards go with <b>I am</b> (you can run, read, dance or sing all alone) and six with <b>We are</b> (you cannot play catch, hide-and-seek or tennis, have a race, hold hands or share a cookie without a friend). No timer. She says the sentence before you click (⭐ each). If the box doesn't work, the page explains why; she tries again. When all sixteen are sorted, play the mime game on the screen: you mime, she asks "What are you doing?" and guesses "You are …ing!"</div></details>
+</div>
+</section>
+
+<!-- 9 FIX BIBI -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Think! · Fix Mimi's mistakes</span><span class="mins">4 min</span></div>
+  <h2 class="t">🕵️ Mimi Is Mixed Up!</h2><span class="fr">Mimi s'est trompée !</span>
+  <div class="bibi"><div class="b">🐱</div><p id="fixIntro"></p></div>
+  <div class="stepper"><span class="st on" id="fs1">1 · Find the intruder <span class="fr inl">l'intrus</span></span><span class="st" id="fs2">2 · Put it in order <span class="fr inl">dans l'ordre</span></span><span class="st" id="fs3">3 · Tell it! <span class="fr inl">raconte</span></span></div>
+  <div class="mixed" id="mixed"></div>
+  <div class="order-row" id="fixSlots"></div>
+  <div class="msg" id="fixMsg"></div>
+  <div class="row center"><button class="btn ghost" id="fixReset">↺ Try again</button><button class="btn gold" id="fixNext">➡ Round 2: low and high</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">
+    <b>Step 1:</b> she names the intruder and says <b>why</b> ("A cat can't fly to the moon!" / "There is no ice at the park!"). Click it. <b>Step 2:</b> she puts the cards in order; click the cards in her order. Round 1 is Mimi's four photos from first to last (we use <b>-ing</b> to say what is happening in a photo); round 2 goes from the lowest thing in the park to the highest. The page checks and explains. <b>Step 3:</b> she tells it ("In photo 1, Mimi is leaving the house…"). ⭐ for the reason and for each sentence.
+  </div></details>
+</div>
+</section>
+
+<!-- 10 TRUE OR SILLY -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">True or silly? · Spin</span><span class="mins">3 min</span></div>
+  <h2 class="t">🎰 True or Silly?</h2><span class="fr">Vrai ou rigolo ?</span>
+  <p class="lead">Spin! Read the sentence. Is it <b>true</b> or <b>silly</b>? If it's silly, fix it: <b>"No! A fish is swimming!"</b><span class="fr">Lis la phrase. C'est vrai ou rigolo ? Si c'est rigolo, corrige-la : « Non ! Un poisson nage ! »</span></p>
+  <div class="slots"><div class="reel" id="r1"><span class="e">🦆</span>A duck<span class="fr">Un canard</span></div><div class="reel" id="r2"><span class="e">💧</span>is swimming in the pond.<span class="fr">nage dans la mare.</span></div></div>
+  <div class="row center"><button class="btn gold" id="spin">🎰 SPIN!</button><button class="btn ghost" id="sayIt">🔊 Hear it</button></div>
+  <div class="row center" style="margin-top:8px;"><button class="btn" data-v="true">✅ True! <span class="fr inl">Vrai !</span></button><button class="btn red" data-v="silly">🤪 That's silly! <span class="fr inl">Rigolo !</span></button></div>
+  <div class="msg" id="verdict"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She reads it aloud and decides: can it be a real picture from the park, or is it silly? Every TRUE sentence is something the animal really does: ducks swim, squirrels climb, many birds sing early in the morning, bees fly to flowers, ants carry food, frogs jump. She <b>fixes silly ones in a full sentence</b> with is + -ing ("No! A snail is going slowly!") (⭐). Then swap: she makes up a silly sentence and you fix it.</div></details>
+</div>
+</section>
+
+<!-- 11 SOUND SPOT -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Sound spot · long O as in go</span><span class="mins">2 min</span></div>
+  <h2 class="t">⛵ The "Oh!" Sound: Long O</h2><span class="fr">Le son « oh ! » : le O long</span>
+  <div class="tongue">In <b>go, slow, rope</b>, the letter O says its name: <b>"oh"</b>. Your mouth starts open and finishes small and round. In the other words, the o is short and wide open: hop, not.<span class="fr">Dans go, slow, rope, la lettre O dit son nom : « o-ou ». Ta bouche commence ouverte et finit toute petite et toute ronde. Ce n'est pas le « o » français : il glisse ! Dans les autres mots, le o est court et très ouvert, presque comme un « a » : hop, not.</span></div>
+  <p class="lead">Listen. Which one did you hear: the <b>long O</b> or the <b>short o</b>? Then say both!<span class="fr">Écoute. Lequel tu as entendu : le O long ou le o court ? Puis dis les deux !</span></p>
+  <div class="pairs">
+    <div class="pair"><button class="th" data-a="lo_hope">hope</button><button data-a="lo_hop">hop</button></div>
+    <div class="pair"><button class="th" data-a="lo_note">note</button><button data-a="lo_not">not</button></div>
+    <div class="pair"><button class="th" data-a="lo_goat">goat</button><button data-a="lo_got">got</button></div>
+    <div class="pair"><button class="th" data-a="lo_robe">coat</button><button data-a="lo_rob">cot</button></div>
+  </div>
+  <div class="twister">Go slow on the boat, and hold the rope! ⛵<span class="fr">Va doucement sur le bateau, et tiens la corde !</span></div>
+  <div class="row center"><button class="btn gold" data-a="snd_twister">🔊 Hear it</button><button class="btn ghost" id="mystery">🎲 Mystery word</button></div>
+  <div class="msg" id="thMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">French has one flat "o"; the English long O glides from "o" to "oo", so "go" is not the French "go" and "note" is not the French "note". The purple word in each pair has the long O. Press <b>Mystery word</b>: it plays one word; she says which one. Then she says one and <b>you</b> guess: if her "hope" sounds like "hop", "guess" the wrong one so she hears why it matters. Finish with the twister: slow, normal, fast. Long O words to listen for: go, slow, boat, hold, rope.</div></details>
+</div>
+</section>
+
+<!-- 12 PICTURE REVEAL -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Game · Picture reveal</span><span class="mins">3 min</span></div>
+  <h2 class="t">🧩 What's Behind the Squares?</h2><span class="fr">Qu'est-ce qui se cache derrière les carrés ?</span>
+  <p class="lead">I take away one square at a time. Guess with a full sentence: <b>"I am flying a kite!"</b> Fewer squares gone = more points!<span class="fr">J'enlève un carré à la fois. Devine avec une phrase complète. Moins de carrés enlevés = plus de points !</span></p>
+  <div class="reveal" id="reveal"><div class="pic-under" id="revealPic">🪁</div><div class="tiles" id="tiles"></div></div>
+  <div class="ptsbig" id="revealPts">Points for this round: 9</div>
+  <div class="row center" style="margin-top:8px;"><button class="btn gold" id="revealNew">🎲 New picture</button><button class="btn" id="revealGot">✅ She got it!</button><button class="btn ghost" id="revealAll">👀 Show all</button></div>
+  <div class="msg" id="revealMsg"></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">Click squares one by one. Each time, ask "What are you doing?"; she guesses with a full sentence as if she were in the picture ("I am riding a bike!" / "We are playing tennis!"). Then press <b>She got it!</b> (points = squares still covering; stars added). Follow-up each round: "Do you like riding a bike?" → "Yes, I do!" / "No, I don't!"</div></details>
+</div>
+</section>
+
+<!-- 13 WOULD YOU RATHER -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Your opinion · Would you rather?</span><span class="mins">3 min</span></div>
+  <h2 class="t">🤷 Would You Rather…?</h2><span class="fr">Tu préfères… ?</span>
+  <p class="lead">Choose one and say <b>why</b> with <b>because</b>. Then ask me!<span class="fr">Choisis et dis <b>pourquoi</b> avec « because » (parce que). Puis pose-moi la question !</span></p>
+  <div class="mcq" style="text-align:center;"><div class="q" style="justify-content:center;"><button class="spk" id="wyrSpk">🔊</button><span id="wyrQ"></span></div><span class="fr" id="wyrQfr"></span></div>
+  <div class="wyr"><div class="side" id="wyrA"></div><div class="or">OR</div><div class="side" id="wyrB"></div></div>
+  <div class="because">I'd rather ___ because ___.<span class="fr">Je préfère ___ parce que ___.</span></div>
+  <div class="row center" style="margin-top:10px;"><button class="btn gold" id="wyrNext">➡ Next question</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is critical thinking: there is no right answer, but there must be a <b>reason</b>. Model one first ("I'd rather fly a kite because I like the wind!"). After each answer she asks you the same question. ⭐ for each "because" sentence.</div></details>
+</div>
+</section>
+
+<!-- 14 BIG TALK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">Big talk · Ask and answer</span><span class="mins">3 min</span></div>
+  <h2 class="t">🎤 Ask and Answer at the Park!</h2><span class="fr">Pose la question et réponds, au parc !</span>
+  <p class="lead">Choose one for each card. I tap it. <b>You</b> ask the question, and <b>you</b> answer! Then say all four with no stopping. Card 3 is the <b>long one</b>: <b>"What are you doing? I am flying a kite, and Mia is riding a bike."</b><span class="fr">Choisis une réponse pour chaque carte. Je la touche. C'est <b>toi</b> qui poses la question, et c'est <b>toi</b> qui réponds ! Puis dis les quatre sans t'arrêter. La carte 3, c'est <b>la longue</b> : « What are you doing? I am flying a kite, and Mia is riding a bike. » (Qu'est-ce que tu fais ? Je fais voler un cerf-volant, et Mia fait du vélo.)</span></p>
+  <div class="storyboard" id="storyboard"></div>
+  <p style="font-weight:700;margin:14px 0 2px;text-align:center;">🎭 Voice challenge: Elina says it again in a funny voice! Tap the voice for each round.<span class="fr">Défi des voix : Elina le redit avec une voix rigolote ! Touche la voix pour chaque tour.</span></p>
+  <div class="levels" id="levels">
+    <div class="lvl"><span class="e">🤫</span>Whisper<span class="fr">en chuchotant</span></div>
+    <div class="lvl"><span class="e">🙂</span>Normal<span class="fr">normal</span></div>
+    <div class="lvl"><span class="e">🏃</span>Out-of-breath voice<span class="fr">voix essoufflée</span></div>
+    <div class="lvl"><span class="e">😴</span>Sleepy cat voice<span class="fr">voix de chat endormi</span></div>
+  </div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">This is the goal of the lesson and of Stage 2: she says the question <b>and</b> the answer. Card 1 is about herself (I am), card 2 about someone else (she is / he is). <b>Card 3 is today's stretch</b>: a question, then an answer in two parts joined with <b>and</b> or <b>but</b>; it is one step longer than the longest sentence of Stage 1. Have her say card 3 one more time on her own with nothing on the screen. Card 4 is true right now: let her change it to what she is really doing. Do it 2–3 times in different voices. ⭐ per sentence, and one more ⭐ for each question she asks.</div></details>
+</div>
+</section>
+
+<!-- 15 BOOK -->
+<section class="slide">
+<div class="card">
+  <div class="top"><span class="kicker">My English Book · Page 23</span><span class="mins">2 min</span></div>
+  <h2 class="t">✍️ My Day at the Park</h2><span class="fr">Ma journée au parc</span>
+  <p class="lead">Say your three sentences. I tap your choice and it goes in your book! Think: <b>I am</b>, <b>we are</b>, <b>she is</b>!<span class="fr">Dis tes trois phrases. Je touche ton choix et il va dans ton livre ! Réfléchis : « I am », « we are », « she is » !</span></p>
+  <div class="book" id="book"></div>
+  <div class="row" style="margin-top:10px;"><button class="btn gold" id="readBook">🔊 Read my page</button></div>
+  <details class="tutor"><summary>Tutor prompts</summary><div class="in">She says each sentence; you tap the matching choice. The three lines use the three forms: line 1 "I <b>am</b>", line 2 "My friend and I <b>are</b>", line 3 "She <b>is</b>". That is the check: ask "Am, is or are?" before each line. Then she reads the whole page aloud once (⭐ ×3). It saves in this browser, and next lesson's warm-up can start with these three sentences.</div></details>
+</div>
+</section>
+
+<!-- 16 CEREMONY -->
+<section class="slide">
+<div class="card" style="text-align:center;">
+  <div class="top"><span class="kicker">Ceremony · Episode 23 complete</span><span class="mins">1 min</span></div>
+  <h2 class="t">🏅 Thank You, Expert Elina!</h2><span class="fr">Merci, experte Elina !</span>
+  <div class="bibi" style="text-align:left;"><div class="b">🐱</div><p>Thank you, Elina! Now I can ask my friends "What are you doing?", and I can answer too: I am playing at the park! And right now? Shh! I am not sleeping… I am resting my eyes! Next time, come to my garden with me! 😂<span class="fr">Merci Elina ! Maintenant je sais demander à mes amis « What are you doing? », et je sais répondre aussi : je joue au parc ! Et là, maintenant ? Chut ! Je ne dors pas… je repose mes yeux ! La prochaine fois, viens dans mon jardin avec moi ! 😂</span></p></div>
+  <div class="stats">
+    <div class="stat"><div class="v" id="stStars">0</div><div class="k">⭐ sentences / phrases</div></div>
+    <div class="stat"><div class="v" id="stMedal">—</div><div class="k">🏅 medal / médaille</div></div>
+  </div>
+  <div style="text-align:left;">
+    <div class="cando">I can ask: "What are you doing?"<span class="fr">Je peux demander : « What are you doing? »</span></div>
+    <div class="cando">I can answer with a full sentence: "I am flying a kite."<span class="fr">Je peux répondre avec une phrase complète : « I am flying a kite. »</span></div>
+    <div class="cando">I can say the long one: "What are you doing? I am flying a kite, and Mia is riding a bike."<span class="fr">Je peux dire la longue : « What are you doing? I am flying a kite, and Mia is riding a bike. »</span></div>
+    <div class="cando">I can say the long O: go, slow, boat.<span class="fr">Je peux prononcer le O long : go, slow, boat.</span></div>
+  </div>
+  <div class="row center" style="margin-top:12px;"><button class="btn gold" id="medal">🥇 Open your medal!</button></div>
+  <details class="tutor" style="text-align:left;"><summary>Tutor: before you go</summary><div class="in">Mini homework (tell her mom in French): three times this week, someone at home asks Elina "What are you doing?" and she answers in English with -ing ("I am eating." "I am playing."). Then she asks the question back: "What are you doing?"</div></details>
+</div>
+</section>
+
+</div>
+<div class="nav"><button class="prev-b" id="prevB">⬅ Back</button><button class="next-b" id="nextB">Next ➡</button></div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+/* ---------- audio: basic browser voice (text-to-speech) only ---------- */
+var TEXT={}; // key -> English text the browser voice reads
+var sound=true,queue=[];
+function T(k,t){TEXT[k]=t;return k;}
+function stopAll(){queue=[];if(window.speechSynthesis)speechSynthesis.cancel();}
+function tts(t,done){if(!t||!window.speechSynthesis){done&&done();return;}var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;var v=speechSynthesis.getVoices().filter(function(v){return /en-US/.test(v.lang);});var p=v.filter(function(x){return /Samantha|Google US|Aria|Jenny/i.test(x.name);});if(p[0])u.voice=p[0];else if(v[0])u.voice=v[0];u.onend=function(){done&&done();};u.onerror=function(){done&&done();};speechSynthesis.speak(u);}
+function playKey(k,done){if(!sound){done&&done();return;}tts(TEXT[k]||'',done);}
+function play(keys,onEach){stopAll();queue=keys.slice();(function next(){if(!queue.length)return;var k=queue.shift();onEach&&onEach(k);playKey(k,function(){setTimeout(next,250);});})();}
+window.KCE_AUDIO_TEXT=TEXT;
+
+/* ---------- lesson data ---------- */
+var CONFETTI=["🌳","🪁","🦆","⭐","🐱","✨"];
+var BOOK_KEY='elina_book_l23';
+var PRAISE="Champion of the day! Great job, Elina!";
+var VOICE_TOAST="Tell Mimi what you are doing!";
+
+/* vocabulary: 10 things I can do alone (I am ...ing) and 6 things I need a friend for (We are ...ing) */
+var G=[{"z":"alone","em":"🙋","name":"I am…","fr":"Je… (toute seule)"},{"z":"friend","em":"🤝","name":"We are…","fr":"On… (avec un ami ou une amie)"}];
+var A=[
+ {"k":"a_run","e":"🏃","w":"running","fr":"je cours","z":"alone","s":"I am running.","sfr":"Je cours.","ing":"running"},
+ {"k":"a_climb","e":"🧗","w":"climbing","fr":"je grimpe","z":"alone","s":"I am climbing.","sfr":"Je grimpe.","ing":"climbing"},
+ {"k":"a_bike","e":"🚴","w":"riding a bike","fr":"je fais du vélo","z":"alone","s":"I am riding a bike.","sfr":"Je fais du vélo.","ing":"riding a bike"},
+ {"k":"a_kite","e":"🪁","w":"flying a kite","fr":"je fais voler un cerf-volant","z":"alone","s":"I am flying a kite.","sfr":"Je fais voler un cerf-volant.","ing":"flying a kite"},
+ {"k":"a_read","e":"📖","w":"reading a book","fr":"je lis un livre","z":"alone","s":"I am reading a book.","sfr":"Je lis un livre.","ing":"reading a book"},
+ {"k":"a_icecream","e":"🍦","w":"eating ice cream","fr":"je mange une glace","z":"alone","s":"I am eating ice cream.","sfr":"Je mange une glace.","ing":"eating ice cream"},
+ {"k":"a_juice","e":"🥤","w":"drinking juice","fr":"je bois du jus","z":"alone","s":"I am drinking juice.","sfr":"Je bois du jus.","ing":"drinking juice"},
+ {"k":"a_ducks","e":"🦆","w":"feeding the ducks","fr":"je donne à manger aux canards","z":"alone","s":"I am feeding the ducks.","sfr":"Je donne à manger aux canards.","ing":"feeding the ducks"},
+ {"k":"a_dance","e":"💃","w":"dancing","fr":"je danse","z":"alone","s":"I am dancing.","sfr":"Je danse.","ing":"dancing"},
+ {"k":"a_sing","e":"🎤","w":"singing","fr":"je chante","z":"alone","s":"I am singing.","sfr":"Je chante.","ing":"singing"},
+ {"k":"a_catch","e":"🤾","w":"playing catch","fr":"on joue à la balle","z":"friend","s":"We are playing catch.","sfr":"On joue à la balle.","ing":"playing catch"},
+ {"k":"a_hide","e":"🙈","w":"playing hide-and-seek","fr":"on joue à cache-cache","z":"friend","s":"We are playing hide-and-seek.","sfr":"On joue à cache-cache.","ing":"playing hide-and-seek"},
+ {"k":"a_race","e":"🏁","w":"having a race","fr":"on fait la course","z":"friend","s":"We are having a race.","sfr":"On fait la course.","ing":"having a race"},
+ {"k":"a_tennis","e":"🎾","w":"playing tennis","fr":"on joue au tennis","z":"friend","s":"We are playing tennis.","sfr":"On joue au tennis.","ing":"playing tennis"},
+ {"k":"a_hands","e":"👫","w":"holding hands","fr":"on se donne la main","z":"friend","s":"We are holding hands.","sfr":"On se donne la main.","ing":"holding hands"},
+ {"k":"a_cookie","e":"🍪","w":"sharing a cookie","fr":"on partage un biscuit","z":"friend","s":"We are sharing a cookie.","sfr":"On partage un biscuit.","ing":"sharing a cookie"}
+];
+
+/* warm-up */
+var WST={
+ w1:["How are you today?",[["I'm great, thanks!","Ça va super, merci !"],["I'm happy because…","Je suis contente parce que…"],["I'm a little tired because…","Je suis un peu fatiguée parce que…"]]],
+ w2:["Who is your best friend? What is your friend like?",[["My best friend is …","Mon meilleur ami / Ma meilleure amie, c'est …"],["She is … and …","Elle est … et …"],["He is …, and he can …","Il est …, et il sait …"]]],
+ w3:["Is there a park near your house?",[["Yes, there is a park near my house.","Oui, il y a un parc près de chez moi."],["There is a big park in my town.","Il y a un grand parc dans ma ville."],["No, there isn't a park near my house.","Non, il n'y a pas de parc près de chez moi."]]],
+ w4:["What do you like to do at the park?",[["I like to …","J'aime …"],["I like to … with my friends.","J'aime … avec mes amis."],["I like to …, but I don't like to …","J'aime …, mais je n'aime pas …"]]]
+};
+
+/* wheel: Lessons 21 and 22 twice each, then Lessons 20 and 19 */
+var W=[
+ ["🛏️","What is there on your bed? And under your bed?","Qu'est-ce qu'il y a sur ton lit ? Et sous ton lit ?","There is a … on my bed.","Il y a … sur mon lit."],
+ ["🪑","Look around you! What is there next to you?","Regarde autour de toi ! Qu'est-ce qu'il y a à côté de toi ?","There is a … next to me.","Il y a … à côté de moi."],
+ ["👧","Tell me about a friend. What is she like?","Parle-moi d'une amie. Comment est-elle ?","She is … and …","Elle est … et …"],
+ ["🏊","What can your friend do? And what can you do?","Qu'est-ce que ton ami sait faire ? Et toi, qu'est-ce que tu sais faire ?","He can … I can …","Il sait … Je sais …"],
+ ["🎩","Look at you! What are you wearing today?","Regarde-toi ! Qu'est-ce que tu portes aujourd'hui ?","I am wearing a … and a …","Je porte … et …"],
+ ["🎲","You want to play a game with me. What do you say?","Tu veux jouer à un jeu avec moi. Qu'est-ce que tu dis ?","Let's play …!","On joue à … !"]
+];
+
+/* story */
+var S=[
+ ["s1","dusk","🌆 evening · le soir","🌳","This evening, I am at the park with my friends. Everybody is busy!","Ce soir, je suis au parc avec mes amis. Tout le monde est occupé !"],
+ ["s2","dusk","🌆 evening · le soir","🪁","I ask Mia: \"What are you doing?\" She says: \"I am flying a kite!\"","Je demande à Mia : « Qu'est-ce que tu fais ? » Elle répond : « Je fais voler un cerf-volant ! »"],
+ ["s3","dusk","🌆 evening · le soir","🚴","I ask Leo: \"What are you doing?\" He says: \"I am riding a bike!\"","Je demande à Léo : « Qu'est-ce que tu fais ? » Il répond : « Je fais du vélo ! »"],
+ ["s4","dusk","🌆 evening · le soir","🙈","Then Sam and Mia say: \"We are playing hide-and-seek. Shh!\"","Ensuite, Sam et Mia disent : « On joue à cache-cache. Chut ! »"],
+ ["s5","day","☀️ morning · le matin","😴","In the morning, I am in my bed. What am I doing? I am sleeping! Elina, what are you doing?","Le matin, je suis dans mon lit. Qu'est-ce que je fais ? Je dors ! Elina, qu'est-ce que tu fais ?"]
+];
+var Q=[
+ ["q1","What is Mia doing?","Qu'est-ce que Mia fait ?",[["🚴 She is riding a bike.","Elle fait du vélo.",0,"Not quite: Leo is riding a bike. Mia is flying a kite!","Pas tout à fait : c'est Léo qui fait du vélo. Mia fait voler un cerf-volant !"],["🪁 She is flying a kite.","Elle fait voler un cerf-volant.",1,"Yes! \"I am flying a kite!\" So we say: She is flying a kite.","Oui ! « Je fais voler un cerf-volant ! » Alors on dit : « She is flying a kite. »"],["📖 She is reading a book.","Elle lit un livre.",0,"Nobody is reading a book in the story. Look again: Mia is flying a kite!","Personne ne lit de livre dans l'histoire. Regarde encore : Mia fait voler un cerf-volant !"]]],
+ ["q2","What is Leo doing?","Qu'est-ce que Léo fait ?",[["🚴 He is riding a bike.","Il fait du vélo.",1,"Yes! \"I am riding a bike!\" So we say: He is riding a bike.","Oui ! « Je fais du vélo ! » Alors on dit : « He is riding a bike. »"],["🙈 He is playing hide-and-seek.","Il joue à cache-cache.",0,"Not quite: Sam and Mia are playing hide-and-seek. Leo is riding a bike!","Pas tout à fait : ce sont Sam et Mia qui jouent à cache-cache. Léo fait du vélo !"],["😴 He is sleeping.","Il dort.",0,"Not quite: Mimi is sleeping in the morning. Leo is riding a bike!","Pas tout à fait : c'est Mimi qui dort, le matin. Léo fait du vélo !"]]],
+ ["q3","Who is playing hide-and-seek?","Qui joue à cache-cache ?",[["👫 Sam and Mia","Sam et Mia",1,"Yes! They say: \"We are playing hide-and-seek. Shh!\"","Oui ! Ils disent : « On joue à cache-cache. Chut ! »"],["🚴 Leo","Léo",0,"Not quite: Leo is riding a bike. Sam and Mia are playing hide-and-seek!","Pas tout à fait : Léo fait du vélo. Ce sont Sam et Mia qui jouent à cache-cache !"],["🐱 Mimi","Mimi",0,"Not quite: Mimi asks the questions! Sam and Mia are playing hide-and-seek.","Pas tout à fait : Mimi pose les questions ! Ce sont Sam et Mia qui jouent à cache-cache."]]],
+ ["q4","What do YOU want to do at the park? Why?","Et TOI, qu'est-ce que tu veux faire au parc ? Pourquoi ?",[["🪁 Fly a kite, because…","Faire voler un cerf-volant, parce que…",1,"Tell me why! \"I want to fly a kite because it is fun.\"","Dis-moi pourquoi ! « Je veux faire voler un cerf-volant parce que c'est amusant. »"],["🚴 Ride a bike, because…","Faire du vélo, parce que…",1,"Tell me why! \"I want to ride a bike because I can go fast.\"","Dis-moi pourquoi ! « Je veux faire du vélo parce que je peux aller vite. »"],["🙈 Play hide-and-seek, because…","Jouer à cache-cache, parce que…",1,"Tell me why! \"I want to play hide-and-seek because I like to hide.\"","Dis-moi pourquoi ! « Je veux jouer à cache-cache parce que j'aime me cacher. »"]]]
+];
+
+/* sentence chain: Mia (she is ...ing), then Leo (he is ...ing) */
+var CHAIN=[
+ {"id":"mia","em":"👧","name":"Mia (she is)","namefr":"Mia (elle)","frame":"Look at Mia at the park:","fr":"Regarde Mia au parc :","pool":[{"k":"ch_she_a_run","e":"🏃","w":"running","fr":"elle court","c":"she is running"},{"k":"ch_she_a_climb","e":"🧗","w":"climbing","fr":"elle grimpe","c":"she is climbing"},{"k":"ch_she_a_bike","e":"🚴","w":"riding a bike","fr":"elle fait du vélo","c":"she is riding a bike"},{"k":"ch_she_a_kite","e":"🪁","w":"flying a kite","fr":"elle fait voler un cerf-volant","c":"she is flying a kite"},{"k":"ch_she_a_read","e":"📖","w":"reading a book","fr":"elle lit un livre","c":"she is reading a book"},{"k":"ch_she_a_icecream","e":"🍦","w":"eating ice cream","fr":"elle mange une glace","c":"she is eating ice cream"},{"k":"ch_she_a_juice","e":"🥤","w":"drinking juice","fr":"elle boit du jus","c":"she is drinking juice"},{"k":"ch_she_a_ducks","e":"🦆","w":"feeding the ducks","fr":"elle donne à manger aux canards","c":"she is feeding the ducks"},{"k":"ch_she_a_dance","e":"💃","w":"dancing","fr":"elle danse","c":"she is dancing"},{"k":"ch_she_a_sing","e":"🎤","w":"singing","fr":"elle chante","c":"she is singing"}]},
+ {"id":"leo","em":"👦","name":"Leo (he is)","namefr":"Léo (il)","frame":"Look at Leo at the park:","fr":"Regarde Léo au parc :","pool":[{"k":"ch_he_a_run","e":"🏃","w":"running","fr":"il court","c":"he is running"},{"k":"ch_he_a_climb","e":"🧗","w":"climbing","fr":"il grimpe","c":"he is climbing"},{"k":"ch_he_a_bike","e":"🚴","w":"riding a bike","fr":"il fait du vélo","c":"he is riding a bike"},{"k":"ch_he_a_kite","e":"🪁","w":"flying a kite","fr":"il fait voler un cerf-volant","c":"he is flying a kite"},{"k":"ch_he_a_read","e":"📖","w":"reading a book","fr":"il lit un livre","c":"he is reading a book"},{"k":"ch_he_a_icecream","e":"🍦","w":"eating ice cream","fr":"il mange une glace","c":"he is eating ice cream"},{"k":"ch_he_a_juice","e":"🥤","w":"drinking juice","fr":"il boit du jus","c":"he is drinking juice"},{"k":"ch_he_a_ducks","e":"🦆","w":"feeding the ducks","fr":"il donne à manger aux canards","c":"he is feeding the ducks"},{"k":"ch_he_a_dance","e":"💃","w":"dancing","fr":"il danse","c":"he is dancing"},{"k":"ch_he_a_sing","e":"🎤","w":"singing","fr":"il chante","c":"he is singing"}]}
+];
+var CHAIN_UNIT="actions",CHAIN_END="!";
+var CON=[["c_first","first","d'abord"],["c_then","then","ensuite"],["c_next","next","après"],["c_after","after that","puis"],["c_finally","and finally","et enfin"]];
+
+/* sorting: can I do it alone (I am ...ing), or do I need a friend (We are ...ing)? Each card fits one box only */
+function fill(t,it){return t.replace(/\{(\w+)\}/g,function(m,k){return it[k]!==undefined?it[k]:m;});}
+var SM={"right":{"alone":"✅ Yes! \"{s}\" Now ask me: \"What are you doing?\"<span class=\"fr\">Oui ! « {s} » Maintenant, demande-moi : « What are you doing? »</span>","friend":"✅ Yes! \"{s}\" Two friends, so we say WE ARE.<span class=\"fr\">Oui ! « {s} » Deux amis, alors on dit « We are ».</span>"},"wrong":{"alone":"🤔 Hmm… you can be all alone for \"{w}\". You don't need a friend! Say: \"I am {w}.\" Try again!<span class=\"fr\">Hmm… pour « {w} » ({fr}), tu peux être toute seule. Pas besoin d'un ami ! Dis : « I am {w}. » Essaie encore !</span>","friend":"🤔 Hmm… \"{w}\" all alone? You need a friend for that! Say: \"We are {w}.\" Try again!<span class=\"fr\">Hmm… « {w} » ({fr}) toute seule ? Il te faut un ami pour ça ! Dis : « We are {w}. » Essaie encore !</span>"}};
+var SORT={zones:[{"id":"alone","cls":"m","em":"🙋","name":"I can do it alone: I AM…","fr":"Je peux le faire toute seule : « I am… »"},{"id":"friend","cls":"e","em":"🤝","name":"I need a friend: WE ARE…","fr":"Il me faut un ami ou une amie : « We are… »"}],
+ ok:function(it){return it.ok||[it.z];},
+ right:function(it,ok){return fill(SM.right[it.z]||SM.right._,it);},
+ wrong:function(it,z){return fill(SM.wrong[it.z]||SM.wrong._,it);},
+ doneMsg:"Now I mime! Ask me three times: \"What are you doing?\" Then guess: \"You are …ing!\"<span class=\"fr\">Maintenant, je mime ! Demande-moi trois fois : « What are you doing? » Puis devine : « You are …ing! »</span>"};
+
+/* critical thinking: intruder + one order */
+var FIX=[
+ {"cards":[{"k":"f_leave","e":"🚪","w":"leaving the house","fr":"Mimi quitte la maison","s":"Mimi is leaving the house."},{"k":"f_arrive","e":"🌳","w":"arriving at the park","fr":"Mimi arrive au parc","s":"Mimi is arriving at the park."},{"k":"f_play","e":"🤾","w":"playing with her friends","fr":"Mimi joue avec ses amis","s":"Mimi is playing with her friends."},{"k":"f_home","e":"🏠","w":"going home","fr":"Mimi rentre à la maison","s":"Mimi is going home."},{"k":"f_moon","e":"🚀","w":"flying to the moon","fr":"Mimi vole vers la lune","s":"Mimi is flying to the moon."}],"intruder":"f_moon","order":["f_leave","f_arrive","f_play","f_home"],"labels":[["Photo 1","photo 1"],["Photo 2","photo 2"],["Photo 3","photo 3"],["Photo 4","photo 4"]],"intro":"Look at my photos from the park! In each photo, I am doing something. But my photos are mixed up, and one photo is <b>not real</b>. Which one? Why?","introfr":"Regarde mes photos du parc ! Sur chaque photo, je fais quelque chose. Mais mes photos sont mélangées, et une photo n'est <b>pas vraie</b>. Laquelle ? Pourquoi ?","why":"A cat can't fly to the moon! That photo is not real.","whyfr":"Un chat ne peut pas voler vers la lune ! Cette photo n'est pas vraie.","belongs":"is a real photo from my trip to the park.","belongsfr":": c'est une vraie photo de ma sortie au parc.","hint":"Think: where is Mimi at the start? At home! What does she do first? And at the end of the day, where does she go?","hintfr":"Réfléchis : où est Mimi au début ? À la maison ! Qu'est-ce qu'elle fait en premier ? Et à la fin de la journée, où va-t-elle ?","done":"Now tell me about the photos: \"In photo 1, Mimi is leaving the house. In photo 2, she is arriving at the park. In photo 3, she is playing with her friends. In photo 4, she is going home.\"","donefr":"Maintenant, raconte les photos : « Sur la photo 1, Mimi quitte la maison. Sur la photo 2, elle arrive au parc. Sur la photo 3, elle joue avec ses amis. Sur la photo 4, elle rentre à la maison. »","nextBtn":"➡ Round 2: low and high","back":"⬅ Back to round 1: my photos"},
+ {"cards":[{"k":"f_ant","e":"🐜","w":"an ant on the grass","fr":"une fourmi dans l'herbe","s":"An ant is walking on the grass."},{"k":"f_girl","e":"👧","w":"a girl on the bench","fr":"une fille sur le banc","s":"A girl is sitting on the bench."},{"k":"f_squirrel","e":"🐿️","w":"a squirrel in the tree","fr":"un écureuil dans l'arbre","s":"A squirrel is climbing the tree."},{"k":"f_kite","e":"🪁","w":"a kite in the sky","fr":"un cerf-volant dans le ciel","s":"A kite is flying in the sky."},{"k":"f_penguin","e":"🐧","w":"a penguin on the ice","fr":"un manchot sur la glace","s":"A penguin is sliding on the ice."}],"intruder":"f_penguin","order":["f_ant","f_girl","f_squirrel","f_kite"],"labels":[["Lowest","le plus bas"],["Low","bas"],["High","haut"],["Highest","le plus haut"]],"intro":"I look around the park. Who is low, near the ground? Who is high? But one card is <b>not at the park</b>. Which one? Why?","introfr":"Je regarde autour de moi dans le parc. Qui est en bas, près du sol ? Qui est en haut ? Mais une carte n'est <b>pas au parc</b>. Laquelle ? Pourquoi ?","why":"There is no ice at the park, and there are no penguins!","whyfr":"Il n'y a pas de glace au parc, et il n'y a pas de manchots !","belongs":"is at the park.","belongsfr":": on peut voir ça au parc.","hint":"Think: the ant is on the ground. The bench is a little higher. The tree is tall, but the sky is above the tree!","hintfr":"Réfléchis : la fourmi est par terre. Le banc est un peu plus haut. L'arbre est grand, mais le ciel est au-dessus de l'arbre !","done":"Now tell it: \"An ant is walking on the grass. A girl is sitting on the bench. A squirrel is climbing the tree, and a kite is flying in the sky!\"","donefr":"Maintenant, raconte : « Une fourmi marche dans l'herbe. Une fille est assise sur le banc. Un écureuil grimpe dans l'arbre, et un cerf-volant vole dans le ciel ! »","nextBtn":"➡ Round 2: low and high","back":"⬅ Back to round 1: my photos"}
+];
+
+/* true or silly: every TRUE sentence is a real fact */
+var TS=[
+ ["🦆","A duck","Un canard","💧","is swimming in the pond.","nage dans la mare.",true,"Ducks are great swimmers. They have webbed feet.","Les canards nagent très bien. Ils ont les pattes palmées."],
+ ["🐟","A fish","Un poisson","🚴","is riding a bike.","fait du vélo.",false,"A fish has no legs. A fish swims in the water!","Un poisson n'a pas de jambes. Un poisson nage dans l'eau !"],
+ ["🐿️","A squirrel","Un écureuil","🌳","is climbing a tree.","grimpe à un arbre.",true,"Squirrels are great climbers. Many squirrels live in trees.","Les écureuils grimpent très bien. Beaucoup d'écureuils vivent dans les arbres."],
+ ["🐌","A snail","Un escargot","🏃","is running very fast.","court très vite.",false,"A snail can't run. It moves very slowly!","Un escargot ne peut pas courir. Il avance très lentement !"],
+ ["🐦","A bird","Un oiseau","🎵","is singing in a tree.","chante dans un arbre.",true,"Many birds sing, mostly early in the morning.","Beaucoup d'oiseaux chantent, surtout tôt le matin."],
+ ["🐶","A dog","Un chien","📖","is reading a book.","lit un livre.",false,"A dog can't read. A dog can run and play with a ball!","Un chien ne sait pas lire. Un chien peut courir et jouer avec une balle !"],
+ ["🐝","A bee","Une abeille","🌼","is flying to a flower.","vole vers une fleur.",true,"Bees go to flowers to find their food.","Les abeilles vont sur les fleurs pour trouver leur nourriture."],
+ ["🌳","A tree","Un arbre","💃","is dancing with a friend.","danse avec un ami.",false,"A tree can't dance. It stays in the ground!","Un arbre ne peut pas danser. Il reste dans la terre !"],
+ ["🐜","An ant","Une fourmi","🍞","is carrying food.","porte de la nourriture.",true,"Ants carry food back to their home.","Les fourmis rapportent de la nourriture chez elles."],
+ ["👶","A baby","Un bébé","🚗","is driving a car.","conduit une voiture.",false,"A baby is too little to drive. A baby rides in a stroller!","Un bébé est trop petit pour conduire. Un bébé se promène en poussette !"],
+ ["🐸","A frog","Une grenouille","💦","is jumping into the pond.","saute dans la mare.",true,"Frogs are great jumpers, and they can swim too.","Les grenouilles sautent très bien, et elles savent nager aussi."],
+ ["🐢","A turtle","Une tortue","🪁","is flying a kite.","fait voler un cerf-volant.",false,"A turtle can't hold a kite. A turtle walks slowly!","Une tortue ne peut pas tenir un cerf-volant. Une tortue marche lentement !"]
+];
+
+/* sound spot: long O (hope) against short o (hop) */
+var SND={"lo_hope":"hope","lo_hop":"hop","lo_note":"note","lo_not":"not","lo_goat":"goat","lo_got":"got","lo_robe":"coat","lo_rob":"cot"};
+var TWISTER="Go slow on the boat, and hold the rope!";
+
+/* would you rather */
+var WY=[
+ ["wy1","Would you rather fly a kite or ride a bike?","Tu préfères faire voler un cerf-volant ou faire du vélo ?",["🪁","fly a kite","faire voler un cerf-volant"],["🚴","ride a bike","faire du vélo"]],
+ ["wy2","Would you rather play hide-and-seek or play catch?","Tu préfères jouer à cache-cache ou jouer à la balle ?",["🙈","play hide-and-seek","jouer à cache-cache"],["🤾","play catch","jouer à la balle"]],
+ ["wy3","Would you rather eat ice cream or drink juice at the park?","Au parc, tu préfères manger une glace ou boire du jus ?",["🍦","eat ice cream","manger une glace"],["🥤","drink juice","boire du jus"]],
+ ["wy4","Would you rather go to the park in the morning or in the evening?","Tu préfères aller au parc le matin ou le soir ?",["☀️","in the morning","le matin"],["🌆","in the evening","le soir"]],
+ ["wy5","Would you rather climb a tree like a cat or swim like a duck?","Tu préfères grimper aux arbres comme un chat ou nager comme un canard ?",["🌳","climb a tree like a cat","grimper aux arbres comme un chat"],["🦆","swim like a duck","nager comme un canard"]],
+ ["wy6","Would you rather go to the park alone or with a friend?","Tu préfères aller au parc toute seule ou avec un ami ?",["🙋","alone","toute seule"],["👫","with a friend","avec un ami"]]
+];
+
+/* big talk: she asks AND answers; box 3 is the stretch (a question, then an answer in two parts with and / but) */
+var SB=[
+ {"em":"🙋","lab":"What are you doing? I am…","fr":"Qu'est-ce que tu fais ? Je…","opts":[{"e":"🪁","w":"flying a kite","wfr":"cerf-volant","s":"What are you doing? I am flying a kite.","sfr":"Qu'est-ce que tu fais ? Je fais voler un cerf-volant."},{"e":"🚴","w":"riding a bike","wfr":"vélo","s":"What are you doing? I am riding a bike.","sfr":"Qu'est-ce que tu fais ? Je fais du vélo."},{"e":"📖","w":"reading a book","wfr":"livre","s":"What are you doing? I am reading a book.","sfr":"Qu'est-ce que tu fais ? Je lis un livre."},{"e":"🍦","w":"eating ice cream","wfr":"glace","s":"What are you doing? I am eating ice cream.","sfr":"Qu'est-ce que tu fais ? Je mange une glace."},{"e":"🦆","w":"feeding the ducks","wfr":"canards","s":"What are you doing? I am feeding the ducks.","sfr":"Qu'est-ce que tu fais ? Je donne à manger aux canards."}]},
+ {"em":"👀","lab":"What is she doing? What is he doing?","fr":"Qu'est-ce qu'elle fait ? Qu'est-ce qu'il fait ?","opts":[{"e":"💃","w":"she: dancing","wfr":"elle danse","s":"What is she doing? She is dancing.","sfr":"Qu'est-ce qu'elle fait ? Elle danse."},{"e":"🧗","w":"he: climbing","wfr":"il grimpe","s":"What is he doing? He is climbing.","sfr":"Qu'est-ce qu'il fait ? Il grimpe."},{"e":"🎤","w":"she: singing","wfr":"elle chante","s":"What is she doing? She is singing.","sfr":"Qu'est-ce qu'elle fait ? Elle chante."},{"e":"🏃","w":"he: running","wfr":"il court","s":"What is he doing? He is running.","sfr":"Qu'est-ce qu'il fait ? Il court."}]},
+ {"em":"🌟","lab":"The long one: a question and a long answer","fr":"La longue : une question et une longue réponse","opts":[{"e":"🪁","w":"kite + bike","wfr":"cerf-volant + vélo","s":"What are you doing? I am flying a kite, and Mia is riding a bike.","sfr":"Qu'est-ce que tu fais ? Je fais voler un cerf-volant, et Mia fait du vélo."},{"e":"🤾","w":"catch, but… book","wfr":"balle, mais… livre","s":"What are you doing? We are playing catch, but Leo is reading a book.","sfr":"Qu'est-ce que tu fais ? On joue à la balle, mais Léo lit un livre."},{"e":"🍦","w":"ice cream + ducks","wfr":"glace + canards","s":"What are you doing? I am eating ice cream, and Sam is feeding the ducks.","sfr":"Qu'est-ce que tu fais ? Je mange une glace, et Sam donne à manger aux canards."},{"e":"🙈","w":"hide-and-seek, but… sleeping","wfr":"cache-cache, mais… dort","s":"What are you doing? We are playing hide-and-seek, but Mimi is sleeping.","sfr":"Qu'est-ce que tu fais ? On joue à cache-cache, mais Mimi dort."}]},
+ {"em":"⭐","lab":"And me, right now? I am…","fr":"Et moi, en ce moment ? Je…","opts":[{"e":"🗣️","w":"speaking English","wfr":"je parle anglais","s":"Right now, I am speaking English.","sfr":"En ce moment, je parle anglais."},{"e":"🪑","w":"sitting on a chair","wfr":"je suis assise","s":"Right now, I am sitting on a chair.","sfr":"En ce moment, je suis assise sur une chaise."},{"e":"💻","w":"looking at the screen","wfr":"je regarde l'écran","s":"Right now, I am looking at the screen.","sfr":"En ce moment, je regarde l'écran."},{"e":"😊","w":"smiling","wfr":"je souris","s":"Right now, I am smiling.","sfr":"En ce moment, je souris."},{"e":"👂","w":"listening to my teacher","wfr":"j'écoute mon professeur","s":"Right now, I am listening to my teacher.","sfr":"En ce moment, j'écoute mon professeur."}]}
+];
+
+/* My English Book: three lines, three forms of "be": I am / we are / she is */
+var BOOK=[
+ {"id":"b1","lbl":"🌳 At the park, I am","say":"At the park, I am","lblfr":"Au parc, je…","opts":[{"e":"🪁","w":"flying a kite","fr":"fais voler un cerf-volant","said":"flying a kite."},{"e":"🚴","w":"riding a bike","fr":"fais du vélo","said":"riding a bike."},{"e":"📖","w":"reading a book","fr":"lis un livre","said":"reading a book."},{"e":"🍦","w":"eating ice cream","fr":"mange une glace","said":"eating ice cream."},{"e":"🦆","w":"feeding the ducks","fr":"donne à manger aux canards","said":"feeding the ducks."}]},
+ {"id":"b2","lbl":"🤝 My friend and I are","say":"My friend and I are","lblfr":"Mon ami(e) et moi, on…","opts":[{"e":"🤾","w":"playing catch","fr":"joue à la balle","said":"playing catch."},{"e":"🙈","w":"playing hide-and-seek","fr":"joue à cache-cache","said":"playing hide-and-seek."},{"e":"🏁","w":"having a race","fr":"fait la course","said":"having a race."},{"e":"🎾","w":"playing tennis","fr":"joue au tennis","said":"playing tennis."},{"e":"🍪","w":"sharing a cookie","fr":"partage un biscuit","said":"sharing a cookie."}]},
+ {"id":"b3","lbl":"🐱 And Mimi? She is","say":"And Mimi? She is","lblfr":"Et Mimi ? Elle…","opts":[{"e":"😴","w":"sleeping under a tree","fr":"dort sous un arbre","said":"sleeping under a tree."},{"e":"🌳","w":"climbing a tree","fr":"grimpe à un arbre","said":"climbing a tree."},{"e":"🦋","w":"running after a butterfly","fr":"court après un papillon","said":"running after a butterfly."},{"e":"👀","w":"looking at the ducks","fr":"regarde les canards","said":"looking at the ducks."}]}
+];
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},1500);}
+function confetti(){var c=$('confetti');var em=CONFETTI;for(var i=0;i<40;i++){var s=document.createElement('i');s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*.8)+'s';c.appendChild(s);}setTimeout(function(){c.innerHTML='';},3600);}
+function frs(t){return t?'<span class="fr">'+t+'</span>':'';}
+var stars=0;function addStars(n){stars+=n;$('starN').textContent=stars;}
+$('starPlus').onclick=function(){addStars(1);toast('⭐ +1');};
+$('frBtn').onclick=function(){document.body.classList.toggle('no-fr');this.classList.toggle('on');};
+$('sndBtn').onclick=function(){sound=!sound;this.classList.toggle('on',sound);this.textContent=sound?'🔊':'🔇';if(!sound)stopAll();};
+document.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();play([b.dataset.a]);});});
+
+/* ---------- vocabulary lookup ---------- */
+A.forEach(function(a){T(a.k,a.s);});
+var BY={};A.forEach(function(a){BY[a.k]=a;});
+
+/* ---------- slides ---------- */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,dots=$('dots');
+slides.forEach(function(_,i){var d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.onclick=function(){go(i);};dots.appendChild(d);});
+function go(n){if(n<0||n>=slides.length)return;stopAll();$('toast').classList.remove('show');slides[cur].classList.remove('active');dots.children[cur].classList.remove('active');dots.children[cur].classList.add('done');cur=n;slides[cur].classList.add('active');dots.children[cur].classList.add('active');dots.children[cur].classList.remove('done');$('prevB').style.visibility=cur===0?'hidden':'visible';$('nextB').style.visibility=cur===slides.length-1?'hidden':'visible';window.scrollTo({top:0,behavior:'smooth'});if(cur===slides.length-1)ceremony();}
+window.goTo=go;$('prevB').onclick=function(){go(cur-1);};$('nextB').onclick=function(){go(cur+1);};$('prevB').style.visibility='hidden';
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+document.querySelectorAll('.qcard').forEach(function(q){q.addEventListener('click',function(){q.classList.toggle('asked');});});
+
+/* ---------- warm-up ---------- */
+for(var wk in WST)T(wk,WST[wk][0]);
+function showStarters(k){var w=WST[k];$('stWhich').textContent=w[0];$('warmStarters').innerHTML=w[1].map(function(x){return '<span class="starter">'+x[0]+'<span class="fr">'+x[1]+'</span></span>';}).join('');document.querySelectorAll('#warmQs .qcard').forEach(function(c){c.style.outline=c.dataset.st===k?'3px solid var(--gold)':'';});}
+document.querySelectorAll('#warmQs .qcard').forEach(function(c){c.addEventListener('click',function(){showStarters(c.dataset.st);});});showStarters('w1');
+
+/* ---------- wheel (review of earlier lessons) ---------- */
+W.forEach(function(w,i){T('r'+(i+1),w[1]);var s=document.createElement('span');var ang=i*60+30;s.textContent=w[0];s.style.transform='rotate('+ang+'deg) translate(0,-95px) rotate(-'+ang+'deg) translate(-50%,-50%)';$('wheel').appendChild(s);});
+var rot=0;
+$('spinWheel').onclick=function(){var pick=Math.floor(Math.random()*6),th=pick*60+30;rot=rot-(rot%360)+1440+((270-th)%360+360)%360;$('wheel').style.transform='rotate('+rot+'deg)';var w=W[pick];$('wq').innerHTML='…';setTimeout(function(){$('wq').innerHTML=w[0]+' '+w[1]+'<span class="fr">'+w[2]+'</span><span class="s">'+w[3]+frs(w[4])+'</span>';play(['r'+(pick+1)]);},3000);};
+
+/* ---------- story ---------- */
+S.forEach(function(p){T(p[0],p[4]);var d=document.createElement('div');d.className='panel '+p[1];d.id='p_'+p[0];d.innerHTML='<span class="tag">'+p[2]+'</span><div class="sc">'+p[3]+'</div><p>'+p[4]+'</p><span class="fr">'+p[5]+'</span>';d.onclick=function(){play([p[0]],hl);};$('story').appendChild(d);});
+function hl(k){document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('playing',x.id==='p_'+k);});}
+$('playStory').onclick=function(){play(S.map(function(p){return p[0];}),hl);};
+
+/* ---------- story quiz ---------- */
+Q.forEach(function(q){T(q[0],q[1]);var d=document.createElement('div');d.className='mcq';d.innerHTML='<div class="q"><button class="spk">🔊</button>'+q[1]+'</div><span class="fr">'+q[2]+'</span><div class="opts"></div><div class="why"></div>';d.querySelector('.spk').onclick=function(){play([q[0]]);};var o=d.querySelector('.opts'),why=d.querySelector('.why');q[3].forEach(function(op){var b=document.createElement('button');b.className='opt';b.innerHTML=op[0]+'<span class="fr">'+op[1]+'</span>';b.onclick=function(){b.classList.add(op[2]?'ok':'no');why.className='why show '+(op[2]?'good':'bad');why.innerHTML=(op[2]?'✅ ':'💡 ')+op[3]+'<span class="fr">'+op[4]+'</span>';};o.appendChild(b);});$('storyQuiz').appendChild(d);});
+
+/* ---------- words (grouped) + flash ---------- */
+G.forEach(function(g){var h=document.createElement('div');h.style.cssText='grid-column:1/-1;font-family:Poppins;font-weight:800;font-size:17px;color:var(--pool1);margin-top:6px;';h.innerHTML=g.em+' '+g.name+' <span class="fr inl">'+g.fr+'</span>';$('wordPics').appendChild(h);A.filter(function(a){return a.z===g.z;}).forEach(function(a){var d=document.createElement('div');d.className='pic';d.innerHTML='<div class="e">'+a.e+'</div><div class="w">'+a.w+'</div><span class="fr">'+a.fr+'</span>';d.onclick=function(){play([a.k]);};$('wordPics').appendChild(d);});});
+$('hideWords').onclick=function(){var h=this.dataset.h!=='1';this.dataset.h=h?'1':'0';this.innerHTML=h?'👀 Show the words <span class="fr inl">Montrer les mots</span>':'🙈 Hide the words <span class="fr inl">Cacher les mots</span>';document.querySelectorAll('#wordPics .pic').forEach(function(p){p.classList.toggle('hide',h);});};
+var flashBag=[],flashT=null,flashT2=null;
+var flashN=0;$('flashGot').onclick=function(){addStars(1);toast('⭐ +1');};
+$('flashGo').onclick=function(){flashN++;$('flashCount').textContent='Round '+flashN;if(!flashBag.length)flashBag=shuffle(A);var a=flashBag.pop();var f=$('flash');clearTimeout(flashT);clearTimeout(flashT2);f.innerHTML='<span class="e">'+a.e+'</span>';flashT=setTimeout(function(){f.innerHTML='<span class="e">⏳</span>Say it! / Dis-le !';flashT2=setTimeout(function(){f.innerHTML='<span class="e">'+a.e+'</span><span style="font-size:17px">'+a.s+'</span><span class="fr" style="color:#d9ccff">'+(a.sfr||a.fr)+'</span>';play([a.k]);},2500);},3000);};
+
+/* ---------- chain ---------- */
+var CBY={};CHAIN.forEach(function(m){m.pool.forEach(function(it){CBY[it.k]=it;T(it.k,it.c);});T('cm_'+m.id,m.frame);});
+CON.forEach(function(c){if(c[0])T(c[0],c[1]);});
+var chainMi=0,chain=[],chainDone=false;
+function conAt(i){if(i===0)return CON[0];if(chainDone&&i===chain.length-1)return CON[4];return CON[[1,2,3,1][(i-1)%4]];}
+function renderChainLv(){var l=$('chainLv');l.innerHTML='';[3,4,5].forEach(function(n,i){var sp=document.createElement('span');sp.className='lv'+(chain.length>=n&&chainDone?' done':'')+(!chainDone&&chain.length<n&&(i===0||chain.length>=n-1)?' on':'');sp.textContent='⭐ '+n+' '+CHAIN_UNIT;l.appendChild(sp);});}
+function renderChain(){var b=$('chainBox');var m=CHAIN[chainMi];if(!chain.length){b.innerHTML='<span style="color:#9aa">'+m.em+' '+m.frame+' … tap what she says first</span><span class="fr">'+m.fr+'… touche ce qu\'elle dit en premier</span>';}else{var html=m.em+' <b>'+m.frame+'</b> ';chain.forEach(function(k,i){var c=conAt(i)[1];html+=(c?'<span class="c">'+c+'</span> ':'')+CBY[k].c+(i<chain.length-1?', ':(chainDone?CHAIN_END:' …'));});b.innerHTML=html;}
+ var p=$('chainPics');p.innerHTML='';m.pool.forEach(function(it){var k=it.k;var d=document.createElement('div');d.className='pic'+(chain.indexOf(k)>=0||chainDone?' used':'');d.innerHTML='<div class="e">'+it.e+'</div><div class="w">'+it.w+'</div><span class="fr">'+it.fr+'</span>';d.onclick=function(){if(chainDone||chain.indexOf(k)>=0||chain.length>=6)return;chain.push(k);renderChain();renderChainLv();};p.appendChild(d);});
+ $('chainFinish').disabled=chain.length<2||chainDone;}
+function modeBtn(){var nx=CHAIN[(chainMi+1)%CHAIN.length];$('chainMode').innerHTML=nx.em+' Switch to: '+nx.name+' <span class="fr inl">'+nx.namefr+'</span>';}
+$('chainFinish').onclick=function(){if(chain.length<2)return;chainDone=true;renderChain();renderChainLv();addStars(chain.length>=5?3:chain.length>=4?2:1);toast('🔗 Now say the WHOLE chain! / Redis toute la chaîne !');};
+$('chainUndo').onclick=function(){if(chainDone){chainDone=false;}else chain.pop();renderChain();renderChainLv();};
+$('chainReset').onclick=function(){chain=[];chainDone=false;renderChainLv();renderChain();};
+$('chainMode').onclick=function(){chainMi=(chainMi+1)%CHAIN.length;modeBtn();chain=[];chainDone=false;renderChainLv();renderChain();};
+$('chainRead').onclick=function(){if(!chain.length)return;var keys=['cm_'+CHAIN[chainMi].id];chain.forEach(function(k,i){var c=conAt(i);if(c[0])keys.push(c[0]);keys.push(k);});play(keys);};
+modeBtn();renderChainLv();renderChain();
+
+/* ---------- sorting (no race) ---------- */
+SORT.zones.forEach(function(z){var d=document.createElement('div');d.className='zone '+z.cls;d.dataset.z=z.id;d.innerHTML='<h4>'+z.em+' '+z.name+'</h4><span class="fr">'+z.fr+'</span>';$('sortBoard').appendChild(d);});
+var ZBY={};SORT.zones.forEach(function(z){ZBY[z.id]=z;});
+var sortBag=[],sortCur=null;
+function nextSort(){if(!sortBag.length){sortCur=null;$('sortNow').innerHTML='<div class="e">🎉</div>All done!<span class="fr">Fini !</span>';$('sortMsg').innerHTML=SORT.doneMsg;document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('target');});return;}sortCur=sortBag.pop();$('sortNow').innerHTML='<div class="e">'+sortCur.e+'</div>'+sortCur.w+'<span class="fr">'+sortCur.fr+'</span>';document.querySelectorAll('.zone').forEach(function(z){z.classList.add('target');});}
+function startSort(){sortBag=shuffle(A);document.querySelectorAll('.zone .chip').forEach(function(c){c.remove();});$('sortMsg').textContent='';nextSort();}
+$('sortStart').onclick=startSort;
+document.querySelectorAll('.zone').forEach(function(z){z.onclick=function(){if(!sortCur)return;var it=sortCur,ok=SORT.ok(it);if(ok.indexOf(z.dataset.z)<0){$('sortMsg').innerHTML=SORT.wrong(it,ZBY[z.dataset.z]);return;}var c=document.createElement('span');c.className='chip';c.textContent=it.e+' '+it.w;z.appendChild(c);addStars(1);play([it.k]);$('sortMsg').innerHTML=SORT.right(it,ok);nextSort();};});
+startSort();
+
+/* ---------- critical thinking: intruder + order ---------- */
+var FBY={};FIX.forEach(function(r,ri){r.cards.forEach(function(c){FBY[c.k]=c;T(c.k,c.s);});r.labels.forEach(function(l,i){T('fl'+ri+'_'+i,l[0]);});});
+var fixR=0,fixStep=1,fixOrder=[],fixCards=[];
+function stepUI(){[1,2,3].forEach(function(i){$('fs'+i).className='st'+(i===fixStep?' on':'')+(i<fixStep?' ok':'');});}
+function renderFix(){var r=FIX[fixR];$('fixIntro').innerHTML=r.intro+'<span class="fr">'+r.introfr+'</span>';var m=$('mixed');m.innerHTML='';fixCards.forEach(function(k){var a=FBY[k];var d=document.createElement('div');d.className='mx'+(fixStep>1&&k===r.intruder?' out':'')+(fixOrder.indexOf(k)>=0?' placed':'');d.innerHTML='<div class="e">'+a.e+'</div><div class="w">'+a.w+'</div><span class="fr">'+a.fr+'</span>';d.onclick=function(){clickFix(k);};m.appendChild(d);});
+ var s=$('fixSlots');s.innerHTML='';if(fixStep>=2){r.labels.forEach(function(l,i){var k=fixOrder[i];var d=document.createElement('div');d.className='oslot';d.innerHTML='<div class="lab">'+l[0]+'<span class="fr" style="font-size:12px">'+l[1]+'</span></div>'+(k?'<div class="e">'+FBY[k].e+'</div><div class="w">'+FBY[k].s+'</div>':'<div class="e" style="opacity:.25">?</div>');s.appendChild(d);});}stepUI();}
+function clickFix(k){var r=FIX[fixR];if(fixStep===1){if(k===r.intruder){fixStep=2;$('fixMsg').innerHTML='✅ Yes! '+r.why+'<span class="fr">'+r.whyfr+'</span>';addStars(1);}else{$('fixMsg').innerHTML='🤔 Hmm, "'+FBY[k].w+'" '+r.belongs+' Look again!<span class="fr">« '+FBY[k].fr+' » '+r.belongsfr+' Regarde encore !</span>';}renderFix();return;}
+ if(fixStep===2){if(k===r.intruder||fixOrder.indexOf(k)>=0)return;fixOrder.push(k);play(['fl'+fixR+'_'+(fixOrder.length-1),k]);renderFix();if(fixOrder.length===4)checkFix();}}
+function same(a,b){return a.join('|')===b.join('|');}
+function checkFix(){var r=FIX[fixR];var good=same(fixOrder,r.order)||(r.alts||[]).some(function(o){return same(fixOrder,o);});
+ if(good){fixStep=3;$('fixMsg').innerHTML='🎉 '+r.done+'<span class="fr">'+r.donefr+'</span>';addStars(2);confetti();}else{$('fixMsg').innerHTML='💡 '+r.hint+' <br>Press "Try again".<span class="fr">'+r.hintfr+' Appuie sur « Try again ».</span>';}renderFix();}
+function startFix(r){fixR=r;fixStep=1;fixOrder=[];fixCards=shuffle(FIX[r].cards.map(function(c){return c.k;}));$('fixMsg').textContent='';renderFix();}
+$('fixReset').onclick=function(){if(fixStep===1){startFix(fixR);return;}fixOrder=[];fixStep=2;$('fixMsg').textContent='';renderFix();};
+$('fixNext').onclick=function(){startFix(fixR?0:1);this.innerHTML=fixR?FIX[0].back:FIX[1].nextBtn;};
+startFix(0);
+
+/* ---------- true or silly (every fact checked) ---------- */
+TS.forEach(function(t,i){T('ts'+i,t[1]+' '+t[4]);});
+var last=null,tsBag=[];
+$('spin').onclick=function(){if(!tsBag.length)tsBag=shuffle(TS.map(function(_,i){return i;}));var fin=tsBag.pop();var n=0;$('verdict').textContent='';var iv=setInterval(function(){var i=++n>12?fin:Math.floor(Math.random()*TS.length),t=TS[i];$('r1').innerHTML='<span class="e">'+t[0]+'</span>'+t[1]+'<span class="fr">'+t[2]+'</span>';$('r2').innerHTML='<span class="e">'+t[3]+'</span>'+t[4]+'<span class="fr">'+t[5]+'</span>';if(n>12){clearInterval(iv);last=i;$('verdict').innerHTML='Read it! True or silly?<span class="fr">Lis-la ! Vrai ou rigolo ?</span>';}},70);};
+$('sayIt').onclick=function(){if(last!==null)play(['ts'+last]);};
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){if(last===null){$('verdict').innerHTML='Press SPIN first!<span class="fr">Appuie d\'abord sur SPIN !</span>';return;}var t=TS[last],said=b.dataset.v==='true',right=said===t[6];if(right)addStars(1);$('verdict').innerHTML=(right?'✅ Yes! ':'🤔 Not quite! ')+(t[6]?'It\'s TRUE. ':'It\'s SILLY! ')+t[7]+(t[6]?'':' Now say the true sentence!')+'<span class="fr">'+(right?'Oui ! ':'Pas tout à fait ! ')+(t[6]?'C\'est VRAI. ':'C\'est RIGOLO ! ')+t[8]+(t[6]?'':' Maintenant, dis la phrase vraie !')+'</span>';};});
+
+/* ---------- sound spot ---------- */
+for(var sk in SND)T(sk,SND[sk]);T('snd_twister',TWISTER);
+var myst=null;$('mystery').onclick=function(){var ks=Object.keys(SND);myst=ks[Math.floor(Math.random()*ks.length)];play([myst]);$('thMsg').innerHTML='Which word? Say it! <button class="btn ghost" id="thShow" style="padding:4px 10px;font-size:14px">Show</button><span class="fr">Quel mot ? Dis-le !</span>';$('thShow').onclick=function(){$('thMsg').innerHTML='It was: <b>'+SND[myst]+'</b><span class="fr">C\'était : '+SND[myst]+'</span>';};};
+
+/* ---------- picture reveal ---------- */
+var revBag=[],revCur=null,revPts=9;
+function newReveal(){if(!revBag.length)revBag=shuffle(A);revCur=revBag.pop();$('revealPic').textContent=revCur.e;var t=$('tiles');t.innerHTML='';revPts=9;$('revealPts').textContent='Points for this round: 9';$('revealMsg').textContent='';for(var i=0;i<9;i++){var d=document.createElement('div');d.className='tile';d.textContent=i+1;d.onclick=function(){if(this.classList.contains('gone'))return;this.classList.add('gone');revPts--;$('revealPts').textContent='Points for this round: '+revPts;};t.appendChild(d);}}
+$('revealNew').onclick=newReveal;
+$('revealAll').onclick=function(){document.querySelectorAll('.tile').forEach(function(t){t.classList.add('gone');});$('revealMsg').innerHTML=revCur.s+'<span class="fr">'+(revCur.sfr||revCur.fr)+'</span>';play([revCur.k]);};
+$('revealGot').onclick=function(){var p=Math.max(1,revPts);addStars(p);$('revealAll').click();toast('⭐ +'+p+'!');};
+newReveal();
+
+/* ---------- would you rather ---------- */
+WY.forEach(function(w){T(w[0],w[1]);});
+var wyI=0;function renderWY(){var w=WY[wyI];$('wyrQ').textContent=w[1];$('wyrQfr').textContent=w[2];[['wyrA',w[3]],['wyrB',w[4]]].forEach(function(p){var el=$(p[0]);el.className='side';el.innerHTML='<span class="e">'+p[1][0]+'</span>'+p[1][1]+'<span class="fr">'+p[1][2]+'</span>';el.onclick=function(){$('wyrA').classList.remove('on');$('wyrB').classList.remove('on');el.classList.add('on');};});}
+$('wyrSpk').onclick=function(){play([WY[wyI][0]]);};$('wyrNext').onclick=function(){wyI=(wyI+1)%WY.length;renderWY();};renderWY();
+
+/* ---------- big talk storyboard ---------- */
+SB.forEach(function(c,ci){var d=document.createElement('div');d.className='sb';d.innerHTML='<div class="lab">'+c.em+' '+c.lab+'<span class="fr">'+c.fr+'</span></div><div class="choices"></div><div class="said"></div>';var ch=d.querySelector('.choices'),said=d.querySelector('.said');c.opts.forEach(function(o,oi){var key='sb'+ci+'_'+oi;T(key,o.s);var b=document.createElement('button');b.innerHTML=o.e+'<div style="font-size:11px">'+o.w+'</div>'+(o.wfr?'<span class="fr" style="font-size:10px">'+o.wfr+'</span>':'');b.title=o.w;b.onclick=function(){ch.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');said.innerHTML=o.s+'<span class="fr" style="font-size:13px;font-weight:500">'+o.sfr+'</span>';play([key]);};ch.appendChild(b);});$('storyboard').appendChild(d);});
+document.querySelectorAll('.lvl').forEach(function(l){l.onclick=function(){document.querySelectorAll('.lvl').forEach(function(x){x.classList.remove('on');});l.classList.add('on');toast('🎭 Round: '+l.childNodes[1].textContent.trim()+'! '+VOICE_TOAST+' ⭐');};});
+
+/* ---------- book (tap choices, saved in this browser) ---------- */
+var book={};try{book=JSON.parse(localStorage.getItem(BOOK_KEY)||'{}');}catch(e){}
+BOOK.forEach(function(l){l.opts.forEach(function(o,oi){T(l.id+'_'+oi,l.say+' '+o.said);});var d=document.createElement('div');d.className='bline';d.innerHTML='<span class="lbl">'+l.lbl+'</span><span class="said"></span><span class="fr">'+l.lblfr+'</span><div class="choices"></div>';var said=d.querySelector('.said'),ch=d.querySelector('.choices');function show(i){said.textContent=(i!==undefined&&l.opts[i])?l.opts[i].said:'…';}show(book[l.id]);l.opts.forEach(function(o,oi){var b=document.createElement('button');b.innerHTML=o.e+' '+o.w+'<span class="fr" style="font-size:11.5px">'+o.fr+'</span>';if(book[l.id]===oi)b.classList.add('on');b.onclick=function(){ch.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');book[l.id]=oi;show(oi);try{localStorage.setItem(BOOK_KEY,JSON.stringify(book));}catch(e){}};ch.appendChild(b);});$('book').appendChild(d);});
+$('readBook').onclick=function(){var keys=[];BOOK.forEach(function(l){if(book[l.id]!==undefined&&l.opts[book[l.id]])keys.push(l.id+'_'+book[l.id]);});play(keys);};
+
+/* ---------- ceremony ---------- */
+T('praise',PRAISE);
+function ceremony(){$('stStars').textContent=stars;$('stMedal').textContent=stars>=40?'🥇':stars>=25?'🥈':'🥉';}
+document.querySelectorAll('.cando').forEach(function(c){c.onclick=function(){c.classList.toggle('ok');};});
+$('medal').onclick=function(){confetti();play(['praise']);ceremony();toast((stars>=40?'🥇 Gold':stars>=25?'🥈 Silver':'🥉 Bronze')+' medal!');};
+if(window.speechSynthesis)speechSynthesis.getVoices();
+})();
+</script>
+<div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body>
+</html>
