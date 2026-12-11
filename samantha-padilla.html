@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KCE — Your GED Plan — Choose What Works for You</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#0A1F3D;font-size:17px;line-height:1.55}
+.top{background:#0A1F3D;color:#fff;padding:22px 18px;text-align:center;border-bottom:4px solid #C9A84C}
+.top .k{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;letter-spacing:.5px}.top .t{color:#C9A84C;font-size:12px;letter-spacing:3px;margin-top:4px}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:14px 0 6px}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:19px;margin:0 0 4px}
+.card{background:#fff;border:1px solid #0A1F3D;border-radius:10px;padding:16px;margin:14px 0}
+.hint{font-size:14px;margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{appearance:none;border:2px solid #0A1F3D;background:#fff;color:#0A1F3D;border-radius:999px;padding:12px 18px;font:bold 16px Arial,Helvetica,sans-serif;cursor:pointer;text-align:left;min-height:48px}
+.pill small{display:block;font-weight:normal;font-size:13px}
+.pill.on{background:#0A1F3D;color:#fff;border-color:#C9A84C;box-shadow:0 0 0 2px #C9A84C}
+.pill:focus-visible{outline:3px solid #0047BA;outline-offset:2px}
+label{display:block;font-weight:bold;margin:10px 0 4px;font-size:15px}
+input,textarea{width:100%;padding:12px;border:1px solid #0A1F3D;border-radius:8px;font:16px Arial,Helvetica,sans-serif;color:#0A1F3D}
+.go{display:block;width:100%;background:#C9A84C;color:#0A1F3D;border:0;border-radius:10px;padding:16px;font:bold 18px Georgia,'Times New Roman',serif;cursor:pointer;margin-top:6px}
+.go[disabled]{opacity:.6;cursor:default}
+.msg{margin:12px 0 0;font-weight:bold}.err{color:#DB2F30}.ok{color:#0047BA}
+.foot{font-size:12px;text-align:center;margin-top:26px;line-height:1.6}
+.done{text-align:center;padding:26px 16px}
+</style></head><body>
+<div class="top"><div class="k">KingCretot Experience</div><div class="t">EDUCATE · EMPOWER · EXCEL</div></div>
+<div class="wrap" id="app">
+<h1>Your GED plan</h1>
+<p style="margin:0 0 4px">Tap one choice in each box, then press Send. It takes about a minute. Nothing here is final: we can change any of it later.</p>
+
+<div class="card" data-q="lessons"><h2>1. Your lessons</h2><p class="hint">Choose one.</p><div class="pills">
+<button type="button" class="pill" data-v="Option 1: two 60-minute lessons a week">Two 60-minute lessons a week<small>$120 a week, or $480 for four weeks</small></button>
+<button type="button" class="pill" data-v="Option 2: one 90-minute lesson a week">One 90-minute lesson a week<small>$90 a week, or $360 for four weeks</small></button></div></div>
+
+<div class="card" data-q="payment"><h2>2. How you would like to pay</h2><p class="hint">Choose one.</p><div class="pills">
+<button type="button" class="pill" data-v="Weekly">Weekly</button>
+<button type="button" class="pill" data-v="Monthly">Monthly</button></div></div>
+
+<div class="card" data-q="place"><h2>3. Where we meet</h2><p class="hint">Choose one. We can adjust week by week.</p><div class="pills">
+<button type="button" class="pill" data-v="Zoom">Zoom</button>
+<button type="button" class="pill" data-v="In person">In person</button>
+<button type="button" class="pill" data-v="A mix of Zoom and in person">A mix of both</button></div></div>
+
+<div class="card" data-q="days" data-multi="1"><h2>4. Days that work for you</h2><p class="hint">Choose all that work.</p><div class="pills">
+<button type="button" class="pill" data-v="Monday">Monday</button>
+<button type="button" class="pill" data-v="Wednesday">Wednesday</button>
+<button type="button" class="pill" data-v="Another day (see note)">Another day</button></div></div>
+
+<div class="card" data-q="time"><h2>5. Start time</h2><p class="hint">Choose the time you would like your lesson to begin.</p><div class="pills">
+<button type="button" class="pill" data-v="5:30 PM">5:30 PM</button>
+<button type="button" class="pill" data-v="6:00 PM">6:00 PM</button>
+<button type="button" class="pill" data-v="6:30 PM">6:30 PM</button>
+<button type="button" class="pill" data-v="7:00 PM">7:00 PM</button>
+<button type="button" class="pill" data-v="Another time (see note)">Another time</button></div></div>
+
+<div class="card" data-q="start"><h2>6. When we start</h2><p class="hint">Choose one. We are closed the week of December 21.</p><div class="pills">
+<button type="button" class="pill" data-v="Monday, December 14">Monday, December 14</button>
+<button type="button" class="pill" data-v="Week of December 28">Week of December 28</button>
+<button type="button" class="pill" data-v="Week of January 4">Week of January 4</button></div></div>
+
+<div class="card"><h2>7. For your enrollment agreement</h2>
+<label for="nm">Your full name, as it should appear on the agreement</label><input id="nm" autocomplete="name">
+<label for="ph">Best phone number</label><input id="ph" type="tel" autocomplete="tel">
+<label for="nt">Anything else I should know (optional)</label><textarea id="nt" rows="3"></textarea></div>
+
+<button class="go" id="go" type="button">Send my choices to Jonathan</button>
+<p class="msg" id="msg" role="status"></p>
+<div class="foot"><strong>KingCretot Experience, LLC</strong> · PO Box 2322, Arcadia, FL 34265 · kce@kingcretot.com · 914.809.0112<br>Approved Provider: Step Up For Students · Arizona ESA · West Virginia Hope Scholarship</div>
+</div>
+<script>
+(function(){
+var FORM='https://formspree.io/f/mvkgajjw';
+var cards=[].slice.call(document.querySelectorAll('.card[data-q]'));
+cards.forEach(function(c){var multi=c.getAttribute('data-multi');[].forEach.call(c.querySelectorAll('.pill'),function(b){b.setAttribute('aria-pressed','false');b.onclick=function(){
+ if(!multi)[].forEach.call(c.querySelectorAll('.pill'),function(x){if(x!==b){x.classList.remove('on');x.setAttribute('aria-pressed','false')}});
+ var on=multi?!b.classList.contains('on'):true;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');if(msg.className.indexOf('err')>-1){msg.textContent='';msg.className='msg'}}})});
+function val(c){return [].map.call(c.querySelectorAll('.pill.on'),function(b){return b.getAttribute('data-v')}).join(', ')}
+var msg=document.getElementById('msg'),go=document.getElementById('go');
+go.onclick=function(){
+ var a={},miss=null;cards.forEach(function(c){var v=val(c);a[c.getAttribute('data-q')]=v;if(!v&&!miss)miss=c});
+ var nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim(),nt=document.getElementById('nt').value.trim();
+ if(miss){msg.className='msg err';msg.textContent='Please choose an answer for: '+miss.querySelector('h2').textContent.replace(/^\d+\.\s*/,'');miss.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!nm){msg.className='msg err';msg.textContent='Please type your full name.';document.getElementById('nm').focus();return}
+ var p={_subject:'GED plan choices — Samantha Padilla — '+a.lessons.split(':')[0]+', start '+a.start,student:'Samantha Padilla',name_for_agreement:nm,phone:ph,lessons:a.lessons,payment:a.payment,lesson_place:a.place,days:a.days,start_time:a.time,start_date:a.start,note:nt,form:'KCE GED plan choices (for the enrollment agreement)'};
+ for(var k in p)if(typeof p[k]==='string')p[k]=p[k].replace(/\$/g,'＄');
+ go.disabled=true;msg.className='msg';msg.textContent='Sending…';
+ fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)})
+ .then(function(r){if(!r.ok)throw new Error(r.status);
+  document.getElementById('app').innerHTML='<div class="card done"><h1>Thank you, '+nm.split(' ')[0].replace(/[<>&]/g,'')+'.</h1><p>Your choices are on their way to Jonathan. He will reply with your first lesson and a short enrollment agreement. You do not need to do anything else.</p></div>';window.scrollTo(0,0)})
+ .catch(function(){go.disabled=false;msg.className='msg err';msg.textContent='That did not send. Check your internet connection and press Send again.'})};
+})();
+</script></body></html>
