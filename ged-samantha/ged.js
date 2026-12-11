@@ -12,20 +12,20 @@ var SUBJ = {
   sci:{name:'Science', short:'Science', min:90}
 };
 var ORDER = ['math','rla','ss','sci'];
-var WEEKS = 12, BUILT = {1:true};
+var WEEKS = 12, BUILT = {1:true,2:true,3:true,4:true,5:true,6:true,7:true,8:true,9:true,10:true,11:true,12:true};
 var MAP = [null,
  {math:'Number Sense: Signs, Order of Operations, Fractions & Decimals',rla:'Grammar: Agreement & Sound-Alike Words'},
- {math:'Ratios, Proportions & Percents',rla:'The Essay I: One Template You Reuse'},
- {math:'Expressions & Exponents',ss:'Civics: Three Branches, Checks & Balances'},
- {math:'Linear Equations & Inequalities',rla:'Grammar: Sentences, Transitions & Capitals'},
- {math:'Word Problems into Equations; Systems',ss:'Civics: Federal & State Powers; U.S. History Timeline'},
- {math:'Slope, Intercepts & Graphing Lines',rla:'The Essay II: Evidence & Timing'},
- {math:'Functions & Quadratics',ss:'Economics & Reading Charts'},
- {math:'Geometry with the Formula Sheet',rla:'Language Arts: Timed Practice'},
- {math:'Mean, Median & Probability',ss:'Social Studies: Timed Practice & Test-Day Plan'},
- {math:'Percents & Fractions Again; the Calculator',sci:'Science Practices: Experiments & Variables'},
- {math:'Algebra Review',sci:'Life Science: Cells, Genetics & Ecosystems'},
- {math:'Mixed Review & Test-Day Plan',sci:'Physical, Earth & Space Science'}
+ {math:'Ratios, Proportions & Percents',rla:'The Essay I: Judge Two Arguments & Write a Thesis'},
+ {math:'Exponents, Roots & Scientific Notation',ss:'The U.S. Constitution: Branches, Checks & Federalism'},
+ {math:'Algebraic Expressions & Polynomials',rla:'Grammar: Sentence Structure & Transitions'},
+ {math:'Equations, Inequalities & Systems',ss:'Rights, Amendments & Citizenship'},
+ {math:'Slope, Graphing Lines & Functions',rla:'The Essay II: Organize, Revise & Review'},
+ {math:'Quadratics & Functions',ss:'Economics: Scarcity, Markets, Money & Policy'},
+ {math:'Geometry with the Formula Sheet',rla:'Grammar: Pronouns, Tense, Capitals, Apostrophes & Commas'},
+ {math:'Data: Mean, Median & Probability',ss:'U.S. History: Colonies to the Civil War'},
+ {math:'Volume, Surface Area & Scale',sci:'Science Practices: Experiments & Variables'},
+ {math:'Mixed Review I: Numbers, Percents & Equations',sci:'Genetics & Heredity'},
+ {math:'Mixed Review II & Your Test-Day Plan',sci:'Physics: Motion & Forces'}
 ];
 function ord(w){return ['math','rla','ss','sci'].filter(function(s){return MAP[w]&&MAP[w][s]})}
 var $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
