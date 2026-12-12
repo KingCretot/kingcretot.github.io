@@ -292,7 +292,7 @@ H_WORDS = [("festive", "cheerful and full of celebration"), ("tradition", "somet
 
 h_intro = f"""
 <h1>📰 The Simon Family Holiday Gazette</h1>
-<div class="sub">Sunday, December 20 – Sunday, January 3 · The girls present it at <b>Lesson 14 on Monday, January 4 (Zoom)</b></div>
+<div class="sub">Sunday, December 20 – Sunday, January 3 · The girls present it at <b>Lesson 13 on Monday, January 4 (Zoom)</b></div>
 <div class="box gold"><p><b>What it is:</b> The family makes its own holiday newspaper. Bailey is the <b>Editor</b>. Bristol is the <b>Reporter and Pet Columnist</b>. Mom and Dad are interviewed, the family bakes together, River and Cam get their own diary page, everyone does kind acts and sets a goal for 2027, and it all goes into one gazette the girls show on Zoom on January 4.</p>
 <p><b>Time:</b> about 20–30 minutes on work days. Christmas Eve, Christmas Day and the day after are <b>off</b> except for the Kindness Log. New Year's Eve and New Year's Day are fully <b>off</b>.</p></div>
 <h3>Who is in it</h3>
@@ -328,8 +328,8 @@ h_rows = [
  ("Thu, Dec 31 – Fri, Jan 1", "<b>Off.</b> Happy New Year!", "", "", "off"),
  ("Sat, Jan 2", "<b>Put the gazette together.</b> Stack worksheet pages 2 to 6 in order: Front Page, Kitchen Corner, Pet Page, Kindness Log and Report, Hello 2027. Staple them. (Page 1, the interview notes, is not part of the gazette.)",
   "Color your pictures. Check every sentence: capital letter, period.", "Read every page as the Editor. Fix spelling. Write the gazette's name and the date on the front."),
- ("Sun, Jan 3", "<b>Practice show</b> for the family.", "Read River's Diary and show your Tray Math (2–3 minutes).", "Read the front-page story and the Kindness Report (about 5 minutes)."),
- ("Mon, Jan 4", "Lesson 14 is on Zoom. Have the gazette next to the computer before the lesson starts.", "Hold your pages up to the camera and read them.", "Hold your pages up to the camera and present."),
+ ("Sun, Jan 3", "<b>Practice show</b> for the family.", "Read River's Diary and show your Tray Math (2–3 minutes).", "Read the front-page story and the Kindness Report (about 4 minutes)."),
+ ("Mon, Jan 4", "Lesson 13 is on Zoom. Have the gazette next to the computer before the lesson starts. Bristol also needs her envelope of paper strips and sticky notes. Bailey also needs 9 dimes, about 40 pennies and 6 paper plates.", "Hold your pages up to the camera and read them.", "Hold your pages up to the camera and present."),
 ]
 
 def h_sheets():
@@ -369,7 +369,7 @@ S_WORDS = [("observe", "to look at something closely and carefully"), ("record",
 
 s_intro = f"""
 <h1>🌿 The Simon Sisters' Spring Field Guide</h1>
-<div class="sub">Saturday, March 13 – Sunday, March 21 · The girls present it at <b>Lesson 44 on Monday, March 22 (Zoom)</b></div>
+<div class="sub">Saturday, March 13 – Sunday, March 21 · The girls present it at <b>Lesson 44 on Tuesday, March 23 (in person)</b></div>
 <div class="box gold"><p><b>What it is:</b> A field guide is a small book about the plants, animals and weather in one place. The girls make one about their own yard. Bristol is the <b>Reporter</b>: she watches, counts, draws and writes what she sees. Bailey is the <b>Editor</b>: she measures, does the math, writes the reports and checks every page. Mom, Dad, River and Cam are all in it. Saturday, March 20 is the first day of spring.</p>
 <p><b>Time:</b> about 20 minutes on work days, plus one minute a day for the Weather Log. Sunday, March 14 is <b>off</b>.</p></div>
 <h3>Who is in it</h3>
@@ -394,7 +394,7 @@ s_rows = [
   "On <b>Animal Watch</b> (page 4): make one tally mark for every animal you see. Count each row and write the total.", "Keep the time (10 minutes). Pick one animal and write <b>Field Notes</b> on page 4: what it looked like, what it did and where it went."),
  ("Wed, Mar 17", "<b>Dog day.</b> Mom or Dad holds each dog still for measuring and counts along.",
   "On <b>River and Cam's Page</b> (page 6): write River's scoops for one day and for one week. Count how many steps River takes to cross the yard. Write 3 sentences about River.", "On page 6: measure Cam from nose to tail in inches (a grown-up holds him). Write it in feet and inches. Write Cam's scoops for one day and for one week. Write a paragraph about Cam."),
- ("WEEK", "Spring break, part 2 · Thu, Mar 18 – Mon, Mar 22"),
+ ("WEEK", "Spring break, part 2 · Thu, Mar 18 – Tue, Mar 23"),
  ("Thu, Mar 18", "No family part today.",
   "On the <b>Animal Graph</b> (page 5): color one box for each animal you counted. Answer the 3 questions.", "After Bristol finishes the graph, write the <b>Data Report</b> on page 5: 3–4 sentences that compare the numbers."),
  ("Fri, Mar 19", "<b>Spring Interview.</b> Mom or Dad (the girls choose) answers the questions on page 7.",
@@ -402,7 +402,7 @@ s_rows = [
  ("Sat, Mar 20", "<b>First day of spring. Put the field guide together.</b> Take the Weather Log off the fridge after today's check. Stack pages 1 to 7 in order and staple them.",
   "Draw the last sky. Count the sunny days and the other days on the Weather Log. Color your pictures. Check every sentence: capital letter, period.", "Write the last temperature. Find the highest, the lowest and the difference on the Weather Log. Read every page as the Editor: fix spelling, capitals and periods. Write the <b>Editor's Note</b> on page 7."),
  ("Sun, Mar 21", "<b>Practice show</b> for the family. After each girl, every person says one thing they liked.", "Read two sentences from each of your pages and show your graph (about 3 minutes).", "Explain one measurement and one edit you made, then read your Data Report (about 5 minutes)."),
- ("Mon, Mar 22", "Lesson 44 is on Zoom. Have the field guide next to the computer before the lesson starts.", "Hold your pages up to the camera and read them.", "Hold your pages up to the camera and present."),
+ ("Tue, Mar 23", "Lesson 44 is in person. Pack the field guide to bring to the lesson.", "Show your pages and read them out loud.", "Show your pages and present."),
 ]
 
 def s_sheets():

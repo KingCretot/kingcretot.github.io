@@ -401,3 +401,37 @@ _SPRING = (15, "spring.html", "The Simon Sisters' Spring Field Guide", "Sat, Mar
 PROJECTS["bristol"] = PROJECTS["bailey"] = PROJECTS["bristol"] + [_SPRING + (_sisters_desc(_SPRING[4]),)]
 for _w in ("bristol", "bailey"):
     PROJECT_AFTER_LESSON[_w] = dict(PROJECT_AFTER_LESSON[_w], **{"spring.html": 43})
+
+# ── Dec 12, 2026: Bristol and Bailey — Mon Dec 14 CANCELED (family field trip). Jonathan's decision ("build it",
+# "Mon Jan 4, shift all"): Lesson 10 moves to Tue Dec 15 (in person), Lesson 11 to Thu Dec 17 (in person, the last
+# lesson before the winter break), Lesson 13 to Mon Jan 4 (Zoom, the first lesson back, with the Holiday Gazette),
+# and every later lesson moves one lesson day later. Each unit is Mon (Zoom) / Tue / Thu inside one calendar week
+# again. Lesson 19 now falls on Martin Luther King Jr. Day (Mon Jan 18). The Showcase (Lesson 43) moves from
+# Thu Mar 11 to Mon Mar 22 (Zoom), after spring break; Lesson 48 moves from Tue Mar 30 to Thu Apr 1, 2027.
+# Lessons 10, 11 and 13 are rewritten for their new days (bb_dec12_shift.py). Lessons 14–48 still carry the wording
+# of their old days, so they are held (PENDING): their cards show the date and title only until each one is rewritten.
+# When they are rewritten: the Lesson 13 Practice, Packet and reading lesson belong on the Lesson 14 list (Tue night
+# and Wed); the Martin Luther King Jr. Day text moves from Lesson 20 to Lesson 19; the spring break card and the
+# Spring Field Guide presentation need a new home around Lessons 42–44 (below they follow Lesson 42 and are shown
+# at Lesson 44, Tue Mar 23, in person). Tuesday night and Wednesday after Lesson 14 would then carry two Practices,
+# four packet pages and two reading lessons: move the Lesson 14 Packet to the Lesson 15 list.
+_G_ORDER = [10, 11] + list(range(13, 49))
+_G_SLOTS = ["2026-12-15", "2026-12-17",
+            "2027-01-04", "2027-01-05", "2027-01-07", "2027-01-11", "2027-01-12", "2027-01-14", "2027-01-18", "2027-01-19", "2027-01-21",
+            "2027-01-25", "2027-01-26", "2027-01-28", "2027-02-01", "2027-02-02", "2027-02-04", "2027-02-08", "2027-02-09", "2027-02-11",
+            "2027-02-15", "2027-02-16", "2027-02-18", "2027-02-22", "2027-02-23", "2027-02-25", "2027-03-01", "2027-03-02", "2027-03-04",
+            "2027-03-08", "2027-03-09", "2027-03-11", "2027-03-22", "2027-03-23", "2027-03-25", "2027-03-29", "2027-03-30", "2027-04-01"]
+assert len(_G_ORDER) == len(_G_SLOTS) == 38
+_G_NEW = {n: _slot(s) for n, s in zip(_G_ORDER, _G_SLOTS)}
+for _w in ("bristol", "bailey"):
+    STU_DATES[_w] = [(r[0], *_G_NEW[r[0]]) if r[0] in _G_NEW else r for r in STU_DATES[_w]]
+    PENDING[_w] = set(range(14, 49))
+    # Lessons 11 and 42 are the last lessons of Weeks 4 and 14, so the break cards go between the weeks (no "after the break" header).
+    PROJECT_AFTER_LESSON[_w] = {}
+PENDING_NOTE = "The plan for this lesson is being updated for its new day. It will be posted before the lesson."
+def _relabel(p, show, desc_fn, wk):
+    return (wk,) + p[1:4] + (show, desc_fn(show))
+PROJECTS["bristol"] = PROJECTS["bailey"] = [
+    _relabel(p, "Lesson 13 · Mon, Jan 4 (Zoom)", _simon_desc, 4) if p[1] == "holiday.html"
+    else _relabel(p, "Lesson 44 · Tue, Mar 23", _sisters_desc, 14) if p[1] == "spring.html" else p
+    for p in PROJECTS["bristol"]]
