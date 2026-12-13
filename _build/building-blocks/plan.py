@@ -435,3 +435,39 @@ PROJECTS["bristol"] = PROJECTS["bailey"] = [
     _relabel(p, "Lesson 13 · Mon, Jan 4 (Zoom)", _simon_desc, 4) if p[1] == "holiday.html"
     else _relabel(p, "Lesson 44 · Tue, Mar 23", _sisters_desc, 14) if p[1] == "spring.html" else p
     for p in PROJECTS["bristol"]]
+
+# ── Dec 13, 2026 (Sunday weekly run): HALT and SHIFT for Bailey and for Ethan (halt rule). Bristol moves on (no change).
+# Bailey: Lesson 9 Show What You Know 80 on Thu Dec 10 (needs 90); Lesson 9 Practice and Pathways Week 12 Reading have no
+# score; reading skill check 8 of 10. Tue Dec 15 is a catch-up (c6 in data/catchup.json). Her lessons now run one lesson
+# day behind Bristol's: L10 Thu Dec 17 (last lesson before the winter break), L11 Mon Jan 4 (Zoom, first lesson back,
+# Holiday Gazette), L13 Tue Jan 5, L14 Thu Jan 7 ... L42 Mon Mar 22 (Zoom, after spring break), L48 Mon Apr 5 (Zoom).
+# Lessons 10, 11 and 13 were written for their Dec 12 days (Tue / Thu / Mon Zoom), so they are held (PENDING) with the
+# rest until rewritten after her Tue Dec 15 result: Lesson 10 then needs Lesson 11's break list, Lesson 11 needs Lesson
+# 13's welcome-back opening (Holiday Gazette), Lesson 13 the Tuesday wording. The Holiday Gazette card follows her
+# Lesson 10; the spring break card follows her Lesson 41 (Thu Mar 11). The shared projects/holiday.html still says
+# "Lesson 13 on Monday, January 4": the date is right for both girls, the lesson number is Bristol's.
+_H_ORDER = [10, 11] + list(range(13, 49))
+_H_SLOTS = _G_SLOTS[1:] + ["2027-04-05"]
+assert len(_H_ORDER) == len(_H_SLOTS) == 38
+_H_NEW = {n: _slot(s) for n, s in zip(_H_ORDER, _H_SLOTS)}
+STU_DATES["bailey"] = [(r[0], *_H_NEW[r[0]]) if r[0] in _H_NEW else r for r in STU_DATES["bailey"]]
+PENDING["bailey"] = {10, 11} | set(range(13, 49))
+PROJECT_AFTER_LESSON["bailey"] = {"holiday.html": 10, "spring.html": 41}
+PROJECTS["bailey"] = [
+    _relabel(p, "Lesson 11 · Mon, Jan 4 (Zoom)", _simon_desc, p[0]) if p[1] == "holiday.html"
+    else _relabel(p, "Lesson 43 · Tue, Mar 23", _sisters_desc, p[0]) if p[1] == "spring.html" else p
+    for p in PROJECTS["bristol"]]
+
+# Ethan: no Lesson 3 Show What You Know score and nothing from the Lesson 3 list since Wed Dec 9; skill check Form A
+# (multiplying big numbers) 5 of 10. Wed Dec 16 is a catch-up (c4, last class before the break, carries the Winter Games).
+# Lessons 4–16 each move one week later (no lesson Wed Mar 17, spring break): L4 Jan 6 ... L13 Mar 10, L14 Mar 24,
+# L15 Mar 31, L16 Apr 7. The Winter Games card now follows Week 8 (Lesson 3 and the catch-up) and is presented at
+# Lesson 4. Lessons 4 and 5 are held (PENDING) until rewritten: Lesson 4 still says it is the last lesson before the
+# break and hands out the Winter Games; Lesson 5 opens with the Record Book. Lessons 6–16 keep their content.
+_E2 = ["2027-01-06", "2027-01-13", "2027-01-20", "2027-01-27", "2027-02-03", "2027-02-10", "2027-02-17",
+       "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-24", "2027-03-31", "2027-04-07"]
+_E2_NEW = dict(zip(range(4, 17), _E2))
+STU_DATES["ethan"] = [(r[0], _E2_NEW[r[0]], "Wed", "In person") if r[0] in _E2_NEW else r for r in STU_DATES["ethan"]]
+PROJECTS["ethan"] = [(8,) + p[1:4] + ("Lesson 4 · Wed, Jan 6", _ethan_desc("Lesson 4 · Wed, Jan 6")) if p[1] == "ethan-holiday.html" else p
+                     for p in PROJECTS["ethan"]]
+PENDING["ethan"] = {4, 5}
