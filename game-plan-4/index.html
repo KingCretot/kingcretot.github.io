@@ -20,7 +20,7 @@
   <div id="thisweek"></div>
   <h2 class="sec-h" id="team-h">Your Team</h2>
   <div id="gm"></div>
-  <h2 class="sec-h">Season Schedule<small>A new week opens every Friday.</small></h2>
+  <h2 class="sec-h">Season Schedule</h2>
   <div id="season"></div>
   <h2 class="sec-h">Trophy Case<small id="badge-count"></small></h2>
   <div class="trophy"><div class="badge-row" id="trophies"></div></div>
@@ -34,7 +34,7 @@
 <div class="tmode" id="tmode"></div>
 <div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
 
-<script src="fo.js?v=16"></script>
+<script src="fo.js?v=17"></script>
 <script>
 (function () {
   var WEEKS = [
@@ -64,10 +64,10 @@
     { w: 24, d: '2027-05-14', t: 'Season Finale', m: 'GM Annual Report capstone', e: 'GM Annual Report capstone', f: 'Your personal money plan', review: true }
   ];
   var PHASES = [
-    { n: 'Preseason', s: 'Weeks 1–6 · Oct–Dec', from: 1, to: 6 },
-    { n: 'Regular Season', s: 'Weeks 7–14 · Jan–Feb', from: 7, to: 14 },
-    { n: 'Playoffs', s: 'Weeks 15–21 · Mar–Apr', from: 15, to: 21 },
-    { n: 'FAST Camp and the Finale', s: 'Weeks 22–24 · Apr–May', from: 22, to: 24 }
+    { n: 'Preseason', s: 'Weeks 1–6', from: 1, to: 6 },
+    { n: 'Regular Season', s: 'Weeks 7–14', from: 7, to: 14 },
+    { n: 'Playoffs', s: 'Weeks 15–21', from: 15, to: 21 },
+    { n: 'FAST Camp and the Finale', s: 'Weeks 22–24', from: 22, to: 24 }
   ];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function nice(iso) { var p = iso.split('-'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + ', ' + MON[+p[1] - 1] + ' ' + (+p[2]); }
@@ -75,16 +75,16 @@
   var esc = FO.esc;
 
   function current() {
-    var built = WEEKS.filter(function (x) { return x.built; }), c = built[0];
-    built.forEach(function (x) { if (FO.isOpen(x.d)) c = x; });
-    return c;
+    var built = WEEKS.filter(function (x) { return x.built; }), rec = FO.record(), c = null;
+    built.forEach(function (x) { if (!c && !(rec[x.w] && rec[x.w].wl === 'W')) c = x; });
+    return c || built[built.length - 1];
   }
 
   function thisWeek() {
     var x = current(), r = FO.record()[x.w];
-    document.getElementById('thisweek').innerHTML = '<section class="tw"><div><div class="when">This week · Week ' + x.w + ' · ' + nice(x.d) + '</div><h2>' + esc(x.t) + '</h2>' +
+    document.getElementById('thisweek').innerHTML = '<section class="tw"><div><div class="when">Up next · Week ' + x.w + '</div><h2>' + esc(x.t) + '</h2>' +
       '<div class="subj"><div><span class="m">Math</span>' + esc(x.m) + '</div><div><span class="e">ELA</span>' + esc(x.e) + '</div><div><span class="f">Money</span>' + esc(x.f) + '</div></div></div>' +
-      (FO.isOpen(x.d) ? '<div class="go"><a class="btn navy" href="lesson' + pad(x.w) + '.html">Start lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a>' : '<div class="go"><span class="btn navy" style="opacity:.45">🔒 Opens ' + nice(x.d) + '</span>') +
+      '<div class="go"><a class="btn navy" href="lesson' + pad(x.w) + '.html">Start lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a>' +
       '<div class="last">' + (r ? 'Practice result: <b style="color:' + (r.wl === 'W' ? 'var(--ok)' : 'var(--bad)') + '">' + r.wl + ' · ' + r.score + '</b>' : 'Practice not played yet') + '</div></div></section>';
   }
 
@@ -120,9 +120,9 @@
     var rec = FO.record();
     document.getElementById('season').innerHTML = PHASES.map(function (ph) {
       return '<div class="ph2"><b>' + ph.n + '</b><span>' + ph.s + '</span></div><div class="tiles">' + WEEKS.filter(function (x) { return x.w >= ph.from && x.w <= ph.to; }).map(function (x) {
-        var r = rec[x.w], open = x.built && FO.isOpen(x.d);
-        var st = (r ? '<span class="st ' + r.wl + '">Practice: ' + r.wl + ' · ' + r.score + '</span>' : '') + (open ? '<a class="btn navy" href="lesson' + pad(x.w) + '.html">Lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a>' : (FO.teacher() && !x.built ? '<span class="st">Not built yet</span>' : '<span class="st">🔒 Opens ' + nice(x.d) + '</span>'));
-        var inner = '<div class="tl-top"><span class="tl-n">Week ' + x.w + '</span><span class="tl-d">' + nice(x.d) + '</span></div><h3>' + esc(x.t) + '</h3>' +
+        var r = rec[x.w], open = !!x.built;
+        var st = (r ? '<span class="st ' + r.wl + '">Practice: ' + r.wl + ' · ' + r.score + '</span>' : '') + (open ? '<a class="btn navy" href="lesson' + pad(x.w) + '.html">Lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a>' : (FO.teacher() ? '<span class="st">Not built yet</span>' : '<span class="st">🔒 Coming soon</span>'));
+        var inner = '<div class="tl-top"><span class="tl-n">Week ' + x.w + '</span></div><h3>' + esc(x.t) + '</h3>' +
           '<div class="subj sm"><div><span class="m">Math</span>' + esc(x.m) + '</div><div><span class="e">ELA</span>' + esc(x.e) + '</div><div><span class="f">Money</span>' + esc(x.f) + '</div></div>' +
           '<div class="tl-st">' + st + '</div>';
         return '<div class="tile' + (open ? ' open' : '') + '">' + inner + '</div>';
