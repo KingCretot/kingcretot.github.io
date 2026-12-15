@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 8 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+  var W = ['is greater than', 'is less than', 'is equal to'];
+  var KINDS = ['Personification', 'Simile', 'Metaphor', 'Hyperbole'];
+
+  var A = [
+    { s: 'Math', t: 'mc', keep: true, o: W, a: 1, q: 'Which words make this true? ' + F(4, 10) + ' ___ ' + F(7, 10), hint: 'Same denominator. Compare the numerators.', why: 'Both are tenths. 4 tenths is less than 7 tenths, so ' + F(4, 10) + ' &lt; ' + F(7, 10) + '.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['2/6', '2/8', 'They are equal'], a: 0, q: 'Which fraction is <b>greater</b>: ' + F(2, 6) + ' or ' + F(2, 8) + '?', hint: 'Same numerator. Which pieces are bigger, sixths or eighths?', why: 'Both have 2 pieces. Sixths are bigger pieces than eighths, so ' + F(2, 6) + ' &gt; ' + F(2, 8) + '. Picking ' + F(2, 8) + ' because 8 is a bigger number is the common mistake.' },
+    { s: 'Math', t: 'mc', o: ['5/8', '3/8', '2/6', '5/12'], a: 0, q: 'Which fraction is <b>greater than</b> ' + F(1, 2) + '?', hint: 'Find half of each denominator. Is the numerator more than that?', why: 'Half of 8 is 4, and 5 is more than 4, so ' + F(5, 8) + ' is greater than one half. ' + F(3, 8) + ' and ' + F(2, 6) + ' are less than half. Half of 12 is 6, so ' + F(5, 12) + ' is just under one half.' },
+    { s: 'Math', t: 'num', a: 4, q: 'To compare ' + F(2, 5) + ' and ' + F(3, 10) + ', rename ' + F(2, 5) + ' in tenths. ' + F(2, 5) + ' = ' + F('?', 10), hint: '5 × 2 = 10. Multiply the top by 2 as well.', why: '5 × 2 = 10 and 2 × 2 = 4, so ' + F(2, 5) + ' = ' + F(4, 10) + '. 4 tenths is more than 3 tenths, so ' + F(2, 5) + ' &gt; ' + F(3, 10) + '.' },
+    { s: 'Math', t: 'mc', keep: true, o: W, a: 0, q: 'Which words make this true? ' + F(3, 8) + ' ___ ' + F(1, 4), hint: 'Rename 1/4 in eighths. 4 × 2 = 8.', why: F(1, 4) + ' = ' + F(2, 8) + '. 3 eighths is more than 2 eighths, so ' + F(3, 8) + ' &gt; ' + F(1, 4) + '.' },
+    { s: 'Math', t: 'mc', keep: true, o: W, a: 2, q: 'Which words make this true? ' + F(3, 12) + ' ___ ' + F(1, 4), hint: 'Rename 1/4 in twelfths. 4 × 3 = 12.', why: '4 × 3 = 12 and 1 × 3 = 3, so ' + F(1, 4) + ' = ' + F(3, 12) + '. They are equal. Choosing “is greater than” because 3 and 12 are bigger numbers is the common mistake.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['Nia', 'Luis', 'They jogged the same distance'], a: 0, q: 'At practice, Nia jogged ' + F(5, 6) + ' of a mile. Luis jogged ' + F(1, 2) + ' of a mile. Who jogged <b>farther</b>?', hint: 'Rename 1/2 in sixths. How many sixths is one half?', why: F(1, 2) + ' = ' + F(3, 6) + ', and 5 sixths is more than 3 sixths, so Nia jogged farther.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Keep going and don’t give up.', 'Hold on to the goalpost.', 'Hang your helmet up.', 'Stop and rest now.'], a: 0, q: 'In paragraph 3, Amara says, “Hang in there.” This idiom means', hint: 'Look at what she says next: “We’re almost done.”', why: '“Hang in there” means keep going and don’t give up. Amara says they are almost done, so she wants Kenji to keep going. Holding on to a goalpost or hanging up a helmet takes the words too literally, and stopping to rest is the opposite of what she means.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['“I must have run a thousand miles today!”', 'Kenji wiped his face and grabbed his water bottle.', 'They lined up and ran the play one more time.', 'Amara threw the ball, and Kenji caught it at the goal line.'], a: 0, q: 'Which sentence from the story uses <b>hyperbole</b>?', hint: 'Look for a huge exaggeration that can’t really be true.', why: 'No one can run a thousand miles at one practice, so that is hyperbole. It shows how tired Kenji felt. The other sentences tell what really happened.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: KINDS, a: 0, q: 'In paragraph 4, “the tired old sprinkler coughed and sputtered.” What kind of figurative language is this?', hint: 'Can a sprinkler really be tired or cough?', why: 'A sprinkler cannot really feel tired or cough. Giving it a person’s feeling and action is personification. There is no like or as, so it is not a simile.' },
+    { s: 'Money', t: 'num', a: 75, show: '$75', unit: 'dollars', q: 'Your bank balance is <b>$45</b>. You deposit <b>$30</b>. What is your new <b>balance</b>?', hint: 'A deposit adds money.', why: '$45 + $30 = $75. Subtracting (getting $15) treats the deposit like a withdrawal.' },
+    { s: 'Money', t: 'mc', o: ['Taking money out of your bank account', 'Putting money into your bank account', 'The amount of money in your account right now', 'The secret number for your bank card'], a: 0, q: 'What is a <b>withdrawal</b>?', hint: 'Think: with-DRAW. You draw money out.', why: 'A withdrawal takes money out of your account. Putting money in is a deposit, the amount in your account is the balance, and the secret number is a PIN.' },
+    { s: 'Money', t: 'num', a: 45, show: '$45', unit: 'dollars', q: 'Your balance is <b>$80</b>. You withdraw <b>$35</b> for a new helmet. What is your new <b>balance</b>?', hint: 'A withdrawal subtracts money.', why: '$80 − $35 = $45. Adding (getting $115) treats the withdrawal like a deposit.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', keep: true, o: W, a: 0, q: 'Which words make this true? ' + F(9, 12) + ' ___ ' + F(5, 12), hint: 'Same denominator. Compare the numerators.', why: 'Both are twelfths. 9 twelfths is more than 5 twelfths, so ' + F(9, 12) + ' &gt; ' + F(5, 12) + '.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['4/5', '4/10', 'They are equal'], a: 0, q: 'Which fraction is <b>greater</b>: ' + F(4, 5) + ' or ' + F(4, 10) + '?', hint: 'Same numerator. Which pieces are bigger, fifths or tenths?', why: 'Both have 4 pieces. Fifths are bigger pieces than tenths, so ' + F(4, 5) + ' &gt; ' + F(4, 10) + '. Picking ' + F(4, 10) + ' because 10 is a bigger number is the common mistake.' },
+    { s: 'Math', t: 'mc', o: ['3/10', '4/6', '6/10', '3/5'], a: 0, q: 'Which fraction is <b>less than</b> ' + F(1, 2) + '?', hint: 'Find half of each denominator. Is the numerator less than that?', why: 'Half of 10 is 5, and 3 is less than 5, so ' + F(3, 10) + ' is less than one half. ' + F(4, 6) + ', ' + F(6, 10) + ' and ' + F(3, 5) + ' all have a numerator more than half the denominator, so they are greater than one half.' },
+    { s: 'Math', t: 'num', a: 4, q: 'To compare ' + F(1, 3) + ' and ' + F(5, 12) + ', rename ' + F(1, 3) + ' in twelfths. ' + F(1, 3) + ' = ' + F('?', 12), hint: '3 × 4 = 12. Multiply the top by 4 as well.', why: '3 × 4 = 12 and 1 × 4 = 4, so ' + F(1, 3) + ' = ' + F(4, 12) + '. 4 twelfths is less than 5 twelfths, so ' + F(1, 3) + ' &lt; ' + F(5, 12) + '.' },
+    { s: 'Math', t: 'mc', keep: true, o: W, a: 1, q: 'Which words make this true? ' + F(1, 2) + ' ___ ' + F(7, 10), hint: 'Rename 1/2 in tenths. How many tenths is one half?', why: F(1, 2) + ' = ' + F(5, 10) + '. 5 tenths is less than 7 tenths, so ' + F(1, 2) + ' &lt; ' + F(7, 10) + '.' },
+    { s: 'Math', t: 'mc', keep: true, o: W, a: 2, q: 'Which words make this true? ' + F(4, 16) + ' ___ ' + F(1, 4), hint: 'Rename 1/4 in sixteenths. 4 × 4 = 16.', why: '4 × 4 = 16 and 1 × 4 = 4, so ' + F(1, 4) + ' = ' + F(4, 16) + '. They are equal. Choosing “is greater than” because 4 and 16 are bigger numbers is the common mistake.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['Ana', 'Kai', 'They filled the same amount'], a: 1, q: 'Before the game, Ana filled ' + F(3, 4) + ' of a water jug. Kai filled ' + F(7, 8) + ' of a jug that is the <b>same size</b>. Who filled <b>more</b>?', hint: 'Rename 3/4 in eighths. 4 × 2 = 8.', why: F(3, 4) + ' = ' + F(6, 8) + ', and 6 eighths is less than 7 eighths, so Kai filled more.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['It is time to leave.', 'Dad wants to hit the street.', 'It is time to run on the road.', 'It is time to find their seats.'], a: 0, q: 'In paragraph 5, Dad says, “Time to hit the road.” This idiom means', hint: 'Look at when Dad says it: at the end of the night, after the game is over.', why: '“Time to hit the road” means it is time to leave. Dad says it at the end of the night, after the game. Hitting the street or running on the road takes the words too literally, and they found their seats back at the start.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Gabe was so hungry he could eat a mountain of hot dogs.', 'Gabe and his family found their seats in the third row.', 'Dad bought him two, and Gabe finished both before kickoff.', 'The home team won by a field goal.'], a: 0, q: 'Which sentence from the story uses <b>hyperbole</b>?', hint: 'Look for a huge exaggeration that can’t really be true.', why: 'No one could eat a mountain of hot dogs, so that is hyperbole. It shows how hungry Gabe was. Eating two hot dogs really happened, so that sentence is not an exaggeration.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: KINDS, a: 0, q: 'In paragraph 1, “the sleepy stadium woke up.” What kind of figurative language is this?', hint: 'Can a stadium really be sleepy or wake up?', why: 'A stadium cannot really feel sleepy or wake up. Giving it a person’s feeling and action is personification. There is no like or as, so it is not a simile.' },
+    { s: 'Money', t: 'num', a: 50, show: '$50', unit: 'dollars', q: 'Your bank balance is <b>$90</b>. You withdraw <b>$40</b> for a camp fee. What is your new <b>balance</b>?', hint: 'A withdrawal subtracts money.', why: '$90 − $40 = $50. Adding (getting $130) treats the withdrawal like a deposit.' },
+    { s: 'Money', t: 'mc', o: ['How much money is in your account right now', 'How much money you took out today', 'How much money you put in today', 'The secret number for your bank card'], a: 0, q: 'What does your account <b>balance</b> tell you?', hint: 'Think of the total that is left after all the deposits and withdrawals.', why: 'The balance is how much money is in your account right now. Money you take out is a withdrawal, money you put in is a deposit, and the secret number is a PIN.' },
+    { s: 'Money', t: 'num', a: 43, show: '$43', unit: 'dollars', q: 'Your balance is <b>$25</b>. You deposit <b>$18</b> from mowing lawns. What is your new <b>balance</b>?', hint: 'A deposit adds money.', why: '$25 + $18 = $43. Subtracting (getting $7) treats the deposit like a withdrawal.' }
+  ];
+  var PA = '<div class="passage"><h4>The Hot Practice</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>By noon, the practice field was an oven. Kenji wiped his face and grabbed his water bottle.</p>' +
+    '<p><span class="pn">2</span>“Run it again!” Coach Bell called. Kenji’s legs felt as heavy as bricks. He wanted to sit down on the bench and stay there.</p>' +
+    '<p><span class="pn">3</span>His friend Amara jogged over. “Hang in there,” she said. “We’re almost done.” Kenji nodded and walked back to the huddle.</p>' +
+    '<p><span class="pn">4</span>They lined up and ran the play one more time. Amara threw the ball, and Kenji caught it at the goal line. Just then, the tired old sprinkler coughed and sputtered, then sprayed the whole team with cool water. Everyone laughed.</p>' +
+    '<p><span class="pn">5</span>On the ride home, Kenji told his mom, “I must have run a thousand miles today!”</p></div>';
+  var PB = '<div class="passage"><h4>Game Night</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The sleepy stadium woke up as the lights came on. Gabe and his family found their seats in the third row.</p>' +
+    '<p><span class="pn">2</span>Gabe was so hungry he could eat a mountain of hot dogs. Dad bought him two, and Gabe finished both before kickoff.</p>' +
+    '<p><span class="pn">3</span>His little sister, Lucia, was a bouncing ball, hopping up and down in her seat. She waved her team flag at every play.</p>' +
+    '<p><span class="pn">4</span>When the home team scored, the crowd roared like a lion. Gabe and Lucia gave each other a high five.</p>' +
+    '<p><span class="pn">5</span>The home team won by a field goal. At the end of the night, Dad stood up and said, “Time to hit the road.”</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 8, title: 'Two-Minute Drill', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w8win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

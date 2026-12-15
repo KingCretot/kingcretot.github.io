@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 9: Weather Delay · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+
+  var PASSAGE = '<div class="passage poem"><h4>Rain Delay</h4><div class="by">A poem</div>' +
+    '<p><span class="pn">1</span>The sky turned dark above the goal.\nThe thunder gave a mighty roll.\nThe ref blew hard and waved us in.\nWe left the game we hoped to win.</p>' +
+    '<p><span class="pn">2</span>We crowded in the locker room,\nOur helmets dripping, full of gloom.\nThe rain kept drumming overhead.\n“We’ll never play,” our kicker said.</p>' +
+    '<p><span class="pn">3</span>But Coach just smiled and pulled a chair.\n“The storm,” she said, “won’t stay out there.\nThe clouds will drift, the wind will turn,\nAnd waiting is a thing to learn.”</p>' +
+    '<p><span class="pn">4</span>So Malik told a silly joke,\nAnd laughter rose like puffs of smoke.\nWe sang our fight song, loud and long,\nTill every player joined the song.</p>' +
+    '<p><span class="pn">5</span>Then through the window, warm and bright,\nThe sun broke out in streaks of light.\nWe learned while waiting out the gray:\nStorms pass, and we will get to play.</p></div>';
+
+  var items = {
+    add1: { t: 'mc', o: ['5/6', '5/12', '6/6', '1/6'], a: 0, q: 'Add: ' + F(2, 6) + ' + ' + F(3, 6) + ' = ?', hint: 'Add the top numbers. Keep the bottom number the same.', why: '2 + 3 = 5 sixths, so the sum is ' + F(5, 6) + '. Writing ' + F(5, 12) + ' means you added the denominators too, but the pieces are still sixths.' },
+    add2: { t: 'num', a: 7, unit: 'eighths', ph: 'Type the number', q: 'The grounds crew rolled out ' + F(3, 8) + ' of the rain tarp. Then they rolled out ' + F(4, 8) + ' more. How much of the tarp is rolled out now? Fill in the missing numerator: ' + F(3, 8) + ' + ' + F(4, 8) + ' = ' + F('?', 8), hint: 'Add the numerators: 3 + 4. The pieces are still eighths.', why: '3 + 4 = 7, so ' + F(7, 8) + ' of the tarp is rolled out. The denominator stays 8, not 16.' },
+    sub1: { t: 'mc', o: ['5/12', '13/12', '5/24', '3/12'], a: 0, q: 'Subtract: ' + F(9, 12) + ' − ' + F(4, 12) + ' = ?', hint: 'Subtract the top numbers: 9 − 4. Keep the twelfths.', why: '9 − 4 = 5 twelfths, so the answer is ' + F(5, 12) + '. ' + F(13, 12) + ' comes from adding instead of subtracting.' },
+    sub2: { t: 'num', a: 2, unit: 'eighths', ph: 'Type the number', q: 'The equipment manager had ' + F(7, 8) + ' of a roll of tape. He used ' + F(5, 8) + ' of the roll to wrap ankles. How much of the roll is left? Fill in: ' + F(7, 8) + ' − ' + F(5, 8) + ' = ' + F('?', 8), hint: 'Subtract the numerators: 7 − 5.', why: '7 − 5 = 2, so ' + F(2, 8) + ' of the roll is left. Adding would give 12 eighths, which is more tape than he started with.' },
+    gt1: { t: 'mc', o: ['6/4', '6/8', '3/4', '5/4'], a: 0, q: 'Add: ' + F(3, 4) + ' + ' + F(3, 4) + ' = ?', pre: FO.bar(4, 3, { label: '3 fourths. Add 3 more fourths.' }), hint: 'Add the numerators: 3 + 3. Keep the fourths.', why: '3 + 3 = 6 fourths, so the sum is ' + F(6, 4) + '. That is more than 1 whole because 4 fourths make 1. ' + F(6, 8) + ' comes from adding the denominators, which is not allowed.' },
+    gt2: { t: 'num', a: 2, unit: 'fifths', ph: 'Type the number', q: F(3, 5) + ' + ' + F(4, 5) + ' = ' + F(7, 5) + '. One whole is ' + F(5, 5) + '. How many <b>fifths more than 1 whole</b> is the sum?', pre: FO.bars(5, 7, { label: '7 fifths shaded' }), hint: 'Take the 5 fifths that make one whole away from the 7 fifths.', why: '7 − 5 = 2, so the sum is 2 fifths more than 1 whole. The answer is not 7, because 5 of those fifths make up the whole.' },
+    wp1: { t: 'mc', o: ['10/12 hour', '10/24 hour', '4/12 hour', '11/12 hour'], a: 0, q: 'The rain delay lasted ' + F(7, 12) + ' hour. Then the team warmed up for ' + F(3, 12) + ' hour. How long did the delay and the warm-up take <b>in all</b>?', hint: '“In all” means put together, so add.', why: F(7, 12) + ' + ' + F(3, 12) + ' = ' + F(10, 12) + ' hour. ' + F(4, 12) + ' comes from subtracting, but “in all” means add.' },
+    wp2: { t: 'mc', o: ['1/6', '9/6', '9/12', '2/6'], a: 0, q: 'Coach’s cocoa thermos was ' + F(5, 6) + ' full. The players drank ' + F(4, 6) + ' of the thermos. How much of the thermos is <b>left</b>?', hint: '“Left” means take away, so subtract: 5 − 4.', why: F(5, 6) + ' − ' + F(4, 6) + ' = ' + F(1, 6) + ' of the thermos is left. ' + F(9, 6) + ' comes from adding, but the players took cocoa away.' },
+    dec1: { t: 'multi', o: ['1/8 + 4/8', '2/8 + 3/8', '2/8 + 2/8', '3/8 + 3/8'], a: [0, 1], q: 'Which <b>two</b> sums are equal to ' + F(5, 8) + '?', hint: 'Add the numerators in each choice. Which ones make 5?', why: '1 + 4 = 5 and 2 + 3 = 5, so both make ' + F(5, 8) + '. 2/8 + 2/8 is only ' + F(4, 8) + ', and 3/8 + 3/8 is ' + F(6, 8) + '.' },
+    dec2: { t: 'num', a: 7, unit: 'tenths', ph: 'Type the number', q: 'The chain crew has moved the ball ' + F(3, 10) + ' of the way down the field. How many <b>more tenths</b> make one whole field? ' + F(3, 10) + ' + ' + F('?', 10) + ' = 1', pre: FO.bar(10, 3, { label: '3 of 10 parts shaded' }), hint: 'One whole is 10 tenths. What plus 3 makes 10?', why: 'One whole is ' + F(10, 10) + '. 10 − 3 = 7, so ' + F(3, 10) + ' + ' + F(7, 10) + ' = 1. The answer is not 3, which is the part already moved.', badge: 'chainmover' },
+
+    lines: { t: 'num', a: 4, unit: 'lines', ph: 'Type the number', q: 'How many <b>lines</b> are in each stanza of “Rain Delay”?', hint: 'Pick one stanza. Count each line, top to bottom.', why: 'Every stanza has 4 lines. The poem has 5 stanzas, so 5 is the number of stanzas, not lines.' },
+    rhyme: { t: 'mc', o: ['learn', 'chair', 'there', 'clouds'], a: 0, q: 'In stanza 3, which word <b>rhymes</b> with <b>turn</b>?', hint: 'Rhyming words end with the same sound. Say “turn” out loud, then each choice.', why: '“Turn” and “learn” end with the same “urn” sound. “Chair” and “there” rhyme with each other, not with “turn.”' },
+    pattern: { t: 'mc', o: ['Lines 1 and 2 rhyme, and lines 3 and 4 rhyme.', 'Only lines 2 and 4 rhyme.', 'All four lines end with the same sound.', 'None of the lines rhyme.'], a: 0, q: 'Which sentence describes the <b>rhyme pattern</b> in each stanza of the poem?', hint: 'Look at stanza 1: goal, roll, in, win. Which ones match?', why: 'In stanza 1, goal and roll rhyme (lines 1 and 2), and in and win rhyme (lines 3 and 4). Every stanza works this way. Lines 2 and 4 do not rhyme: roll and win sound different.' },
+    speaker: { t: 'mc', o: ['A player on the team', 'The coach', 'A fan sitting in the stands', 'The referee'], a: 0, q: 'Who is the <b>speaker</b> of “Rain Delay”?', hint: 'Look for “we,” “us” and “our.” Where is the speaker during the storm?', why: 'The speaker says the ref “waved us in,” sits in the locker room with “our helmets dripping,” and sings with the team, so the speaker is a player. The coach is called “she,” so the coach is someone the speaker talks about.' },
+    feel: { t: 'mc', o: ['Gloomy in stanza 2, then cheerful in stanza 4', 'Cheerful in stanza 2, then gloomy in stanza 4', 'Angry in stanza 2, then scared in stanza 4', 'Bored in both stanzas'], a: 0, q: 'How do the players’ feelings <b>change</b> from stanza 2 to stanza 4?', hint: 'Find a feeling word in stanza 2. Then look at what the players do in stanza 4.', why: 'Stanza 2 says the players are “full of gloom.” In stanza 4 there is a joke, laughter and singing, so they are cheerful. Nothing in the poem shows they were angry or scared.' },
+    theme: { t: 'mc', o: ['Hard times, like a storm, do not last, and waiting together helps.', 'Football should never be played in the rain.', 'A good joke is the best way to win a game.', 'Thunder is the loudest sound in nature.'], a: 0, q: 'Which sentence best states the <b>theme</b> of the poem?', hint: 'The theme is the lesson. Read the last two lines of the poem again.', why: 'The players wait together, cheer up, and the poem ends: “Storms pass, and we will get to play.” The joke helped the players feel better, but the poem never says it helps win games.', badge: 'poetrypro' },
+
+    grow1: { t: 'num', a: 42, show: '$42', unit: 'dollars', ph: 'Type the number', q: 'Marisol saves <b>$6</b> every week. How much has she saved after <b>7 weeks</b>?', hint: 'The same amount each week: multiply $6 × 7.', why: '$6 × 7 = $42. Adding $6 + 7 = $13 mixes up the amount and the number of weeks.' },
+    grow2: { t: 'num', a: 6, unit: 'weeks', ph: 'Type the number', q: 'A new helmet costs <b>$54</b>. Andre saves <b>$9</b> every week. How many weeks until he has enough?', hint: 'How many groups of $9 make $54? Divide: 54 ÷ 9.', why: '54 ÷ 9 = 6 weeks. Check: $9 × 6 = $54.' },
+    int1: { t: 'mc', o: ['Extra money the bank pays you for keeping your money there', 'A fee you pay the bank to hold your money', 'Money the bank takes out when you spend', 'Money you borrow from a friend'], a: 0, q: 'What is <b>interest</b> on a savings account?', hint: 'Think about who pays whom when you keep money in savings.', why: 'With a savings account, the bank pays you a little extra, called interest, for keeping your money there. A fee is money you pay, which is the opposite.' },
+    int2: { t: 'num', a: 82, show: '$82', unit: 'dollars', ph: 'Type the number', q: 'Lena puts <b>$80</b> in a savings account. At the end of the year, the bank pays her <b>$2</b> in interest. How much is in her account now?', hint: 'Interest is added to your money: $80 + $2.', why: '$80 + $2 = $82. The $2 is extra money she did not have to earn by working.' },
+    int3: { t: 'num', a: 43, show: '$43', unit: 'dollars', ph: 'Type the number', q: 'Dev has <b>$40</b> in savings. His bank pays him <b>$1</b> in interest at the end of <b>each year</b>. He adds no other money. How much will he have after <b>3 years</b>?', hint: 'He gets $1 three times: $40 + $1 + $1 + $1.', why: '3 years × $1 = $3 of interest. $40 + $3 = $43. Stopping at $41 counts only the first year.' },
+    int4: { t: 'mc', o: ['Rosa, by $3', 'Omar, by $3', 'They have the same amount', 'Rosa, by $63'], a: 0, q: 'Omar keeps <b>$60</b> in a jar at home for a year. Rosa keeps <b>$60</b> in a savings account that pays her <b>$3</b> in interest for the year. After one year, who has more, and by how much?', hint: 'A jar does not pay interest. Find each total: Omar $60, Rosa $60 + $3.', why: 'Omar still has $60. Rosa has $60 + $3 = $63. Rosa has $3 more. $63 is her total, not how much more she has.', badge: 'moneygrower' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 9 · Weather Delay</div><h2>Weather Delay</h2>' +
+      '<p>Dark clouds roll in, the whistle blows and the game stops for a weather delay. A smart GM uses the wait: the team stays sharp, tells a few stories and plans for the future.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Chain Mover.</b> Add and subtract fractions.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Poetry Pro.</b> Read a poem like a pro.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Money Grower.</b> Watch savings grow.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Chain Mover</span></div><h2>Adding Fractions</h2>' +
+      '<p>When two fractions have the <b>same denominator</b>, the pieces are the same size. To add them, <b>add the numerators</b> (top numbers) and <b>keep the denominator</b> (bottom number). The denominator tells the size of the pieces, and adding does not change the size.</p>' +
+      FO.bar(8, 5, { label: '2 eighths + 3 eighths = 5 eighths' }) +
+      '<div class="callout">' + F(2, 8) + ' + ' + F(3, 8) + ': add the tops, 2 + 3 = 5. Keep the eighths. The sum is <b>' + F(5, 8) + '</b>. It is NOT ' + F(5, 16) + ': never add the bottoms.</div>' +
+      '<div data-item="add1"></div><div data-item="add2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Chain Mover</span></div><h2>Subtracting Fractions</h2>' +
+      '<p>Subtracting works the same way. <b>Subtract the numerators</b> and <b>keep the denominator</b>. You are taking away pieces that are all the same size.</p>' +
+      FO.bar(10, 7, { label: '7 tenths to start. Take away 3 tenths and 4 tenths are left.' }) +
+      '<div class="callout blue">' + F(7, 10) + ' − ' + F(3, 10) + ': 7 − 3 = 4. Keep the tenths. The answer is <b>' + F(4, 10) + '</b>.</div>' +
+      '<div data-item="sub1"></div><div data-item="sub2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Chain Mover</span></div><h2>More Than One Whole</h2>' +
+      '<p>Sometimes the sum is <b>more than 1 whole</b>. That is fine! When the numerator is bigger than the denominator, the fraction is greater than 1. Write the sum as a fraction, like ' + F(9, 6) + '.</p>' +
+      FO.bars(6, 9, { label: '9 sixths: one whole bar and 3 more sixths' }) +
+      '<div class="callout">' + F(5, 6) + ' + ' + F(4, 6) + ' = <b>' + F(9, 6) + '</b>. Six sixths make 1 whole bar, so ' + F(9, 6) + ' is 1 whole and 3 sixths more.</div>' +
+      '<div data-item="gt1"></div><div data-item="gt2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Chain Mover</span></div><h2>Fraction Word Problems</h2>' +
+      '<p>Read the problem and picture what is happening. Are parts being <b>put together</b>? Add. Is a part being <b>taken away</b>, or are you asking how much is <b>left</b> or how much <b>more</b>? Subtract.</p>' +
+      '<div class="grid2"><div class="callout"><b>Add:</b> Lucas ran ' + F(3, 10) + ' mile in warm-ups and ' + F(5, 10) + ' mile in drills. In all: ' + F(3, 10) + ' + ' + F(5, 10) + ' = <b>' + F(8, 10) + ' mile</b>.</div>' +
+      '<div class="callout blue"><b>Subtract:</b> How much farther did he run in drills? ' + F(5, 10) + ' − ' + F(3, 10) + ' = <b>' + F(2, 10) + ' mile</b>.</div></div>' +
+      '<div data-item="wp1"></div><div data-item="wp2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Chain Mover</span></div><h2>Breaking Fractions Apart</h2>' +
+      '<p>A fraction can be broken into smaller parts with the same denominator, the way a drive is made of several plays. The numerators just have to add up to the same total.</p>' +
+      '<div class="callout">' + F(4, 6) + ' = ' + F(1, 6) + ' + ' + F(3, 6) + ' = ' + F(2, 6) + ' + ' + F(2, 6) + ' = ' + F(1, 6) + ' + ' + F(1, 6) + ' + ' + F(1, 6) + ' + ' + F(1, 6) + '</div>' +
+      '<div class="callout blue"><b>Finding the missing part of a whole:</b> 1 whole = ' + F(10, 10) + '. If you have ' + F(4, 10) + ', you need 10 − 4 = 6 more: ' + F(4, 10) + ' + <b>' + F(6, 10) + '</b> = 1.</div>' +
+      '<div data-item="dec1"></div><div data-item="dec2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Poetry Pro</span></div><h2>Parts of a Poem</h2>' +
+      '<p>A poem is built from <b>lines</b>. A group of lines is a <b>stanza</b>, like a paragraph in a story. Many poems use <b>rhyme</b>, words that end with the same sound, and <b>rhythm</b>, a steady beat you can hear when you read aloud.</p>' +
+      '<div class="callout">Two lines that rhyme: “The ball spun high into the <b>blue</b>, / And landed where my teammate <b>flew</b>.” Blue and flew end with the same sound. Clap as you read and you can feel the beat.</div>' +
+      PASSAGE + '<div data-item="lines"></div><div data-item="rhyme"></div><div data-item="pattern"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Poetry Pro</span></div><h2>Speaker and Theme</h2>' +
+      '<p>The <b>speaker</b> is the voice telling the poem. Words like “I,” “we” and “our” are clues about who the speaker is. The <b>theme</b> is the lesson or big idea about life that the poem shares.</p>' +
+      '<div class="callout blue"><b>Theme check:</b> How do feelings change from the start to the end? What does the speaker learn? The last lines of a poem often hold the biggest clue.</div>' +
+      PASSAGE + '<div data-item="speaker"></div><div data-item="feel"></div><div data-item="theme"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Money Grower</span></div><h2>Saving a Little at a Time</h2>' +
+      '<p>You do not need a lot of money to start saving. Saving the <b>same amount</b> every week adds up fast. To find your total, <b>multiply</b>. To find how long a goal will take, <b>divide</b>.</p>' +
+      '<div class="callout">Save $4 every week for 10 weeks: $4 × 10 = <b>$40</b>. A $30 goal at $5 a week: 30 ÷ 5 = <b>6 weeks</b>.</div>' +
+      '<div data-item="grow1"></div><div data-item="grow2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Money Grower</span></div><h2>The Bank Pays You</h2>' +
+      '<p>When you keep money in a <b>savings account</b>, the bank pays you a little extra. That extra money is called <b>interest</b>. Money in a jar at home stays the same. Money in savings slowly grows.</p>' +
+      '<div class="callout blue">Put $50 in savings. If the bank pays $1 in interest for the year, you now have $50 + $1 = <b>$51</b>, without doing any work for it.</div>' +
+      '<div data-item="int1"></div><div data-item="int2"></div><div data-item="int3"></div><div data-item="int4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 9 in the Books</h2>' +
+      '<ul><li>To add or subtract fractions with the same denominator, add or subtract the numerators and keep the denominator.</li>' +
+      '<li>A sum can be more than 1 whole. When the numerator is bigger than the denominator, the fraction is greater than 1.</li>' +
+      '<li>Put together means add. Taken away, left or how much more means subtract.</li>' +
+      '<li>A poem has lines and stanzas, and it may use rhyme and rhythm. The speaker is the voice of the poem, and the theme is its lesson about life.</li>' +
+      '<li>Saving the same amount over time adds up. A savings account pays you interest, a little extra money for keeping your money there.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice09.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L09', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

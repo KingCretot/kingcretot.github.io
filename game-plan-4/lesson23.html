@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 23: FAST Camp: Reading · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var STORY = '<div class="passage"><h4>Small but Speedy</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>I was the smallest kid at flag football sign-ups. The other players looked like giants next to me, and my stomach twisted into a knot. I almost turned around and went home.</p>' +
+    '<p><span class="pn">2</span>Then Coach Abby blew her whistle. “Let’s see some speed!” she called. We lined up for a forty-yard race. When the whistle blew again, I shot down the field like a rabbit. I crossed the line first, two full steps ahead of everyone.</p>' +
+    '<p><span class="pn">3</span>“You’re quick,” Coach Abby said with a grin. “Speed is exactly what we need to pull flags.”</p>' +
+    '<p><span class="pn">4</span>At practice, I learned that flag football is not about size. Our tallest player, Marcus, catches the high passes. Priya throws perfect spirals. I chase down runners and grab their flags before they reach the end zone.</p>' +
+    '<p><span class="pn">5</span>By our first game, I wasn’t worried anymore. Every player on our team brings something different, and what I bring is fast feet.</p></div>';
+
+  var ARTICLE = '<div class="passage"><h4>Flag Football Is on the Move</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Flag football is football without tackling. Each player wears a belt with two cloth flags hanging from it. To stop a runner, a defender pulls off one of the flags instead of knocking the runner down.</p>' +
+    '<p><span class="pn">2</span>In the Sunny Coast Youth League, flag football has grown fast. The chart below shows how many teams played in each of the league’s last three seasons.</p>' +
+    '<table style="border-collapse:collapse;margin:4px 0 12px;font-family:Arial,sans-serif;font-size:15px;width:100%;max-width:280px"><caption style="font-weight:bold;text-align:left;padding-bottom:4px;font-size:14px">Sunny Coast Youth League: Flag Football Teams</caption>' +
+    '<tr style="background:#0A1F3D;color:#fff"><th style="padding:6px 10px;text-align:left">Season</th><th style="padding:6px 10px;text-align:right">Teams</th></tr>' +
+    '<tr><td style="padding:6px 10px;border-bottom:1px solid #DDD">Season 1</td><td style="padding:6px 10px;border-bottom:1px solid #DDD;text-align:right">12</td></tr>' +
+    '<tr><td style="padding:6px 10px;border-bottom:1px solid #DDD">Season 2</td><td style="padding:6px 10px;border-bottom:1px solid #DDD;text-align:right">18</td></tr>' +
+    '<tr><td style="padding:6px 10px">Season 3</td><td style="padding:6px 10px;text-align:right">27</td></tr></table>' +
+    '<p><span class="pn">3</span>Why are more kids signing up? One reason is that there is no tackling, so players get fewer bumps and bruises. As a result, many parents feel better about letting their children play. Another reason is that a game needs only five players on each side, so even small schools can make a team.</p>' +
+    '<p><span class="pn">4</span>Flag football is also easy to set up. The league uses portable goal posts that two volunteers can carry onto any grassy field.</p>' +
+    '<p><span class="pn">5</span>If you like to run, catch and think fast, you should give flag football a try. It is the best way to spend an afternoon with your friends.</p></div>';
+
+  var POEM = '<div class="passage poem"><h4>Under the Stadium Lights</h4><div class="by">A poem</div>' +
+    '<p>The lights blink on like rising stars,\nthe crowd begins to cheer.\nMy heart is thumping like a drum,\nthe kickoff time is near.</p>' +
+    '<p>I tighten up my helmet strap\nand bounce upon my feet.\nWin or lose, I’ll give my all\nuntil the final beat.</p></div>';
+
+  var items = {
+    w1: { t: 'num', a: 17030, show: '17,030', q: 'Multiply: <b>3,406 × 5</b>', ph: 'Type the product', hint: 'Break it apart: 3,000 + 400 + 6. Multiply each part by 5.', why: '3,000 × 5 = 15,000, 400 × 5 = 2,000 and 6 × 5 = 30. 15,000 + 2,000 + 30 = 17,030. Watch the zero in the tens place.' },
+    w2: { t: 'mc', o: ['4 5/6 laps', '4 5/12 laps', '3 5/6 laps', '5 5/6 laps'], a: 0, q: 'Jada ran ' + FO.mx(3, 1, 6) + ' laps, then ' + FO.mx(1, 4, 6) + ' more laps. How many laps did she run in all?', hint: 'Add the wholes: 3 + 1. Add the sixths: 1 + 4. The bottom number stays 6.', why: '3 + 1 = 4 wholes, and ' + FO.fr(1, 6) + ' + ' + FO.fr(4, 6) + ' = ' + FO.fr(5, 6) + '. So she ran ' + FO.mx(4, 5, 6) + ' laps. 4 5/12 adds the bottom numbers, which is a mistake.' },
+    w3: { t: 'num', a: 18, unit: 'feet', q: 'A first-down marker chain is <b>6 yards</b> long. How many <b>feet</b> is that?', ph: 'Type the number', hint: '1 yard = 3 feet. Big unit to small unit: multiply.', why: '6 × 3 = 18 feet. 2 divides instead of multiplying. Feet are smaller than yards, so there should be more of them.' },
+    w4: { t: 'mc', keep: true, o: ['Acute', 'Right', 'Obtuse'], a: 2, q: 'An angle measures <b>95°</b>. What kind of angle is it?', hint: 'Compare 95° to 90°.', why: '95° is more than 90° (and less than 180°), so it is obtuse. It is close to a right angle, but a right angle is exactly 90°.', badge: 'mathwarm' },
+
+    ci: { t: 'mc', o: ['Flag football is growing because it is safer and easier to play and set up.', 'Each player wears a belt with two cloth flags.', 'The league had 12 teams in Season 1.', 'Two volunteers can carry the goal posts.'], a: 0, q: 'What is the <b>central idea</b> of “Flag Football Is on the Move”?', hint: 'Which choice is about the whole article, not just one paragraph?', why: 'The article explains what flag football is, shows that it is growing and gives the reasons. The belts, the Season 1 number and the goal posts are details that support that idea.' },
+    tf: { t: 'num', a: 15, unit: 'more teams', q: 'Look at the chart in the article. How many <b>more</b> teams played in <b>Season 3</b> than in <b>Season 1</b>?', ph: 'Type the number', hint: 'Find both numbers in the chart, then subtract.', why: 'Season 3 had 27 teams and Season 1 had 12. 27 − 12 = 15 more teams. 6 compares Season 1 with Season 2 instead.' },
+    ts: { t: 'mc', keep: true, o: ['Cause and effect', 'Compare and contrast', 'Time order (sequence)', 'Description'], a: 0, q: 'How is <b>paragraph 3</b> organized? Choose the <b>text structure</b>.', hint: 'The paragraph begins with a “Why” question. Does it answer with reasons and results, steps in order, or likenesses and differences?', why: 'Paragraph 3 tells WHY more kids sign up (the causes) and what happens because of them (the effects). Signal words like “reason,” “so” and “As a result” show cause and effect. It does not tell events in time order.' },
+    ap: { t: 'mc', o: ['To persuade readers to try flag football', 'To explain how flags hang from a belt', 'To tell a story about one player’s first game', 'To compare flag football with soccer'], a: 0, q: 'What is the author’s <b>purpose</b> in <b>paragraph 5</b>?', hint: 'Look at the words “you should” and “the best way.”', why: '“You should give flag football a try” asks the reader to do something, and “the best way” is an opinion. That is persuasion. The belts are explained in paragraph 1, not paragraph 5.' },
+
+    ch: { t: 'mc', o: ['The narrator feels nervous about being the smallest player there.', 'The narrator forgot to bring a water bottle.', 'The narrator does not like football.', 'Coach Abby told the narrator to leave.'], a: 0, q: 'In paragraph 1, <b>why</b> does the narrator almost go home?', hint: 'Reread paragraph 1. How does the narrator feel, and why?', why: 'The narrator was “the smallest kid,” the others “looked like giants,” and their stomach “twisted into a knot.” That shows nervous feelings about size. Coach Abby was friendly and never told anyone to leave.' },
+    pv: { t: 'mc', o: ['A player on the team who uses I and me (first person)', 'Coach Abby, who uses I and me (first person)', 'An outside narrator who is not in the story (third person)', 'Marcus, the tallest player (first person)'], a: 0, q: 'Who is <b>telling</b> the story “Small but Speedy”?', hint: 'Look for the words I, me and my outside the quotation marks. Who is that person?', why: 'The narrator says “I shot down the field” and “I chase down runners,” so a player is telling the story in first person. Coach Abby and Marcus are talked about, but they are not the narrator.' },
+    th: { t: 'mc', o: ['Every person can bring a different strength to a team.', 'Tall players are the best at catching passes.', 'Flag football is more fun than any other sport.', 'If you feel nervous, you should go home.'], a: 0, q: 'What is the <b>theme</b> of “Small but Speedy”?', hint: 'What does the narrator learn by the end? Reread paragraph 5.', why: 'Paragraph 5 says, “Every player on our team brings something different.” That lesson can help anyone. Marcus catching high passes is one detail, not the theme.' },
+    su: { t: 'mc', o: ['The narrator feels nervous about being the smallest at sign-ups. After winning a race, the narrator learns that speed helps pull flags and that every player brings a different strength.', 'Priya throws perfect spirals. Marcus is tall. Coach Abby has a whistle.', 'A kid plays flag football.', 'The narrator wasn’t worried at the first game. The narrator was nervous at sign-ups. The narrator won a race.'], a: 0, q: 'Which is the <b>best summary</b> of the story?', hint: 'A good summary tells the big events in order and how the story ends, without small details.', why: 'It tells the problem, the big event and the lesson, in order. One choice lists small details, one is too short, and one tells the events out of order.' },
+
+    fl: { t: 'mc', o: ['The quarterback can throw the ball very hard and far.', 'The quarterback’s arm is made of metal.', 'The quarterback is loud and noisy.', 'The quarterback throws the ball slowly.'], q: 'Read the sentence: “The quarterback’s arm was a <b>cannon</b>, sending the ball deep down the field.” What does the <b>metaphor</b> mean?', a: 0, hint: 'What does a cannon do? Think about how that is like a strong throw.', why: 'A cannon shoots things hard and far. The metaphor compares the arm to a cannon without using like or as, so the arm throws hard and far. The arm is not really made of metal.' },
+    pm: { t: 'mc', o: ['A player getting ready for a game', 'A fan watching from the stands', 'A coach drawing up plays', 'A referee holding a whistle'], a: 0, q: 'Who is the <b>speaker</b> of the poem “Under the Stadium Lights”?', hint: 'Look at what the speaker does in stanza 2.', why: 'In stanza 2, the speaker tightens a helmet strap and says “Win or lose, I’ll give my all.” A player wears a helmet and plays in the game. A fan hears the crowd cheer, but a fan does not wear a helmet.' },
+
+    rt: { t: 'mc', o: ['Able to be carried from place to place', 'Very tall and heavy', 'Made of cloth', 'Stuck in one spot'], a: 0, q: 'In paragraph 4 of the article, the word <b>portable</b> has the Latin root <b>port</b>, which means “carry.” What does <b>portable</b> mean?', hint: 'Use the root and the rest of the sentence. What can two volunteers do with the goal posts?', why: 'Port means carry, and the sentence says two volunteers “can carry” the goal posts onto any field. So portable means able to be carried. Stuck in one spot is the opposite.' },
+    ct: { t: 'mc', o: ['The story shows how one player feels, while the article gives facts and reasons about the sport.', 'The story gives facts about the league, while the article tells how one player feels.', 'Both texts are told by a player using I and me.', 'Both texts include a chart about the number of teams.'], a: 0, q: 'Think about <b>both</b> texts. Which sentence best tells how they are <b>different</b>?', hint: 'Which text has a narrator with feelings? Which text has a chart and reasons?', why: 'The story is told by a player who is nervous and then confident. The article explains facts, shows a chart and gives reasons. The choice that says the story gives league facts mixes the two texts up, and only the article has a chart.', badge: 'fastread' },
+
+    nw1: { t: 'sort', bins: ['Need', 'Want'], items: [['Groceries for the week', 0], ['A safe place to live', 0], ['A doctor visit when you are sick', 0], ['Electricity for the house', 0], ['Concert tickets', 1], ['A second game controller', 1], ['A trip to a water park', 1], ['A giant TV', 1]], q: 'Sort each item: <b>need</b> or <b>want</b>?', hint: 'A need keeps you safe and healthy. A want is nice to have, but you can live without it.', why: 'Food, a home, a doctor and electricity keep a family safe and healthy, so they are needs. Concert tickets, a second controller, a water park and a giant TV are fun, but you can live without them.' },
+    nw2: { t: 'mc', o: ['Needs keep you safe and healthy, so they come first.', 'Wants always cost more than needs.', 'Needs are always more fun than wants.', 'Stores only sell needs.'], a: 0, q: 'Why should you pay for <b>needs</b> before <b>wants</b>?', hint: 'What happens if you run out of money before paying for food or a home?', why: 'Needs keep you safe and healthy, so they come first. It is not true that wants always cost more: a snack is a want, and it can cost less than groceries.' },
+    nw3: { t: 'num', a: 12, show: '$12', unit: 'dollars', q: 'You have <b>$30</b>. You must pay <b>$18</b> for a bus pass to get to school, which is a need. How much is left for wants or savings?', ph: 'Type the amount', hint: 'Pay for the need first: $30 − $18.', why: '$30 − $18 = $12 left for wants or savings. $48 adds the amounts instead of subtracting.' },
+    gl1: { t: 'num', a: 9, show: '$9', unit: 'dollars a week', q: 'Your goal is to save <b>$54</b> in <b>6 weeks</b>. How much do you need to save <b>each week</b>?', ph: 'Type the amount', hint: 'Divide the goal by the number of weeks: $54 ÷ 6.', why: '$54 ÷ 6 = $9 a week. Check: $9 × 6 = $54.' },
+    gl2: { t: 'mc', o: ['I will save $3 a week for 10 weeks to buy a $30 kicking tee.', 'I will save some money soon.', 'I will save $300 this week from my $5 allowance.', 'I want a lot of new stuff.'], a: 0, q: 'Which goal is a <b>SMART</b> goal?', hint: 'A SMART goal is specific, measurable, achievable, relevant and time-based.', why: 'It names the item, has amounts you can count, a plan you can do and a time (10 weeks). Check: $3 × 10 = $30. $300 in one week from a $5 allowance is not achievable, and “soon” and “a lot” cannot be measured.' },
+    gl3: { t: 'mc', o: ['Saving $150 for a bike over many months', 'Buying a $2 snack after the game', 'Saving $5 this week for a movie', 'Picking up a $1 pencil today'], a: 0, q: 'A <b>short-term</b> goal can be reached soon. A <b>long-term</b> goal takes a long time. Which is a <b>long-term</b> goal?', hint: 'Which goal would take more than a few weeks to reach?', why: 'Saving $150 over many months takes a long time, so it is a long-term goal. A snack, a movie this week and a pencil today are short-term goals.', badge: 'goalkeeper' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 23 · FAST Camp: Reading</div><h2>FAST Camp: Reading</h2>' +
+      '<p>Last week you ran every math play. This week it’s the reading playbook. You’ll read a story, an article and a poem and run one rep of every Grade 4 reading skill, so you’re ready for the FAST reading test.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Math Warm-Up.</b> Four quick math plays to stay sharp.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">FAST Camp: Reading.</b> Central idea, structure, characters, theme, words, poems and two texts.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Needs, Wants and Goals.</b> Put needs first and plan your goals.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Math Warm-Up</span></div><h2>Short Math Warm-Up</h2>' +
+      '<p>Four quick plays from FAST Camp: Math. Use the tricks you already know.</p>' +
+      '<div class="callout">Multiply by breaking a number apart. Add like fractions by adding the tops. Big unit to small unit: multiply. Compare angles to 90°.</div>' +
+      '<div data-item="w1"></div><div data-item="w2"></div><div data-item="w3"></div><div data-item="w4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">FAST Camp: Reading</span></div><h2>Central Idea and Charts</h2>' +
+      '<p>The <b>central idea</b> is the most important point of the <b>whole</b> article. Details support it. <b>Text features</b> like charts, tables, headings and captions add facts that may not be in the sentences.</p>' +
+      '<div class="callout">To read a chart, read its title first, then find the row or bar you need. Subtract to find “how many more.”</div>' +
+      ARTICLE + '<div data-item="ci"></div><div data-item="tf"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">FAST Camp: Reading</span></div><h2>Text Structure and Author’s Purpose</h2>' +
+      '<p><b>Text structure</b> is how a writer organizes ideas: cause and effect, problem and solution, compare and contrast, time order or description. The author’s <b>purpose</b> is the reason for writing: to <b>inform</b>, to <b>persuade</b> or to <b>entertain</b>.</p>' +
+      '<div class="callout blue"><b>Persuasion clues:</b> “you should,” “the best,” “don’t miss it.” The writer wants you to think or do something. <b>Cause and effect clues:</b> “because,” “so,” “as a result.”</div>' +
+      ARTICLE + '<div data-item="ts"></div><div data-item="ap"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">FAST Camp: Reading</span></div><h2>Characters and Point of View</h2>' +
+      '<p>A character’s <b>traits</b> show what they are like. Their <b>motivation</b> is why they do something. Look at what they say, do, think and feel.</p>' +
+      '<div class="callout"><b>Point of view:</b> In <b>first person</b>, a character in the story tells it using I, me and my. In <b>third person</b>, a narrator outside the story uses he, she and they. Second person talks to the reader as “you.” Words inside quotation marks don’t count, because a character is talking.</div>' +
+      STORY + '<div data-item="ch"></div><div data-item="pv"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">FAST Camp: Reading</span></div><h2>Theme and Summary</h2>' +
+      '<p>The <b>theme</b> is the life lesson of a story, written as a full sentence that could help anyone. A <b>summary</b> tells the big events in order, in a few sentences, with no small details or opinions.</p>' +
+      '<div class="callout blue">To find the theme, ask: What did the main character learn? Check the ending. Writers often say the lesson there.</div>' +
+      STORY + '<div data-item="th"></div><div data-item="su"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">FAST Camp: Reading</span></div><h2>Figurative Language and Poetry</h2>' +
+      '<p><b>Figurative language</b> means more than the words say. A <b>simile</b> compares with like or as (“fast as lightning”). A <b>metaphor</b> compares without them (“she is a rocket”). <b>Hyperbole</b> is a huge exaggeration. An <b>idiom</b> is a saying, like “hit the books.”</p>' +
+      '<div class="callout">A <b>poem</b> is written in <b>lines</b>, grouped into <b>stanzas</b>. Many poems <b>rhyme</b>. The <b>speaker</b> is the voice telling the poem. Look for clues about who the speaker is and what they do.</div>' +
+      '<div data-item="fl"></div>' + POEM + '<div data-item="pm"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">FAST Camp: Reading</span></div><h2>Word Roots and Two Texts</h2>' +
+      '<p><b>Roots</b> help you crack new words: <b>port</b> = carry, <b>vis</b> = see, <b>aud</b> = hear, <b>tele</b> = far, <b>graph</b> = write, <b>bio</b> = life. Then check the <b>context clues</b> in the sentence.</p>' +
+      '<div class="callout blue"><b>Comparing two texts:</b> ask what each one is about, what kind of text it is and what each author focuses on. A story shows feelings and events. An article gives facts and reasons.</div>' +
+      STORY + ARTICLE + '<div data-item="rt"></div><div data-item="ct"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Needs, Wants and Goals</span></div><h2>Needs Come First</h2>' +
+      '<p>A <b>need</b> is something you must have to be safe and healthy, like food, a home and medical care. A <b>want</b> is something nice to have that you can live without.</p>' +
+      '<div class="callout">Smart GMs pay for needs first. Then they split what is left between savings and wants. $25 − $15 for a need leaves <b>$10</b> for savings and wants.</div>' +
+      '<div data-item="nw1"></div><div data-item="nw2"></div><div data-item="nw3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Needs, Wants and Goals</span></div><h2>Goals Review</h2>' +
+      '<p>Remember <b>SMART</b>: Specific, Measurable, Achievable, Relevant and Time-based. A <b>short-term</b> goal can be reached soon. A <b>long-term</b> goal takes longer and usually costs more.</p>' +
+      '<div class="callout blue">Goal: $40 in 8 weeks. $40 ÷ 8 = <b>$5 a week</b>. Check: $5 × 8 = $40.</div>' +
+      '<div data-item="gl1"></div><div data-item="gl2"></div><div data-item="gl3"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 23 in the Books</h2>' +
+      '<ul><li>The central idea is about the whole text. Charts and tables add facts.</li>' +
+      '<li>Text structure is how ideas are organized. Purpose is why the author wrote: inform, persuade or entertain.</li>' +
+      '<li>Traits, motivation and point of view help you understand characters. The theme is the life lesson.</li>' +
+      '<li>A summary tells the big events in order, without small details.</li>' +
+      '<li>Similes, metaphors and roots help you understand words. Poems have lines, stanzas and a speaker.</li>' +
+      '<li>When you compare two texts, look at what each one is about and how each author tells it.</li>' +
+      '<li>Pay for needs first. Make goals SMART and check them with math.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice23.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L23', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

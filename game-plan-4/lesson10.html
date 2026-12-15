@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 10: Road Trip · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr, M = FO.mx;
+
+  var PASSAGE = '<div class="passage"><h4>Text 1: The Long Ride</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Priya pressed her face to the bus window. The Riverside Rockets were riding three hours to play the Hillcrest Hawks, and she had already counted forty-two cows. “Are we there yet?” she groaned.</p>' +
+    '<p><span class="pn">2</span>Coach Duncan stood up at the front of the bus. “Rest stop in ten minutes,” he said. At the stop, the team stretched their legs, filled their water bottles and jogged one lap around the parking lot.</p>' +
+    '<p><span class="pn">3</span>Back on the bus, Priya’s friend Sam started a game of I Spy. Soon the whole bus was laughing. When the stadium lights finally appeared, Priya was surprised. “That went fast!” she said.</p>' +
+    '<h4 style="margin-top:18px">Text 2: How Teams Travel</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>When a youth football team plays an away game, getting there takes planning. Most teams ride a bus, and the coaches plan the route before the trip.</p>' +
+    '<p><span class="pn">2</span>On rides longer than two hours, many teams stop at a rest stop. Players stretch their muscles so they do not feel stiff when the game starts. They also drink water so their bodies are ready to play.</p>' +
+    '<p><span class="pn">3</span>Teams have bus rules, too. Players stay in their seats, keep the aisle clear and listen to the driver. These rules help everyone arrive safe and ready to play.</p></div>';
+
+  var items = {
+    mx1: { t: 'mc', o: ['2 1/3', '1 2/3', '3 1/3', '2 2/3'], a: 0, q: 'Each bar is 1 whole. What <b>mixed number</b> does the picture show?', pre: FO.bars(3, 7, { label: 'Each bar is cut into thirds' }), hint: 'Count the bars that are fully shaded. Then count the shaded thirds in the last bar.', why: 'Two bars are fully shaded (2 wholes), and 1 third of the last bar is shaded, so it shows ' + M(2, 1, 3) + '. Counting all 3 bars as wholes gives 3 1/3, but the last bar is not full.' },
+    mx2: { t: 'mc', o: ['2 1/4', '1 1/4', '2 3/4', '3 1/4'], a: 0, q: 'What mixed number is at the red dot?', pre: FO.numline(4, 3, [{ n: 9, label: '?' }]), hint: 'Find the whole number just before the dot. Then count the fourths past it.', why: 'The dot is 1 fourth past 2, so it is at ' + M(2, 1, 4) + '. 2 3/4 would be 3 fourths past 2, almost at 3.' },
+    tof1: { t: 'num', a: 17, unit: 'tenths', ph: 'Type the number', q: 'Write ' + M(1, 7, 10) + ' as a fraction. Fill in the missing numerator: ' + M(1, 7, 10) + ' = ' + F('?', 10), hint: '1 whole is 10 tenths. Add the 7 tenths.', why: '1 whole = 10 tenths. 10 + 7 = 17, so ' + M(1, 7, 10) + ' = ' + F(17, 10) + '. Writing 8 means you added 1 + 7 instead of changing the whole into tenths.' },
+    tof2: { t: 'mc', o: ['7/2', '4/2', '6/2', '5/2'], a: 0, q: 'Which fraction is equal to ' + M(3, 1, 2) + '?', hint: 'Each whole is 2 halves. 3 wholes is 3 × 2 halves. Then add 1 more half.', why: '3 × 2 = 6 halves, plus 1 half = 7 halves, so ' + M(3, 1, 2) + ' = ' + F(7, 2) + '. ' + F(6, 2) + ' is only the 3 wholes; it forgets the extra half.' },
+    tom1: { t: 'mc', o: ['3 1/3', '2 1/3', '3 2/3', '10 1/3'], a: 0, q: 'Write ' + F(10, 3) + ' as a <b>mixed number</b>.', hint: 'How many groups of 3 thirds fit in 10 thirds? What is left over?', why: '3 groups of 3 thirds make 9 thirds (3 wholes), and 1 third is left, so ' + F(10, 3) + ' = ' + M(3, 1, 3) + '. 2 1/3 is only 7 thirds.' },
+    tom2: { t: 'mc', o: ['2 5/6', '2 1/6', '3 5/6', '5 2/6'], a: 0, q: 'Write ' + F(17, 6) + ' as a <b>mixed number</b>.', hint: 'Divide 17 by 6. The quotient is the whole number, and the remainder is the number of sixths.', why: '17 ÷ 6 = 2 with 5 left over, so ' + F(17, 6) + ' = ' + M(2, 5, 6) + '. 5 2/6 has the whole number and the leftover switched.' },
+    addm1: { t: 'mc', o: ['3 4/5', '3 4/10', '3 2/5', '4 4/5'], a: 0, q: 'On the road trip, the bus drove ' + M(2, 1, 5) + ' hours before lunch and ' + M(1, 3, 5) + ' hours after lunch. How many hours did it drive <b>in all</b>?', hint: 'Add the wholes: 2 + 1. Add the fifths: 1 + 3.', why: 'Wholes: 2 + 1 = 3. Fifths: 1 + 3 = 4. In all: ' + M(3, 4, 5) + ' hours. 3 4/10 comes from adding the denominators, which is never allowed.' },
+    addm2: { t: 'num', a: 7, unit: 'eighths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + M(1, 3, 8) + ' + ' + M(2, 4, 8) + ' = ' + M(3, '?', 8), hint: 'The wholes are done (1 + 2 = 3). Add the eighths: 3 + 4.', why: '3 + 4 = 7 eighths, so the sum is ' + M(3, 7, 8) + '. The denominator stays 8.' },
+    subm1: { t: 'mc', o: ['3 3/6', '5 7/6', '2 3/6', '3 2/6'], a: 0, q: 'Subtract: ' + M(4, 5, 6) + ' − ' + M(1, 2, 6) + ' = ?', hint: 'Subtract the wholes: 4 − 1. Subtract the sixths: 5 − 2.', why: 'Wholes: 4 − 1 = 3. Sixths: 5 − 2 = 3. The answer is ' + M(3, 3, 6) + '. 5 7/6 comes from adding instead of subtracting.' },
+    subm2: { t: 'mc', o: ['2 5/10 hours', '8 13/10 hours', '3 5/10 hours', '1 5/10 hours'], a: 0, q: 'The whole road trip takes ' + M(5, 9, 10) + ' hours. The family has driven ' + M(3, 4, 10) + ' hours so far. How many hours are <b>left</b>?', hint: '“Left” means subtract. Wholes: 5 − 3. Tenths: 9 − 4.', why: 'Wholes: 5 − 3 = 2. Tenths: 9 − 4 = 5. ' + M(2, 5, 10) + ' hours are left. 8 13/10 comes from adding the two times, but you need what is left.', badge: 'mixedpro' },
+
+    topic: { t: 'mc', o: ['Riding a bus to an away game', 'Playing I Spy', 'How to beat the Hillcrest Hawks', 'Counting animals on a farm'], a: 0, q: 'What <b>topic</b> do both texts share?', hint: 'What are both texts about, from start to finish?', why: 'Text 1 tells about the Rockets’ bus ride to an away game, and Text 2 explains how teams travel to away games. I Spy is only in Text 1, and neither text tells how to beat the Hawks.' },
+    kind: { t: 'mc', o: ['Text 1 tells a story about characters, and Text 2 gives facts and information.', 'Text 1 gives facts and information, and Text 2 tells a story about characters.', 'Text 1 is about a train trip, and Text 2 is about a bus trip.', 'Text 1 explains bus rules, and Text 2 describes a game of I Spy.'], a: 0, q: 'How is Text 1 <b>different</b> from Text 2?', hint: 'Which text has characters who talk and feel things? Which one only gives facts?', why: 'Text 1 is a short story with characters (Priya, Sam and Coach Duncan). Text 2 is an article that gives facts. The choice that switches the two gets it backward.' },
+    both: { t: 'mc', o: ['Players stretch at a rest stop.', 'Players count cows out the window.', 'Players must keep the aisle clear.', 'Players play a game of I Spy.'], a: 0, q: 'Which detail appears in <b>both</b> texts?', hint: 'Check each choice in Text 1, then in Text 2. It has to be in both.', why: 'Text 1 says the team “stretched their legs” at the rest stop, and Text 2 says players “stretch their muscles” at a rest stop. Counting cows and I Spy are only in Text 1. Keeping the aisle clear is only in Text 2.' },
+    focus1: { t: 'mc', o: ['How one player’s long ride turned from boring to fun', 'The rules every team must follow on a bus', 'How coaches plan the route for a trip', 'Who won the game against the Hawks'], a: 0, q: 'What does the author of Text 1 mostly <b>focus</b> on?', hint: 'How does Priya feel at the start? How does she feel at the end?', why: 'Priya groans “Are we there yet?” at the start and says “That went fast!” at the end. The story follows her ride. Bus rules and route planning are in Text 2, and no one tells who won the game.' },
+    focus2: { t: 'mc', o: ['How teams plan bus trips so players arrive safe and ready to play', 'A player who gets bored on a long bus ride', 'How to win an away game', 'Why buses are better than cars'], a: 0, q: 'What does the author of Text 2 mostly <b>focus</b> on?', hint: 'Read the first and last sentences of Text 2.', why: 'Text 2 is about planning the route, rest stops and bus rules, which all help players “arrive safe and ready to play.” The bored player is Priya in Text 1.' },
+    sortt: { t: 'sort', bins: ['Text 1 only', 'Text 2 only', 'Both texts'], items: [['Counting cows out the window', 0], ['A game of I Spy', 0], ['A player asks if they are there yet', 0], ['Coaches plan the route', 1], ['Bus rules like keeping the aisle clear', 1], ['Stretching at a rest stop', 2], ['Water for the players', 2]], q: 'Sort each detail: is it in <b>Text 1 only</b>, <b>Text 2 only</b> or <b>both texts</b>?', hint: 'Check each detail in both texts before you sort it.', why: 'Cows, I Spy and “Are we there yet?” are only in the story. The route and the bus rules are only in the article. Both texts tell about stretching at a rest stop and about water (Text 1: “filled their water bottles,” Text 2: “drink water”).', badge: 'twotexts' },
+
+    trip1: { t: 'num', a: 62.75, show: '$62.75', unit: 'dollars', ph: 'Example: 12.50', q: 'For the trip to the away game, gas costs <b>$38.00</b> and food costs <b>$24.75</b>. What is the <b>total</b> cost?', hint: 'Add the costs. Line up the decimal points: $38.00 + $24.75.', why: '$38.00 + $24.75 = $62.75. Line up the decimal points so dollars add to dollars and cents add to cents.' },
+    trip2: { t: 'num', a: 37.25, show: '$37.25', unit: 'dollars', ph: 'Example: 12.50', q: 'The trip budget is <b>$100</b>. The gas and food cost <b>$62.75</b>. How much money is <b>left</b>?', hint: 'Subtract: $100.00 − $62.75.', why: '$100.00 − $62.75 = $37.25 left. Check: $62.75 + $37.25 = $100.00.' },
+    under1: { t: 'mc', keep: true, o: ['Under the budget, with $6 left', 'Over the budget, by $6', 'Exactly on the budget'], a: 1, q: 'The trip budget is <b>$150</b>. The plan: gas <b>$52</b>, food <b>$48</b>, tickets <b>$56</b>. Is the plan under or over the budget?', hint: 'Add all three costs, then compare the total to $150.', why: '$52 + $48 + $56 = $156. That is $6 more than $150, so the plan is over the budget. Something has to be cut.' },
+    under2: { t: 'num', a: 48, show: '$48', unit: 'dollars', ph: 'Type the number', q: 'Tickets to the away game cost <b>$12</b> each. <b>4</b> family members are going. How much do the tickets cost in all?', hint: 'Multiply: 4 × $12.', why: '4 × $12 = $48. Adding $12 + 4 = $16 mixes up the price and the number of people.' },
+    under3: { t: 'mc', o: ['Gas $30, food $25, tickets $20', 'Gas $30, food $35, tickets $20', 'Gas $40, food $30, tickets $15', 'Gas $35, food $28, tickets $20'], a: 0, q: 'The family’s trip budget is <b>$80</b>. Which plan <b>stays under</b> the budget?', hint: 'Find the total of each plan. Only one total is under $80.', why: '$30 + $25 + $20 = $75, which is under $80. The other plans cost $85, $85 and $83, all over the budget.' },
+    under4: { t: 'num', a: 18.25, show: '$18.25', unit: 'dollars', ph: 'Example: 12.50', q: 'Mia’s family has <b>$60</b> for a day trip. They spend <b>$23.40</b> on gas and <b>$18.35</b> on food. How much money is <b>left</b>?', hint: 'First add what they spent. Then subtract that total from $60.', why: '$23.40 + $18.35 = $41.75 spent. $60.00 − $41.75 = $18.25 left. Taking away only the gas would leave $36.60.', badge: 'tripplanner' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 10 · Road Trip</div><h2>Road Trip</h2>' +
+      '<p>Your team is hitting the road for an away game. The bus is packed, the route is set and every mile and every dollar counts. A smart GM plans the trip before the wheels start rolling.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Mixed Number Pro.</b> Work with mixed numbers.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Two-Text Scout.</b> Compare two texts on one topic.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Trip Planner.</b> Plan a trip budget.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Mixed Number Pro</span></div><h2>What Is a Mixed Number?</h2>' +
+      '<p>A <b>mixed number</b> has a whole number and a fraction together, like ' + M(2, 3, 4) + '. It means 2 wholes and 3 fourths more. Mixed numbers are always greater than 1.</p>' +
+      FO.bars(4, 11, { label: '2 full bars and 3 fourths of another bar' }) +
+      '<div class="callout">Count the full bars: <b>2 wholes</b>. Count the shaded parts of the last bar: <b>3 fourths</b>. Together: <b>' + M(2, 3, 4) + '</b>. On a number line, ' + M(2, 3, 4) + ' is 3 fourths past 2.</div>' +
+      '<div data-item="mx1"></div><div data-item="mx2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Mixed Number Pro</span></div><h2>Mixed Number to Fraction</h2>' +
+      '<p>Any mixed number can be written as a fraction greater than 1. Change each whole into parts, then add the extra parts.</p>' +
+      '<div class="callout blue">' + M(2, 3, 4) + ': each whole is 4 fourths, so 2 wholes = 2 × 4 = 8 fourths. Add the 3 extra fourths: 8 + 3 = 11. So ' + M(2, 3, 4) + ' = <b>' + F(11, 4) + '</b>.</div>' +
+      '<div class="callout"><b>Shortcut:</b> whole × denominator + numerator. Keep the same denominator.</div>' +
+      '<div data-item="tof1"></div><div data-item="tof2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Mixed Number Pro</span></div><h2>Fraction to Mixed Number</h2>' +
+      '<p>To go the other way, make as many wholes as you can. Divide the numerator by the denominator. The quotient is the number of wholes. The remainder is the parts left over.</p>' +
+      FO.bars(5, 13, { label: '13 fifths: 2 full bars and 3 fifths' }) +
+      '<div class="callout">' + F(13, 5) + ': 13 ÷ 5 = 2 with 3 left over. That is 2 wholes and 3 fifths, so ' + F(13, 5) + ' = <b>' + M(2, 3, 5) + '</b>.</div>' +
+      '<div data-item="tom1"></div><div data-item="tom2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Mixed Number Pro</span></div><h2>Adding Mixed Numbers</h2>' +
+      '<p>When the denominators are the same, add in two steps: <b>add the wholes</b>, then <b>add the fractions</b>. Keep the denominator the same.</p>' +
+      '<div class="callout">' + M(1, 2, 6) + ' + ' + M(2, 3, 6) + ': Wholes: 1 + 2 = 3. Sixths: 2 + 3 = 5. The sum is <b>' + M(3, 5, 6) + '</b>.</div>' +
+      '<div data-item="addm1"></div><div data-item="addm2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Mixed Number Pro</span></div><h2>Subtracting Mixed Numbers</h2>' +
+      '<p>Subtracting works the same way: <b>subtract the wholes</b>, then <b>subtract the fractions</b>. Use subtraction when a problem asks how much is <b>left</b> or how much <b>more</b>.</p>' +
+      '<div class="callout blue">' + M(5, 7, 12) + ' − ' + M(2, 3, 12) + ': Wholes: 5 − 2 = 3. Twelfths: 7 − 3 = 4. The answer is <b>' + M(3, 4, 12) + '</b>.</div>' +
+      '<div data-item="subm1"></div><div data-item="subm2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Two-Text Scout</span></div><h2>Same Topic, Two Texts</h2>' +
+      '<p>Scouts watch two teams and compare them. Readers can do the same with two texts on the same <b>topic</b>. Ask: What is the same? What is different? A <b>story</b> tells about characters and events. An <b>article</b> gives facts.</p>' +
+      '<div class="callout"><b>Scout’s questions:</b> What topic do both texts share? Which details are in both? Which details are in only one?</div>' +
+      PASSAGE + '<div data-item="topic"></div><div data-item="kind"></div><div data-item="both"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Two-Text Scout</span></div><h2>Each Author’s Focus</h2>' +
+      '<p>Two authors can write about the same topic but <b>focus</b> on different things. One author may focus on how a character feels. Another may focus on facts, steps or rules.</p>' +
+      '<div class="callout blue"><b>To find the focus:</b> Ask what most of the sentences are about. Read the first and last sentences of each text.</div>' +
+      PASSAGE + '<div data-item="focus1"></div><div data-item="focus2"></div><div data-item="sortt"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Trip Planner</span></div><h2>Adding Up the Trip</h2>' +
+      '<p>A trip has many costs: gas, food, tickets and more. A <b>budget</b> is the amount of money you plan to spend. Add every cost to find the total, then subtract the total from the budget to see what is left.</p>' +
+      '<div class="callout">Gas $40.00 + food $25.50 + tickets $30.00 = <b>$95.50</b>. With a $120 budget: $120.00 − $95.50 = <b>$24.50</b> left. Line up the decimal points.</div>' +
+      '<div data-item="trip1"></div><div data-item="trip2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Trip Planner</span></div><h2>Staying Under Budget</h2>' +
+      '<p>A smart plan <b>stays under the budget</b>. If the total is more than the budget, the plan is <b>over</b>, and something has to change: cheaper food, fewer extras or a closer trip.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Same price, many people:</b> 3 tickets at $15 each cost 3 × $15 = $45.</div><div class="callout"><b>Under or over?</b> Budget $90. Gas $35 + food $30 + tickets $20 = $85. $85 is less than $90, so the plan is under by $5.</div></div>' +
+      '<div data-item="under1"></div><div data-item="under2"></div><div data-item="under3"></div><div data-item="under4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 10 in the Books</h2>' +
+      '<ul><li>A mixed number is a whole number and a fraction, like 2 and 3 fourths.</li>' +
+      '<li>Mixed number to fraction: whole × denominator + numerator, same denominator. Fraction to mixed number: divide, and the remainder is the leftover parts.</li>' +
+      '<li>To add or subtract mixed numbers with the same denominator, work with the wholes, then the fractions.</li>' +
+      '<li>To compare two texts on the same topic, find what is the same, what is different and what each author focuses on.</li>' +
+      '<li>A trip budget adds up every cost. Stay under the budget and subtract to find what is left.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice10.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L10', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

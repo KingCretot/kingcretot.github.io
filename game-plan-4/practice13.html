@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 13 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 0, q: 'Finish the sentence: <b>0.4</b> is ___ <b>0.39</b>.', hint: 'Write 0.4 in hundredths: 0.40. Compare 40 and 39.', why: '0.4 = 0.40, and 40 hundredths is more than 39 hundredths, so 0.4 is greater. 39 looks bigger than 4, but line up the decimal points first.' },
+    { s: 'Math', t: 'mc', o: ['0.16', '0.61', '0.6', '0.2'], a: 0, q: 'Which decimal is the <b>least</b>?', hint: 'Write them all in hundredths: 0.16, 0.61, 0.60, 0.20.', why: 'In hundredths they are 16, 61, 60 and 20. 16 is the least, so 0.16 is the least. 0.2 looks small, but it is 0.20, which is more than 0.16.' },
+    { s: 'Math', t: 'order', items: ['0.05', '0.45', '0.5', '0.54'], q: 'Put these decimals in order from <b>least to greatest</b>: 0.5, 0.05, 0.54, 0.45', hint: 'Write each one in hundredths: 0.50, 0.05, 0.54, 0.45.', why: 'In hundredths: 0.05, 0.45, 0.50, 0.54. So the order is 0.05, 0.45, 0.5, 0.54.' },
+    { s: 'Math', t: 'mc', o: ['8/100', '8/10', '80/100', '1/8'], a: 0, q: 'Which fraction equals <b>0.08</b>?', hint: 'Two digits after the point means hundredths.', why: '0.08 is 8 hundredths, so it equals 8/100. 8/10 and 80/100 both equal 0.8, which is 10 times as much.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 1, q: 'Finish the sentence: <b>' + FO.fr(3, 10) + '</b> is ___ <b>0.33</b>.', hint: 'Change 3/10 to a decimal, then write it in hundredths.', why: '3/10 = 0.3 = 0.30. 30 hundredths is less than 33 hundredths, so 3/10 is less than 0.33.' },
+    { s: 'Math', t: 'num', a: 1.6, pre: FO.numline(10, 2, [{ n: 16, label: '?' }], { w: 520 }), q: 'This number line goes from 0 to 2. Each whole is cut into <b>tenths</b>. What decimal does the dot show?', hint: 'Start at 1. Count the small jumps past 1. Each jump is 0.1.', why: 'The dot is 6 jumps past 1, and each jump is 0.1, so it shows 1.6. If you got 0.6, you forgot the whole number 1.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['Ana', 'Rosa', 'They made the same part'], a: 0, q: 'Kicker Ana made <b>0.75</b> of her kicks. Kicker Rosa made ' + FO.fr(7, 10) + ' of her kicks. Who made the <b>greater</b> part of her kicks?', hint: 'Change 7/10 to hundredths: 0.70.', why: '7/10 = 0.70. 0.75 is more than 0.70, so Ana made the greater part.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['A way to see pictures from far away', 'A way to hear sounds up close', 'A way to write about a game', 'A way to write about a game from far away'], a: 0, q: 'In paragraph 3, the game is shown on <b>television</b>. Use the roots tele and vis. What does television mean?', hint: 'Think about what each root means and put them together. Then think about where Grandma is.', why: 'Tele means far and vis means see. Grandma watched from three hours away, so television is a way to see pictures from far away. Hearing is the root aud, not vis.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Without any words', 'Full of words', 'Speaking again', 'Speaking before'], a: 0, q: 'In paragraph 4, the crowd was <b>speechless</b>. What does speechless mean?', hint: 'Find the suffix in speechless and think about what it means. Read the sentence right after it.', why: '-less means without, and the next sentence says, “Nobody could say a word.” So speechless means without any words. Full of words would need the suffix -ful.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Read again', 'Not read', 'Read before', 'Read without care'], a: 0, q: 'In paragraph 1, Marisol would <b>reread</b> her notes twice. What does reread mean?', hint: 'Find the prefix in reread and think about what it means. Why would Marisol do this before a game?', why: 're- means again, so reread means read again. Marisol read her notes over to make sure she knew every name. Read before would use the prefix pre-.' },
+
+    { s: 'Money', t: 'mc', o: ['Walking a neighbor’s dog', 'A football', 'A pair of socks', 'A team poster'], a: 0, q: 'Which of these is a <b>service</b>?', hint: 'A service is a job someone does for you. A good is a thing you can hold.', why: 'Walking a dog is work you do for someone, so it is a service. A football, socks and a poster are things you can hold, so they are goods.' },
+    { s: 'Money', t: 'num', a: 1, show: '$1', unit: 'dollars', q: 'Mia trades <b>4 stickers</b> worth <b>$1 each</b> for a keychain worth <b>$3</b>. How much <b>more</b> value does Mia give than she gets?', hint: 'Find what Mia gives (4 × $1). Then subtract the $3 she gets.', why: 'Mia gives 4 × $1 = $4 and gets $3. $4 − $3 = $1, so she gives $1 more than she gets.' },
+    { s: 'Money', t: 'mc', o: ['You don’t have to find someone who has what you want and also wants what you have.', 'Money makes everything free.', 'With money, you never have to work.', 'Money lets you trade only with friends.'], a: 0, q: 'Why does money make trading <b>easier</b>?', hint: 'Think about the trading problem. What do you need to find before a swap can happen?', why: 'Without money, you must find someone who has what you want and wants what you have. With money, you can sell to anyone and buy from anyone. Money does not make things free.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 1, q: 'Finish the sentence: <b>0.7</b> is ___ <b>0.72</b>.', hint: 'Write 0.7 in hundredths: 0.70. Compare 70 and 72.', why: '0.7 = 0.70, and 70 hundredths is less than 72 hundredths, so 0.7 is less than 0.72.' },
+    { s: 'Math', t: 'mc', o: ['0.3', '0.29', '0.23', '0.09'], a: 0, q: 'Which decimal is the <b>greatest</b>?', hint: 'Write them all in hundredths: 0.30, 0.29, 0.23, 0.09.', why: 'In hundredths they are 30, 29, 23 and 9. 30 is the most, so 0.3 is the greatest. 0.29 has more digits, but 3 tenths beats 2 tenths.' },
+    { s: 'Math', t: 'order', items: ['0.08', '0.18', '0.8', '0.81'], q: 'Put these decimals in order from <b>least to greatest</b>: 0.8, 0.18, 0.81, 0.08', hint: 'Write each one in hundredths: 0.80, 0.18, 0.81, 0.08.', why: 'In hundredths: 0.08, 0.18, 0.80, 0.81. So the order is 0.08, 0.18, 0.8, 0.81.' },
+    { s: 'Math', t: 'mc', o: ['0.63', '6.3', '0.36', '63.0'], a: 0, q: 'Which decimal equals ' + FO.fr(63, 100) + '?', hint: 'Hundredths need two digits after the decimal point.', why: '63/100 is 63 hundredths, so it is 0.63. 6.3 is more than 6 wholes, and 0.36 switches the digits.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 2, q: 'Finish the sentence: <b>0.9</b> is ___ <b>' + FO.fr(90, 100) + '</b>.', hint: 'Write 0.9 in hundredths. What fraction is that?', why: '0.9 = 0.90 = 90/100, so they are equal. Adding a zero at the end does not change the value.' },
+    { s: 'Math', t: 'num', a: 1.2, pre: FO.numline(10, 2, [{ n: 12, label: '?' }], { w: 520 }), q: 'This number line goes from 0 to 2. Each whole is cut into <b>tenths</b>. What decimal does the dot show?', hint: 'Start at 1. Count the small jumps past 1. Each jump is 0.1.', why: 'The dot is 2 jumps past 1, and each jump is 0.1, so it shows 1.2. If you got 0.2, you forgot the whole number 1.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['The red cooler', 'The blue cooler', 'They are equally full'], a: 0, q: 'The red water cooler is <b>0.35</b> full. The blue water cooler is ' + FO.fr(3, 10) + ' full. Which cooler is <b>more</b> full?', hint: 'Change 3/10 to hundredths: 0.30.', why: '3/10 = 0.30. 0.35 is more than 0.30, so the red cooler is more full.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The time before the season starts', 'The time after the season ends', 'The season played over again', 'A season with no games'], a: 0, q: 'In paragraph 1, the Hornets play a <b>preseason</b> game. What does preseason mean?', hint: 'Find the prefix in preseason and think about what it means. Read the first sentence of the story.', why: 'Pre- means before, and the story begins, “Before the season started.” Coach Patel also calls it practice for the real season. The season played over again would use re-.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Easy to see', 'Easy to hear', 'Easy to carry', 'Easy to write'], a: 0, q: 'In paragraph 2, the goalposts were barely <b>visible</b>. What does visible mean?', hint: 'Find the root vis and think about what it means. Read the next sentence too.', why: 'Vis means see, and the next sentence says fans “could see only blurry shapes.” So visible means easy to see. Easy to hear would be the root aud.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Without fear', 'Full of fear', 'Afraid again', 'Afraid before'], a: 0, q: 'In paragraph 3, Kai was <b>fearless</b>. What does fearless mean?', hint: 'Find the suffix in fearless and think about what it means. What did Kai do on the next play?', why: '-less means without, so fearless means without fear. Kai ran straight at a blocker twice his size. Full of fear would be fearful, with -ful.' },
+
+    { s: 'Money', t: 'mc', o: ['A baseball glove', 'Cutting someone’s hair', 'Fixing a bike', 'Washing a car'], a: 0, q: 'Which of these is a <b>good</b>?', hint: 'A good is a thing you can hold. A service is a job someone does for you.', why: 'A glove is a thing you can hold, so it is a good. Cutting hair, fixing a bike and washing a car are jobs, so they are services.' },
+    { s: 'Money', t: 'num', a: 4, show: '$4', unit: 'dollars', q: 'Omar trades a hat worth <b>$10</b> for <b>2 posters</b> worth <b>$3 each</b>. How much <b>less</b> value does Omar get than he gives?', hint: 'Find what Omar gets (2 × $3). Then subtract that from $10.', why: 'Omar gets 2 × $3 = $6 and gives $10. $10 − $6 = $4, so he gets $4 less than he gives.' },
+    { s: 'Money', t: 'mc', o: ['No, because Kiara tricked Lucas by hiding the tear.', 'Yes, because they both agreed to trade.', 'Yes, because all cards are worth the same.', 'No, because trades are never fair.'], a: 0, q: 'Kiara knows her card is torn. She hides the tear and trades the card to Lucas. Is this a <b>fair</b> trade?', hint: 'A fair trade means nobody is tricked.', why: 'Lucas agreed only because he did not know about the tear. Kiara tricked him, so the trade is not fair. Agreeing is not enough when one person hides a problem.' }
+  ];
+  var PA = '<div class="passage"><h4>Calling the Game</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Marisol’s brother Diego played for the Oakdale Owls. Marisol was too young to play, but she had an important job. She was the team’s announcer. Before every game, she would reread her notes twice to make sure she knew every player’s name.</p>' +
+    '<p><span class="pn">2</span>Her microphone was hooked up to a big audio speaker. Her voice was so loud that even people in the parking lot could hear it.</p>' +
+    '<p><span class="pn">3</span>This game was special. The town’s television station was showing it, so Grandma could watch from her living room three hours away.</p>' +
+    '<p><span class="pn">4</span>In the last minute, Diego leaped into the air and caught the ball for a touchdown. For a moment, the crowd was speechless. Nobody could say a word. Then the whole stadium burst into cheers.</p>' +
+    '<p><span class="pn">5</span>After the game, Grandma called. “I saw everything from far away,” she said. “You both made me proud.”</p></div>';
+  var PB = '<div class="passage"><h4>Fog at the Preseason Game</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Before the season started, the Hillcrest Hornets played a preseason game against the Brookside Bears. The game did not count in the standings, but the players still wanted to win.</p>' +
+    '<p><span class="pn">2</span>That evening, a thick fog rolled across the field. By the second quarter, the goalposts were barely visible. Fans in the top rows could see only blurry shapes, and the players squinted to find the ball.</p>' +
+    '<p><span class="pn">3</span>Kai was the smallest player on the Hornets, but he was fearless. On one play, he ran straight at a blocker twice his size and knocked the ball loose.</p>' +
+    '<p><span class="pn">4</span>The Hornets lost by one point. On the bus ride home, Kai was quiet. Coach Patel sat next to him. “The score doesn’t matter tonight,” she said. “This game was practice for the real season, and you showed me you’re ready.” Kai sat up a little taller and smiled for the first time all night.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 13, title: 'Trade Deadline', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w13win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

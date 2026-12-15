@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 9 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+
+  var A = [
+    { s: 'Math', t: 'mc', o: ['7/10', '7/20', '1/10', '8/10'], a: 0, q: 'Add: ' + F(4, 10) + ' + ' + F(3, 10) + ' = ?', hint: 'Add the numerators. Keep the tenths.', why: '4 + 3 = 7 tenths, so the sum is ' + F(7, 10) + '. ' + F(7, 20) + ' comes from adding the denominators too.' },
+    { s: 'Math', t: 'num', a: 5, unit: 'twelfths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + F(11, 12) + ' − ' + F(6, 12) + ' = ' + F('?', 12), hint: 'Subtract the numerators: 11 − 6.', why: '11 − 6 = 5, so the answer is ' + F(5, 12) + '. The denominator stays 12.' },
+    { s: 'Math', t: 'mc', o: ['11/8', '11/16', '1/8', '10/8'], a: 0, q: 'Add: ' + F(5, 8) + ' + ' + F(6, 8) + ' = ?', hint: 'Add the numerators: 5 + 6. Keep the eighths.', why: '5 + 6 = 11 eighths, so the sum is ' + F(11, 8) + '. That is more than 1 whole, and that is fine. ' + F(11, 16) + ' comes from adding the denominators.' },
+    { s: 'Math', t: 'mc', o: ['5/6 hour', '5/12 hour', '1/6 hour', '6/6 hour'], a: 0, q: 'Jada studied her playbook for ' + F(2, 6) + ' hour before lunch and ' + F(3, 6) + ' hour after lunch. How long did she study <b>in all</b>?', hint: '“In all” means add.', why: F(2, 6) + ' + ' + F(3, 6) + ' = ' + F(5, 6) + ' hour. ' + F(1, 6) + ' comes from subtracting, but “in all” means add.' },
+    { s: 'Math', t: 'mc', o: ['3/10', '15/10', '3/20', '4/10'], a: 0, q: 'A water jug was ' + F(9, 10) + ' full. The players drank ' + F(6, 10) + ' of the jug. How much of the jug is <b>left</b>?', hint: '“Left” means subtract: 9 − 6.', why: F(9, 10) + ' − ' + F(6, 10) + ' = ' + F(3, 10) + ' of the jug is left. ' + F(15, 10) + ' comes from adding, but the players took water away.' },
+    { s: 'Math', t: 'num', a: 3, unit: 'eighths', ph: 'Type the number', q: 'The team has painted ' + F(5, 8) + ' of the end zone. How many <b>more eighths</b> do they need to paint to finish the whole end zone? ' + F(5, 8) + ' + ' + F('?', 8) + ' = 1', pre: FO.bar(8, 5, { label: '5 of 8 parts painted' }), hint: 'One whole is 8 eighths. What plus 5 makes 8?', why: 'One whole is ' + F(8, 8) + '. 8 − 5 = 3, so they need ' + F(3, 8) + ' more. The answer is not 5, which is the part already painted.' },
+    { s: 'Math', t: 'mc', o: ['3/4 + 2/4', '2/4 + 2/4', '1/4 + 2/4', '1/4 + 1/4'], a: 0, q: 'Which sum is <b>greater than 1</b> whole?', hint: '4 fourths make 1 whole. Which sum has more than 4 fourths?', why: '3 + 2 = 5 fourths, and 5 is more than 4, so ' + F(5, 4) + ' is greater than 1. 2/4 + 2/4 = ' + F(4, 4) + ', which is exactly 1, not greater than 1.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Lines 2 and 4', 'Lines 1 and 2', 'Lines 1 and 3', 'All four lines'], a: 0, q: 'In each stanza of “The Windy Kick,” which lines <b>rhyme</b>?', hint: 'Look at stanza 1. Say the last word of each line: field, flag, head, bag.', why: 'In stanza 1, flag (line 2) and bag (line 4) rhyme. Field (line 1) and head (line 3) do not rhyme with anything. Every stanza follows this pattern.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['A kicker on a football team', 'Grandpa', 'A referee', 'A fan in the stands'], a: 0, q: 'Who is the <b>speaker</b> of “The Windy Kick”?', hint: 'Look for “I” and “my.” What does the speaker do in stanzas 2 and 4?', why: 'The speaker says, “I set the ball upon the tee” and “I aimed my next kick,” so the speaker is a kicker. Grandpa is someone the speaker hears calling from the fence.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['When something gets in your way, keep trying and look for a new way to solve it.', 'Wind makes football too hard to play.', 'Kickers should always aim to the left.', 'Grandparents should come to every practice.'], a: 0, q: 'Which sentence best states the <b>theme</b> of the poem?', hint: 'What does the speaker learn? Read the last stanza again.', why: 'The speaker almost gives up, then aims left, into the wind, and scores. The last stanza says a problem is “a puzzle” to “figure out.” Aiming left worked for that one kick in that wind, but it is not a lesson for every kick.' },
+
+    { s: 'Money', t: 'num', a: 48, show: '$48', unit: 'dollars', ph: 'Type the number', q: 'Kofi saves <b>$8</b> every week. How much has he saved after <b>6 weeks</b>?', hint: 'Multiply: $8 × 6.', why: '$8 × 6 = $48. Adding $8 + 6 = $14 mixes up the amount and the number of weeks.' },
+    { s: 'Money', t: 'num', a: 7, unit: 'weeks', ph: 'Type the number', q: 'A new football costs <b>$35</b>. Elena saves <b>$5</b> every week. How many weeks until she has enough?', hint: 'Divide: 35 ÷ 5.', why: '35 ÷ 5 = 7 weeks. Check: $5 × 7 = $35.' },
+    { s: 'Money', t: 'num', a: 73, show: '$73', unit: 'dollars', ph: 'Type the number', q: 'Nia has <b>$70</b> in a savings account. At the end of the year, the bank pays her <b>$3</b> in interest. How much is in her account now?', hint: 'Interest is added to your money.', why: '$70 + $3 = $73. The bank paid her $3 extra for keeping her money there.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['4/5', '4/10', '3/5', '1/5'], a: 0, q: 'Add: ' + F(2, 5) + ' + ' + F(2, 5) + ' = ?', hint: 'Add the numerators. Keep the fifths.', why: '2 + 2 = 4 fifths, so the sum is ' + F(4, 5) + '. ' + F(4, 10) + ' comes from adding the denominators too.' },
+    { s: 'Math', t: 'num', a: 3, unit: 'eighths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + F(7, 8) + ' − ' + F(4, 8) + ' = ' + F('?', 8), hint: 'Subtract the numerators: 7 − 4.', why: '7 − 4 = 3, so the answer is ' + F(3, 8) + '. The denominator stays 8.' },
+    { s: 'Math', t: 'mc', o: ['8/6', '8/12', '2/6', '7/6'], a: 0, q: 'Add: ' + F(3, 6) + ' + ' + F(5, 6) + ' = ?', hint: 'Add the numerators: 3 + 5. Keep the sixths.', why: '3 + 5 = 8 sixths, so the sum is ' + F(8, 6) + '. That is more than 1 whole, and that is fine. ' + F(8, 12) + ' comes from adding the denominators.' },
+    { s: 'Math', t: 'mc', o: ['9/12 mile', '9/24 mile', '1/12 mile', '10/12 mile'], a: 0, q: 'Theo walked ' + F(5, 12) + ' mile to the field and ' + F(4, 12) + ' mile back home. How far did he walk <b>in all</b>?', hint: '“In all” means add.', why: F(5, 12) + ' + ' + F(4, 12) + ' = ' + F(9, 12) + ' mile. ' + F(1, 12) + ' comes from subtracting, but “in all” means add.' },
+    { s: 'Math', t: 'mc', o: ['3/6', '7/6', '3/12', '2/6'], a: 0, q: 'The cooler had ' + F(5, 6) + ' of a bag of ice. The trainer used ' + F(2, 6) + ' of the bag. How much of the bag is <b>left</b>?', hint: '“Left” means subtract: 5 − 2.', why: F(5, 6) + ' − ' + F(2, 6) + ' = ' + F(3, 6) + ' of the bag is left. ' + F(7, 6) + ' comes from adding, but the trainer took ice away.' },
+    { s: 'Math', t: 'num', a: 7, unit: 'twelfths', ph: 'Type the number', q: 'The team has sold ' + F(5, 12) + ' of its game tickets. How many <b>more twelfths</b> must be sold to sell all of them? ' + F(5, 12) + ' + ' + F('?', 12) + ' = 1', pre: FO.bar(12, 5, { label: '5 of 12 parts sold' }), hint: 'One whole is 12 twelfths. What plus 5 makes 12?', why: 'One whole is ' + F(12, 12) + '. 12 − 5 = 7, so ' + F(7, 12) + ' more must be sold. The answer is not 5, which is the part already sold.' },
+    { s: 'Math', t: 'mc', o: ['4/6 + 3/6', '3/6 + 3/6', '2/6 + 3/6', '1/6 + 4/6'], a: 0, q: 'Which of these sums is <b>more than 1</b> whole?', hint: '6 sixths make 1 whole. Which sum has more than 6 sixths?', why: '4 + 3 = 7 sixths, and 7 is more than 6, so ' + F(7, 6) + ' is greater than 1. 3/6 + 3/6 = ' + F(6, 6) + ', which is exactly 1, not more than 1.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['tree', 'top', 'drop', 'cup'], a: 0, q: 'In stanza 3 of “Water Break,” which word <b>rhymes</b> with <b>Lee</b>?', hint: 'Rhyming words end with the same sound. Say “Lee” and then each choice.', why: '“Lee” and “tree” end with the same “ee” sound. “Top” and “drop” rhyme with each other, not with “Lee.”' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['A player who helps a new teammate', 'Coach Ramos', 'Lee, the new player', 'A fan watching practice'], a: 0, q: 'Who is the <b>speaker</b> of “Water Break”?', hint: 'Look for “I,” “my” and “us.” Who brings Lee the water?', why: 'The speaker says “My legs felt slow,” runs drills with the team and brings Lee a cup, so the speaker is a player. Lee is called “him,” so Lee is someone the speaker talks about, not the speaker.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['A good team makes sure every player feels welcome.', 'Practice should be canceled when it is hot.', 'The newest player should always sit alone.', 'Water tastes better in the shade.'], a: 0, q: 'Which sentence best states the <b>theme</b> of the poem?', hint: 'The theme is the lesson. Read the last two lines.', why: 'The speaker welcomes Lee, and the poem ends: “A team is more than games we win; It’s making sure that all fit in.” Lee sat alone at first, but the poem shows that he should not have to.' },
+
+    { s: 'Money', t: 'num', a: 63, show: '$63', unit: 'dollars', ph: 'Type the number', q: 'Hana saves <b>$7</b> every week. How much has she saved after <b>9 weeks</b>?', hint: 'Multiply: $7 × 9.', why: '$7 × 9 = $63. Adding $7 + 9 = $16 mixes up the amount and the number of weeks.' },
+    { s: 'Money', t: 'num', a: 8, unit: 'weeks', ph: 'Type the number', q: 'New cleats cost <b>$48</b>. Diego saves <b>$6</b> every week. How many weeks until he has enough?', hint: 'Divide: 48 ÷ 6.', why: '48 ÷ 6 = 8 weeks. Check: $6 × 8 = $48.' },
+    { s: 'Money', t: 'num', a: 57, show: '$57', unit: 'dollars', ph: 'Type the number', q: 'Sam has <b>$55</b> in a savings account. At the end of the year, the bank pays him <b>$2</b> in interest. How much is in his account now?', hint: 'Interest is added to your money.', why: '$55 + $2 = $57. The bank paid him $2 extra for keeping his money there.' }
+  ];
+
+  var PA = '<div class="passage poem"><h4>The Windy Kick</h4><div class="by">A poem</div>' +
+    '<p><span class="pn">1</span>The wind came racing down the field\nAnd tugged at every flag.\nIt flipped my hat right off my head\nAnd shook the water bag.</p>' +
+    '<p><span class="pn">2</span>I set the ball upon the tee\nAnd ran with all my might.\nThe wind grabbed hold and pushed my kick\nWay off, too far to the right.</p>' +
+    '<p><span class="pn">3</span>I kicked the grass. I hung my head.\nI felt like I should quit.\nThen Grandpa called out from the fence,\n“Aim left a little bit!”</p>' +
+    '<p><span class="pn">4</span>I aimed my next kick to the left\nAnd let the breezes play.\nThe ball curved back between the posts.\nThe wind had shown the way!</p>' +
+    '<p><span class="pn">5</span>Now when the wind comes racing in,\nI smile and do not pout.\nA problem is a puzzle, too,\nThat I can figure out.</p></div>';
+  var PB = '<div class="passage poem"><h4>Water Break</h4><div class="by">A poem</div>' +
+    '<p><span class="pn">1</span>The sun hung high and blazing hot.\nIt found us in our practice spot.\nWe ran our drills from end to end,\nAnd sweat dripped down like rain, my friend.</p>' +
+    '<p><span class="pn">2</span>My legs felt slow, my mouth felt dry.\nI squinted at the cloudless sky.\nThen Coach Ramos raised his hand\nAnd waved us to the water stand.</p>' +
+    '<p><span class="pn">3</span>Our newest player, quiet Lee,\nStood off alone beside a tree.\nI filled a cup up to the top\nAnd ran it to him, every drop.</p>' +
+    '<p><span class="pn">4</span>He gulped it down and gave a grin.\n“Next time,” I said, “just come right in.\nOn this team, when the sun is high,\nWe share the shade. Come sit nearby.”</p>' +
+    '<p><span class="pn">5</span>Now Lee and I are always first\nTo fill the cups for those with thirst.\nA team is more than games we win;\nIt’s making sure that all fit in.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 9, title: 'Weather Delay', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w9win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

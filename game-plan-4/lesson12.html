@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 12: The Numbers Game · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+  // Simple horizontal bar chart that fits a phone. rows = [[label, value], ...]; max = value of a full-length bar.
+  function hbar(title, rows, max) {
+    var W = 340, L = 96, BW = 190, rh = 36, top = 34, H = top + rows.length * rh + 6, s = '';
+    s += '<text x="' + (W / 2) + '" y="20" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0A1F3D">' + title + '</text>';
+    rows.forEach(function (r, i) {
+      var y = top + i * rh, w = Math.round(r[1] / max * BW);
+      s += '<text x="' + (L - 8) + '" y="' + (y + 18) + '" text-anchor="end" font-family="Arial" font-size="14" font-weight="bold" fill="#0A1F3D">' + r[0] + '</text>' +
+        '<rect x="' + L + '" y="' + (y + 2) + '" width="' + w + '" height="24" rx="3" fill="#0047BA" fill-opacity=".85"/>' +
+        '<text x="' + (L + w + 6) + '" y="' + (y + 19) + '" font-family="Arial" font-size="14" font-weight="bold" fill="#0A1F3D">' + r[1] + '</text>';
+    });
+    return '<div style="max-width:' + W + 'px;margin:6px 0 14px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Bar chart: ' + title + '">' + s + '</svg></div>';
+  }
+  function grid(n, label) { return FO.grid100(n, { label: label, w: 180 }); }
+
+  var PASSAGE = '<div class="passage"><h4>Which Snack Wins Game Day?</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>At every home game, the Oak Hill Owls run a snack stand to raise money for new equipment. This season, the team’s parents wanted to know which snacks the fans liked best, so they could stop wasting food.</p>' +
+    '<p><span class="pn">2</span>At one home game, a volunteer named Nadia Okafor kept a tally of every snack the stand sold. After the game, she turned her tally marks into a bar chart to share with the team.</p>' +
+    hbar('Snacks Sold at One Home Game', [['Popcorn', 45], ['Pretzels', 30], ['Nachos', 25], ['Fruit cups', 10]], 50) +
+    '<p><span class="pn">3</span>Popcorn was the clear winner. Fans lined up for it before the game and again at halftime. Pretzels came in second place.</p>' +
+    '<p><span class="pn">4</span>Fruit cups did not sell as well as the parents had hoped. Many of them were left over at the end of the night.</p>' +
+    '<p><span class="pn">5</span>Next season, the Owls plan to make more popcorn and order fewer fruit cups. “The chart showed us exactly what our fans want,” Nadia said.</p></div>';
+
+  var items = {
+    t1: { t: 'mc', o: ['0.7', '0.07', '7.10', '7.0'], a: 0, q: 'Which decimal equals <b>' + F(7, 10) + '</b>?', hint: 'Tenths go in the first place right after the decimal point.', why: F(7, 10) + ' is 7 tenths, and 7 tenths is written 0.7. The answer 0.07 is 7 hundredths, which is much smaller.' },
+    t2: { t: 'num', a: 0.6, ph: 'Example: 0.5', pre: grid(60, ''), q: 'Each column in this grid is <b>one tenth</b> of the whole. What <b>decimal</b> names the shaded part?', hint: 'Count the shaded columns. Each one is 1 tenth.', why: '6 of the 10 columns are shaded. That is 6 tenths, or 0.6. Writing 6.0 would mean 6 whole grids.' },
+
+    h1: { t: 'num', a: 0.38, ph: 'Example: 0.25', pre: grid(38, ''), q: 'This grid has <b>100</b> small squares. What <b>decimal</b> names the shaded part?', hint: 'Count the shaded squares: full columns of 10, then the extra squares.', why: '3 full columns (30) and 8 more squares make 38 out of 100. ' + F(38, 100) + ' = 0.38. Writing 3.8 would be more than 3 whole grids.' },
+    h2: { t: 'mc', o: ['0.09', '0.9', '0.90', '9.100'], a: 0, q: 'Which decimal equals <b>' + F(9, 100) + '</b>?', hint: 'Hundredths need two places after the decimal point.', why: F(9, 100) + ' is 9 hundredths, so the 9 goes in the hundredths place: 0.09. The answer 0.9 is 9 tenths, which is 90 hundredths.' },
+
+    pv1: { t: 'mc', o: ['7 tenths', '7 hundredths', '7 ones', '7 tens'], a: 0, q: 'A player’s 40-yard dash time was <b>5.72</b> seconds. What is the value of the <b>7</b>?', hint: 'Find the 7. Is it right after the decimal point, or two places after?', why: 'The 7 is in the first place after the decimal point, the tenths place, so its value is 7 tenths. The 2 is in the hundredths place.' },
+    pv2: { t: 'num', a: 2.05, ph: 'Example: 1.25', q: 'Write this number as a decimal: <b>2 ones, 0 tenths, 5 hundredths</b>.', hint: 'Ones, then the decimal point, then tenths, then hundredths.', why: '2 ones, 0 tenths, 5 hundredths is 2.05. Leaving out the 0 gives 2.5, which is 2 ones and 5 tenths.' },
+
+    add1: { t: 'mc', o: ['0.62', '0.08', '8/110', '0.26'], a: 0, q: 'What is <b>' + F(6, 10) + ' + ' + F(2, 100) + '</b>?', hint: 'Change 6/10 to hundredths first: 6/10 = 60/100.', why: F(6, 10) + ' = ' + F(60, 100) + '. Then ' + F(60, 100) + ' + ' + F(2, 100) + ' = ' + F(62, 100) + ' = 0.62. 8/110 comes from adding the tops and the bottoms, but you can only add fractions with the same denominator.' },
+    add2: { t: 'num', a: 0.75, ph: 'Example: 0.25', q: 'What is <b>' + F(4, 10) + ' + ' + F(35, 100) + '</b>? Write your answer as a <b>decimal</b>.', hint: 'Change 4/10 to 40/100. Then add the hundredths.', why: F(4, 10) + ' = ' + F(40, 100) + '. ' + F(40, 100) + ' + ' + F(35, 100) + ' = ' + F(75, 100) + ' = 0.75. The answer 0.39 comes from adding 4 + 35 without changing the tenths to hundredths.' },
+
+    mon1: { t: 'num', a: 3.42, show: '$3.42', unit: 'dollars', ph: 'Example: 1.25', q: 'The GM counts the change in the snack stand jar: <b>3 one-dollar bills, 4 dimes and 2 pennies</b>. How much money is that in dollars?', hint: 'Dollars go before the point. Dimes are tenths. Pennies are hundredths.', why: '3 dollars, 4 dimes (4 tenths) and 2 pennies (2 hundredths) make $3.42. Writing $3.24 swaps the dimes and the pennies.' },
+    eq: { t: 'multi', o: ['4/10', '40/100', '4/100', '0.04'], a: [0, 1], q: 'Which <b>two</b> are equal to <b>0.4</b>?', hint: '0.4 is 4 tenths. How many hundredths is that?', why: '0.4 is 4 tenths, which is ' + F(4, 10) + '. 4 tenths is the same as 40 hundredths, or ' + F(40, 100) + ', just like 4 dimes is 40 cents. ' + F(4, 100) + ' and 0.04 are only 4 hundredths, like 4 pennies.', badge: 'decimalpro' },
+
+    c1: { t: 'num', a: 45, ph: 'Type the number', q: 'Look at the bar chart. How many <b>popcorn</b> snacks did the stand sell?', hint: 'Find the Popcorn bar. Read the number at the end of it.', why: 'The Popcorn bar ends at 45. The article only says popcorn was the winner; the chart gives the exact number.' },
+    c2: { t: 'num', a: 15, ph: 'Type the number', q: 'How many <b>more</b> popcorn snacks than pretzel snacks did the stand sell?', hint: 'Read both bars. Then subtract the smaller number from the bigger one.', why: 'Popcorn 45 − Pretzels 30 = 15 more. Adding the two bars (75) tells how many were sold together, not how many more.' },
+    c3: { t: 'mc', o: ['Nachos', 'Popcorn', 'Pretzels', 'Fruit cups'], a: 0, q: 'Which snack is shown in the <b>chart</b> but is <b>never named</b> in the article’s paragraphs?', hint: 'Check each snack. Is it in paragraphs 1 to 5, or only in the chart?', why: 'Nachos appear only in the chart. Popcorn, pretzels and fruit cups are all named in paragraphs 3, 4 and 5. The chart adds information the words leave out.' },
+
+    sup: { t: 'mc', o: ['It shows popcorn sold 45, more than any other snack.', 'It shows popcorn sold best at halftime.', 'It shows popcorn costs less than the other snacks.', 'It shows that fans said popcorn tastes the best.'], a: 0, q: 'Paragraph 3 says popcorn was “the clear winner.” How does the chart <b>support</b> that statement?', hint: 'What does the chart measure? Look at its title.', why: 'The chart counts snacks sold, and the Popcorn bar is the longest at 45. The chart does not show times, prices or what fans said, so the other choices can’t come from it.' },
+    tot: { t: 'num', a: 110, ph: 'Type the number', q: 'Use the chart. How many snacks did the stand sell <b>in all</b> at that game?', hint: 'Add all four bars.', why: '45 + 30 + 25 + 10 = 110 snacks. Forgetting the Nachos bar, the one the article never names, gives 85.' },
+    only: { t: 'multi', o: ['Exactly 30 pretzel snacks were sold.', 'Nachos sold 25.', 'Popcorn was the clear winner.', 'The Owls plan to make more popcorn next season.'], a: [0, 1], q: 'Which <b>two</b> pieces of information can you find <b>only in the chart</b>, not in the paragraphs?', hint: 'Check each choice. Can you find it in paragraphs 1 to 5, or only in the chart?', why: 'The exact numbers, 30 pretzels and 25 nachos, come only from the chart. “The clear winner” and the plan for next season are written in paragraphs 3 and 5.', badge: 'chartreader' },
+
+    u1: { t: 'num', a: 2, show: '$2', unit: 'dollars', ph: 'Type the amount', q: 'A pack of <b>5</b> wristbands costs <b>$10</b>. What is the price for <b>one</b> wristband?', hint: 'Divide the price by how many are in the pack: $10 ÷ 5.', why: '$10 ÷ 5 = $2 for one wristband. Check: 5 × $2 = $10. Subtracting 10 − 5 = 5 is the wrong operation.' },
+    u2: { t: 'num', a: 3, show: '$3', unit: 'dollars', ph: 'Type the amount', q: 'A <b>6</b>-pack of sports drinks costs <b>$18</b>. What is the price for <b>one</b> drink?', hint: 'Divide the price by how many are in the pack: $18 ÷ 6.', why: '$18 ÷ 6 = $3 for one drink. Check: 6 × $3 = $18. The answer $12 comes from subtracting 18 − 6 instead of dividing.' },
+
+    b1: { t: 'mc', keep: true, o: ['3 bars for $6', '8 bars for $40', 'Same price per bar'], a: 0, q: 'Granola bars come <b>3 for $6</b> or <b>8 for $40</b>. Which is the <b>better buy</b>?', hint: 'Find the price for one bar in each pack.', why: '3 for $6 is $6 ÷ 3 = $2 a bar. 8 for $40 is $40 ÷ 8 = $5 a bar. The smaller pack is the better buy. Picking the 8-pack just because it is bigger is the trap.' },
+    b2: { t: 'num', a: 72, show: '$72', unit: 'dollars', ph: 'Type the amount', q: 'The team needs <b>24</b> granola bars. You could buy <b>eight 3-packs</b> at <b>$6</b> each, or <b>three 8-packs</b> at <b>$40</b> each. How much do you <b>save</b> with the 3-packs?', hint: 'Find the cost each way: 8 × $6 and 3 × $40. Then subtract.', why: 'Eight 3-packs: 8 × $6 = $48. Three 8-packs: 3 × $40 = $120. $120 − $48 = $72 saved. Both ways give 24 bars, so the only difference is the price.' },
+    b3: { t: 'mc', keep: true, o: ['4 bottles for $12', '8 bottles for $16', 'Same price per bottle'], a: 1, q: 'Water bottles come <b>4 for $12</b> or <b>8 for $16</b>. Which is the <b>better buy</b>?', hint: 'Find the price for one bottle in each pack.', why: '4 for $12 is $12 ÷ 4 = $3 a bottle. 8 for $16 is $16 ÷ 8 = $2 a bottle. This time the bigger pack is the better buy. Always check the price for one.' },
+    b4: { t: 'mc', o: ['They cost the same, $7 for each football.', 'The 5-pack is cheaper for each football.', 'The 2-pack is cheaper for each football.', 'They cost the same, $5 for each football.'], a: 0, q: 'A <b>2</b>-pack of footballs costs <b>$14</b>. A <b>5</b>-pack costs <b>$35</b>. Which is true?', hint: 'Find the price for one football in each pack: $14 ÷ 2 and $35 ÷ 5.', why: '$14 ÷ 2 = $7 and $35 ÷ 5 = $7. Each football costs $7 either way, so neither pack is a better buy. Thinking the 5-pack must be cheaper because it is bigger is the trap.', badge: 'betterbuyer' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 12 · The Numbers Game</div><h2>The Numbers Game</h2>' +
+      '<p>Football runs on numbers: times, stats and prices. This week you’ll write numbers smaller than 1 as decimals, read the charts that come with an article and find the better buy for your team.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Decimal Pro.</b> Tenths, hundredths and money.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Chart Reader.</b> Read a chart that comes with an article.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Better Buyer.</b> Find the price for one and pick the better buy.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Decimal Pro</span></div><h2>Tenths</h2>' +
+      '<p>A <b>decimal</b> is another way to write a fraction with a denominator of 10 or 100. The first place after the decimal point is the <b>tenths</b> place. So ' + F(3, 10) + ' is written <b>0.3</b>.</p>' +
+      grid(30, '3 of 10 columns shaded') +
+      '<div class="callout">This whole grid is 1. It has 10 columns, so each column is ' + F(1, 10) + '. Three columns are shaded: ' + F(3, 10) + ' = <b>0.3</b>. Say it “three tenths.”</div>' +
+      '<div data-item="t1"></div><div data-item="t2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Decimal Pro</span></div><h2>Hundredths</h2>' +
+      '<p>The grid has <b>100</b> small squares, so each square is ' + F(1, 100) + ', one <b>hundredth</b>. Hundredths use <b>two places</b> after the decimal point.</p>' +
+      grid(47, '47 of 100 squares shaded') +
+      '<div class="callout">4 full columns (40) and 7 more squares are shaded: ' + F(47, 100) + ' = <b>0.47</b>. Say it “forty-seven hundredths.”</div>' +
+      '<div class="callout blue">Careful with small amounts: ' + F(5, 100) + ' = <b>0.05</b>. The 0 holds the tenths place, so the 5 lands in the hundredths place.</div>' +
+      '<div data-item="h1"></div><div data-item="h2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Decimal Pro</span></div><h2>Place Value</h2>' +
+      '<p>Each digit in a decimal has a place. Left of the point are the <b>ones</b>. Right of the point come the <b>tenths</b>, then the <b>hundredths</b>.</p>' +
+      '<div style="max-width:320px"><table style="border-collapse:collapse;width:100%;font-family:Arial;font-size:16px;text-align:center;margin:6px 0 12px"><tr style="background:#0A1F3D;color:#fff"><th style="padding:6px;border:1px solid #0A1F3D">Ones</th><th style="padding:6px;border:1px solid #0A1F3D">.</th><th style="padding:6px;border:1px solid #0A1F3D">Tenths</th><th style="padding:6px;border:1px solid #0A1F3D">Hundredths</th></tr><tr><td style="padding:6px;border:1px solid #0A1F3D;font-weight:bold">4</td><td style="padding:6px;border:1px solid #0A1F3D;font-weight:bold">.</td><td style="padding:6px;border:1px solid #0A1F3D;font-weight:bold">5</td><td style="padding:6px;border:1px solid #0A1F3D;font-weight:bold">6</td></tr></table></div>' +
+      '<div class="callout">In <b>4.56</b>: the 4 means 4 ones, the 5 means <b>5 tenths</b>, and the 6 means <b>6 hundredths</b>. If a place is empty, write a 0 there: 1 one and 3 hundredths is <b>1.03</b>.</div>' +
+      '<div data-item="pv1"></div><div data-item="pv2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Decimal Pro</span></div><h2>Tenths + Hundredths</h2>' +
+      '<p>To add tenths and hundredths, first change the tenths into hundredths. Every tenth is <b>10 hundredths</b>, so ' + F(3, 10) + ' = ' + F(30, 100) + '. Then add the hundredths.</p>' +
+      '<div class="callout"><b>' + F(3, 10) + ' + ' + F(4, 100) + '</b> = ' + F(30, 100) + ' + ' + F(4, 100) + ' = ' + F(34, 100) + ' = <b>0.34</b>.</div>' +
+      '<div class="callout red"><b>Watch out:</b> do not add the tops and the bottoms. ' + F(3, 10) + ' + ' + F(4, 100) + ' is <b>not</b> ' + F(7, 110) + '. Make the denominators the same first.</div>' +
+      '<div data-item="add1"></div><div data-item="add2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Decimal Pro</span></div><h2>Money Is Decimals</h2>' +
+      '<p>Money uses decimals every day. A dollar is 1 whole. A <b>dime</b> is ' + F(1, 10) + ' of a dollar, $0.10. A <b>penny</b> is ' + F(1, 100) + ' of a dollar, $0.01.</p>' +
+      '<div class="callout">2 dollars, 5 dimes and 3 pennies: dollars go before the point, dimes in the tenths place, pennies in the hundredths place. <b>$2.53</b>.</div>' +
+      '<div class="callout blue"><b>Same amount, two ways:</b> 3 dimes is the same as 30 pennies. That is why 0.3 = 0.30, and ' + F(3, 10) + ' = ' + F(30, 100) + '.</div>' +
+      '<div data-item="mon1"></div><div data-item="eq"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Chart Reader</span></div><h2>Reading the Chart</h2>' +
+      '<p>Many articles come with a <b>chart</b> or <b>table</b>. Read its <b>title</b> first to learn what it measures. Then match each bar to its label and read the number. A chart often gives exact numbers that the words leave out.</p>' +
+      '<div class="callout"><b>Chart steps:</b> 1. Read the title. 2. Find the label you need. 3. Read the number at the end of that bar. 4. To compare, subtract.</div>' +
+      PASSAGE + '<div data-item="c1"></div><div data-item="c2"></div><div data-item="c3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Chart Reader</span></div><h2>How the Chart Helps the Article</h2>' +
+      '<p>A chart and the paragraphs work as a team. The words explain <b>what happened and why</b>. The chart <b>supports</b> the words with exact numbers and can <b>add</b> facts the words never mention.</p>' +
+      '<div class="callout blue">Ask yourself: Which sentence does the chart prove? What can I learn <b>only</b> from the chart? What can I learn <b>only</b> from the words?</div>' +
+      PASSAGE + '<div data-item="sup"></div><div data-item="tot"></div><div data-item="only"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Better Buyer</span></div><h2>The Price for One</h2>' +
+      '<p>Stores sell things in packs of different sizes. To compare them, find the <b>price for one</b>, called the <b>unit price</b>. Divide the price by how many are in the pack.</p>' +
+      '<div class="callout">A 4-pack of socks costs $12. $12 ÷ 4 = <b>$3 for one pair</b>. Check: 4 × $3 = $12.</div>' +
+      '<div data-item="u1"></div><div data-item="u2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Better Buyer</span></div><h2>Bigger Is Not Always Better</h2>' +
+      '<p>Many people think the biggest pack is always the best deal. Not true! Find the price for one in each pack. The <b>lower price for one</b> is the <b>better buy</b>.</p>' +
+      '<div class="grid2"><div class="callout">2 hats for $10 is $5 a hat. 6 hats for $36 is $6 a hat. The <b>small pack</b> wins.</div><div class="callout blue">2 cones for $8 is $4 a cone. 6 cones for $18 is $3 a cone. The <b>big pack</b> wins.</div></div>' +
+      '<div data-item="b1"></div><div data-item="b2"></div><div data-item="b3"></div><div data-item="b4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 12 in the Books</h2>' +
+      '<ul><li>Tenths are the first place after the decimal point: ' + F(3, 10) + ' = 0.3.</li>' +
+      '<li>Hundredths are the second place: ' + F(47, 100) + ' = 0.47, and ' + F(5, 100) + ' = 0.05.</li>' +
+      '<li>To add tenths and hundredths, change the tenths to hundredths first: ' + F(3, 10) + ' + ' + F(4, 100) + ' = 0.34.</li>' +
+      '<li>In money, dimes are tenths of a dollar and pennies are hundredths.</li>' +
+      '<li>Read a chart’s title and labels first. A chart supports the words and can add exact numbers the words leave out.</li>' +
+      '<li>Find the price for one to pick the better buy. The bigger pack is not always cheaper.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice12.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L12', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

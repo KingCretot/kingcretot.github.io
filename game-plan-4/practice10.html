@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 10 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr, M = FO.mx;
+
+  var A = [
+    { s: 'Math', t: 'mc', o: ['1 3/5', '1 2/5', '2 3/5', '3 1/5'], a: 0, q: 'Each bar is 1 whole. What <b>mixed number</b> does the picture show?', pre: FO.bars(5, 8, { label: 'Each bar is cut into fifths' }), hint: 'Count the full bars. Then count the shaded fifths in the last bar.', why: 'One bar is full (1 whole), and 3 fifths of the next bar are shaded, so it shows ' + M(1, 3, 5) + '. 2 3/5 counts the second bar as a whole, but it is not full.' },
+    { s: 'Math', t: 'num', a: 19, unit: 'eighths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + M(2, 3, 8) + ' = ' + F('?', 8), hint: '2 wholes = 2 × 8 eighths. Then add the 3 extra eighths.', why: '2 × 8 = 16 eighths, and 16 + 3 = 19, so ' + M(2, 3, 8) + ' = ' + F(19, 8) + '. Writing 5 means you added 2 + 3 instead of changing the wholes into eighths.' },
+    { s: 'Math', t: 'mc', o: ['3 2/3', '2 2/3', '3 1/3', '4 2/3'], a: 0, q: 'Write ' + F(11, 3) + ' as a <b>mixed number</b>.', hint: 'Divide 11 by 3. The quotient is the wholes, and the remainder is the thirds left over.', why: '11 ÷ 3 = 3 with 2 left over, so ' + F(11, 3) + ' = ' + M(3, 2, 3) + '. 3 1/3 is only 10 thirds.' },
+    { s: 'Math', t: 'mc', o: ['5 5/6', '5 5/12', '6 5/6', '5 3/6'], a: 0, q: 'Add: ' + M(2, 1, 6) + ' + ' + M(3, 4, 6) + ' = ?', hint: 'Add the wholes: 2 + 3. Add the sixths: 1 + 4.', why: 'Wholes: 2 + 3 = 5. Sixths: 1 + 4 = 5. The sum is ' + M(5, 5, 6) + '. 5 5/12 comes from adding the denominators.' },
+    { s: 'Math', t: 'num', a: 4, unit: 'tenths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + M(6, 7, 10) + ' − ' + M(2, 3, 10) + ' = ' + M(4, '?', 10), hint: 'The wholes are done (6 − 2 = 4). Subtract the tenths: 7 − 3.', why: '7 − 3 = 4, so the answer is ' + M(4, 4, 10) + '. Writing 10 means you added the tenths instead of subtracting.' },
+    { s: 'Math', t: 'mc', o: ['5 7/8 hours', '5 7/16 hours', '6 7/8 hours', '5 3/8 hours'], a: 0, q: 'On a road trip, the family drove ' + M(3, 2, 8) + ' hours on the first day and ' + M(2, 5, 8) + ' hours on the second day. How many hours did they drive <b>in all</b>?', hint: '“In all” means add. Wholes: 3 + 2. Eighths: 2 + 5.', why: 'Wholes: 3 + 2 = 5. Eighths: 2 + 5 = 7. In all: ' + M(5, 7, 8) + ' hours. 5 3/8 comes from subtracting the eighths (5 − 2) instead of adding them.' },
+    { s: 'Math', t: 'mc', o: ['3 7/12 hours', '15 15/12 hours', '3 7/24 hours', '2 7/12 hours'], a: 0, q: 'The whole bus ride takes ' + M(9, 11, 12) + ' hours. The team has ridden ' + M(6, 4, 12) + ' hours so far. How many hours are <b>left</b>?', hint: '“Left” means subtract. Wholes: 9 − 6. Twelfths: 11 − 4.', why: 'Wholes: 9 − 6 = 3. Twelfths: 11 − 4 = 7. ' + M(3, 7, 12) + ' hours are left. 15 15/12 comes from adding the two times.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['A football museum', 'A long drive with Grandma', 'How to kick a football far', 'How to clean old objects'], a: 0, q: 'What <b>topic</b> do both texts share?', hint: 'What place are both texts about?', why: 'Text 1 tells about Marcus’s visit to a football museum, and Text 2 explains what is inside football museums. The drive with Grandma is only a small part of Text 1.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Old leather helmets are on display.', 'Grandma packed sandwiches.', 'Curators choose what to display.', 'Marcus’s kick would have gone 31 yards.'], a: 0, q: 'Which detail appears in <b>both</b> texts?', hint: 'Check each choice in Text 1, then in Text 2.', why: 'Text 1 tells about a glass case of old leather helmets, and Text 2 says visitors can see how helmets changed from soft leather to hard plastic. The sandwiches and the 31 yards are only in Text 1. Curators are only in Text 2.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Text 2 gives facts about football museums, while Text 1 tells about one boy’s visit.', 'Text 2 tells about one boy’s visit, while Text 1 gives facts about football museums.', 'Text 2 explains how to make a helmet, while Text 1 explains how to kick.', 'Text 2 is about a baseball museum, while Text 1 is about a football museum.'], a: 0, q: 'How is the author’s <b>focus</b> in Text 2 different from the focus in Text 1?', hint: 'What are most of the sentences in each text about: one person’s day, or facts about museums?', why: 'Text 1 is a short story about Marcus and Grandma Rosa at the museum. Text 2 is an article with facts about what football museums have and who cares for the objects. The choice that switches the two gets it backward.' },
+
+    { s: 'Money', t: 'num', a: 97.5, show: '$97.50', unit: 'dollars', ph: 'Example: 12.50', q: 'For a trip to the playoff game, gas costs <b>$42.00</b>, food costs <b>$31.50</b> and tickets cost <b>$24.00</b>. What is the <b>total</b>?', hint: 'Add all three costs. Line up the decimal points.', why: '$42.00 + $31.50 + $24.00 = $97.50. Leaving out one cost would make the total too small.' },
+    { s: 'Money', t: 'num', a: 25.75, show: '$25.75', unit: 'dollars', ph: 'Example: 12.50', q: 'The trip budget is <b>$90</b>. The family spends <b>$64.25</b>. How much money is <b>left</b>?', hint: 'Subtract: $90.00 − $64.25.', why: '$90.00 − $64.25 = $25.75. Check: $64.25 + $25.75 = $90.00.' },
+    { s: 'Money', t: 'mc', keep: true, o: ['Under the budget, with $6 left', 'Over the budget, by $6', 'Exactly on the budget'], a: 0, q: 'The trip budget is <b>$75</b>. The plan: gas <b>$28</b>, food <b>$26</b>, parking <b>$15</b>. Is the plan under or over the budget?', hint: 'Add all three costs, then compare the total to $75.', why: '$28 + $26 + $15 = $69. That is $6 less than $75, so the plan is under the budget with $6 left.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['1 3/4', '1 1/4', '2 3/4', '3 1/4'], a: 0, q: 'Each bar is 1 whole. What mixed number is <b>shaded</b> in the picture?', pre: FO.bars(4, 7, { label: 'Each bar is cut into fourths' }), hint: 'Count the full bars. Then count the shaded fourths in the last bar.', why: 'One bar is full (1 whole), and 3 fourths of the next bar are shaded, so it shows ' + M(1, 3, 4) + '. 2 3/4 counts the second bar as a whole, but it is not full.' },
+    { s: 'Math', t: 'num', a: 21, unit: 'fifths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + M(4, 1, 5) + ' = ' + F('?', 5), hint: '4 wholes = 4 × 5 fifths. Then add the 1 extra fifth.', why: '4 × 5 = 20 fifths, and 20 + 1 = 21, so ' + M(4, 1, 5) + ' = ' + F(21, 5) + '. Writing 5 means you added 4 + 1 instead of changing the wholes into fifths.' },
+    { s: 'Math', t: 'mc', o: ['3 2/5', '2 2/5', '2 3/5', '4 2/5'], a: 0, q: 'Write ' + F(17, 5) + ' as a <b>mixed number</b>.', hint: 'Divide 17 by 5. The quotient is the wholes, and the remainder is the fifths left over.', why: '17 ÷ 5 = 3 with 2 left over, so ' + F(17, 5) + ' = ' + M(3, 2, 5) + '. 2 3/5 has the whole number and the leftover switched.' },
+    { s: 'Math', t: 'mc', o: ['5 7/10', '5 7/20', '6 7/10', '5 3/10'], a: 0, q: 'Add: ' + M(1, 2, 10) + ' + ' + M(4, 5, 10) + ' = ?', hint: 'Add the wholes: 1 + 4. Add the tenths: 2 + 5.', why: 'Wholes: 1 + 4 = 5. Tenths: 2 + 5 = 7. The sum is ' + M(5, 7, 10) + '. 5 7/20 comes from adding the denominators.' },
+    { s: 'Math', t: 'num', a: 5, unit: 'twelfths', ph: 'Type the number', q: 'Fill in the missing numerator: ' + M(8, 11, 12) + ' − ' + M(3, 6, 12) + ' = ' + M(5, '?', 12), hint: 'The wholes are done (8 − 3 = 5). Subtract the twelfths: 11 − 6.', why: '11 − 6 = 5, so the answer is ' + M(5, 5, 12) + '. Writing 17 means you added the twelfths instead of subtracting.' },
+    { s: 'Math', t: 'mc', o: ['3 2/3 hours', '3 2/6 hours', '4 2/3 hours', '1 hour'], a: 0, q: 'The team bus drove ' + M(2, 1, 3) + ' hours before the rest stop and ' + M(1, 1, 3) + ' hours after it. How many hours did the bus drive <b>in all</b>?', hint: '“In all” means add. Wholes: 2 + 1. Thirds: 1 + 1.', why: 'Wholes: 2 + 1 = 3. Thirds: 1 + 1 = 2. In all: ' + M(3, 2, 3) + ' hours. 1 hour comes from subtracting, but “in all” means add.' },
+    { s: 'Math', t: 'mc', o: ['2 5/8 hours', '10 9/8 hours', '2 5/16 hours', '3 5/8 hours'], a: 0, q: 'A road trip to the beach takes ' + M(6, 7, 8) + ' hours. The family has driven ' + M(4, 2, 8) + ' hours so far. How many hours are <b>left</b>?', hint: '“Left” means subtract. Wholes: 6 − 4. Eighths: 7 − 2.', why: 'Wholes: 6 − 4 = 2. Eighths: 7 − 2 = 5. ' + M(2, 5, 8) + ' hours are left. 10 9/8 comes from adding the two times.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Tips for long car trips', 'How to pack a car trunk', 'Why gas stations sell food', 'How to win a stretching contest'], a: 0, q: 'What <b>topic</b> do both articles share?', hint: 'Read both titles and first sentences. What kind of trip are both about?', why: 'Both articles give tips for long car rides: Text 1 about snacks and Text 2 about moving your body. Packing the trunk and gas station food are only small details in Text 1.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Drinking water is important on a trip.', 'Food at gas stations often costs more.', 'Stop about every two hours to move around.', 'Apple slices are a smart snack.'], a: 0, q: 'Which detail appears in <b>both</b> articles?', hint: 'Check each choice in Text 1, then in Text 2.', why: 'Text 1 says a water bottle keeps everyone drinking water, and Text 2 says “Remember to drink water, too.” Gas station prices and apple slices are only in Text 1. Stopping every two hours is only in Text 2.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Text 1 focuses on packing food, and Text 2 focuses on moving your body.', 'Text 1 focuses on moving your body, and Text 2 focuses on packing food.', 'Text 1 focuses on rest stops, and Text 2 focuses on coolers.', 'Both texts focus only on drinking water.'], a: 0, q: 'How is the author’s <b>focus</b> in Text 1 different from the focus in Text 2?', hint: 'Ask what most of the sentences in each text are about.', why: 'Most of Text 1 is about snacks and how to pack them. Most of Text 2 is about stretching and moving at rest stops. Water is in both, but it is only one detail, not the focus of either.' },
+
+    { s: 'Money', t: 'num', a: 93.5, show: '$93.50', unit: 'dollars', ph: 'Example: 12.50', q: 'For a trip to the championship game, gas costs <b>$36.50</b>, food costs <b>$27.00</b> and tickets cost <b>$30.00</b>. What is the <b>total</b>?', hint: 'Add all three costs. Line up the decimal points.', why: '$36.50 + $27.00 + $30.00 = $93.50. Leaving out one cost would make the total too small.' },
+    { s: 'Money', t: 'num', a: 27.4, show: '$27.40', unit: 'dollars', ph: 'Example: 12.50', q: 'The trip budget is <b>$80</b>. The family spends <b>$52.60</b>. How much money is <b>left</b>?', hint: 'Subtract: $80.00 − $52.60.', why: '$80.00 − $52.60 = $27.40. Check: $52.60 + $27.40 = $80.00.' },
+    { s: 'Money', t: 'mc', keep: true, o: ['Under the budget, with $5 left', 'Over the budget, by $5', 'Exactly on the budget'], a: 1, q: 'The trip budget is <b>$100</b>. The plan: gas <b>$40</b>, food <b>$38</b>, tickets <b>$27</b>. Is the plan under or over the budget?', hint: 'Add all three costs, then compare the total to $100.', why: '$40 + $38 + $27 = $105. That is $5 more than $100, so the plan is over the budget. Something has to be cut.' }
+  ];
+
+  var PA = '<div class="passage"><h4>Text 1: A Trip to the Football Museum</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Marcus had wanted to visit the football museum for a long time. At last, Grandma Rosa packed sandwiches, and they drove two hours to get there.</p>' +
+    '<p><span class="pn">2</span>Inside, Marcus stared at a glass case full of old leather helmets. “They look like soft hats!” he said. Grandma laughed. “Players wore those long before I was born.”</p>' +
+    '<p><span class="pn">3</span>Next, Marcus tried the kicking booth. A screen showed how far his kick would have gone on a real field: 31 yards. On the drive home, he fell asleep holding his museum ticket.</p>' +
+    '<h4 style="margin-top:18px">Text 2: What Is Inside a Football Museum?</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>A football museum is a place where people learn about the history of the game. Many museums show old equipment. Visitors can see how helmets changed from soft leather to hard plastic with face masks.</p>' +
+    '<p><span class="pn">2</span>Many football museums also have hands-on exhibits. Visitors can test their throwing, kicking or catching skills. Some exhibits use screens to show how a player’s body moves.</p>' +
+    '<p><span class="pn">3</span>Museum workers called curators choose what to display. They care for old objects so that people can enjoy them for many years.</p></div>';
+  var PB = '<div class="passage"><h4>Text 1: Smart Snacks for the Road</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Long car rides can make travelers hungry. Packing snacks before you leave saves time and money, because food at gas stations often costs more.</p>' +
+    '<p><span class="pn">2</span>Good road snacks are easy to eat and not messy. Apple slices, cheese sticks, crackers and trail mix are smart choices. A refillable water bottle keeps everyone drinking water without buying new bottles.</p>' +
+    '<p><span class="pn">3</span>Pack your snacks in a small cooler or bag and keep it where you can reach it. That way, no one has to dig through the trunk when they get hungry.</p>' +
+    '<h4 style="margin-top:18px">Text 2: Keep Moving on Long Drives</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Sitting in a car for hours can make your body feel stiff and tired. Many travel experts suggest stopping about every two hours to move around.</p>' +
+    '<p><span class="pn">2</span>At a rest stop, try a few simple stretches. Reach your arms high, touch your toes and walk a lap around the parking area. Even five minutes of moving can help you feel more awake.</p>' +
+    '<p><span class="pn">3</span>Remember to drink water, too. Your body needs water even when you are just sitting.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 10, title: 'Road Trip', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w10win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 13: Trade Deadline · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  // Small table for the dash times and other lists.
+  function table(head, rows) {
+    var th = 'style="text-align:left;padding:6px 10px;border-bottom:2px solid #0A1F3D;font-size:15px"', td = 'style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px"';
+    return '<div style="max-width:320px;margin:6px 0 10px"><table style="width:100%;border-collapse:collapse;background:#FFFFFF">' +
+      '<tr>' + head.map(function (h) { return '<th ' + th + '>' + h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td ' + td + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+
+  var PASSAGE = '<div class="passage"><h4>Trade Day at the Card Show</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Jada and her grandpa carried a box of football cards into the community center for the big card show. Grandpa also brought a portable table that folded up small enough to carry under one arm.</p>' +
+    '<p><span class="pn">2</span>Across the room, a retired kicker was signing autographs. A large audience stood around the stage. Jada could hear them cheer every time he signed a card.</p>' +
+    '<p><span class="pn">3</span>Jada wanted to trade her favorite quarterback card, but one corner was bent. “I was careless when I shoved it in my backpack,” she sighed. Grandpa said, “Tell people about the bent corner. An honest trade is a fair trade.”</p>' +
+    '<p><span class="pn">4</span>A boy named Tomás held the card up to the light. The crease was clearly visible, but he still wanted it. The back of the card had the quarterback’s biography, the story of his life from his first game as a kid to his last game as a pro. Tomás traded two of his cards for it, and both kids were happy.</p>' +
+    '<p><span class="pn">5</span>On the way out, Jada picked up a flyer with a preview of the next card show: a list of the players who would be coming. She felt hopeful. She was thankful that Grandpa had taught her to trade the right way.</p></div>';
+
+  var items = {
+    c1: { t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 0, q: 'Finish the sentence: <b>0.6</b> is ___ <b>0.58</b>.', hint: 'Write 0.6 with two digits after the point: 0.60. Then compare 60 hundredths and 58 hundredths.', why: '0.6 = 0.60, and 60 hundredths is more than 58 hundredths, so 0.6 > 0.58. The number 58 looks bigger than 6, but you must line up the decimal points first.' },
+    c2: { t: 'mc', o: ['0.4', '0.35', '0.38', '0.09'], a: 0, q: 'Which decimal is the <b>greatest</b>?', hint: 'Give every number two digits after the point: 0.40, 0.35, 0.38, 0.09.', why: 'In hundredths they are 0.40, 0.35, 0.38 and 0.09. 40 hundredths is the most, so 0.4 is the greatest. 0.38 is tempting because it has more digits, but 4 tenths beats 3 tenths.' },
+
+    o1: { t: 'order', items: ['0.07', '0.27', '0.3', '0.72'], q: 'Put these decimals in order from <b>least to greatest</b>: 0.3, 0.72, 0.07, 0.27', hint: 'Write each one in hundredths: 0.30, 0.72, 0.07, 0.27.', why: 'In hundredths: 0.07, 0.27, 0.30, 0.72. So the order is 0.07, 0.27, 0.3, 0.72. Don’t put 0.3 first just because it is short: it is 30 hundredths.' },
+    o2: { t: 'mc', o: ['Lena', 'Malik', 'Sofia', 'Theo'], a: 0, pre: table(['Player', '40-yard dash'], [['Malik', '5.2 seconds'], ['Lena', '5.09 seconds'], ['Theo', '5.25 seconds'], ['Sofia', '5.18 seconds']]), q: 'Your scouts timed four players in the 40-yard dash. The <b>fastest</b> player has the <b>least</b> time. Who is fastest?', hint: 'All the times start with 5. Write them in hundredths: 5.20, 5.09, 5.25, 5.18.', why: '5.09 is the least time (5 and 9 hundredths), so Lena is fastest. Malik’s 5.2 looks short, but it is really 5.20, which is more than 5.09.' },
+
+    f1: { t: 'mc', o: ['0.09', '0.9', '9.0', '0.19'], a: 0, q: 'Which decimal equals ' + FO.fr(9, 100) + '?', hint: 'Hundredths need two digits after the decimal point.', why: '9/100 is 9 hundredths, so it needs two places: 0.09. 0.9 is 9 tenths, which is 90/100.' },
+    f2: { t: 'sort', bins: ['Equals 0.6', 'Does not equal 0.6'], items: [['6/10', 0], ['60/100', 0], ['0.60', 0], ['6/100', 1], ['0.06', 1], ['16/100', 1]], q: 'Matchmaker time. Sort each number: does it <b>equal 0.6</b> or not?', hint: '0.6 is 6 tenths. 6 tenths is the same as 60 hundredths.', why: '0.6 = 6/10 = 60/100 = 0.60. But 6/100 and 0.06 are only 6 hundredths, and 16/100 is 0.16.' },
+
+    x1: { t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 1, q: 'Finish the sentence: <b>' + FO.fr(45, 100) + '</b> is ___ <b>0.5</b>.', hint: 'Change the fraction to a decimal first. Then write 0.5 in hundredths.', why: '45/100 = 0.45, and 0.5 = 0.50. 45 hundredths is less than 50 hundredths, so 45/100 < 0.5. The 45 looks bigger than the 5, but the places are different.' },
+    x2: { t: 'mc', keep: true, o: ['8/10', '0.82', 'They are equal'], a: 1, q: 'Which is <b>greater</b>: ' + FO.fr(8, 10) + ' or <b>0.82</b>?', hint: '8/10 is 0.8. Write it in hundredths.', why: '8/10 = 0.8 = 0.80. 0.82 is 2 hundredths more than 0.80, so 0.82 is greater. They are close, but not equal.' },
+
+    n1: { t: 'num', a: 0.7, pre: FO.numline(10, 1, [{ n: 7, label: '?' }], { w: 520 }), q: 'This number line goes from 0 to 1 in <b>tenths</b>. What decimal does the dot show?', ph: 'Type a decimal, like 0.5', hint: 'Count the small jumps from 0 to the dot. Each jump is 0.1.', why: 'The dot is 7 jumps from 0, and each jump is one tenth, so the dot shows 0.7 (7/10). If you got 0.3, you counted back from 1 instead of forward from 0.' },
+    n2: { t: 'mc', o: ['0.65', '0.56', '6.5', '0.75'], a: 0, pre: FO.numline(10, 1, [{ n: 6.5, label: '?' }], { w: 520 }), q: 'The dot is <b>halfway</b> between 0.6 and 0.7. Which decimal does it show?', hint: 'Write 0.6 and 0.7 in hundredths: 0.60 and 0.70. What is halfway between 60 and 70?', why: '0.60 and 0.70 are 60 and 70 hundredths. Halfway is 65 hundredths, so the dot shows 0.65. 0.56 mixes up the digits, and 6.5 is much bigger than 1.', badge: 'matchmaker' },
+
+    r1: { t: 'mc', o: ['Able to be carried', 'Able to be seen', 'Very heavy', 'Able to be heard'], a: 0, q: 'In paragraph 1, what does <b>portable</b> mean?', hint: 'Find the root port and think about what it means. Read the rest of the sentence too.', why: 'Port means carry, and the table folded up “small enough to carry under one arm.” So portable means able to be carried. Able to be seen is the root vis, not port.' },
+    r2: { t: 'mc', o: ['A written story of a person’s life', 'A person’s signature', 'A picture of a player', 'A list of game scores'], a: 0, q: 'In paragraph 4, what does <b>biography</b> mean?', hint: 'Find the two roots, bio and graph. Then read the words right after biography.', why: 'Bio means life and graph means write, and the story says it is “the story of his life.” A signature is an autograph, which is what the kicker was signing in paragraph 2.' },
+    r3: { t: 'sort', bins: ['See (vis)', 'Hear (aud)'], items: [['visible', 0], ['vision', 0], ['television', 0], ['audience', 1], ['audio', 1], ['auditorium', 1]], q: 'Sort each word by its root. Does it have to do with <b>seeing</b> or <b>hearing</b>?', hint: 'Look for vis (see) or aud (hear) inside each word.', why: 'Visible, vision and television all have vis, which means see. Audience, audio and auditorium all have aud, which means hear. In paragraph 2, the audience is the crowd Jada could hear cheering.' },
+
+    a1: { t: 'mc', o: ['Without care', 'Full of care', 'Cared for again', 'Cared for before'], a: 0, q: 'In paragraph 3, Jada says she was <b>careless</b>. What does careless mean?', hint: 'Find the suffix in careless and think about what it means. What did Jada do to the card?', why: 'The suffix -less means without, so careless means without care. Jada shoved the card in her backpack and bent it. Full of care would be careful, with the suffix -ful.' },
+    a2: { t: 'multi', o: ['hopeful', 'thankful', 'careless', 'preview'], a: [0, 1], q: 'Which <b>two</b> words from the story have a suffix that means <b>full of</b>?', hint: 'Look for the suffix -ful at the end of a word.', why: 'Hopeful means full of hope, and thankful means full of thanks. Careless has -less, which means without, and preview has the prefix pre-.' },
+    a3: { t: 'mc', o: ['A look at something before it happens', 'A look back at something that already happened', 'A second look at the same thing', 'A show that will not happen'], a: 0, q: 'In paragraph 5, Jada picks up a flyer with a <b>preview</b> of the next card show. What does preview mean?', hint: 'Find the prefix in preview and think about what it means. Is the next card show in the past or the future?', why: 'Pre- means before, and the flyer lists the players “who would be coming,” so it is a look at the show before it happens. A second look would be a review, with the prefix re-.', badge: 'rootfinder' },
+
+    g1: { t: 'sort', bins: ['Good (a thing)', 'Service (work for someone)'], items: [['A football', 0], ['A team hat', 0], ['A water bottle', 0], ['Mowing a lawn', 1], ['Washing the team van', 1], ['Teaching someone to throw a spiral', 1]], q: 'Sort each one: is it a <b>good</b> or a <b>service</b>?', hint: 'Can you hold it in your hands? Then it is a good. Is it a job someone does? Then it is a service.', why: 'A football, a hat and a water bottle are things you can hold, so they are goods. Mowing, washing and teaching are work someone does for you, so they are services.' },
+    g2: { t: 'num', a: 6, show: '$6', unit: 'dollars', q: 'Leo trades <b>3 cards</b> worth <b>$2 each</b> for <b>1 card</b> worth <b>$5</b>. What is the <b>total value</b> of the cards Leo gives away?', ph: 'Type the amount', hint: 'Add the value of all 3 cards: $2 + $2 + $2.', why: '3 × $2 = $6, so Leo gives away $6 of value. $5 is the value of the card he gets back, not the cards he gives.' },
+    g3: { t: 'mc', o: ['Leo gives $1 more value than he gets.', 'Leo gets $1 more value than he gives.', 'Both sides have the same value.', 'Leo gives $5 more value than he gets.'], a: 0, q: 'Use the same trade. Leo gives $6 of cards and gets a $5 card. Which is true?', hint: 'Compare $6 and $5. Which side is bigger?', why: 'Leo gives $6 and gets $5. $6 − $5 = $1, so Leo gives $1 more than he gets. The trade is close, but not equal.' },
+
+    h1: { t: 'mc', o: ['Sell the tomatoes for money, then use the money to buy cleats.', 'Keep asking the shoe store to take tomatoes.', 'Give the tomatoes away and hope for cleats.', 'Wait until the shoe store starts selling tomatoes.'], a: 0, q: 'Ava grows tomatoes. She wants new cleats, but the shoe store does not want tomatoes. What is the <b>best</b> way for Ava to get the cleats?', hint: 'Who would pay money for tomatoes? What can Ava do with that money?', why: 'Ava can sell tomatoes to people who want them and use the money at any store. That is why money makes trading easier. Asking the shoe store again will not work, because the store does not want tomatoes.' },
+    h2: { t: 'num', a: 4, unit: 'bags', q: 'You want a jersey that costs <b>$12</b>. Mr. Lee will pay you <b>$3</b> for each bag of leaves you rake. How many bags must you rake to earn <b>$12</b>?', ph: 'Type the number', hint: 'How many groups of $3 make $12? Find 12 ÷ 3.', why: '12 ÷ 3 = 4, so you rake 4 bags. Check: $3 + $3 + $3 + $3 = $12. You did a service (raking) to earn money, then the money buys the jersey.' },
+    h3: { t: 'mc', o: ['A $4 cap for 2 wristbands worth $2 each', 'A $10 ball for a $3 keychain', 'A $6 poster for 2 stickers worth $1 each', 'An $8 shirt for 3 pencils worth $2 each'], a: 0, q: 'Both people agree to each trade, and nobody is tricked. Which trade is fair because <b>both sides have the same value</b>?', hint: 'Find the total value on each side. Multiply when there is more than one item.', why: '2 wristbands × $2 = $4, the same as the $4 cap. The shirt trade is tempting, but 3 × $2 = $6, not $8. The other trades are far apart.', badge: 'fairtrader' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 13 · Trade Deadline</div><h2>Trade Deadline</h2>' +
+      '<p>It’s the trade deadline, the last chance for GMs to make deals. A smart GM compares numbers carefully, reads every word of the deal and makes sure every trade is fair.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Matchmaker.</b> Compare, order and match decimals and fractions.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Root Finder.</b> Use Greek and Latin roots, plus prefixes and suffixes, to unlock words.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Fair Trader.</b> Trade goods and services, and spot a fair deal.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Matchmaker</span></div><h2>Line Up the Decimal Points</h2>' +
+      '<p>To compare decimals, line up the <b>decimal points</b>. Compare the ones, then the <b>tenths</b>, then the <b>hundredths</b>. If one number is shorter, add a zero at the end: <b>0.7 = 0.70</b>. A zero at the end does not change the value.</p>' +
+      '<div class="grid2">' + FO.grid100(47, { label: '0.47 (47 hundredths)', w: 170 }) + FO.grid100(70, { label: '0.7 = 0.70 (70 hundredths)', w: 170 }) + '</div>' +
+      '<div class="callout"><b>0.47 or 0.7?</b> Write 0.7 as 0.70. 70 hundredths is more than 47 hundredths, so <b>0.7 > 0.47</b>. More digits does not mean bigger.</div>' +
+      '<div data-item="c1"></div><div data-item="c2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Matchmaker</span></div><h2>Put Them in Order</h2>' +
+      '<p>To order decimals, write them all with the <b>same number of digits</b> after the point. Then they are easy to line up, just like whole numbers.</p>' +
+      '<div class="callout blue"><b>Order 0.6, 0.06 and 0.65 from least to greatest.</b> Write them in hundredths: 0.60, 0.06, 0.65. Now compare 60, 6 and 65: <b>0.06, 0.6, 0.65</b>.</div>' +
+      '<div class="callout"><b>Times work the same way.</b> In a race, the <b>least</b> time is the <b>fastest</b>.</div>' +
+      '<div data-item="o1"></div><div data-item="o2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Matchmaker</span></div><h2>Decimal Matchmaker</h2>' +
+      '<p>Every tenths or hundredths fraction has a decimal match. <b>One</b> digit after the point means <b>tenths</b>. <b>Two</b> digits after the point means <b>hundredths</b>.</p>' +
+      FO.grid100(30, { label: '3 of 10 columns = 30 of 100 squares', w: 170 }) +
+      '<div class="callout"><b>' + FO.fr(3, 10) + ' = 0.3 = 0.30 = ' + FO.fr(30, 100) + '</b>. But ' + FO.fr(3, 100) + ' = <b>0.03</b>, only 3 small squares. Watch where the digit sits.</div>' +
+      '<div data-item="f1"></div><div data-item="f2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Matchmaker</span></div><h2>Fractions vs. Decimals</h2>' +
+      '<p>To compare a fraction and a decimal, make them match first. Change the fraction to a decimal, write both in hundredths, then compare.</p>' +
+      '<div class="callout blue"><b>' + FO.fr(3, 10) + ' or 0.25?</b> ' + FO.fr(3, 10) + ' = 0.3 = 0.30. 30 hundredths is more than 25 hundredths, so <b>' + FO.fr(3, 10) + ' > 0.25</b>.</div>' +
+      '<div data-item="x1"></div><div data-item="x2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Matchmaker</span></div><h2>On the Number Line</h2>' +
+      '<p>A number line from 0 to 1 can be cut into <b>10 equal jumps</b>. Each jump is <b>0.1</b>, or ' + FO.fr(1, 10) + '. Count the jumps from 0 to find the decimal.</p>' +
+      FO.numline(10, 1, [{ n: 3, label: '0.3' }], { w: 520 }) +
+      '<div class="callout">This dot is 3 jumps from 0, so it shows <b>0.3</b>, which matches ' + FO.fr(3, 10) + '. Numbers farther to the <b>right</b> are greater.</div>' +
+      FO.numline(10, 2, [{ n: 14, label: '1.4' }], { w: 520 }) +
+      '<div class="callout blue">A number line can go past 1. Past 1, keep counting jumps. This dot is 4 jumps past 1, so it shows <b>1.4</b>.</div>' +
+      '<div data-item="n1"></div><div data-item="n2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Root Finder</span></div><h2>Roots Unlock Words</h2>' +
+      '<p>Many English words are built from old Greek and Latin parts called <b>roots</b>. If you know the root, you can often figure out a new word. Then check your guess with the words around it.</p>' +
+      '<div class="callout"><b>port</b> = carry · <b>graph</b> = write · <b>bio</b> = life · <b>tele</b> = far · <b>vis</b> = see · <b>aud</b> = hear<br>Example: a <b>telescope</b> helps you see things that are <b>far</b> away.</div>' +
+      PASSAGE + '<div data-item="r1"></div><div data-item="r2"></div><div data-item="r3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Root Finder</span></div><h2>Prefixes and Suffixes</h2>' +
+      '<p>A <b>prefix</b> is added to the <b>front</b> of a word. A <b>suffix</b> is added to the <b>end</b>. Each one changes the meaning in a way you can learn.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Prefixes:</b> <b>re-</b> = again (redo) · <b>un-</b> = not (unlucky) · <b>pre-</b> = before (pregame)</div><div class="callout"><b>Suffixes:</b> <b>-ful</b> = full of (joyful) · <b>-less</b> = without (endless)</div></div>' +
+      PASSAGE + '<div data-item="a1"></div><div data-item="a2"></div><div data-item="a3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Fair Trader</span></div><h2>What Is a Trade?</h2>' +
+      '<p>A <b>trade</b> is when two people swap without using money. You can trade <b>goods</b>, which are things you can hold, or <b>services</b>, which are jobs you do for someone. The <b>value</b> of something is what it is worth.</p>' +
+      '<div class="callout"><b>Is it equal?</b> Sam trades 2 cards worth $3 each for 1 card worth $6. Sam gives $3 + $3 = $6 and gets $6. Both sides have the <b>same value</b>.</div>' +
+      '<div data-item="g1"></div><div data-item="g2"></div><div data-item="g3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Fair Trader</span></div><h2>Fair Trades and Money</h2>' +
+      '<p>A trade is <b>fair</b> when both people agree, nobody is tricked, and both sides have the same value. If someone hides a problem, like a torn card, the trade is not fair.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>The trading problem:</b> to trade, you must find someone who has what you want <b>and</b> wants what you have. That can take a long time.</div><div class="callout"><b>Money fixes it:</b> sell what you have to anyone who wants it, then use the money to buy what you want from anyone.</div></div>' +
+      '<div data-item="h1"></div><div data-item="h2"></div><div data-item="h3"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 13 in the Books</h2>' +
+      '<ul><li>To compare or order decimals, line up the decimal points and write them all in hundredths: 0.7 = 0.70.</li>' +
+      '<li>One digit after the point is tenths, two digits is hundredths: 3/10 = 0.3, but 3/100 = 0.03.</li>' +
+      '<li>To compare a fraction and a decimal, change the fraction to a decimal first.</li>' +
+      '<li>On a number line from 0 to 1 cut into tenths, each jump is 0.1.</li>' +
+      '<li>Roots, prefixes and suffixes unlock new words: port = carry, graph = write, bio = life, tele = far, vis = see, aud = hear, re- = again, un- = not, pre- = before, -ful = full of, -less = without.</li>' +
+      '<li>A fair trade has equal value, both people agree and nobody is tricked. Money makes trading easier.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice13.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L13', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

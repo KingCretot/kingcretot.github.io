@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 8: Two-Minute Drill · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+  var SIGNS = ['is greater than', 'is less than', 'is equal to'];
+
+  var PASSAGE = '<div class="passage"><h4>The Two-Minute Drill</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>With two minutes left, the Rockets were behind by four points. The crowd was so loud you could hear it on the moon. Rosa Delgado buckled her chin strap and jogged onto the field.</p>' +
+    '<p><span class="pn">2</span>Rosa was the quarterback, and her heart was a drum, pounding in her chest. The scoreboard clock stared down at her, counting every second. In the huddle, she looked at each teammate. “Keep your cool,” she told them. “We practiced this.”</p>' +
+    '<p><span class="pn">3</span>On the first play, Rosa threw a short pass to Darnell. He caught the ball and stepped out of bounds to stop the clock. On the next play, Darnell ran down the sideline as fast as a cheetah. Rosa threw the ball, and it dropped right into his hands.</p>' +
+    '<p><span class="pn">4</span>With ten seconds left, Rosa handed the ball to Kofi. He pushed forward into the end zone. The Rockets won!</p>' +
+    '<p><span class="pn">5</span>After the game, Rosa’s smile was a mile wide. “That was a piece of cake,” Kofi joked, even though it was the hardest drive of the season.</p></div>';
+
+  var items = {
+    sd1: { t: 'mc', keep: true, o: SIGNS, a: 1, q: 'Which words make this true? ' + F(3, 6) + ' ___ ' + F(5, 6), hint: 'The denominators match, so the pieces are the same size. Compare the numerators.', why: 'Both fractions are in sixths. 3 sixths is fewer pieces than 5 sixths, so ' + F(3, 6) + ' &lt; ' + F(5, 6) + '. The open side of the &lt; sign faces ' + F(5, 6) + ', the bigger fraction.' },
+    sd2: { t: 'mc', keep: true, o: ['Ava', 'Ben', 'They ran the same distance'], a: 1, q: 'In warm-ups, Ava ran ' + F(7, 10) + ' of a mile. Ben ran ' + F(9, 10) + ' of a mile. Who ran <b>farther</b>?', hint: 'Both are tenths. Which has more tenths?', why: '9 tenths is more than 7 tenths, so Ben ran farther: ' + F(9, 10) + ' &gt; ' + F(7, 10) + '.' },
+
+    sn1: { t: 'mc', keep: true, o: SIGNS, a: 1, q: 'Which words make this true? ' + F(3, 8) + ' ___ ' + F(3, 4), pre: FO.bar(8, 3, { w: 280, label: '3/8' }) + FO.bar(4, 3, { w: 280, label: '3/4' }), hint: 'Same numerator. Which pieces are bigger, eighths or fourths?', why: 'Both have 3 pieces. Fourths are bigger pieces than eighths, so ' + F(3, 8) + ' &lt; ' + F(3, 4) + '. The common mistake is thinking ' + F(3, 8) + ' is bigger because 8 is a bigger number.' },
+    sn2: { t: 'mc', o: ['1/3', '1/5', '1/8', '1/12'], a: 0, q: 'Which fraction is the <b>greatest</b>?', hint: 'All have 1 piece. The fewer parts the whole is cut into, the bigger each piece.', why: 'A whole cut into 3 parts has the biggest pieces, so ' + F(1, 3) + ' is the greatest. ' + F(1, 12) + ' has the biggest denominator, but that makes it the smallest piece.' },
+
+    bm1: { t: 'sort', bins: ['Less than 1/2', 'Greater than 1/2'], items: [['2/5', 0], ['3/8', 0], ['1/6', 0], ['4/10', 0], ['5/8', 1], ['3/4', 1], ['7/12', 1], ['4/6', 1]], q: 'Sort each fraction. Is it <b>less than</b> or <b>greater than</b> ' + F(1, 2) + '?', hint: 'Find half of the denominator. Is the numerator less than that or more?', why: 'Half of 5 is 2 and a half, so ' + F(2, 5) + ' is less. Half of 8 is 4, so ' + F(3, 8) + ' is less and ' + F(5, 8) + ' is greater. Half of 6 is 3, so ' + F(1, 6) + ' is less and ' + F(4, 6) + ' is greater. Half of 10 is 5, half of 4 is 2 and half of 12 is 6, so ' + F(4, 10) + ' is less, and ' + F(3, 4) + ' and ' + F(7, 12) + ' are greater.' },
+    bm2: { t: 'mc', keep: true, o: SIGNS, a: 0, q: 'Use ' + F(1, 2) + ' to help. Which words make this true? ' + F(9, 16) + ' ___ ' + F(3, 10), hint: 'Is 9/16 more or less than half? Is 3/10 more or less than half?', why: 'Half of 16 is 8, and 9 is more than 8, so ' + F(9, 16) + ' is greater than one half. Half of 10 is 5, and 3 is less than 5, so ' + F(3, 10) + ' is less than one half. So ' + F(9, 16) + ' &gt; ' + F(3, 10) + '. Looking only at 3 and 9, or only at 10 and 16, does not work here.' },
+
+    cd1: { t: 'num', a: 4, unit: 'sixths', q: 'To compare ' + F(2, 3) + ' and ' + F(5, 6) + ', rename ' + F(2, 3) + ' in sixths. ' + F(2, 3) + ' = ' + F('?', 6), ph: 'Type the number', hint: '3 × 2 = 6. Multiply the top by 2 as well.', why: '3 × 2 = 6 and 2 × 2 = 4, so ' + F(2, 3) + ' = ' + F(4, 6) + '. Now compare: 4 sixths is less than 5 sixths, so ' + F(2, 3) + ' &lt; ' + F(5, 6) + '.' },
+    cd2: { t: 'mc', keep: true, o: SIGNS, a: 2, q: 'Which words make this true? ' + F(3, 4) + ' ___ ' + F(9, 12), hint: 'Rename 3/4 in twelfths. 4 × 3 = 12.', why: '4 × 3 = 12 and 3 × 3 = 9, so ' + F(3, 4) + ' = ' + F(9, 12) + '. They are equal. Choosing “is greater than” because 9 and 12 are bigger numbers is the common mistake.' },
+
+    ord: { t: 'order', items: ['1/12', '5/12', '3/4', '11/12'], q: 'Put these fractions in order from <b>least to greatest</b>: ' + F(11, 12) + ', ' + F(3, 4) + ', ' + F(1, 12) + ', ' + F(5, 12), hint: 'Rename 3/4 in twelfths first. Then all four have the same denominator.', why: F(3, 4) + ' = ' + F(9, 12) + '. In twelfths the order is 1, 5, 9, 11: ' + F(1, 12) + ', ' + F(5, 12) + ', ' + F(3, 4) + ', ' + F(11, 12) + '. Putting ' + F(3, 4) + ' first because 3 and 4 are small numbers is the common mistake.' },
+    kick: { t: 'mc', keep: true, o: ['Lena', 'Omar', 'They made the same fraction'], a: 1, q: 'Two kickers practice field goals. Lena made ' + F(3, 5) + ' of her kicks. Omar made ' + F(7, 10) + ' of his kicks. Who made the <b>greater fraction</b> of kicks?', hint: 'Rename 3/5 in tenths. 5 × 2 = 10.', why: F(3, 5) + ' = ' + F(6, 10) + ', and 6 tenths is less than 7 tenths, so Omar made the greater fraction. Thinking fifths are bigger pieces so Lena wins forgets that Omar has more pieces.', badge: 'fracref' },
+
+    sim: { t: 'mc', o: ['Darnell ran very fast.', 'Darnell looked like a cheetah.', 'A cheetah ran onto the field.', 'Darnell ran slowly at first.'], a: 0, q: 'In paragraph 3, Darnell ran “as fast as a cheetah.” This simile tells the reader that', hint: 'A simile compares two things that are alike in one way. How are Darnell and a cheetah alike here?', why: 'Cheetahs are known for speed, so the simile means Darnell ran very fast. It does not mean he looked like a cheetah or that a real cheetah was there.' },
+    met: { t: 'mc', o: ['Metaphor', 'Simile', 'Idiom', 'Personification'], a: 0, q: 'Paragraph 2 says Rosa’s “heart was a drum, pounding in her chest.” What kind of figurative language is “her heart was a drum”?', hint: 'Does it use like or as? Or does it say one thing IS another?', why: 'It says her heart <b>was</b> a drum, without like or as, so it is a metaphor. A simile would say her heart was <b>like</b> a drum.' },
+    hyp: { t: 'mc', o: ['The crowd was so loud you could hear it on the moon.', 'Rosa Delgado buckled her chin strap and jogged onto the field.', 'He caught the ball and stepped out of bounds to stop the clock.', 'With two minutes left, the Rockets were behind by four points.'], a: 0, q: 'Which sentence from the story uses <b>hyperbole</b>?', hint: 'Hyperbole is a huge exaggeration that can’t really be true.', why: 'No crowd can really be heard on the moon, so that is hyperbole. It tells how loud the crowd was. The other sentences tell what really happened.' },
+
+    idi: { t: 'mc', o: ['Stay calm.', 'Stay cold.', 'Keep your jacket on.', 'Play faster.'], a: 0, q: 'In paragraph 2, Rosa tells her team, “Keep your cool.” This idiom means', hint: 'Think about the next thing she says: “We practiced this.”', why: '“Keep your cool” means stay calm. Rosa wants her team to stay calm because they practiced this drive. Thinking it is about being cold or wearing a jacket takes the words too literally.' },
+    per: { t: 'mc', o: ['The scoreboard clock stared down at her, counting every second.', 'Darnell ran down the sideline as fast as a cheetah.', 'Rosa threw a short pass to Darnell.', 'He pushed forward into the end zone.'], a: 0, q: 'Which sentence from the story uses <b>personification</b>?', hint: 'Personification gives a thing a person’s feelings or actions.', why: 'A clock cannot really stare at anyone. Giving the clock a person’s action is personification. The cheetah sentence is a simile, because it uses as.' },
+    sortfig: { t: 'sort', bins: ['Simile', 'Metaphor', 'Personification'], items: [['The quarterback was as quick as a rabbit.', 0], ['The ball flew like a rocket.', 0], ['The field was a sea of mud.', 1], ['Coach is a walking playbook.', 1], ['The old bus groaned up the hill.', 2], ['The stadium lights winked at the crowd.', 2]], q: 'Sort each sentence: <b>simile</b>, <b>metaphor</b> or <b>personification</b>?', hint: 'Like or as means simile. Saying one thing IS another means metaphor. A thing acting like a person means personification.', why: '“As quick as” and “like a rocket” use as and like, so they are similes. “Was a sea of mud” and “is a walking playbook” say one thing is another, so they are metaphors. A bus cannot groan and lights cannot wink like people, so those are personification.', badge: 'wordplay' },
+
+    dw: { t: 'sort', bins: ['Deposit', 'Withdrawal'], items: [['Putting birthday money into your account', 0], ['Adding your allowance to your savings', 0], ['Bringing coins from your jar to the bank', 0], ['Taking out $10 to buy a ball', 1], ['Getting cash from the bank to pay for a trip', 1], ['Using money from your account to buy shoes', 1]], q: 'Sort each one. Is it a <b>deposit</b> or a <b>withdrawal</b>?', hint: 'Deposit = money goes IN. Withdrawal = money comes OUT.', why: 'Birthday money, allowance and coins all go into the bank, so they are deposits. Taking out money for a ball, a trip or shoes takes money out, so those are withdrawals.' },
+    dep: { t: 'num', a: 50, show: '$50', unit: 'dollars', q: 'Your account balance is <b>$35</b>. You make a deposit of <b>$15</b>. What is your new <b>balance</b>?', ph: 'Type the number', hint: 'A deposit adds money. $35 + $15.', why: 'A deposit puts money in, so add: $35 + $15 = $50. Subtracting (getting $20) treats it like a withdrawal.' },
+
+    wd: { t: 'num', a: 35, show: '$35', unit: 'dollars', q: 'Your balance is <b>$60</b>. You withdraw <b>$25</b> to buy cleats. What is your new <b>balance</b>?', ph: 'Type the number', hint: 'A withdrawal takes money out. $60 − $25.', why: 'A withdrawal takes money out, so subtract: $60 − $25 = $35. Adding (getting $85) treats it like a deposit.' },
+    safe: { t: 'mc', o: ['The bank keeps the money locked up and keeps a record of how much is yours.', 'The bank gives you more money every time you visit.', 'Money in a shoebox is easier to keep track of.', 'The bank lets you spend money you do not have.'], a: 0, q: 'Why is a bank a <b>safer</b> place for your money than a shoebox under your bed?', hint: 'What could happen to a shoebox? What does a bank do to protect money?', why: 'A bank keeps money locked up and keeps a record of every dollar that is yours. A shoebox can be lost, stolen or ruined, and no one keeps a record. Banks do not hand out free money each visit.' },
+    pin: { t: 'mc', o: ['Keep it secret and never share it, even with friends.', 'Write it on the back of the card so you won’t forget.', 'Tell your teammates so they can help you.', 'Use 1234 so it is easy to remember.'], a: 0, q: 'A <b>PIN</b> is a secret number you use with a bank card. What is the <b>safest</b> thing to do with your PIN?', hint: 'Who should be able to use your bank card?', why: 'Only you and your parent or guardian should know your PIN, so keep it secret. If you write it on the card and the card gets lost, anyone could use it. 1234 is easy for others to guess.' },
+    both: { t: 'num', a: 47, show: '$47', unit: 'dollars', q: 'Your balance is <b>$40</b>. You deposit <b>$25</b>. Then you withdraw <b>$18</b>. What is your balance now?', ph: 'Type the number', hint: 'Add the deposit first: $40 + $25. Then subtract the withdrawal.', why: '$40 + $25 = $65. Then $65 − $18 = $47. Subtracting the $25 treats the deposit like a withdrawal.', badge: 'safekeeper' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 8 · Two-Minute Drill</div><h2>Two-Minute Drill</h2>' +
+      '<p>The clock is running, and every play counts. In a two-minute drill, a team has to make quick, smart calls. This week you make the call on which fraction is bigger, you read words that paint a picture, and you learn how a bank keeps your money safe.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Fraction Referee.</b> Compare fractions with &lt;, &gt; and =.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Word Play.</b> Find similes, metaphors, idioms, hyperbole and personification.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Safe Keeper.</b> Use a bank to keep money safe.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Fraction Referee</span></div><h2>Same Denominator</h2>' +
+      '<p>A referee has three calls: <b>&gt;</b> (greater than), <b>&lt;</b> (less than) and <b>=</b> (equal). The open side of the sign always faces the bigger amount. When two fractions have the <b>same denominator</b>, the pieces are the same size. The one with <b>more pieces</b> is greater.</p>' +
+      FO.bar(8, 5, { w: 280, label: '5/8' }) + FO.bar(8, 3, { w: 280, label: '3/8' }) +
+      '<div class="callout">' + F(5, 8) + ' and ' + F(3, 8) + ' are both eighths. 5 pieces is more than 3 pieces, so ' + F(5, 8) + ' &gt; ' + F(3, 8) + '.</div>' +
+      '<div data-item="sd1"></div><div data-item="sd2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Fraction Referee</span></div><h2>Same Numerator</h2>' +
+      '<p>When two fractions have the <b>same numerator</b>, you have the same number of pieces. Now look at the size of the pieces. The <b>smaller the denominator</b>, the <b>bigger</b> each piece.</p>' +
+      FO.bar(3, 2, { w: 280, label: '2/3' }) + FO.bar(5, 2, { w: 280, label: '2/5' }) +
+      '<div class="callout blue">Both have 2 pieces. Thirds are bigger than fifths, so ' + F(2, 3) + ' &gt; ' + F(2, 5) + '. Think of a team pizza: cut into 3 slices or 5 slices, which slices are bigger?</div>' +
+      '<div data-item="sn1"></div><div data-item="sn2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Fraction Referee</span></div><h2>The Half-Field Line</h2>' +
+      '<p>A football field has a 50-yard line right in the middle. Fractions have a middle line too: ' + F(1, 2) + '. To check a fraction, find <b>half of the denominator</b>. If the numerator is less than that, the fraction is less than ' + F(1, 2) + '. If it is more, the fraction is greater.</p>' +
+      '<div class="callout">' + F(2, 6) + ': half of 6 is 3, and 2 is less than 3, so ' + F(2, 6) + ' &lt; ' + F(1, 2) + '. ' + F(6, 10) + ': half of 10 is 5, and 6 is more than 5, so ' + F(6, 10) + ' &gt; ' + F(1, 2) + '.</div>' +
+      '<div class="callout blue"><b>Benchmark trick:</b> if one fraction is less than ' + F(1, 2) + ' and the other is greater, you already know which is bigger.</div>' +
+      '<div data-item="bm1"></div><div data-item="bm2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Fraction Referee</span></div><h2>Make the Denominators Match</h2>' +
+      '<p>If the numerators and denominators are both different, make an <b>equivalent fraction</b> so the denominators match. Multiply the top and bottom by the same number, just like in Week 7. Then compare the numerators.</p>' +
+      '<div class="callout">Compare ' + F(3, 4) + ' and ' + F(5, 8) + '. 4 × 2 = 8, so ' + F(3, 4) + ' = ' + F(6, 8) + '. 6 eighths is more than 5 eighths, so ' + F(3, 4) + ' &gt; ' + F(5, 8) + '.</div>' +
+      '<div data-item="cd1"></div><div data-item="cd2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Fraction Referee</span></div><h2>Make the Call</h2>' +
+      '<p>A good referee picks the fastest way to make the call. Look at the two fractions first, then choose your tool.</p>' +
+      '<div class="grid2"><div class="callout"><b>Same bottom:</b> compare the tops. <b>Same top:</b> the smaller bottom wins.</div><div class="callout blue"><b>Different both ways:</b> use ' + F(1, 2) + ' as a benchmark, or rename one fraction so the bottoms match.</div></div>' +
+      '<div data-item="ord"></div><div data-item="kick"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Word Play</span></div><h2>Words That Paint a Picture</h2>' +
+      '<p><b>Figurative language</b> uses words in a special way to help you picture something. The words do not mean exactly what they say.</p>' +
+      '<div class="callout"><b>Simile:</b> compares two things using <b>like</b> or <b>as</b>. “She was as quick as a fox.”<br><b>Metaphor:</b> says one thing <b>is</b> another, with no like or as. “The field was an ice rink.”<br><b>Hyperbole:</b> a huge <b>exaggeration</b>. “I have a million chores.”</div>' +
+      PASSAGE + '<div data-item="sim"></div><div data-item="met"></div><div data-item="hyp"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Word Play</span></div><h2>Idioms and Personification</h2>' +
+      '<p>Two more kinds to know. An <b>idiom</b> is a saying whose meaning is different from its words. <b>Personification</b> gives a thing or an animal <b>human qualities</b>, like feelings, thoughts or actions that people do.</p>' +
+      '<div class="callout blue"><b>Idiom:</b> “It’s raining cats and dogs” means it is raining hard.<br><b>Personification:</b> “The wind whispered through the bleachers.” Wind can’t really whisper.</div>' +
+      PASSAGE + '<div data-item="idi"></div><div data-item="per"></div><div data-item="sortfig"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Safe Keeper</span></div><h2>How a Bank Works</h2>' +
+      '<p>A <b>bank</b> is a business that keeps money safe. When you open an <b>account</b>, the bank keeps track of your money for you.</p>' +
+      '<div class="grid2"><div class="callout"><b>Deposit:</b> put money <b>in</b>. Add it.<br><b>Withdrawal:</b> take money <b>out</b>. Subtract it.<br><b>Balance:</b> how much is in your account right now.</div>' +
+      '<div class="callout blue">Your balance is <b>$50</b>. You deposit $20: $50 + $20 = <b>$70</b>. Then you withdraw $15: $70 − $15 = <b>$55</b>.</div></div>' +
+      '<div data-item="dw"></div><div data-item="dep"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Safe Keeper</span></div><h2>Keeping Money Safe</h2>' +
+      '<p>Money hidden at home can be lost, stolen or ruined in a flood or fire. A bank keeps money locked up and keeps a <b>record</b> of every dollar that is yours. Many banks give you a <b>bank card</b> with a secret number called a <b>PIN</b>.</p>' +
+      '<div class="callout"><b>Safe Keeper rules:</b> keep your PIN secret, even from friends (a parent or guardian can help you). Never write it on your card. Check your balance so you always know how much you have.</div>' +
+      '<div data-item="wd"></div><div data-item="safe"></div><div data-item="pin"></div><div data-item="both"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 8 in the Books</h2>' +
+      '<ul><li>Same denominator: the bigger numerator wins.</li>' +
+      '<li>Same numerator: the smaller denominator means bigger pieces, so that fraction wins.</li>' +
+      '<li>Use ' + F(1, 2) + ' as a benchmark, or rename a fraction so the denominators match.</li>' +
+      '<li>A simile uses like or as. A metaphor says one thing is another. Hyperbole is a huge exaggeration.</li>' +
+      '<li>An idiom means something different from its words. Personification gives a thing human feelings or actions.</li>' +
+      '<li>A deposit adds to your balance and a withdrawal subtracts. Keep your PIN secret.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice08.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L08', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

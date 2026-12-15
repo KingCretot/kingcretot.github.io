@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 24 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  function T(x, y, s, anchor, size, color) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="Arial" font-size="' + (size || 14) + '" font-weight="bold" fill="' + (color || '#0A1F3D') + '">' + s + '</text>'; }
+  function table(head, rows, caption) {
+    var td = 'style="border:1px solid #C9C3B0;padding:5px 7px;text-align:center"';
+    return '<div style="max-width:300px;margin:6px 0 12px"><table style="border-collapse:collapse;width:100%;font-size:15px">' +
+      (caption ? '<caption style="font-weight:bold;color:#0A1F3D;padding-bottom:4px;text-align:left">' + caption + '</caption>' : '') +
+      '<tr>' + head.map(function (h) { return '<th style="border:1px solid #C9C3B0;padding:5px 7px;background:#0A1F3D;color:#fff">' + h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td ' + td + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+  function barchart(labels, values, max, step, title) {
+    var W = 340, H = 250, x0 = 52, x1 = 330, y0 = 200, y1 = 30, s = '', n = values.length, bw = (x1 - x0) / n;
+    for (var v = 0; v <= max; v += step) { var y = y0 - (y0 - y1) * v / max; s += '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="#C9C3B0" stroke-width="1"/>' + T(x0 - 6, y + 4, v.toLocaleString('en-US'), 'end', 11); }
+    values.forEach(function (v, i) {
+      var h = (y0 - y1) * v / max, x = x0 + i * bw + bw * 0.18, w = bw * 0.64;
+      s += '<rect x="' + x + '" y="' + (y0 - h) + '" width="' + w + '" height="' + h + '" fill="#0047BA" fill-opacity=".85"/>' + T(x + w / 2, y0 - h - 6, v.toLocaleString('en-US'), 'middle', 13) + T(x + w / 2, y0 + 18, labels[i], 'middle', 12);
+    });
+    s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#0A1F3D" stroke-width="2"/>' + T(W / 2, 20, title, 'middle', 14);
+    return '<div style="max-width:' + W + 'px;margin:6px 0 12px"><svg viewBox="0 0 ' + W + ' ' + (H - 20) + '" width="100%" role="img" aria-label="' + title + '">' + s + '</svg></div>';
+  }
+  function lineplot(min, max, counts, title) {
+    var W = 340, pad = 30, L = W - pad * 2, top = 0;
+    for (var k in counts) top = Math.max(top, counts[k]);
+    var ay = 40 + top * 22, H = ay + 56, s = '<line x1="' + (pad - 10) + '" y1="' + ay + '" x2="' + (W - pad + 10) + '" y2="' + ay + '" stroke="#0A1F3D" stroke-width="3"/>';
+    for (var v = min; v <= max; v++) {
+      var x = pad + L * (v - min) / (max - min);
+      s += '<line x1="' + x + '" y1="' + (ay - 7) + '" x2="' + x + '" y2="' + (ay + 7) + '" stroke="#0A1F3D" stroke-width="2"/>' + T(x, ay + 26, v, 'middle', 16);
+      for (var c = 0; c < (counts[v] || 0); c++) s += T(x, ay - 12 - c * 22, 'X', 'middle', 20, '#DB2F30');
+    }
+    s += T(W / 2, ay + 48, title, 'middle', 13);
+    return '<div style="max-width:' + W + 'px;margin:6px 0 12px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Line plot: ' + title + '">' + s + '</svg></div>';
+  }
+
+  var A = [
+    { s: 'Math', t: 'mc', o: ['3/12', '9/12', '3/9', '12/3'], a: 0, pre: table(['Games', 'Wins', 'Losses'], [['12', '9', '3']], 'Season Record'), q: 'Use the season record. What <b>fraction</b> of its games did the team <b>lose</b>?', hint: 'The number of losses goes on top. The total number of games goes on the bottom.', why: 'The team lost 3 of its 12 games, so the fraction is ' + FO.fr(3, 12) + '. ' + FO.fr(3, 9) + ' compares losses to wins, but a fraction of the games needs the total, 12, on the bottom.' },
+    { s: 'Math', t: 'num', a: 0.64, q: 'This season, the team’s quarterback completed <b>64</b> of his <b>100</b> passes. Write the part he completed as a <b>decimal</b>.', ph: 'Type a decimal', hint: '64 out of 100 is 64 hundredths.', why: FO.fr(64, 100) + ' is 64 hundredths, written <b>0.64</b>. Writing 6.4 puts the decimal point in the wrong place: that is more than 6 wholes.' },
+    { s: 'Math', t: 'num', a: 2785, show: '2,785', unit: 'fans', pre: barchart(['Game 1', 'Game 2', 'Game 3', 'Game 4'], [632, 708, 851, 594], 1000, 200, 'Fans at Home Games'), q: 'Use the bar chart. How many fans came to all <b>four</b> home games <b>in all</b>?', hint: 'Add the four numbers on top of the bars.', why: '632 + 708 = 1,340. 1,340 + 851 = 2,191. 2,191 + 594 = <b>2,785</b> fans. Watch the regrouping each time you add.' },
+    { s: 'Math', t: 'num', a: 2, unit: 'field goals', pre: lineplot(1, 6, { 1: 3, 2: 2, 3: 1, 4: 2, 6: 1 }, 'Field Goals Made in Each Game'), q: 'The line plot shows the field goals the kicker made in each of <b>9</b> games. What is the <b>median</b>?', hint: 'List all 9 values in order, one for each X. The median is the 5th value, right in the middle.', why: 'In order: 1, 1, 1, 2, <b>2</b>, 3, 4, 4, 6. The 5th value is <b>2</b>. The mode is 1 (it shows up most), but the median is the middle value.' },
+    { s: 'Math', t: 'mc', o: ['14/3 bottles', '14/21 bottles', '9/3 bottles', '2/21 bottles'], a: 0, q: 'Each of <b>7</b> linemen drank ' + FO.fr(2, 3) + ' of a bottle of water at halftime. How many bottles did they drink in all?', hint: 'Multiply 7 × 2/3. Multiply the whole number by the top number. The bottom stays the same.', why: '7 × ' + FO.fr(2, 3) + ' = ' + FO.fr(14, 3) + ' bottles. ' + FO.fr(14, 21) + ' multiplies the bottom number too, and ' + FO.fr(9, 3) + ' adds 7 + 2 instead of multiplying.' },
+    { s: 'Math', t: 'mc', o: ['3 4/8 feet', '8 2/8 feet', '3 4/16 feet', '2 4/8 feet'], a: 0, q: 'A season banner is ' + FO.mx(5, 7, 8) + ' feet long. The GM cuts off ' + FO.mx(2, 3, 8) + ' feet. How long is the banner now?', hint: 'Subtract the whole numbers. Then subtract the fractions. The denominator stays 8.', why: '5 − 2 = 3 and ' + FO.fr(7, 8) + ' − ' + FO.fr(3, 8) + ' = ' + FO.fr(4, 8) + ', so the banner is ' + FO.mx(3, 4, 8) + ' feet long. ' + FO.mx(8, 2, 8) + ' adds the lengths instead of subtracting.' },
+    { s: 'Math', t: 'num', a: 992, show: '$992', unit: 'dollars', pre: table(['Item', 'Cost'], [['Season budget', '$1,800'], ['14 footballs', '$32 each'], ['3 tackling dummies', '$120 each']], 'Equipment Budget'), q: 'The GM buys the <b>14 footballs</b> and the <b>3 tackling dummies</b>. How much of the <b>$1,800</b> budget is <b>left</b>?', hint: 'Find 14 × $32 and 3 × $120. Add them. Then subtract from $1,800.', why: 'Footballs: 14 × $32 = $448. Dummies: 3 × $120 = $360. Spent: $448 + $360 = $808. Left: $1,800 − $808 = <b>$992</b>. If you got $1,352, you forgot the tackling dummies.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Hard work and teamwork helped the Lightning have their best season ever and earn a new scoreboard.', 'Players scrubbed more than 200 cars at a car wash.', 'The Lightning lost only three games.', 'A car wash is a good way to raise money.'], a: 0, q: 'What is the <b>central idea</b> of “The Lightning’s Best Season”?', hint: 'Which choice is about the whole article, not just one paragraph?', why: 'Every paragraph shows how the team’s effort and teamwork led to its best season and the new scoreboard. The car wash and the three losses are details from one paragraph each.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Very tired', 'Very excited', 'Very dirty', 'Very hungry'], a: 0, q: 'In paragraph 3, what does <b>exhausted</b> mean?', hint: 'Read the words right after it.', why: 'The article explains it right away: “so tired that some of them fell asleep on the ride home.” The players may have been dirty after washing cars, but the clue tells about being tired.' },
+    { s: 'ELA', passage: 1, t: 'mc', keep: true, o: ['Problem and solution', 'Compare and contrast', 'Time order (sequence)', 'Description'], a: 1, q: 'How is <b>paragraph 2</b> organized? Choose the <b>text structure</b>.', hint: 'Read the first two sentences of paragraph 2. What two things are being looked at side by side?', why: 'Paragraph 2 compares two seasons: how they were alike (same coach, many of the same players) and how they were different (four wins and skipped practices last season, full practices and more wins this season). That is compare and contrast.' },
+
+    { s: 'Money', t: 'mc', o: ['Giving $5 to help the animal shelter', 'Putting $5 in a savings account', 'Buying a $5 team hat', 'Earning $5 for walking a dog'], a: 0, q: 'Which is an example of <b>sharing</b> money?', hint: 'Sharing means giving money to help others.', why: 'Giving to the animal shelter helps others, so it is sharing. The savings account is saving, the hat is spending and walking a dog is earning.' },
+    { s: 'Money', t: 'num', a: 14, show: '$14', unit: 'dollars', q: 'You earned <b>$36</b> helping at the team’s car wash. Your plan: <b>save half</b>, <b>share $4</b>, and <b>spend the rest</b>. How much can you <b>spend</b>?', hint: 'Half of $36 is $36 ÷ 2. Then take away the savings and the $4 you share.', why: 'Save: $36 ÷ 2 = $18. Share: $4. Spend: $36 − $18 − $4 = <b>$14</b>. If you got $18, you forgot to take out the $4 you share.' },
+    { s: 'Money', t: 'num', a: 6, unit: 'weeks', q: 'A new football costs <b>$40</b>. You already have <b>$16</b>. You save <b>$4 each week</b>. How many weeks until you can buy it?', hint: 'First find how much more you need. Then divide by $4.', why: 'You still need $40 − $16 = $24. $24 ÷ $4 = <b>6 weeks</b>. 10 weeks (40 ÷ 4) forgets the $16 you already have.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['7/12', '5/12', '7/5', '12/7'], a: 0, pre: table(['Games', 'Wins', 'Losses'], [['12', '7', '5']], 'Season Record'), q: 'Use the season record. What <b>fraction</b> of its games did the team <b>win</b>?', hint: 'The number of wins goes on top. The total number of games goes on the bottom.', why: 'The team won 7 of its 12 games, so the fraction is ' + FO.fr(7, 12) + '. ' + FO.fr(7, 5) + ' compares wins to losses, but a fraction of the games needs the total, 12, on the bottom.' },
+    { s: 'Math', t: 'num', a: 0.83, q: 'This season, the kicker made <b>83</b> of his <b>100</b> kicks in practice. Write the part he made as a <b>decimal</b>.', ph: 'Type a decimal', hint: '83 out of 100 is 83 hundredths.', why: FO.fr(83, 100) + ' is 83 hundredths, written <b>0.83</b>. Writing 8.3 puts the decimal point in the wrong place: that is more than 8 wholes.' },
+    { s: 'Math', t: 'num', a: 2812, show: '2,812', unit: 'fans', pre: barchart(['Game 1', 'Game 2', 'Game 3', 'Game 4'], [568, 742, 809, 693], 1000, 200, 'Fans at Home Games'), q: 'Use the bar chart. How many fans came to all <b>four</b> home games <b>in all</b>?', hint: 'Add the four numbers on top of the bars.', why: '568 + 742 = 1,310. 1,310 + 809 = 2,119. 2,119 + 693 = <b>2,812</b> fans. Watch the regrouping each time you add.' },
+    { s: 'Math', t: 'num', a: 4, unit: 'punts', pre: lineplot(2, 7, { 2: 3, 3: 1, 4: 2, 5: 1, 7: 2 }, 'Punts in Each Game'), q: 'The line plot shows how many times the team punted in each of <b>9</b> games. What is the <b>median</b>?', hint: 'List all 9 values in order, one for each X. The median is the 5th value, right in the middle.', why: 'In order: 2, 2, 2, 3, <b>4</b>, 4, 5, 7, 7. The 5th value is <b>4</b>. The mode is 2 (it shows up most), but the median is the middle value.' },
+    { s: 'Math', t: 'mc', o: ['18/5 yards', '18/30 yards', '9/5 yards', '3/30 yards'], a: 0, q: 'The GM makes <b>6</b> award ribbons. Each ribbon uses ' + FO.fr(3, 5) + ' of a yard of fabric. How many yards does she use in all?', hint: 'Multiply 6 × 3/5. Multiply the whole number by the top number. The bottom stays the same.', why: '6 × ' + FO.fr(3, 5) + ' = ' + FO.fr(18, 5) + ' yards. ' + FO.fr(18, 30) + ' multiplies the bottom number too, and ' + FO.fr(9, 5) + ' adds 6 + 3 instead of multiplying.' },
+    { s: 'Math', t: 'mc', o: ['3 1/5 miles', '6 2/5 miles', '3 1/10 miles', '2 1/5 miles'], a: 0, q: 'The team’s victory parade route is ' + FO.mx(4, 4, 5) + ' miles long. The team has walked ' + FO.mx(1, 3, 5) + ' miles. How far do they still have to walk?', hint: 'Subtract the whole numbers. Then subtract the fractions. The denominator stays 5.', why: '4 − 1 = 3 and ' + FO.fr(4, 5) + ' − ' + FO.fr(3, 5) + ' = ' + FO.fr(1, 5) + ', so they have ' + FO.mx(3, 1, 5) + ' miles left. ' + FO.mx(6, 2, 5) + ' adds the distances instead of subtracting.' },
+    { s: 'Math', t: 'num', a: 1050, show: '$1,050', unit: 'dollars', pre: table(['Item', 'Cost'], [['Season budget', '$2,400'], ['16 jerseys', '$45 each'], ['3 bus trips', '$210 each']], 'Team Budget'), q: 'The GM buys the <b>16 jerseys</b> and pays for the <b>3 bus trips</b>. How much of the <b>$2,400</b> budget is <b>left</b>?', hint: 'Find 16 × $45 and 3 × $210. Add them. Then subtract from $2,400.', why: 'Jerseys: 16 × $45 = $720. Buses: 3 × $210 = $630. Spent: $720 + $630 = $1,350. Left: $2,400 − $1,350 = <b>$1,050</b>. If you got $1,680, you forgot the bus trips.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The Bears’ captain thanks the fans for supporting the team all season, through good times and hard times.', 'The Bears’ practice field flooded every time it rained.', 'The Bears won their last game by three points.', 'Middle schools have the best practice fields.'], a: 0, q: 'What is the <b>central idea</b> of “A Thank-You from the Bayview Bears”?', hint: 'Which choice is about the whole letter, not just one paragraph?', why: 'The letter begins and ends by thanking the fans, and the middle tells how the team got through hard times with help. The flooded field and the last game are details from one paragraph each.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Cheers that give someone hope', 'Money given to a team', 'A plan for a new practice field', 'Water and snacks for the players'], a: 0, q: 'In paragraph 3, what does <b>encouragement</b> mean?', hint: 'Read the next sentence. What did the fans do, and how did it make the players feel?', why: 'The next sentence says “your cheers gave us the hope and confidence to keep fighting.” So encouragement means cheers and kind words that give hope. Snacks and water are not mentioned in the paragraph.' },
+    { s: 'ELA', passage: 1, t: 'mc', keep: true, o: ['Problem and solution', 'Compare and contrast', 'Time order (sequence)', 'Description'], a: 0, q: 'How is <b>paragraph 2</b> organized? Choose the <b>text structure</b>.', hint: 'Read paragraph 2. What went wrong with the field, and what did the families do about it?', why: 'Paragraph 2 names a problem (a flooded field and missed practices) and a solution (practicing at the middle school field). Nothing is compared, and it is not a list of steps in order.' },
+
+    { s: 'Money', t: 'mc', o: ['Getting paid $8 for helping a neighbor rake leaves', 'Giving $8 to the food bank', 'Spending $8 on a movie ticket', 'Putting $8 in a piggy bank'], a: 0, q: 'Which is an example of <b>earning</b> money?', hint: 'Earning means getting money for work you do.', why: 'Raking leaves is work, and you get paid for it, so that is earning. The food bank is sharing, the movie ticket is spending and the piggy bank is saving.' },
+    { s: 'Money', t: 'num', a: 16, show: '$16', unit: 'dollars', q: 'You earned <b>$44</b> selling lemonade at the team picnic. Your plan: <b>save half</b>, <b>share $6</b>, and <b>spend the rest</b>. How much can you <b>spend</b>?', hint: 'Half of $44 is $44 ÷ 2. Then take away the savings and the $6 you share.', why: 'Save: $44 ÷ 2 = $22. Share: $6. Spend: $44 − $22 − $6 = <b>$16</b>. If you got $22, you forgot to take out the $6 you share.' },
+    { s: 'Money', t: 'num', a: 5, unit: 'weeks', q: 'New cleats cost <b>$65</b>. You already have <b>$25</b>. You save <b>$8 each week</b>. How many weeks until you can buy them?', hint: 'First find how much more you need. Then divide by $8.', why: 'You still need $65 − $25 = $40. $40 ÷ $8 = <b>5 weeks</b>. Dividing $65 by $8 does not come out even and forgets the $25 you already have.' }
+  ];
+
+  var PA = '<div class="passage"><h4>The Lightning’s Best Season</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>The Lakeside Lightning youth football team has finished its best season ever. The team won nine games and lost only three. The players also raised enough money to buy a new scoreboard for their field.</p>' +
+    '<p><span class="pn">2</span>This season was very different from last season. Both seasons started with the same coach and many of the same players. Last season, though, the Lightning won just four games, and many players often skipped practice. This season, almost every player came to every practice, and the team won more than twice as many games.</p>' +
+    '<p><span class="pn">3</span>To pay for the scoreboard, the team held a car wash. Players scrubbed more than 200 cars in one long, hot day. By the end, they were exhausted, so tired that some of them fell asleep on the ride home.</p>' +
+    '<p><span class="pn">4</span>Coach Patel says the secret to the season was teamwork. Older players stayed after practice to help younger players learn the plays. “When one of us gets better, all of us get better,” said Imani, a team captain.</p>' +
+    '<p><span class="pn">5</span>The new scoreboard will be ready before the first game of next season. The Lightning hope to see it light up with plenty of wins.</p></div>';
+  var PB = '<div class="passage"><h4>A Thank-You from the Bayview Bears</h4><div class="by">A letter</div>' +
+    '<p><span class="pn">1</span>Dear Bears fans, my name is Tomás, and I am the captain of the Bayview Bears. My teammates asked me to write this letter to thank you for a great season.</p>' +
+    '<p><span class="pn">2</span>Halfway through the season, we had a big problem. Our practice field flooded every time it rained, and we missed four practices in a row. To solve the problem, our families asked the town for help. The town let us practice on the dry field at Bayview Middle School, and we did not miss another practice all season.</p>' +
+    '<p><span class="pn">3</span>Your encouragement also made a huge difference. When we were behind by two touchdowns in our last game, your cheers gave us the hope and confidence to keep fighting. We came back and won by three points!</p>' +
+    '<p><span class="pn">4</span>We finished with seven wins and five losses. Even more important, we learned how to win as a team and how to lose with good manners.</p>' +
+    '<p><span class="pn">5</span>Thank you for standing by us all season. We can’t wait to play for you again.</p>' +
+    '<p style="text-align:right;font-style:italic">Your friend,<br>Tomás, Team Captain</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 24, title: 'Season Finale', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w24win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

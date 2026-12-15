@@ -71,9 +71,84 @@
     mathfilm:  { n: 'Math Film Review', d: 'Finished the Weeks 1–5 math review', c: '#1E6B3A', i: 'ball' },
     elafilm:   { n: 'ELA Film Review', d: 'Finished the Weeks 1–5 reading review', c: '#DB2F30', i: 'doc' },
     changemaker:{ n: 'Change Maker', d: 'Finished Change Maker (counting change)', c: '#0047BA', i: 'cash' },
-    w6win:     { n: 'Week 6 W', d: 'Won Practice Here, Week 6', c: '#0A1F3D', i: 'trophy' }
+    w6win:     { n: 'Week 6 W', d: 'Won Practice Here, Week 6', c: '#0A1F3D', i: 'trophy' },
+    equalizer: { n: 'Equalizer', d: 'Finished Equalizer (equivalent fractions)', c: '#1E6B3A', i: 'ball' },
+    povpro:    { n: 'Point of View Pro', d: 'Finished Point of View', c: '#DB2F30', i: 'doc' },
+    threejars: { n: 'Three Jars', d: 'Finished Three Jars (spend, save and share)', c: '#0047BA', i: 'cash' },
+    w7win:     { n: 'Week 7 W', d: 'Won Practice Here, Week 7', c: '#0A1F3D', i: 'trophy' },
+    fracref:   { n: 'Fraction Referee', d: 'Finished Fraction Referee (comparing fractions)', c: '#1E6B3A', i: 'ball' },
+    wordplay:  { n: 'Word Play', d: 'Finished Word Play (figurative language)', c: '#DB2F30', i: 'doc' },
+    safekeeper:{ n: 'Safe Keeper', d: 'Finished Safe Keeper (banks and keeping money safe)', c: '#0047BA', i: 'cash' },
+    w8win:     { n: 'Week 8 W', d: 'Won Practice Here, Week 8', c: '#0A1F3D', i: 'trophy' },
+    chainmover:{ n: 'Chain Mover', d: 'Finished Chain Mover (adding and subtracting fractions)', c: '#1E6B3A', i: 'ball' },
+    poetrypro: { n: 'Poetry Pro', d: 'Finished Poetry Pro', c: '#DB2F30', i: 'doc' },
+    moneygrower:{ n: 'Money Grower', d: 'Finished Money Grower (how savings grow)', c: '#0047BA', i: 'cash' },
+    w9win:     { n: 'Week 9 W', d: 'Won Practice Here, Week 9', c: '#0A1F3D', i: 'trophy' },
+    mixedpro:  { n: 'Mixed Number Pro', d: 'Finished Mixed Number Pro', c: '#1E6B3A', i: 'ball' },
+    twotexts:  { n: 'Two-Text Scout', d: 'Finished Two-Text Scout (comparing two texts)', c: '#DB2F30', i: 'doc' },
+    tripplanner:{ n: 'Trip Planner', d: 'Finished Trip Planner (planning a trip budget)', c: '#0047BA', i: 'cash' },
+    w10win:    { n: 'Week 10 W', d: 'Won Practice Here, Week 10', c: '#0A1F3D', i: 'trophy' },
+    fractimes: { n: 'Fraction Multiplier', d: 'Finished Fraction Multiplier (a fraction times a whole number)', c: '#1E6B3A', i: 'ball' },
+    adwatcher: { n: 'Ad Watcher', d: 'Finished Ad Watcher (persuasion in ads)', c: '#DB2F30', i: 'doc' },
+    smartfan:  { n: 'Smart Fan', d: 'Finished Smart Fan (ads and smart shopping)', c: '#0047BA', i: 'cash' },
+    w11win:    { n: 'Week 11 W', d: 'Won Practice Here, Week 11', c: '#0A1F3D', i: 'trophy' },
+    decimalpro:{ n: 'Decimal Pro', d: 'Finished Decimal Pro (tenths and hundredths)', c: '#1E6B3A', i: 'ball' },
+    chartreader:{ n: 'Chart Reader', d: 'Finished Chart Reader (charts and graphs in a text)', c: '#DB2F30', i: 'doc' },
+    betterbuyer:{ n: 'Better Buyer', d: 'Finished Better Buyer (better buys)', c: '#0047BA', i: 'cash' },
+    w12win:    { n: 'Week 12 W', d: 'Won Practice Here, Week 12', c: '#0A1F3D', i: 'trophy' },
+    matchmaker:{ n: 'Matchmaker', d: 'Finished Matchmaker (comparing decimals and fractions)', c: '#1E6B3A', i: 'ball' },
+    rootfinder:{ n: 'Root Finder', d: 'Finished Root Finder (Greek and Latin roots)', c: '#DB2F30', i: 'doc' },
+    fairtrader:{ n: 'Fair Trader', d: 'Finished Fair Trader (fair trades)', c: '#0047BA', i: 'cash' },
+    w13win:    { n: 'Week 13 W', d: 'Won Practice Here, Week 13', c: '#0A1F3D', i: 'trophy' },
+    mathfilm2: { n: 'Math Film Review II', d: 'Finished the Weeks 7–13 math review', c: '#1E6B3A', i: 'ball' },
+    elafilm2:  { n: 'ELA Film Review II', d: 'Finished the Weeks 7–13 reading review', c: '#DB2F30', i: 'doc' },
+    moneyfilm2:{ n: 'Money Film Review', d: 'Finished the Weeks 7–13 money review', c: '#0047BA', i: 'cash' },
+    w14win:    { n: 'Week 14 W', d: 'Won Practice Here, Week 14', c: '#0A1F3D', i: 'trophy' },
+    fastmath:  { n: 'FAST Camp: Math', d: 'Finished FAST Camp: Math (every strand)', c: '#1E6B3A', i: 'ball' },
+    readwarm:  { n: 'Reading Warm-Up', d: 'Finished the reading warm-up', c: '#DB2F30', i: 'doc' },
+    goalsetter:{ n: 'Goal Setter', d: 'Finished Goal Setter (SMART goals)', c: '#0047BA', i: 'cash' },
+    w22win:    { n: 'Week 22 W', d: 'Won Practice Here, Week 22', c: '#0A1F3D', i: 'trophy' },
+    mathwarm:  { n: 'Math Warm-Up', d: 'Finished the math warm-up', c: '#1E6B3A', i: 'ball' },
+    fastread:  { n: 'FAST Camp: Reading', d: 'Finished FAST Camp: Reading (every skill)', c: '#DB2F30', i: 'doc' },
+    goalkeeper:{ n: 'Needs, Wants and Goals', d: 'Finished the needs, wants and goals review', c: '#0047BA', i: 'cash' },
+    w23win:    { n: 'Week 23 W', d: 'Won Practice Here, Week 23', c: '#0A1F3D', i: 'trophy' },
+    annualmath:{ n: 'Annual Report: Numbers', d: 'Finished the GM Annual Report math', c: '#1E6B3A', i: 'ball' },
+    annualread:{ n: 'Annual Report: Words', d: 'Finished the GM Annual Report reading', c: '#DB2F30', i: 'doc' },
+    moneyplan: { n: 'Money Plan', d: 'Finished your personal money plan', c: '#0047BA', i: 'cash' },
+    w24win:    { n: 'Week 24 W', d: 'Won Practice Here, Week 24', c: '#0A1F3D', i: 'trophy' }
   };
   FO.addBadges = function (o) { for (var k in o) FO.BADGES[k] = o[k]; };
+
+  /* ---------- fraction and decimal pictures (Weeks 7+) ---------- */
+  // Stacked fraction for stems, callouts and "why" text. Not for answer options or hints: write those as plain text, like 3/4.
+  FO.fr = function (n, d) { return '<span class="fr" role="img" aria-label="' + n + ' over ' + d + '"><span>' + n + '</span><span>' + d + '</span></span>'; };
+  // Mixed number: whole number and a stacked fraction.
+  FO.mx = function (w, n, d) { return '<span class="mx">' + w + FO.fr(n, d) + '</span>'; };
+  // Fraction bar: `den` equal parts with `num` shaded. opts: {w: width in px (default 300), label: text under the bar, color: fill}
+  FO.bar = function (den, num, opts) {
+    opts = opts || {}; var W = opts.w || 300, H = 44, pw = W / den, s = '', c = opts.color || '#1E6B3A';
+    for (var i = 0; i < den; i++) s += '<rect x="' + (2 + i * pw) + '" y="2" width="' + pw + '" height="' + H + '" fill="' + (i < num ? c : '#FFFFFF') + '" ' + (i < num ? 'fill-opacity=".8" ' : '') + 'stroke="#0A1F3D" stroke-width="2"/>';
+    return '<div class="frbar" style="max-width:' + (W + 4) + 'px"><svg viewBox="0 0 ' + (W + 4) + ' ' + (H + 4) + '" width="100%" role="img" aria-label="A bar cut into ' + den + ' equal parts with ' + num + ' shaded">' + s + '</svg>' + (opts.label ? '<div class="frbar-l">' + opts.label + '</div>' : '') + '</div>';
+  };
+  // Several whole bars for mixed numbers and fractions greater than 1: `num` parts shaded across as many bars of `den` parts as needed.
+  FO.bars = function (den, num, opts) {
+    opts = opts || {}; var n = Math.max(1, Math.ceil(num / den)), h = '';
+    for (var i = 0; i < n; i++) h += FO.bar(den, Math.max(0, Math.min(den, num - i * den)), { w: opts.w || 220, color: opts.color });
+    return '<div class="frbars">' + h + '</div>' + (opts.label ? '<div class="frbar-l">' + opts.label + '</div>' : '');
+  };
+  // Hundred grid (10 by 10) with `n` small squares shaded, filled column by column. For tenths and hundredths.
+  FO.grid100 = function (n, opts) {
+    opts = opts || {}; var S = 20, s = '';
+    for (var c = 0; c < 10; c++) for (var r = 0; r < 10; r++) s += '<rect x="' + (2 + c * S) + '" y="' + (2 + r * S) + '" width="' + S + '" height="' + S + '" fill="' + (c * 10 + r < n ? '#1E6B3A' : '#FFFFFF') + '" ' + (c * 10 + r < n ? 'fill-opacity=".8" ' : '') + 'stroke="#0A1F3D" stroke-width="1"/>';
+    return '<div class="frbar" style="max-width:' + (opts.w || 204) + 'px"><svg viewBox="0 0 204 204" width="100%" role="img" aria-label="A grid of 100 squares with ' + n + ' shaded">' + s + '</svg>' + (opts.label ? '<div class="frbar-l">' + opts.label + '</div>' : '') + '</div>';
+  };
+  // Number line from 0 to `max` wholes, cut into `den` parts per whole. marks: [{n: numerator, label: 'text', dot: true}] measured in parts.
+  FO.numline = function (den, max, marks, opts) {
+    opts = opts || {}; var W = opts.w || 520, pad = 28, L = W - pad * 2, total = den * max, s = '<line x1="' + pad + '" y1="34" x2="' + (W - pad) + '" y2="34" stroke="#0A1F3D" stroke-width="3"/>';
+    for (var i = 0; i <= total; i++) { var x = pad + L * i / total, whole = i % den === 0; s += '<line x1="' + x + '" y1="' + (whole ? 20 : 26) + '" x2="' + x + '" y2="' + (whole ? 48 : 42) + '" stroke="#0A1F3D" stroke-width="' + (whole ? 3 : 2) + '"/>'; if (whole) s += '<text x="' + x + '" y="68" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#0A1F3D">' + (i / den) + '</text>'; }
+    (marks || []).forEach(function (m) { var x = pad + L * m.n / total; s += (m.dot === false ? '' : '<circle cx="' + x + '" cy="34" r="7" fill="#DB2F30"/>') + (m.label ? '<text x="' + x + '" y="13" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#DB2F30">' + m.label + '</text>' : ''); });
+    return '<div class="frbar" style="max-width:' + W + 'px"><svg viewBox="0 0 ' + W + ' 76" width="100%" role="img" aria-label="Number line from 0 to ' + max + '">' + s + '</svg></div>';
+  };
   function icon(kind, c) {
     if (kind === 'ball') return '<ellipse cx="50" cy="50" rx="20" ry="12" fill="#fff"/><path d="M40 50 H60 M45 47 V53 M50 47 V53 M55 47 V53" stroke="' + c + '" stroke-width="2"/>';
     if (kind === 'doc') return '<rect x="36" y="32" width="28" height="36" rx="3" fill="#fff"/><path d="M41 42 H59 M41 49 H59 M41 56 H53" stroke="' + c + '" stroke-width="2.5"/>';
@@ -167,7 +242,7 @@
 
   /* ---------- items ---------- */
   function norm(s) { return String(s).toLowerCase().replace(/[−–—]/g, '-').replace(/[’']/g, "'").replace(/\s+/g, ' ').replace(/^[\s"]+|[\s".!?]+$/g, ''); }
-  function num(s) { s = String(s).replace(/[−–—]/g, '-').replace(/[$,\s]/g, '').replace(/^\+/, '').replace(/%$/, '').replace(/[a-z][a-z .]*$/i, ''); if (!/^-?\d*\.?\d+$/.test(s)) return NaN; return parseFloat(s); }
+  function num(s) { s = String(s).replace(/[−–—]/g, '-').replace(/[$,\s°]/g, '').replace(/^\+/, '').replace(/%$/, '').replace(/[a-z][a-z .]*$/i, ''); if (!/^-?\d*\.?\d+$/.test(s)) return NaN; return parseFloat(s); }
   FO.fmt = function (v) { return v < 0 ? '−' + (-v) : String(v); };
 
   /* Render one item. opts: {mode:'lesson'|'practice', onDone(res)} — res: {first:boolean, given:string} */

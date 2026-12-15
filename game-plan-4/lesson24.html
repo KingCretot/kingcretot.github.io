@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 24: Season Finale · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  function T(x, y, s, anchor, size, color) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="Arial" font-size="' + (size || 14) + '" font-weight="bold" fill="' + (color || '#0A1F3D') + '">' + s + '</text>'; }
+  // Simple HTML table. head = [..], rows = [[..], ..]
+  function table(head, rows, caption) {
+    var td = 'style="border:1px solid #C9C3B0;padding:5px 7px;text-align:center"';
+    return '<div style="max-width:300px;margin:6px 0 12px"><table style="border-collapse:collapse;width:100%;font-size:15px">' +
+      (caption ? '<caption style="font-weight:bold;color:#0A1F3D;padding-bottom:4px;text-align:left">' + caption + '</caption>' : '') +
+      '<tr>' + head.map(function (h) { return '<th style="border:1px solid #C9C3B0;padding:5px 7px;background:#0A1F3D;color:#fff">' + h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td ' + td + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+  // Bar chart with the value printed on top of each bar.
+  function barchart(labels, values, max, step, title) {
+    var W = 340, H = 250, x0 = 52, x1 = 330, y0 = 200, y1 = 30, s = '', n = values.length, bw = (x1 - x0) / n;
+    for (var v = 0; v <= max; v += step) { var y = y0 - (y0 - y1) * v / max; s += '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="#C9C3B0" stroke-width="1"/>' + T(x0 - 6, y + 4, v.toLocaleString('en-US'), 'end', 11); }
+    values.forEach(function (v, i) {
+      var h = (y0 - y1) * v / max, x = x0 + i * bw + bw * 0.18, w = bw * 0.64;
+      s += '<rect x="' + x + '" y="' + (y0 - h) + '" width="' + w + '" height="' + h + '" fill="#0047BA" fill-opacity=".85"/>' + T(x + w / 2, y0 - h - 6, v.toLocaleString('en-US'), 'middle', 13) + T(x + w / 2, y0 + 18, labels[i], 'middle', 12);
+    });
+    s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#0A1F3D" stroke-width="2"/>' + T(W / 2, 20, title, 'middle', 14);
+    return '<div style="max-width:' + W + 'px;margin:6px 0 12px"><svg viewBox="0 0 ' + W + ' ' + (H - 20) + '" width="100%" role="img" aria-label="' + title + '">' + s + '</svg></div>';
+  }
+  // Line plot: one X for each game, stacked above its number.
+  function lineplot(min, max, counts, title) {
+    var W = 340, pad = 30, L = W - pad * 2, top = 0;
+    for (var k in counts) top = Math.max(top, counts[k]);
+    var ay = 40 + top * 22, H = ay + 56, s = '<line x1="' + (pad - 10) + '" y1="' + ay + '" x2="' + (W - pad + 10) + '" y2="' + ay + '" stroke="#0A1F3D" stroke-width="3"/>';
+    for (var v = min; v <= max; v++) {
+      var x = pad + L * (v - min) / (max - min);
+      s += '<line x1="' + x + '" y1="' + (ay - 7) + '" x2="' + x + '" y2="' + (ay + 7) + '" stroke="#0A1F3D" stroke-width="2"/>' + T(x, ay + 26, v, 'middle', 16);
+      for (var c = 0; c < (counts[v] || 0); c++) s += T(x, ay - 12 - c * 22, 'X', 'middle', 20, '#DB2F30');
+    }
+    s += T(W / 2, ay + 48, title, 'middle', 13);
+    return '<div style="max-width:' + W + 'px;margin:6px 0 12px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Line plot: ' + title + '">' + s + '</svg></div>';
+  }
+
+  var RECORD = table(['Game', '1', '2', '3', '4', '5'], [['Result', 'W', 'L', 'W', 'W', 'L']]) +
+    table(['Game', '6', '7', '8', '9', '10'], [['Result', 'W', 'W', 'L', 'W', 'W']]) +
+    '<p style="font-size:14px;color:var(--muted);margin-top:-6px">W = win, L = loss</p>';
+  var CROWD = barchart(['Game 1', 'Game 2', 'Game 3', 'Game 4'], [846, 915, 778, 1062], 1200, 200, 'Tickets Sold at Home Games');
+  var SACKS = lineplot(1, 6, { 1: 1, 2: 2, 3: 4, 4: 1, 5: 1, 6: 1 }, 'Sacks by Our Defense in Each Game');
+  var BUDGET = table(['Item', 'Cost'], [['Season budget', '$2,500'], ['12 new helmets', '$95 each'], ['4 long bus trips', '$175 each']], 'Season Budget Report');
+
+  var PASSAGE = '<div class="passage"><h4>Our Season in Review: A Letter to Comets Fans</h4><div class="by">A letter</div>' +
+    '<p><span class="pn">1</span>Dear Comets fans, our season is over, and I am proud to share our annual report with you. This season, the Maple Creek Comets won eight games and lost four. That is our best record in ten years, and you were a big part of it.</p>' +
+    '<p><span class="pn">2</span>Our team did have one big problem. Players ran out of energy in the fourth quarter, and we lost three close games. To solve the problem, Coach Delgado added ten minutes of running to the end of every practice. Her plan worked. We won six of our last seven games.</p>' +
+    '<p><span class="pn">3</span>Attendance, the number of fans who came to our games, grew all season. About 400 fans came to our first home game. More than 900 fans filled the stands for our last one. Ticket money paid for new practice jerseys for every player.</p>' +
+    '<p><span class="pn">4</span>Our players also helped our town. They read books to children at the library and collected 500 cans of food for families in need.</p>' +
+    '<p><span class="pn">5</span>Thank you for cheering for us in the sun and in the rain. Our goal for next season is to make the playoffs.</p>' +
+    '<p style="text-align:right;font-style:italic">Your friend,<br>Rena Okafor, General Manager</p></div>';
+
+  var items = {
+    rec1: { t: 'mc', o: ['7/10', '3/10', '7/3', '10/7'], a: 0, q: 'Look at the season record. What <b>fraction</b> of its <b>10 games</b> did the team <b>win</b>?', hint: 'Count the W’s. That number goes on top. The total number of games goes on the bottom.', why: 'There are 7 W’s out of 10 games, so the team won ' + FO.fr(7, 10) + ' of its games. ' + FO.fr(7, 3) + ' compares wins to losses, but a fraction of the games needs the total, 10, on the bottom.' },
+    rec2: { t: 'num', a: 0.3, q: 'What part of its games did the team <b>lose</b>? Write it as a <b>decimal</b>.', ph: 'Type a decimal', hint: 'Count the L’s. How many tenths is that?', why: 'The team lost 3 of 10 games. ' + FO.fr(3, 10) + ' is 3 tenths, which is written <b>0.3</b>. Writing 0.7 shows the wins, not the losses.' },
+
+    tix1: { t: 'num', a: 3601, show: '3,601', unit: 'tickets', q: 'Use the bar chart. How many tickets were sold at all <b>four</b> home games <b>in all</b>?', ph: 'Type the number', hint: 'Add the four numbers on top of the bars: 846 + 915 + 778 + 1,062.', why: '846 + 915 = 1,761. 1,761 + 778 = 2,539. 2,539 + 1,062 = <b>3,601</b> tickets. Watch the regrouping each time you add.' },
+    tix2: { t: 'num', a: 284, unit: 'tickets', q: 'How many <b>more</b> tickets were sold at the <b>biggest</b> home game than at the <b>smallest</b> one?', ph: 'Type the number', hint: 'Find the tallest bar and the shortest bar. Subtract the smaller number from the bigger one.', why: 'The biggest crowd was Game 4 (1,062) and the smallest was Game 3 (778). 1,062 − 778 = <b>284</b>. Using Game 1 (846) as the smallest gives 216, but 778 is smaller.' },
+
+    lp1: { t: 'num', a: 3, unit: 'sacks', q: 'Look at the line plot. What is the <b>mode</b>, the number of sacks that happened <b>most often</b>?', ph: 'Type the number', hint: 'Find the number with the tallest stack of X’s.', why: 'The 3 has four X’s, more than any other number, so the mode is <b>3</b> sacks. 6 is the biggest number on the plot, but it has only one X.' },
+    lp2: { t: 'num', a: 5, unit: 'sacks', q: 'What is the <b>range</b> of the sacks data?', ph: 'Type the number', hint: 'Range = greatest value − least value. Only count numbers that have an X.', why: 'The greatest value is 6 and the least value is 1. 6 − 1 = <b>5</b>. Answering 6 gives only the greatest value, not the range.' },
+
+    fx1: { t: 'mc', o: ['15/4 hours', '15/20 hours', '8/4 hours', '5/4 hours'], a: 0, q: 'At each practice, the team spent ' + FO.fr(3, 4) + ' of an hour on drills. There were <b>5</b> practices. How many hours of drills is that in all?', hint: 'Multiply 5 × 3/4. Multiply the whole number by the top number only.', why: '5 × ' + FO.fr(3, 4) + ' = ' + FO.fr(15, 4) + ' hours (that is ' + FO.mx(3, 3, 4) + ' hours). ' + FO.fr(15, 20) + ' comes from multiplying the bottom number too, but the size of the pieces (fourths) does not change.' },
+    fx2: { t: 'mc', o: ['3 7/8 gallons', '3 7/16 gallons', '1 1/8 gallons', '4 7/8 gallons'], a: 0, q: 'At the last game, players drank ' + FO.mx(2, 3, 8) + ' gallons of water in the first half and ' + FO.mx(1, 4, 8) + ' gallons in the second half. How much water did they drink in all?', hint: 'Add the whole numbers. Then add the fractions. The denominator stays 8.', why: '2 + 1 = 3 and ' + FO.fr(3, 8) + ' + ' + FO.fr(4, 8) + ' = ' + FO.fr(7, 8) + ', so the total is ' + FO.mx(3, 7, 8) + ' gallons. ' + FO.mx(3, 7, 16) + ' adds the denominators, and ' + FO.mx(1, 1, 8) + ' subtracts instead of adding.' },
+
+    bud1: { t: 'num', a: 1140, show: '$1,140', unit: 'dollars', q: 'Use the budget report. How much did the <b>12 new helmets</b> cost in all?', ph: 'Type the amount', hint: 'Find 12 × $95. Try 10 × 95 and 2 × 95, then add.', why: '10 × $95 = $950 and 2 × $95 = $190. $950 + $190 = <b>$1,140</b>. Adding 12 + 95 = 107 would find a sum, not the cost of 12 helmets.' },
+    bud2: { t: 'num', a: 660, show: '$660', unit: 'dollars', q: 'After buying the helmets and paying for the <b>4 long bus trips</b>, how much of the <b>$2,500</b> budget is <b>left</b>?', ph: 'Type the amount', hint: 'Step 1: find 4 × $175. Step 2: subtract the helmets and the bus trips from $2,500.', why: 'Bus trips: 4 × $175 = $700. Spent: $1,140 + $700 = $1,840. Left: $2,500 − $1,840 = <b>$660</b>. If you got $1,360, you subtracted only the helmets and forgot the buses.', badge: 'annualmath' },
+
+    ci: { t: 'mc', o: ['The Comets had their best season in ten years, thanks to their players, their coach and their fans.', 'Coach Delgado added ten minutes of running to every practice.', 'Players read books to children at the library.', 'Football players often get tired in the fourth quarter.'], a: 0, q: 'What is the <b>central idea</b> of the letter?', hint: 'Which choice is about the whole letter, not just one paragraph?', why: 'The whole letter tells how the season went and who helped make it the best in ten years. The extra running and the library reading are details from one paragraph each.' },
+    cc: { t: 'mc', o: ['The number of fans who came to the games', 'The money the team paid for jerseys', 'The number of games the team won', 'The players who helped at the library'], a: 0, q: 'In paragraph 3, what does <b>attendance</b> mean?', hint: 'Read the words right after it, between the commas.', why: 'The letter tells you right after the word: attendance is “the number of fans who came to our games.” The jerseys are in the same paragraph, but they are what the ticket money paid for.' },
+    pov: { t: 'mc', o: ['The team’s general manager, who uses words like I, we and our', 'A fan in the stands, who uses words like I and my', 'A narrator outside the story, who uses words like he, she and they', 'Coach Delgado, who uses words like I and my'], a: 0, q: 'Who is telling about the season in this letter? Choose the <b>point of view</b>.', hint: 'Look at who signed the letter and at words like “our team.”', why: 'The letter is signed by Rena Okafor, General Manager, and she writes in first person: “our season,” “I am proud.” Coach Delgado is talked about in the letter, but she did not write it.' },
+
+    ap: { t: 'mc', o: ['To thank the fans and tell them how the season went', 'To persuade fans to buy new practice jerseys', 'To explain the rules of football', 'To entertain readers with a made-up adventure'], a: 0, q: 'What is the author’s main <b>purpose</b> for writing this letter?', hint: 'Read the first and last paragraphs. What is the GM doing there?', why: 'She shares the annual report (inform) and thanks the fans. The jerseys are mentioned once, but she never asks anyone to buy them.' },
+    ts: { t: 'mc', keep: true, o: ['Problem and solution', 'Compare and contrast', 'Time order (sequence)', 'Description'], a: 0, q: 'How is <b>paragraph 2</b> organized? Choose the <b>text structure</b>.', hint: 'Read paragraph 2 again. What went wrong for the team, and what did the coach do about it?', why: 'Paragraph 2 names a problem (players running out of energy) and a solution (ten extra minutes of running), then tells that the plan worked. Nothing is compared, and the paragraph is not a list of steps in order.' },
+    sum: { t: 'mc', o: ['The Comets won eight games and lost four, their best record in ten years. Extra running fixed their fourth-quarter problem, more fans came to games, and players helped the town. The GM thanks the fans and hopes to make the playoffs.', 'About 400 fans came to the first home game. Players collected 500 cans of food. The Comets ran for ten minutes.', 'The Comets played football.', 'The Comets are the best team in the world, and everyone should cheer for them.'], a: 0, q: 'Which is the <b>best summary</b> of the letter?', hint: 'A summary tells the big ideas of the whole text in a few sentences, with no opinions.', why: 'It covers every big idea in order: the record, the problem and fix, the fans, the town and the thank-you. One choice lists small details, one is too short, and one is an opinion that is not in the letter.', badge: 'annualread' },
+
+    jar: { t: 'sort', bins: ['Spend', 'Save', 'Share'], items: [['Buying popcorn at the game', 0], ['Buying a new video game', 0], ['Putting $10 in the bank for a new bike', 1], ['Keeping $5 in a jar to buy cleats later', 1], ['Giving $3 to the food drive', 2], ['Donating $4 to the animal shelter', 2]], q: 'Sort each choice into the right part of a money plan: <b>spend</b>, <b>save</b> or <b>share</b>.', hint: 'Spend = buy something now. Save = keep it for later. Share = give it to help others.', why: 'Popcorn and a video game are bought now (spend). The bike and cleats money is kept for later (save). The food drive and the animal shelter help others (share).' },
+    earn: { t: 'num', a: 48, show: '$48', unit: 'dollars', q: 'You earn <b>$6</b> for each car you help wash. You help wash <b>8</b> cars. How much do you <b>earn</b>?', ph: 'Type the amount', hint: 'Multiply the pay for one car by the number of cars.', why: '8 × $6 = <b>$48</b>. Adding 8 + 6 = 14 is a mistake: you earn $6 eight times, so multiply.' },
+    plan: { t: 'num', a: 19, show: '$19', unit: 'dollars', q: 'Your plan for the <b>$48</b>: <b>save half</b>, <b>share $5</b>, and <b>spend the rest</b>. How much can you <b>spend</b>?', ph: 'Type the amount', hint: 'Half of $48 is $48 ÷ 2. Then take away the savings and the $5 you share.', why: 'Save: $48 ÷ 2 = $24. Share: $5. Spend: $48 − $24 − $5 = <b>$19</b>. If you got $24, you forgot to take out the $5 you share.' },
+
+    goal: { t: 'mc', o: ['I will save $5 each week for 10 weeks to buy a $50 football.', 'I want to save some money.', 'I will save a lot of money for something cool someday.', 'I will buy a new football.'], a: 0, q: 'Which is the <b>strongest</b> savings goal?', hint: 'A strong goal says what you want, how much it costs, how you will save and how long it will take.', why: 'Only that goal names the item and its price ($50 football), the plan ($5 each week) and the time (10 weeks). “Save some money” and “a lot of money someday” do not say how much or when.' },
+    weeks: { t: 'num', a: 8, unit: 'weeks', q: 'New cleats cost <b>$72</b>. You already have <b>$24</b>. You save <b>$6 each week</b>. How many weeks until you can buy the cleats?', ph: 'Type the number', hint: 'First find how much more you need: $72 − $24. Then divide by $6.', why: 'You still need $72 − $24 = $48. $48 ÷ $6 = <b>8 weeks</b>. 12 weeks (72 ÷ 6) forgets the $24 you already have.' },
+    check: { t: 'mc', o: ['Spend $15, save $10, share $5', 'Spend $20, save $10, share $5', 'Spend $12, save $10, share $5', 'Spend $15, save $12, share $5'], a: 0, q: 'A money plan should use <b>every dollar</b> you earn, no more and no less. You earned <b>$30</b>. Which plan uses <b>exactly $30</b>?', hint: 'Add the three parts of each plan. Which one adds up to $30?', why: '$15 + $10 + $5 = $30. The other plans add up to $35, $27 and $32, so they plan for more or less money than you have.', badge: 'moneyplan' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 24 · Season Finale</div><h2>Season Finale</h2>' +
+      '<p>The last whistle has blown, GM. Every front office closes its season the same way: with an <b>annual report</b>. It looks back at the whole season, from the record and the crowds to the budget, and it thanks the fans. This week, you write yours.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">By the Numbers.</b> Read season tables and charts with fractions, decimals and multi-step math.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Letter to the Fans.</b> Read a GM’s annual report letter.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">My Money Plan.</b> Earn, spend, save, share and set a goal.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">By the Numbers</span></div><h2>The Season Record</h2>' +
+      '<p>Every annual report starts with the record. A fraction tells what <b>part</b> of the games were wins: the number of wins goes on <b>top</b>, and the <b>total</b> number of games goes on the <b>bottom</b>. A fraction with 10 on the bottom is easy to write as a decimal.</p>' +
+      '<div class="callout">A team that won <b>6</b> of its <b>10</b> games won ' + FO.fr(6, 10) + ' of them. Six tenths as a decimal is <b>0.6</b>. Hundredths work the same way: ' + FO.fr(45, 100) + ' is 45 hundredths, written <b>0.45</b>.</div>' +
+      RECORD + '<div data-item="rec1"></div><div data-item="rec2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">By the Numbers</span></div><h2>The Crowd Report</h2>' +
+      '<p>A <b>bar chart</b> compares numbers with bars. The number on top of each bar tells exactly how many. To find a total, <b>add</b>. To find how many more, <b>subtract</b>.</p>' +
+      '<div class="callout blue">Two games had <b>650</b> fans and <b>725</b> fans. In all: 650 + 725 = <b>1,375</b>. How many more at the second game: 725 − 650 = <b>75</b>.</div>' +
+      CROWD + '<div data-item="tix1"></div><div data-item="tix2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">By the Numbers</span></div><h2>Defense by the Numbers</h2>' +
+      '<p>A <b>line plot</b> puts an X above a number line for every piece of data. Here, each X is one game. The <b>mode</b> is the value that shows up most often. The <b>range</b> is the greatest value minus the least value. The <b>median</b> is the middle value when the data is in order.</p>' +
+      '<div class="callout">Punts in five games: 2, 4, 4, 5, 8. Mode: <b>4</b> (it shows up twice). Range: 8 − 2 = <b>6</b>. Median: the middle number is <b>4</b>.</div>' +
+      SACKS + '<div data-item="lp1"></div><div data-item="lp2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">By the Numbers</span></div><h2>The Practice Report</h2>' +
+      '<p>Practice time often comes in parts of an hour. Two fraction moves cover most of the report.</p>' +
+      '<div class="grid2"><div class="callout"><b>Whole number × fraction:</b> multiply the whole number by the top number. The bottom stays the same. 4 × ' + FO.fr(2, 3) + ' = ' + FO.fr(8, 3) + ', which is ' + FO.mx(2, 2, 3) + '.</div>' +
+      '<div class="callout blue"><b>Add mixed numbers:</b> add the wholes, then add the fractions. The bottom stays the same. ' + FO.mx(1, 2, 6) + ' + ' + FO.mx(2, 3, 6) + ' = ' + FO.mx(3, 5, 6) + '.</div></div>' +
+      '<div data-item="fx1"></div><div data-item="fx2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">By the Numbers</span></div><h2>The Budget Report</h2>' +
+      '<p>A <b>multi-step problem</b> needs more than one step. Find each cost first, add the costs, then subtract from the budget.</p>' +
+      '<div class="callout">Budget <b>$900</b>. 6 balls at $25 each: 6 × $25 = $150. 2 nets at $120 each: 2 × $120 = $240. Left: $900 − $150 − $240 = <b>$510</b>.</div>' +
+      BUDGET + '<div data-item="bud1"></div><div data-item="bud2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Letter to the Fans</span></div><h2>Reading an Annual Report</h2>' +
+      '<p>Many teams send fans a letter that reports on the season. To read one well, find the <b>central idea</b> (the most important point of the whole text), use <b>context clues</b> for new words, and notice <b>who is speaking</b>.</p>' +
+      '<div class="callout"><b>Point of view:</b> First person uses <b>I</b>, <b>we</b> and <b>our</b>. The writer is part of what happened. Third person uses <b>he</b>, <b>she</b> and <b>they</b>. The writer is outside of it.</div>' +
+      '<p>Here is the annual report letter that another team, the Maple Creek Comets, sent to its fans.</p>' + PASSAGE + '<div data-item="ci"></div><div data-item="cc"></div><div data-item="pov"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Letter to the Fans</span></div><h2>Why and How It Was Written</h2>' +
+      '<p>The <b>author’s purpose</b> is the reason for writing: to <b>persuade</b>, to <b>inform</b> or to <b>entertain</b>. <b>Text structure</b> is how the ideas are organized. A <b>summary</b> tells the big ideas of the whole text in a few sentences.</p>' +
+      '<div class="callout blue"><b>Text structures:</b> problem and solution, cause and effect, compare and contrast, time order (sequence) and description. Signal words help: <i>problem</i>, <i>because</i>, <i>both</i>, <i>first</i>, <i>then</i>.</div>' +
+      PASSAGE + '<div data-item="ap"></div><div data-item="ts"></div><div data-item="sum"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">My Money Plan</span></div><h2>Earn, Then Plan</h2>' +
+      '<p>A team has a budget, and so can you. A <b>personal money plan</b> starts with what you <b>earn</b>. Then you decide how much to <b>spend</b>, how much to <b>save</b> and how much to <b>share</b>.</p>' +
+      '<div class="callout">You earn <b>$20</b>. Save half: $20 ÷ 2 = $10. Share $2. Spend the rest: $20 − $10 − $2 = <b>$8</b>.</div>' +
+      '<div data-item="jar"></div><div data-item="earn"></div><div data-item="plan"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">My Money Plan</span></div><h2>Goals That Work</h2>' +
+      '<p>A strong goal is <b>specific</b>: it says what you want, how much it costs, how much you will save and how long it will take. To find the time, take away what you already have, then divide by what you save each time.</p>' +
+      '<div class="callout blue">Goal: a <b>$45</b> hoodie. You have <b>$15</b> and save <b>$5 each week</b>. Still need: $45 − $15 = $30. Time: $30 ÷ $5 = <b>6 weeks</b>.</div>' +
+      '<div data-item="goal"></div><div data-item="weeks"></div><div data-item="check"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Season in the Books</h2>' +
+      '<ul><li>A fraction of the games puts the part on top and the total on the bottom. Tenths are easy to write as decimals.</li>' +
+      '<li>Read charts and tables carefully. Add to find a total, and subtract to find how many more.</li>' +
+      '<li>On a line plot, the mode shows up most, the range is greatest minus least, and the median is the middle value.</li>' +
+      '<li>Multi-step problems: find each cost, add them, then subtract from the budget.</li>' +
+      '<li>An annual report letter has a central idea, a purpose, a structure and a point of view.</li>' +
+      '<li>Your money plan: earn it, then split it into spend, save and share, and set goals with a number and a time.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<p>That’s a full season, GM. You studied the film, built the roster, balanced the budget and read an annual report. Win this last Practice Here and hang the banner. Congratulations on a championship effort!</p>' +
+      '<div class="inrow"><a class="btn gold" href="practice24.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L24', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

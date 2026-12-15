@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 7: New Year, New Playbook · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+
+  var PASSAGE = '<div class="passage"><h4>My First Field Goal</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>My hands were shaking as I buckled my helmet. Coach Dunn had just told me that I would kick the field goal at the end of the half. I had made plenty of kicks in practice, but never in a real game. I kept thinking, What if I miss in front of everyone?</p>' +
+    '<p><span class="pn">2</span>I looked up at the bleachers and spotted my grandpa in his red cap. He waved both arms over his head. I could not tell if he was nervous too, but seeing him made me smile a little.</p>' +
+    '<p><span class="pn">3</span>Our holder, Priya, knelt on the grass and looked back at me. “Just like practice, Marco,” she said, and she gave me a thumbs-up. I took three steps back and two steps to the side.</p>' +
+    '<p><span class="pn">4</span>The snap came. Priya set the ball down, and I swung my leg. The ball wobbled, but it sailed between the goalposts. The crowd cheered, and my teammates pounded me on the shoulder pads.</p>' +
+    '<p><span class="pn">5</span>After the game, Grandpa gave me a big hug. Then Priya told me something I never knew. “Coach picked you because you never give up in practice,” she said. I walked to the car with the biggest grin of my life.</p></div>';
+
+  var items = {
+    see1: { t: 'mc', o: ['2/6', '1/6', '2/3', '3/6'], a: 0, pre: FO.bar(3, 1, { label: 'Top bar: 1/3' }) + FO.bar(6, 2, { label: 'Bottom bar: sixths' }), q: 'Both bars are the same size. The top bar shows ' + F(1, 3) + '. The bottom bar is cut into sixths and shades the <b>same amount</b>. What fraction does the bottom bar show?', hint: 'Count the shaded parts on the bottom bar, then count all its parts.', why: 'The bottom bar has 2 of its 6 parts shaded, so it shows ' + F(2, 6) + '. That is the same amount as ' + F(1, 3) + '. ' + F(1, 6) + ' counts only one shaded part, and ' + F(2, 3) + ' keeps the thirds instead of the sixths.' },
+    see2: { t: 'mc', o: ['6/8', '3/8', '4/8', '7/8'], a: 0, pre: FO.bar(4, 3, { label: '3/4' }) + FO.bar(8, 6, { label: 'Eighths' }), q: 'Which fraction is <b>equivalent</b> to ' + F(3, 4) + '? Use the bars.', hint: 'Each fourth is cut into 2 eighths. How many eighths are shaded?', why: 'Each fourth splits into 2 eighths, so 3 fourths = 6 eighths: ' + F(3, 4) + ' = ' + F(6, 8) + '. ' + F(3, 8) + ' keeps the 3 on top but uses smaller pieces, so it is much less.' },
+
+    mul1: { t: 'num', a: 9, unit: 'twelfths', q: 'Find the missing numerator: ' + F(3, 4) + ' = ' + F('?', 12), ph: 'Type the number', hint: 'What times 4 equals 12? Multiply the top by that same number.', why: '4 × 3 = 12, so multiply the top by 3 too: 3 × 3 = 9. ' + F(3, 4) + ' = ' + F(9, 12) + '. Adding 8 to the top (to get 11) is the common mistake: we multiply, we do not add.' },
+    mul2: { t: 'num', a: 12, q: 'Find the missing denominator: ' + F(5, 6) + ' = ' + F(10, '?'), ph: 'Type the number', hint: 'The top went from 5 to 10. What did it get multiplied by? Do the same to the bottom.', why: '5 × 2 = 10, so the bottom is 6 × 2 = 12. ' + F(5, 6) + ' = ' + F(10, 12) + '. Writing 11 (adding 5) is the common mistake.' },
+
+    div1: { t: 'num', a: 5, unit: 'sixths', q: 'Find the missing numerator: ' + F(10, 12) + ' = ' + F('?', 6), ph: 'Type the number', hint: '12 ÷ 2 = 6. Divide the top by 2 as well.', why: 'The bottom was divided by 2 (12 ÷ 2 = 6), so divide the top by 2: 10 ÷ 2 = 5. ' + F(10, 12) + ' = ' + F(5, 6) + '.' },
+    div2: { t: 'mc', o: ['3/5', '3/10', '6/5', '1/2'], a: 0, q: 'Which fraction is <b>equivalent</b> to ' + F(6, 10) + '?', hint: 'Both 6 and 10 can be divided by 2.', why: '6 ÷ 2 = 3 and 10 ÷ 2 = 5, so ' + F(6, 10) + ' = ' + F(3, 5) + '. ' + F(3, 10) + ' divides only the top, which changes the amount.' },
+
+    nl1: { t: 'mc', o: ['2/3', '1/3', '3/3', '4/3'], a: 0, pre: FO.numline(6, 1, [{ n: 4, label: '4/6' }], { w: 360 }) + FO.numline(3, 1, [], { w: 360 }), q: 'The dot on the top number line is at ' + F(4, 6) + '. The bottom number line is cut into thirds. Which fraction in <b>thirds</b> is at the <b>same point</b>?', hint: 'Every 2 sixths make 1 third. How many thirds is 4 sixths?', why: '4 sixths is 2 groups of 2 sixths, so it is 2 thirds: ' + F(4, 6) + ' = ' + F(2, 3) + '. ' + F(4, 3) + ' keeps the 4 on top, but that would be past 1 whole.' },
+    nl2: { t: 'num', a: 8, unit: 'fourths', pre: FO.numline(4, 2, [{ n: 8, label: '2 = ?/4' }], { w: 400 }), q: 'The dot is at the whole number <b>2</b>. Each whole is cut into fourths. How many fourths equal 2? (2 = ' + F('?', 4) + ')', ph: 'Type the number', hint: 'Count the jumps from 0 to the dot. Each whole has 4 fourths.', why: 'Each whole is 4 fourths, so 2 wholes = 4 + 4 = 8 fourths. 2 = ' + F(8, 4) + '. Writing 4 counts only the first whole.' },
+
+    half: { t: 'sort', bins: ['Equivalent to 1/2', 'Not equivalent to 1/2'], items: [['2/4', 0], ['3/6', 0], ['5/10', 0], ['8/16', 0], ['2/3', 1], ['3/8', 1], ['4/6', 1], ['5/12', 1]], q: 'Sort each fraction. Is it <b>equivalent to ' + F(1, 2) + '</b> or not?', hint: 'A fraction equals 1/2 when the bottom number is exactly double the top number.', why: '4 is double 2, 6 is double 3, 10 is double 5 and 16 is double 8, so those equal ' + F(1, 2) + '. For ' + F(4, 6) + ', half of 6 is 3, not 4, so it is more than one half. The same check works for the others.' },
+    pizza: { t: 'mc', o: ['They ate the same amount.', 'Leo, because 4 is more than 2.', 'Maya, because fourths are bigger pieces.', 'Leo, because 8 is more than 4.'], a: 0, q: 'Maya ate ' + F(2, 4) + ' of a team pizza. Leo ate ' + F(4, 8) + ' of a pizza that is the <b>same size</b>. Who ate more?', hint: 'Multiply the top and bottom of 2/4 by 2. What do you get?', why: F(2, 4) + ' = ' + F(4, 8) + ' (multiply the top and bottom by 2), so they ate the same amount. Leo had more slices, but his slices were smaller. Maya’s pieces were bigger, but she had fewer of them.', badge: 'equalizer' },
+
+    who: { t: 'mc', o: ['Marco, the kicker, who is a character in the story', 'Coach Dunn', 'Priya, the holder', 'A narrator who is not in the story'], a: 0, q: 'Who is <b>telling</b> the story “My First Field Goal”?', hint: 'Look for I, me and my. Then look for who Priya talks to in paragraph 3.', why: 'The narrator says “I swung my leg,” so the kicker is telling the story. In paragraph 3, Priya calls the kicker Marco. Coach Dunn and Priya are characters the narrator tells about.' },
+    sortpov: { t: 'sort', bins: ['First person', 'Third person'], items: [['I grabbed my helmet and ran onto the field.', 0], ['We cheered when the kick was good.', 0], ['My coach gave me a high five.', 0], ['She caught the ball and ran to the end zone.', 1], ['Tomas tied his cleats before the game.', 1], ['They waited for the bus after practice.', 1]], q: 'Sort each sentence. Is it told in <b>first person</b> or <b>third person</b>?', hint: 'I, me, my and we mean the speaker is in the action (first person). Sentences that only use he, she, they or a name are third person.', why: 'Sentences with I, my, me or we are told by someone inside the action, so they are first person. Sentences with she, they or a name like Tomas tell about other people, so they are third person.' },
+    feel: { t: 'mc', o: ['The narrator’s hands were shaking and the narrator was worried about missing.', 'Grandpa was nervous in the bleachers.', 'Priya was thinking about her own job as the holder.', 'Coach Dunn was worried the kick would miss.'], a: 0, q: 'The story is told in first person. Which of these does the narrator tell us for sure?', hint: 'A first-person narrator can tell his own thoughts and feelings. Can he see inside other people’s heads?', why: 'Marco tells us about his own shaking hands and his worry in paragraph 1. He says he could not tell if Grandpa was nervous, and he never tells us what Priya or the coach was thinking.' },
+
+    learn: { t: 'mc', o: ['Priya tells him after the game.', 'Coach Dunn tells him before the kick.', 'He guesses it while he is buckling his helmet.', 'Grandpa explains it in the bleachers.'], a: 0, q: 'How does Marco find out <b>why</b> Coach Dunn picked him to kick?', hint: 'Reread paragraph 5.', why: 'In paragraph 5, Priya says, “Coach picked you because you never give up in practice.” Marco is the narrator, so he only learns what others think when they say it or show it. The coach tells him he will kick, but not why.' },
+    know: { t: 'mc', o: ['I could not tell if he was nervous too, but seeing him made me smile a little.', 'My hands were shaking as I buckled my helmet.', 'The ball wobbled, but it sailed between the goalposts.', 'I took three steps back and two steps to the side.'], a: 0, q: 'Which sentence shows something the narrator <b>does not know</b>?', hint: 'Look for a sentence where Marco says he can’t tell what someone else feels.', why: 'Marco says he “could not tell” if Grandpa was nervous. A first-person narrator cannot see inside another person’s head. The other sentences tell things Marco does, feels or sees.' },
+    third: { t: 'mc', o: ['Marco’s hands were shaking as he buckled his helmet.', 'My hands were shaking as I buckled my helmet.', 'Your hands are shaking as you buckle your helmet.', 'Marco’s hands were shaking as I buckled my helmet.'], a: 0, q: 'How would the first sentence of the story be written in <b>third person</b>?', hint: 'Third person uses a name or he, she or they. It does not use I or my.', why: '“Marco’s hands were shaking as he buckled his helmet” uses his name and “he,” so it is third person. The sentence with “my” and “I” is first person, the way the story is told now, and one choice mixes the two. “Your” and “you” are not third person either.', badge: 'povpro' },
+
+    sortjar: { t: 'sort', bins: ['Spend', 'Save', 'Share'], items: [['Buying a snack at the game', 0], ['A movie ticket', 0], ['Putting money away for new cleats next season', 1], ['Adding to your bike fund', 1], ['Giving to the school food drive', 2], ['Donating to help the animal shelter', 2]], q: 'Sort each choice into the right jar: <b>Spend</b>, <b>Save</b> or <b>Share</b>.', hint: 'Spend is for now. Save is for a goal later. Share is for helping others.', why: 'A snack and a movie ticket are things you buy now, so they come from Spend. Cleats next season and a bike are goals for later, so they come from Save. The food drive and the animal shelter help others, so they come from Share.' },
+    equal: { t: 'num', a: 4, show: '$4', unit: 'dollars', q: 'Your aunt gives you <b>$12</b>. You split it <b>equally</b> into your three jars. How much goes in <b>each</b> jar?', ph: 'Type the number', hint: 'Equally into 3 jars means divide by 3.', why: '$12 ÷ 3 = $4 in each jar. Check: $4 + $4 + $4 = $12.' },
+    goal1: { t: 'num', a: 6, unit: 'weeks', q: 'You want a <b>$30</b> helmet bag. You put <b>$5</b> in your Save jar every week. How many weeks until you have <b>$30</b>?', ph: 'Type the number', hint: 'How many 5s make 30? Divide 30 ÷ 5.', why: '$30 ÷ $5 = 6 weeks. Check: 6 × $5 = $30.' },
+    rest: { t: 'num', a: 7, show: '$7', unit: 'dollars', q: 'You earn <b>$15</b>. You put <b>$6</b> in Save and <b>$2</b> in Share. The rest goes in Spend. How much goes in <b>Spend</b>?', ph: 'Type the number', hint: 'Start with $15. Take away $6, then take away $2.', why: '$15 − $6 − $2 = $7 for Spend. Check: $6 + $2 + $7 = $15. Answering $9 forgets to take out the Share money.' },
+    three: { t: 'mc', o: ['Get $10: spend $4 on a snack, save $4 for a new ball and give $2 to the animal shelter.', 'Get $10: spend all $10 on snacks at the game.', 'Get $10: save $5 and spend $5 on a poster.', 'Get $10: spend $6 on a hat and spend $4 on a drink.'], a: 0, q: 'Which plan uses <b>all three jars</b>?', hint: 'Look for money that goes to now, to later and to helping others.', why: 'Only that plan has money for now (snack), for later (a new ball) and for helping others (the shelter). The plan with save $5 and spend $5 uses just two jars and skips Share.' },
+    goal2: { t: 'num', a: 4, unit: 'weeks', q: 'You already have <b>$8</b> in your Save jar. You want a <b>$20</b> football. You save <b>$3</b> every week. How many weeks until you have enough?', ph: 'Type the number', hint: 'First find how much more you need: $20 − $8. Then divide by $3.', why: '$20 − $8 = $12 still needed. $12 ÷ $3 = 4 weeks. Check: $8 + $3 + $3 + $3 + $3 = $20. Dividing $20 ÷ $3 forgets the $8 you already saved.', badge: 'threejars' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 7 · New Year, New Playbook</div><h2>New Year, New Playbook</h2>' +
+      '<p>Every great team starts a fresh playbook. Some plays get a new name, but they still do the same job. This week you learn that fractions can do that too, you find out who is telling a story, and you set up a smart plan for every dollar.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Equalizer.</b> Find equivalent fractions.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Point of View.</b> Find out who is telling the story.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Three Jars.</b> Spend, save and share.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Equalizer</span></div><h2>Same Amount, New Name</h2>' +
+      '<p><b>Equivalent fractions</b> name the <b>same amount</b>, even though they use different numbers. Look at these three bars. They are the same size, and the same amount is shaded on each one.</p>' +
+      FO.bar(2, 1, { label: '1/2' }) + FO.bar(4, 2, { label: '2/4' }) + FO.bar(8, 4, { label: '4/8' }) +
+      '<div class="callout">' + F(1, 2) + ' = ' + F(2, 4) + ' = ' + F(4, 8) + '. When you cut each part into smaller pieces, you get <b>more pieces</b>, but the shaded <b>amount stays the same</b>.</div>' +
+      '<div data-item="see1"></div><div data-item="see2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Equalizer</span></div><h2>Multiply Top and Bottom</h2>' +
+      '<p>You do not need a picture every time. To make an equivalent fraction, <b>multiply the numerator and the denominator by the same number</b>. The top tells how many parts, and the bottom tells how many parts in the whole. Both must change the same way.</p>' +
+      '<div class="callout">' + F(2, 5) + ' = ' + F('?', 10) + '. Ask: 5 times what is 10? <b>5 × 2 = 10</b>. So multiply the top by 2 too: <b>2 × 2 = 4</b>. ' + F(2, 5) + ' = ' + F(4, 10) + '.</div>' +
+      '<div class="callout blue"><b>Watch out:</b> never add the same number to the top and bottom. ' + F(1, 2) + ' is not equal to ' + F(2, 3) + '.</div>' +
+      '<div data-item="mul1"></div><div data-item="mul2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Equalizer</span></div><h2>Divide Top and Bottom</h2>' +
+      '<p>You can also go the other way. If the numerator and the denominator can both be <b>divided by the same number</b>, you get an equivalent fraction with <b>fewer, bigger parts</b>.</p>' +
+      FO.bar(8, 6, { label: '6/8' }) + FO.bar(4, 3, { label: '3/4' }) +
+      '<div class="callout">' + F(6, 8) + ': 6 ÷ 2 = 3 and 8 ÷ 2 = 4, so ' + F(6, 8) + ' = ' + F(3, 4) + '. Another one: ' + F(8, 12) + ': 8 ÷ 4 = 2 and 12 ÷ 4 = 3, so ' + F(8, 12) + ' = ' + F(2, 3) + '.</div>' +
+      '<div data-item="div1"></div><div data-item="div2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Equalizer</span></div><h2>Same Spot on the Number Line</h2>' +
+      '<p>Equivalent fractions land on the <b>same point</b> on a number line. Here, the top line is cut into fourths and the bottom line is cut into eighths.</p>' +
+      FO.numline(4, 1, [{ n: 1, label: '1/4' }], { w: 360 }) + FO.numline(8, 1, [{ n: 2, label: '2/8' }], { w: 360 }) +
+      '<div class="callout">' + F(1, 4) + ' and ' + F(2, 8) + ' are at the same spot, so ' + F(1, 4) + ' = ' + F(2, 8) + '. Whole numbers have fraction names too: 1 = ' + F(4, 4) + ' = ' + F(8, 8) + '.</div>' +
+      '<div data-item="nl1"></div><div data-item="nl2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Equalizer</span></div><h2>Equal or Not?</h2>' +
+      '<p>A good GM checks before making a trade. To test if two fractions are equal, see if you can get from one to the other by multiplying (or dividing) the top and bottom by the <b>same number</b>.</p>' +
+      '<div class="grid2"><div class="callout"><b>Is ' + F(3, 4) + ' = ' + F(9, 12) + '?</b> 4 × 3 = 12 and 3 × 3 = 9. Yes, they are equal.</div><div class="callout blue"><b>The one-half check:</b> a fraction equals ' + F(1, 2) + ' when the bottom is double the top. ' + F(6, 12) + ' equals one half because 12 is double 6.</div></div>' +
+      '<div data-item="half"></div><div data-item="pizza"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Point of View</span></div><h2>Who Is Telling the Story?</h2>' +
+      '<p>The <b>narrator</b> is the one telling the story. <b>Point of view</b> tells us where the narrator stands.</p>' +
+      '<div class="grid2"><div class="callout"><b>First person:</b> a character in the story tells it. Look for <b>I, me, my, we</b>. “I caught the pass.”</div><div class="callout blue"><b>Third person:</b> a narrator outside the story tells it. Look for <b>he, she, they</b> and names. “Jada caught the pass.”</div></div><p>A first-person story also uses he, she and names for other people. The clue is whether the narrator says <b>I</b> or <b>my</b>.</p>' +
+      PASSAGE + '<div data-item="who"></div><div data-item="sortpov"></div><div data-item="feel"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Point of View</span></div><h2>What the Narrator Can Know</h2>' +
+      '<p>Point of view changes <b>what the reader learns</b>. A first-person narrator can tell you his own thoughts and feelings, but he can only <b>guess</b> what others think. He learns more when they say it or show it. A third-person narrator can often tell you what <b>many</b> characters think and feel.</p>' +
+      '<div class="callout blue"><b>Think like a coach watching film:</b> Whose eyes am I seeing through? What can this narrator know? What is the narrator only guessing?</div>' +
+      PASSAGE + '<div data-item="learn"></div><div data-item="know"></div><div data-item="third"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Three Jars</span></div><h2>Spend, Save and Share</h2>' +
+      '<p>Smart GMs give every dollar a job. One easy plan uses <b>three jars</b>. <b>Spend</b> is for things you want now. <b>Save</b> is for a bigger goal later. <b>Share</b> is for helping others, like a food drive or an animal shelter.</p>' +
+      '<div class="callout">You get <b>$10</b>. You put <b>$5</b> in Spend, <b>$3</b> in Save and <b>$2</b> in Share. Check that every dollar has a job: $5 + $3 + $2 = <b>$10</b>.</div>' +
+      '<div data-item="sortjar"></div><div data-item="equal"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Three Jars</span></div><h2>Filling the Save Jar</h2>' +
+      '<p>Your Save jar grows when you add the same amount again and again. To find <b>how many weeks</b> it takes, first find how much you still need, then divide by what you save each week.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Starting from zero:</b> a $24 goal, saving $4 a week. $24 ÷ $4 = <b>6 weeks</b>.</div><div class="callout"><b>Already have some:</b> an $18 goal, you have $6, and you save $4 a week. You need $18 − $6 = $12 more. $12 ÷ $4 = <b>3 weeks</b>.</div></div>' +
+      '<div data-item="goal1"></div><div data-item="rest"></div><div data-item="three"></div><div data-item="goal2"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 7 in the Books</h2>' +
+      '<ul><li>Equivalent fractions name the same amount, like ' + F(1, 2) + ' = ' + F(2, 4) + ' = ' + F(4, 8) + '.</li>' +
+      '<li>To make one, multiply (or divide) the top and the bottom by the same number. Never add.</li>' +
+      '<li>Equivalent fractions land on the same point on a number line.</li>' +
+      '<li>First person: the narrator is in the story and says I, me and my. Third person: the narrator is outside the story and uses he, she, they and names.</li>' +
+      '<li>A first-person narrator knows his own thoughts, but only learns what others think when they say it or show it.</li>' +
+      '<li>Give every dollar a job: Spend for now, Save for later, Share to help others.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice07.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L07', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

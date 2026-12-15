@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 22: FAST Camp: Math · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  function T(x, y, s, anchor, size, color) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="Arial" font-size="' + (size || 16) + '" font-weight="bold" fill="' + (color || '#0A1F3D') + '">' + s + '</text>'; }
+  function rad(d) { return d * Math.PI / 180; }
+  // One angle: vertex, a flat ray to the right, a second ray turned `deg` degrees. name = label under it.
+  function oneAng(deg, name) {
+    var vx = 60, vy = 90, L = 85, r = 22, x2 = vx + L * Math.cos(rad(deg)), y2 = vy - L * Math.sin(rad(deg));
+    var mark = deg === 90 ? '<path d="M' + (vx + 14) + ' ' + vy + ' V' + (vy - 14) + ' H' + vx + '" fill="none" stroke="#DB2F30" stroke-width="2.5"/>' :
+      '<path d="M' + (vx + r) + ' ' + vy + ' A' + r + ' ' + r + ' 0 0 0 ' + (vx + r * Math.cos(rad(deg))).toFixed(1) + ' ' + (vy - r * Math.sin(rad(deg))).toFixed(1) + '" fill="none" stroke="#DB2F30" stroke-width="2.5"/>';
+    return '<div style="flex:1 1 90px;max-width:150px"><svg viewBox="0 0 160 124" width="100%" role="img" aria-label="' + name + ' angle, ' + deg + ' degrees">' +
+      '<line x1="' + vx + '" y1="' + vy + '" x2="' + (vx + L + 5) + '" y2="' + vy + '" stroke="#0A1F3D" stroke-width="3"/>' +
+      '<line x1="' + vx + '" y1="' + vy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#0A1F3D" stroke-width="3"/>' + mark +
+      T(80, 118, name + ' ' + deg + '°', 'middle', 18) + '</svg></div>';
+  }
+  // Line plot with X marks. startQ = first tick in quarters (4 = 1 whole). counts = X marks at each tick.
+  function lineplot(startQ, counts, title) {
+    var n = counts.length, sp = 44, m = 30, W = m * 2 + (n - 1) * sp, mx = Math.max.apply(null, counts), top = 10, xh = 20, by = top + mx * xh + 12, H = by + 52, s = '';
+    s += '<line x1="' + (m - 16) + '" y1="' + by + '" x2="' + (W - m + 16) + '" y2="' + by + '" stroke="#0A1F3D" stroke-width="3"/>';
+    for (var i = 0; i < n; i++) {
+      var x = m + i * sp, q = startQ + i, w = Math.floor(q / 4), r = q % 4;
+      s += '<line x1="' + x + '" y1="' + (by - 6) + '" x2="' + x + '" y2="' + (by + 6) + '" stroke="#0A1F3D" stroke-width="2"/>';
+      s += T(x, by + 24, r === 0 ? String(w) : (w ? w + ' ' : '') + r + '/4', 'middle', 13);
+      for (var k = 0; k < counts[i]; k++) s += T(x, by - 10 - k * xh, 'X', 'middle', 18, '#DB2F30');
+    }
+    s += '<text x="' + (W / 2) + '" y="' + (by + 46) + '" text-anchor="middle" font-family="Arial" font-size="13" fill="#5A6275">' + title + '</text>';
+    return '<div style="max-width:' + W + 'px;margin:6px 0 10px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Line plot: ' + title + '">' + s + '</svg></div>';
+  }
+
+  var PASSAGE = '<div class="passage"><h4>Why Players Need Water Breaks</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>On a hot afternoon, a football player can lose a lot of water through sweat. Even a small loss can make a player feel tired, dizzy or grumpy.</p>' +
+    '<p><span class="pn">2</span>That is why coaches plan water breaks. Many teams stop every fifteen to twenty minutes so players can drink, even if they do not feel thirsty. Thirst is a late signal. By the time you feel it, your body is already low on water.</p>' +
+    '<p><span class="pn">3</span>Some teams also keep a cooler of ice towels on the sideline. Players drape the towels around their necks to cool off fast.</p>' +
+    '<p><span class="pn">4</span>Water breaks are not wasted time. A player who stays hydrated, or full of the water the body needs, can think faster and play harder until the final whistle.</p></div>';
+
+  var items = {
+    r1: { t: 'num', a: 248000, show: '248,000', q: 'The stadium sold <b>247,583</b> tickets this season. Round that number to the nearest <b>thousand</b>.', ph: 'Type the number', hint: 'The thousands digit is 7. Look at the digit just to its right.', why: 'The digit to the right of the thousands place is 5, and 5 or more rounds up. So the 7 becomes 8: 248,000. 247,000 forgets to round up.' },
+    dv1: { t: 'num', a: 12, unit: 'full cases', q: 'The equipment manager packs <b>100 water bottles</b> into cases. Each case holds <b>8</b> bottles. How many <b>full</b> cases can he pack?', ph: 'Type the number', hint: 'Find 100 ÷ 8. Only full cases count, so what happens to the leftover bottles?', why: '8 × 12 = 96, so 100 ÷ 8 = 12 R4. The 4 leftover bottles do not fill a case, so the answer is 12 full cases. 13 would count a case that is not full.' },
+    mu1: { t: 'num', a: 214, unit: 'empty seats', q: 'One section of the stadium has <b>36 rows</b> with <b>24 seats</b> in each row. <b>650</b> fans sit in that section. How many seats are <b>empty</b>?', ph: 'Type the number', hint: 'Step 1: find 36 × 24 seats in all. Step 2: subtract the 650 fans.', why: '30 × 24 = 720 and 6 × 24 = 144, so there are 864 seats. 864 − 650 = 214 empty seats. Stopping after step 1 gives 864, which is all the seats, not the empty ones.' },
+    pr1: { t: 'multi', o: ['29', '41', '27', '57'], a: [0, 1], q: 'Which <b>two</b> numbers are <b>prime</b>?', hint: 'A prime number has only two factors: 1 and itself. Try dividing each number by 3.', why: '29 and 41 have only two factors each. 27 = 3 × 9 and 57 = 3 × 19, so they are composite. 57 looks prime, but it divides evenly by 3.' },
+
+    fc1: { t: 'mc', o: ['7/8', '5/8', '2/3', '3/6'], a: 0, q: 'Which fraction is <b>greater than</b> ' + FO.fr(3, 4) + '?', hint: 'Write 3/4 in eighths first. Then compare each choice.', why: FO.fr(3, 4) + ' = ' + FO.fr(6, 8) + ', and ' + FO.fr(7, 8) + ' is more than ' + FO.fr(6, 8) + '. ' + FO.fr(2, 3) + ' = ' + FO.fr(8, 12) + ' and ' + FO.fr(3, 4) + ' = ' + FO.fr(9, 12) + ', so 2/3 is a little less than 3/4. 3/6 is one half, and 5/8 is less than 6/8.' },
+    fm1: { t: 'mc', o: ['2 2/3 bottles', '8/12 of a bottle', '2 1/3 bottles', '4 2/3 bottles'], a: 0, q: 'Each of <b>4</b> linemen drinks ' + FO.fr(2, 3) + ' of a bottle of water at halftime. How many bottles do they drink in all?', hint: 'Multiply the top number: 4 × 2. Keep the bottom number the same.', why: '4 × ' + FO.fr(2, 3) + ' = ' + FO.fr(8, 3) + '. Three thirds make 1 whole, so ' + FO.fr(8, 3) + ' = 2 wholes and ' + FO.fr(2, 3) + ' left: ' + FO.mx(2, 2, 3) + ' bottles. 8/12 multiplies the bottom number too, which is a mistake.' },
+
+    dc1: { t: 'num', a: 0.85, q: 'Write ' + FO.fr(6, 10) + ' + ' + FO.fr(25, 100) + ' as a <b>decimal</b>.', ph: 'Like 0.47', hint: 'Change 6/10 into hundredths first. 6 tenths is the same as 60 hundredths.', why: FO.fr(6, 10) + ' = ' + FO.fr(60, 100) + '. Then ' + FO.fr(60, 100) + ' + ' + FO.fr(25, 100) + ' = ' + FO.fr(85, 100) + ', which is 0.85. Adding the tops and bottoms (31/110) does not work, because the parts are different sizes.' },
+    ms1: { t: 'num', a: 55, unit: 'inches', q: 'The team’s tallest tackle dummy is <b>4 feet 7 inches</b> tall. How many <b>inches</b> tall is it?', ph: 'Type the number', hint: '1 foot = 12 inches. Change the 4 feet to inches, then add the 7 inches.', why: '4 × 12 = 48 inches, and 48 + 7 = 55 inches. 47 just writes the numbers side by side, and that is not a conversion.' },
+
+    ap1: { t: 'num', a: 40, unit: 'yards', q: 'A rectangle-shaped practice field has an <b>area of 96 square yards</b>. It is <b>8 yards</b> wide. What is its <b>perimeter</b>?', ph: 'Type the number', hint: 'Step 1: find the length with 96 ÷ 8. Step 2: add all four sides.', why: '96 ÷ 8 = 12, so the field is 12 yards long. Perimeter = 12 + 8 + 12 + 8 = 40 yards. 20 adds only two sides.' },
+    an1: { t: 'sort', bins: ['Acute (less than 90°)', 'Right (exactly 90°)', 'Obtuse (more than 90°)'], items: [['35°', 0], ['89°', 0], ['10°', 0], ['90°', 1], ['The corner of a sheet of paper', 1], ['91°', 2], ['120°', 2], ['150°', 2]], q: 'Sort each angle: <b>acute</b>, <b>right</b> or <b>obtuse</b>?', hint: 'Compare each angle to 90°. Watch the ones that are close: 89° and 91°.', why: '35°, 89° and 10° are less than 90°, so they are acute. 90° and a paper corner are right angles. 91°, 120° and 150° are more than 90°, so they are obtuse. 89° is close to 90° but still less, so it is acute.' },
+
+    lp1: { t: 'mc', o: ['1 1/4 inches', '1 2/4 inches', '4 3/4 inches', '9 3/4 inches'], a: 0, pre: lineplot(16, [0, 2, 1, 3, 2, 1, 1], 'Length of 10 scorekeeper pencils (inches)'), q: 'The scorekeeper measured <b>10 pencils</b>. Each X is one pencil. What is the <b>range</b> of the lengths?', hint: 'Range = longest − shortest. Find the X farthest right and the X farthest left. No pencil is exactly 4 inches.', why: 'The longest pencil is ' + FO.mx(5, 2, 4) + ' inches and the shortest is ' + FO.mx(4, 1, 4) + ' inches. ' + FO.mx(5, 2, 4) + ' − ' + FO.mx(4, 1, 4) + ' = ' + FO.mx(1, 1, 4) + ' inches. 1 2/4 starts from 4, but no pencil sits at 4. 4 3/4 is the mode.' },
+    eq1: { t: 'mc', o: ['6 × m + 4 = 52', '6 + m + 4 = 52', '6 × 4 + m = 52', '52 × 6 + 4 = m'], a: 0, q: 'Coach buys <b>6 packs</b> of mouthguards with the same number in each pack. He also has <b>4</b> loose ones. Now he has <b>52</b> in all. Which equation can find <b>m</b>, the number in each pack?', hint: 'There are 6 packs of m. That is 6 × m. Then add the 4 loose ones.', why: '6 packs of m is 6 × m. Add the 4 loose ones to get 52: 6 × m + 4 = 52. Then m = 8, because 6 × 8 = 48 and 48 + 4 = 52. 6 + m + 4 adds the packs instead of multiplying.', badge: 'fastmath' },
+
+    rw1: { t: 'mc', o: ['Water breaks help football players stay safe and play their best.', 'Players drape ice towels around their necks.', 'Losing water can make a player grumpy.', 'Some practices happen on hot afternoons.'], a: 0, q: 'What is the <b>central idea</b> of “Why Players Need Water Breaks”?', hint: 'Which choice is about the whole article, not just one paragraph?', why: 'The whole article explains why water breaks matter for players. The ice towels, feeling grumpy and hot afternoons are details from single paragraphs.' },
+    rw2: { t: 'mc', o: ['Having enough water in the body', 'Very tired from running', 'Cooled off with an ice towel', 'Thirsty after a game'], a: 0, q: 'In paragraph 4, what does <b>hydrated</b> mean?', hint: 'Read the words right after it, between the commas.', why: 'The article tells you right there: hydrated means “full of the water the body needs.” Cooled off with a towel is from paragraph 3, a different idea.' },
+    rw3: { t: 'mc', o: ['By the time you feel thirsty, your body is already low on water.', 'Players only get thirsty late in the game.', 'Coaches wait until the end of practice to give water.', 'Water tastes better late in the day.'], a: 0, q: 'Why does the author call thirst a <b>“late signal”</b> in paragraph 2?', hint: 'Read the sentence right after “Thirst is a late signal.”', why: 'The next sentence explains it: “By the time you feel it, your body is already low on water.” The signal comes after the body already needs water. The article never says players get thirsty only late in the game.' },
+    rw4: { t: 'mc', o: ['To explain why water breaks are important for football players', 'To sell ice towels and coolers', 'To tell a funny story about one player', 'To compare football with soccer'], a: 0, q: 'What is the author’s main <b>purpose</b> for writing this article?', hint: 'Is the author telling a story, selling something, or giving facts and reasons?', why: 'The article gives facts and reasons about water breaks, so its purpose is to explain. It mentions ice towels, but it never tries to sell them, and there is no story about one player.', badge: 'readwarm' },
+
+    g1: { t: 'mc', o: ['I will save $6 a week for 5 weeks to buy a $30 practice jersey.', 'I want to save a lot of money.', 'I will save $500 by tomorrow to buy a bike.', 'Someday I will save up for something cool.'], a: 0, q: 'Which goal is a <b>SMART</b> goal?', hint: 'Check each letter: Does it say exactly what? Can you count it? Can you really do it? Does it say when?', why: 'It names the item (specific), gives dollar amounts (measurable), uses small weekly amounts (achievable), is something you want (relevant) and says 5 weeks (time-based). Check: $6 × 5 = $30. $500 by tomorrow is not achievable, and “a lot” and “someday” cannot be measured or timed.' },
+    g2: { t: 'sort', bins: ['SMART goal', 'Not SMART'], items: [['Save $2 a week for 6 weeks for a $12 book', 0], ['Save $10 a month for 3 months for a $30 gift', 0], ['Save $4 a week for 5 weeks for $20 movie tickets', 0], ['Save some money someday', 1], ['Get rich', 1], ['Save $1,000 from my allowance in one week', 1]], q: 'Sort each goal: is it <b>SMART</b> or <b>not SMART</b>?', hint: 'A SMART goal has an amount, a time and a plan you can really do.', why: 'The three SMART goals have amounts, a time and numbers that work: $2 × 6 = $12, $10 × 3 = $30 and $4 × 5 = $20. “Someday” and “get rich” cannot be measured. $1,000 in one week from an allowance is not achievable.' },
+    g3: { t: 'num', a: 9, unit: 'weeks', q: 'Your goal is to buy a <b>$36</b> football. You can save <b>$4 a week</b>. How many weeks will it take?', ph: 'Type the number', hint: 'How many groups of $4 make $36? Divide.', why: '$36 ÷ $4 = 9 weeks. Check: $4 × 9 = $36.' },
+    g4: { t: 'num', a: 6, show: '$6', unit: 'dollars a week', q: 'Your goal is to save <b>$60</b> in <b>10 weeks</b>. How much do you need to save <b>each week</b>?', ph: 'Type the amount', hint: 'Split the goal into 10 equal parts: $60 ÷ 10.', why: '$60 ÷ 10 = $6 a week. Check: $6 × 10 = $60.' },
+    g5: { t: 'mc', o: ['No. He will have $40, which is $5 short.', 'Yes. He will have exactly $45.', 'Yes. He will have $50.', 'No. He will have only $20.'], a: 0, q: 'Leo’s goal is <b>$45 in 8 weeks</b>. He saves <b>$5 a week</b>. After 4 weeks, he has $20. If he keeps saving $5 a week, will he reach his goal on time?', hint: 'Find how much he will have after all 8 weeks: $5 × 8.', why: '$5 × 8 = $40, and $45 − $40 = $5. Leo will be $5 short, so he should save a little more each week or give himself more time. $20 is only what he has after 4 weeks.' },
+    g6: { t: 'mc', o: ['Save $5 a week for 6 weeks to reach $30', 'Save $10 a week for 4 weeks to reach $40', 'Save $30 this week', 'Save $6 a week for 10 weeks to reach $100'], a: 0, q: 'Nia gets <b>$6 a week</b> for doing chores. Which goal is <b>achievable</b> for her?', hint: 'She can’t save more than she gets each week. Also check that the math works.', why: '$5 a week is less than her $6, and $5 × 6 = $30, so the plan works. $10 a week and $30 in one week are more than she earns. Saving $6 a week for 10 weeks gives $60, not $100, so that plan falls short.', badge: 'goalsetter' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 22 · FAST Camp: Math</div><h2>FAST Camp: Math</h2>' +
+      '<p>Before a big game, teams run every play in the playbook one more time. That’s what FAST Camp is. This week, you’ll run one quick rep of every Grade 4 math skill so you’re ready for the FAST test. Read each reminder, then run the play.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">FAST Camp: Math.</b> Numbers, fractions, decimals, measurement, geometry, data and equations.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Reading Warm-Up.</b> A short article to keep your reading sharp.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Goal Setter.</b> Set SMART goals for saving.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">FAST Camp: Math</span></div><h2>Big Numbers and Remainders</h2>' +
+      '<p><b>Rounding:</b> find the place you are rounding to, then look one digit to the <b>right</b>. 5 or more rounds up. Less than 5 rounds down.</p>' +
+      '<div class="callout">Round <b>563,219</b> to the nearest ten thousand. The ten thousands digit is 6. The digit to its right is 3, so round down: <b>560,000</b>.</div>' +
+      '<div class="callout blue"><b>Remainders:</b> 47 ÷ 5 = 9 R2. Ask what the leftover means. Need room for everyone? Add one more group (10). Only full groups count? Drop it (9).</div>' +
+      '<div data-item="r1"></div><div data-item="dv1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">FAST Camp: Math</span></div><h2>Multiplying and Primes</h2>' +
+      '<p><b>Two-digit times two-digit:</b> break one number apart by place value, multiply each part, then add. Many FAST problems take <b>two steps</b>, so read to the end of the question.</p>' +
+      '<div class="callout">23 × 15: 20 × 15 = 300 and 3 × 15 = 45. 300 + 45 = <b>345</b>.</div>' +
+      '<div class="callout blue"><b>Prime:</b> exactly two factors, 1 and itself (like 13). <b>Composite:</b> more than two factors (like 21 = 3 × 7). <b>Multiples</b> of 4: 4, 8, 12, 16 …</div>' +
+      '<div data-item="mu1"></div><div data-item="pr1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">FAST Camp: Math</span></div><h2>Fractions</h2>' +
+      '<p><b>Equivalent fractions:</b> multiply the top and bottom by the same number: ' + FO.fr(2, 3) + ' = ' + FO.fr(4, 6) + '. To <b>compare</b>, give both fractions the same bottom number. ' + FO.fr(3, 5) + ' = ' + FO.fr(6, 10) + ', so ' + FO.fr(3, 5) + ' &gt; ' + FO.fr(4, 10) + '.</p>' +
+      '<div class="callout"><b>Add like fractions:</b> add the wholes, then add the tops. ' + FO.mx(2, 1, 5) + ' + ' + FO.mx(1, 3, 5) + ' = ' + FO.mx(3, 4, 5) + '. The bottom number stays the same.</div>' +
+      '<div class="callout blue"><b>Whole number × fraction:</b> multiply the top only. 3 × ' + FO.fr(3, 4) + ' = ' + FO.fr(9, 4) + ' = ' + FO.mx(2, 1, 4) + '.</div>' +
+      FO.bars(4, 9, { w: 200, label: '3 × 3/4 = 9 fourths = 2 1/4' }) +
+      '<div data-item="fc1"></div><div data-item="fm1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">FAST Camp: Math</span></div><h2>Decimals and Measurement</h2>' +
+      '<p><b>Decimals:</b> tenths are one place after the point and hundredths are two. ' + FO.fr(3, 10) + ' = 0.3 = 0.30. To add tenths and hundredths, change the tenths to hundredths first: ' + FO.fr(3, 10) + ' + ' + FO.fr(4, 100) + ' = ' + FO.fr(30, 100) + ' + ' + FO.fr(4, 100) + ' = 0.34.</p>' +
+      '<div class="callout"><b>Conversions:</b> 1 foot = 12 inches · 1 yard = 3 feet · 1 pound = 16 ounces · 1 hour = 60 minutes · 1 meter = 100 centimeters. Big unit to small unit: <b>multiply</b>.</div>' +
+      '<div class="callout blue">2 feet 5 inches = 2 × 12 + 5 = 24 + 5 = <b>29 inches</b>.</div>' +
+      '<div data-item="dc1"></div><div data-item="ms1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">FAST Camp: Math</span></div><h2>Area, Perimeter and Angles</h2>' +
+      '<p><b>Area</b> = length × width, in square units. <b>Perimeter</b> = add all the sides. A 9 ft by 4 ft rug has an area of 36 square feet and a perimeter of 9 + 4 + 9 + 4 = 26 feet. If you know the area and one side, divide to find the other side: 36 ÷ 9 = 4.</p>' +
+      '<p><b>Angles</b> are measured in <b>degrees (°)</b>. A right angle is exactly 90°, like the corner of a book.</p>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px">' + oneAng(50, 'Acute') + oneAng(90, 'Right') + oneAng(130, 'Obtuse') + '</div>' +
+      '<div class="callout">Acute: less than 90°. Right: exactly 90°. Obtuse: more than 90° but less than 180°. Lines that never cross are <b>parallel</b>. Lines that cross to make right angles are <b>perpendicular</b>.</div>' +
+      '<div data-item="ap1"></div><div data-item="an1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">FAST Camp: Math</span></div><h2>Data and Equations</h2>' +
+      '<p>A <b>line plot</b> shows data with X marks. The <b>mode</b> is the value with the most X’s. The <b>median</b> is the middle value when the data is in order. The <b>range</b> is the biggest value minus the smallest.</p>' +
+      '<div class="callout">Data: 2, 3, 3, 5, 7. Mode = 3. Median = 3 (the middle one). Range = 7 − 2 = <b>5</b>.</div>' +
+      '<div class="callout blue"><b>Equations and patterns:</b> a letter stands for the unknown number. In n × 7 = 56, n = 8. 3 bags of b balls plus 2 extra make 17: 3 × b + 2 = 17. Take away the 2 extra first: 3 × b = 15, so b = 5. A pattern follows a rule: start at 5 and add 4 gives 5, 9, 13, 17 …</div>' +
+      '<div data-item="lp1"></div><div data-item="eq1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Reading Warm-Up</span></div><h2>Short Reading Warm-Up</h2>' +
+      '<p>Math week still needs a reading rep. The <b>central idea</b> is what the whole text is mostly about. <b>Context clues</b> are nearby words that explain a hard word. The author’s <b>purpose</b> is the reason for writing: to inform, to persuade or to entertain.</p>' +
+      '<div class="callout">Always prove your answer. Point to the sentence in the text that backs it up.</div>' +
+      PASSAGE + '<div data-item="rw1"></div><div data-item="rw2"></div><div data-item="rw3"></div><div data-item="rw4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Goal Setter</span></div><h2>Make Your Goal SMART</h2>' +
+      '<p>“I want to save money” is a wish, not a plan. A <b>SMART</b> goal is one you can actually reach.</p>' +
+      '<div class="callout"><b>S</b>pecific: says exactly what. <b>M</b>easurable: has a number you can count. <b>A</b>chievable: you can really do it. <b>R</b>elevant: it matters to you. <b>T</b>ime-based: says by when.</div>' +
+      '<div class="callout blue"><b>SMART:</b> “I will save $4 each week for 10 weeks to buy a $40 football.” Check: $4 × 10 = $40.</div>' +
+      '<div data-item="g1"></div><div data-item="g2"></div><div data-item="g3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Goal Setter</span></div><h2>Check the Plan</h2>' +
+      '<p>A good GM checks the plan with math. To find how much to save each week, <b>divide</b> the goal by the number of weeks. To check if you are on track, <b>multiply</b> what you save each week by the number of weeks.</p>' +
+      '<div class="callout">Goal: $24 in 4 weeks. $24 ÷ 4 = <b>$6 a week</b>. Check: $6 × 4 = $24. If you can only save $5 a week, the goal is not achievable yet. Give it more time or find more money.</div>' +
+      '<div data-item="g4"></div><div data-item="g5"></div><div data-item="g6"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 22 in the Books</h2>' +
+      '<ul><li>Round by looking one digit to the right. Always ask what a remainder means.</li>' +
+      '<li>Break big numbers apart to multiply, and read to the end of two-step problems.</li>' +
+      '<li>Compare fractions with the same bottom number. Add like fractions by adding the tops. Whole number × fraction: multiply the top.</li>' +
+      '<li>Change tenths to hundredths before you add them. Big unit to small unit: multiply.</li>' +
+      '<li>Area covers, perimeter goes around. Acute, right and obtuse angles compare to 90°.</li>' +
+      '<li>Mode, median and range describe data. A letter in an equation stands for the unknown number.</li>' +
+      '<li>A SMART goal is specific, measurable, achievable, relevant and time-based. Check it with math.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice22.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L22', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

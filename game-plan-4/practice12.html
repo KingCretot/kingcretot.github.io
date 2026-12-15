@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 12 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var F = FO.fr;
+  function hbar(title, rows, max) {
+    var W = 340, L = 96, BW = 190, rh = 36, top = 34, H = top + rows.length * rh + 6, s = '';
+    s += '<text x="' + (W / 2) + '" y="20" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0A1F3D">' + title + '</text>';
+    rows.forEach(function (r, i) {
+      var y = top + i * rh, w = Math.round(r[1] / max * BW);
+      s += '<text x="' + (L - 8) + '" y="' + (y + 18) + '" text-anchor="end" font-family="Arial" font-size="14" font-weight="bold" fill="#0A1F3D">' + r[0] + '</text>' +
+        '<rect x="' + L + '" y="' + (y + 2) + '" width="' + w + '" height="24" rx="3" fill="#0047BA" fill-opacity=".85"/>' +
+        '<text x="' + (L + w + 6) + '" y="' + (y + 19) + '" font-family="Arial" font-size="14" font-weight="bold" fill="#0A1F3D">' + r[1] + '</text>';
+    });
+    return '<div style="max-width:' + W + 'px;margin:6px 0 14px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Bar chart: ' + title + '">' + s + '</svg></div>';
+  }
+  function table(caption, head, rows) {
+    var td = 'padding:6px 10px;border:1px solid #0A1F3D', h = '<div style="max-width:300px;margin:6px 0 14px"><table style="border-collapse:collapse;width:100%;font-family:Arial;font-size:15px;text-align:center">' +
+      '<caption style="font-weight:bold;color:#0A1F3D;padding-bottom:6px">' + caption + '</caption><tr style="background:#0A1F3D;color:#fff"><th style="' + td + '">' + head[0] + '</th><th style="' + td + '">' + head[1] + '</th></tr>';
+    rows.forEach(function (r) { h += '<tr><td style="' + td + '">' + r[0] + '</td><td style="' + td + ';font-weight:bold">' + r[1] + '</td></tr>'; });
+    return h + '</table></div>';
+  }
+  function grid(n) { return FO.grid100(n, { w: 180 }); }
+
+  var A = [
+    { s: 'Math', t: 'mc', o: ['0.8', '0.08', '8.10', '8.0'], a: 0, q: 'Which decimal equals <b>' + F(8, 10) + '</b>?', hint: 'Tenths go in the first place right after the decimal point.', why: F(8, 10) + ' is 8 tenths, written 0.8. The answer 0.08 is 8 hundredths, which is much smaller.' },
+    { s: 'Math', t: 'num', a: 0.53, ph: 'Example: 0.25', pre: grid(53), q: 'This grid has <b>100</b> small squares. What <b>decimal</b> names the shaded part?', hint: 'Count the full columns of 10, then the extra squares.', why: '5 full columns (50) and 3 more squares make 53 out of 100. ' + F(53, 100) + ' = 0.53. Writing 5.3 would be more than 5 whole grids.' },
+    { s: 'Math', t: 'mc', o: ['0.06', '0.6', '0.60', '6.100'], a: 0, q: 'Which decimal equals <b>' + F(6, 100) + '</b>?', hint: 'Hundredths need two places after the decimal point.', why: F(6, 100) + ' is 6 hundredths, so the 6 goes in the hundredths place: 0.06. The answer 0.6 is 6 tenths, which is 60 hundredths.' },
+    { s: 'Math', t: 'mc', o: ['3 hundredths', '3 tenths', '3 ones', '3 tens'], a: 0, q: 'A punt stayed in the air for <b>4.83</b> seconds. What is the value of the <b>3</b>?', hint: 'Count the places after the decimal point. The second place is hundredths.', why: 'The 3 is two places after the decimal point, in the hundredths place, so its value is 3 hundredths. The 8 is in the tenths place.' },
+    { s: 'Math', t: 'num', a: 7.29, ph: 'Example: 1.25', q: 'Write this number as a decimal: <b>7 ones, 2 tenths, 9 hundredths</b>.', hint: 'Ones, then the decimal point, then tenths, then hundredths.', why: '7 ones, 2 tenths, 9 hundredths is 7.29. Writing 7.92 swaps the tenths and the hundredths.' },
+    { s: 'Math', t: 'num', a: 0.85, ph: 'Example: 0.25', q: 'What is <b>' + F(8, 10) + ' + ' + F(5, 100) + '</b>? Write your answer as a <b>decimal</b>.', hint: 'Change 8/10 to 80/100 first. Then add the hundredths.', why: F(8, 10) + ' = ' + F(80, 100) + '. ' + F(80, 100) + ' + ' + F(5, 100) + ' = ' + F(85, 100) + ' = 0.85. The answer 0.13 comes from adding 8 + 5 without changing the tenths to hundredths.' },
+    { s: 'Math', t: 'num', a: 2.63, show: '$2.63', unit: 'dollars', ph: 'Example: 1.25', q: 'The ticket booth has <b>2 one-dollar bills, 6 dimes and 3 pennies</b> left. How much money is that in dollars?', hint: 'Dollars go before the point. Dimes are tenths. Pennies are hundredths.', why: '2 dollars, 6 dimes (6 tenths) and 3 pennies (3 hundredths) make $2.63. Writing $2.36 swaps the dimes and the pennies.' },
+    { s: 'ELA', passage: 1, t: 'num', a: 31, unit: 'yards', ph: 'Type the number', q: 'Look at the table. How long was Sofia’s longest kick in <b>Week 3</b>?', hint: 'Find the Week 3 row. Read across to the number.', why: 'The Week 3 row says 31 yards. The paragraphs never give this number; only the table does.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The exact length of her longest kick each week', 'That Sofia kicks for the Bay City Pelicans', 'What Coach Brooks said about her leg', 'How Coach Brooks helped her plant her foot'], a: 0, q: 'What does the <b>table</b> tell you that the <b>paragraphs</b> do not?', hint: 'Look for information that is in the table and nowhere in paragraphs 1 to 5.', why: 'Only the table gives the exact yards for each week. Her team, the coach’s words and the tip about planting her foot are all in the paragraphs.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['25 to 31, a jump of 6 yards', '22 to 25, a jump of 3 yards', '31 to 34, a jump of 3 yards', '22 to 34, a jump of 12 yards'], a: 0, q: 'Paragraph 4 says her biggest jump came between the <b>second and third weeks</b>. Which numbers from the table <b>prove</b> it?', hint: 'Find the Week 2 and Week 3 rows. Subtract. Then check the other jumps.', why: 'Week 2 was 25 yards and Week 3 was 31 yards, a jump of 6. The other jumps from one week to the next were only 3 yards each. 22 to 34 is the change over all four weeks, not one jump.' },
+    { s: 'Money', t: 'num', a: 3, show: '$3', unit: 'dollars', ph: 'Type the amount', q: 'A pack of <b>3</b> mouth guards costs <b>$9</b>. What is the price for <b>one</b> mouth guard?', hint: 'Divide the price by how many are in the pack: $9 ÷ 3.', why: '$9 ÷ 3 = $3 for one. Check: 3 × $3 = $9. The answer $6 comes from subtracting 9 − 3 instead of dividing.' },
+    { s: 'Money', t: 'mc', keep: true, o: ['6 bags for $30', '2 bags for $4', 'Same price per bag'], a: 1, q: 'Bags of sunflower seeds come <b>6 for $30</b> or <b>2 for $4</b>. Which is the <b>better buy</b>?', hint: 'Find the price for one bag in each pack.', why: '6 for $30 is $30 ÷ 6 = $5 a bag. 2 for $4 is $4 ÷ 2 = $2 a bag. The smaller pack is the better buy. The bigger pack is not always cheaper.' },
+    { s: 'Money', t: 'num', a: 3, show: '$3', unit: 'dollars', ph: 'Type the amount', q: 'Use the same deals: <b>6 bags for $30</b> or <b>2 bags for $4</b>. How much <b>less</b> does one bag cost with the better buy?', hint: 'Find the price for one bag in each pack. Then subtract.', why: 'One bag costs $5 in the 6-pack and $2 in the 2-pack. $5 − $2 = $3 less. Subtracting the pack prices ($30 − $4 = $26) compares different numbers of bags.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['9/10', '9/100', '90/10', '1/9'], a: 0, q: 'Which fraction equals <b>0.9</b>?', hint: 'One place after the decimal point means tenths.', why: '0.9 is 9 tenths, which is ' + F(9, 10) + '. ' + F(9, 100) + ' would be written 0.09.' },
+    { s: 'Math', t: 'num', a: 0.26, ph: 'Example: 0.25', pre: grid(26), q: 'This grid has <b>100</b> small squares. What <b>decimal</b> names the shaded part?', hint: 'Count the full columns of 10, then the extra squares.', why: '2 full columns (20) and 6 more squares make 26 out of 100. ' + F(26, 100) + ' = 0.26. Writing 2.6 would be more than 2 whole grids.' },
+    { s: 'Math', t: 'mc', o: ['27/100', '27/10', '2/7', '72/100'], a: 0, q: 'Which fraction equals <b>0.27</b>?', hint: 'Two places after the decimal point means hundredths.', why: '0.27 is 27 hundredths, which is ' + F(27, 100) + '. ' + F(27, 10) + ' would be 2.7, more than 2 wholes.' },
+    { s: 'Math', t: 'mc', o: ['4 tenths', '4 hundredths', '4 ones', '4 tens'], a: 0, q: 'A runner’s 40-yard dash time was <b>6.41</b> seconds. What is the value of the <b>4</b>?', hint: 'The first place after the decimal point is tenths.', why: 'The 4 is right after the decimal point, in the tenths place, so its value is 4 tenths. The 1 is in the hundredths place.' },
+    { s: 'Math', t: 'num', a: 3.08, ph: 'Example: 1.25', q: 'Write this number as a decimal: <b>3 ones, 0 tenths, 8 hundredths</b>.', hint: 'Ones, then the decimal point, then tenths, then hundredths. Don’t skip the 0.', why: '3 ones, 0 tenths, 8 hundredths is 3.08. Leaving out the 0 gives 3.8, which is 3 ones and 8 tenths.' },
+    { s: 'Math', t: 'num', a: 0.46, ph: 'Example: 0.25', q: 'What is <b>' + F(3, 10) + ' + ' + F(16, 100) + '</b>? Write your answer as a <b>decimal</b>.', hint: 'Change 3/10 to 30/100 first. Then add the hundredths.', why: F(3, 10) + ' = ' + F(30, 100) + '. ' + F(30, 100) + ' + ' + F(16, 100) + ' = ' + F(46, 100) + ' = 0.46. The answer 0.19 comes from adding 3 + 16 without changing the tenths to hundredths.' },
+    { s: 'Math', t: 'num', a: 4.17, show: '$4.17', unit: 'dollars', ph: 'Example: 1.25', q: 'A fan pays with <b>4 one-dollar bills, 1 dime and 7 pennies</b>. How much money is that in dollars?', hint: 'Dollars go before the point. Dimes are tenths. Pennies are hundredths.', why: '4 dollars, 1 dime (1 tenth) and 7 pennies (7 hundredths) make $4.17. Writing $4.71 swaps the dime and the pennies.' },
+    { s: 'ELA', passage: 1, t: 'num', a: 35, unit: 'books', ph: 'Type the number', q: 'Look at the bar chart. How many books did <b>Room 4C</b> read?', hint: 'Find the Room 4C bar. Read the number at the end of it.', why: 'The Room 4C bar ends at 35. The paragraphs never name Room 4C; only the chart tells about it.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['It shows Room 4D read 50 books, only 5 fewer than Room 4B.', 'It shows Room 4D read more books than any other class.', 'It shows Room 4D read 35 books.', 'It shows Room 4D enjoyed reading the most.'], a: 0, q: 'Paragraph 3 says Room 4D finished “<b>close behind</b>” the winner. How does the chart <b>support</b> that?', hint: 'Find the bars for Room 4D and the winning class, Room 4B. How far apart are they?', why: 'Room 4B read 55 and Room 4D read 50, only 5 fewer, so 4D was close behind. Room 4D did not read the most, 35 is Room 4C’s bar, and the chart does not show how anyone felt.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['How many books Room 4A read', 'Which class won the challenge', 'What prize the winning class earned', 'How the paper football moved on the poster'], a: 0, q: 'Which information can you find <b>only in the chart</b>, not in the paragraphs?', hint: 'Check each choice. Is it written in paragraphs 1 to 4?', why: 'Room 4A’s number of books, 40, is only in the chart. The winner, the prize and the moving paper football are all explained in the paragraphs.' },
+    { s: 'Money', t: 'num', a: 2, show: '$2', unit: 'dollars', ph: 'Type the amount', q: 'A pack of <b>8</b> headbands costs <b>$16</b>. What is the price for <b>one</b> headband?', hint: 'Divide the price by how many are in the pack: $16 ÷ 8.', why: '$16 ÷ 8 = $2 for one. Check: 8 × $2 = $16. The answer $8 comes from subtracting 16 − 8 instead of dividing.' },
+    { s: 'Money', t: 'mc', keep: true, o: ['5 drinks for $15', '6 drinks for $12', 'Same price per drink'], a: 1, q: 'Sports drinks come <b>5 for $15</b> or <b>6 for $12</b>. Which is the <b>better buy</b>?', hint: 'Find the price for one drink in each pack.', why: '5 for $15 is $15 ÷ 5 = $3 a drink. 6 for $12 is $12 ÷ 6 = $2 a drink. This time the bigger pack is the better buy, and it even costs less in all. Picking the 5-pack because it is smaller is the trap.' },
+    { s: 'Money', t: 'num', a: 1, show: '$1', unit: 'dollars', ph: 'Type the amount', q: 'Use the same deals: <b>5 drinks for $15</b> or <b>6 drinks for $12</b>. How much <b>less</b> does one drink cost with the better buy?', hint: 'Find the price for one drink in each pack. Then subtract.', why: 'One drink costs $3 in the 5-pack and $2 in the 6-pack. $3 − $2 = $1 less. Subtracting the pack prices ($15 − $12 = $3) compares different numbers of drinks.' }
+  ];
+  var PA = '<div class="passage"><h4>A Kicker Who Keeps Climbing</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Sofia Marquez is the kicker for the Bay City Pelicans, a youth football team. At the start of the season, her kicks were short, and many of them sailed off to the side.</p>' +
+    '<p><span class="pn">2</span>Coach Amari Brooks gave her a plan. Sofia practiced after school with a bucket of footballs. She also kept a record of her longest kick in practice each week.</p>' +
+    '<p><span class="pn">3</span>The table below shows her record for the first four weeks of the season.</p>' +
+    table('Sofia’s Longest Practice Kick', ['Week', 'Yards'], [['Week 1', 22], ['Week 2', 25], ['Week 3', 31], ['Week 4', 34]]) +
+    '<p><span class="pn">4</span>Her longest kick grew longer every single week. The biggest jump came between the second and third weeks, right after Coach Brooks showed her how to plant her other foot next to the ball.</p>' +
+    '<p><span class="pn">5</span>“She has the strongest leg on the team,” Coach Brooks said. Sofia just smiles and says she will keep practicing.</p></div>';
+  var PB = '<div class="passage"><h4>The Reading Touchdown Challenge</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Palm Lake Elementary held a reading contest called the Reading Touchdown Challenge. Every time a student finished a book, the class moved a paper football one yard down a giant poster in the hallway.</p>' +
+    '<p><span class="pn">2</span>Four fourth-grade classes took part, and the contest lasted six weeks. Students read chapter books, comic books and books about sports and animals.</p>' +
+    hbar('Books Read in the Challenge', [['Room 4A', 40], ['Room 4B', 55], ['Room 4C', 35], ['Room 4D', 50]], 60) +
+    '<p><span class="pn">3</span>Room 4B won the challenge, and Room 4D finished close behind. The bar chart shows how many books each class read.</p>' +
+    '<p><span class="pn">4</span>Room 4B earned a picnic lunch on the school field. Their teacher, Ms. Haddad, laughed and said, “This class turned pages faster than a quarterback throws a pass!”</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 12, title: 'The Numbers Game', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w12win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

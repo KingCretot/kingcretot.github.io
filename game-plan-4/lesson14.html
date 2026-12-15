@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 14: Film Review II · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var POEM = '<div class="passage poem"><h4>Under the Stadium Lights</h4><div class="by">A poem</div>' +
+    '<p><span class="pn">1</span>I lace my cleats and pull them tight.\nMy heart thumps like a marching drum.\nThe tall lights yawn and stretch awake\nto watch the crowds of fans who come.</p>' +
+    '<p><span class="pn">2</span>The crowd is one big roaring wave\nthat rolls from end zone to end zone.\nI hear my sister call my name,\nand suddenly I’m not alone.</p>' +
+    '<p><span class="pn">3</span>Win or lose, I’ll play my best,\nno matter what the scoreboard shows.\nI lift my chin, I’m fearless now,\nand race ahead when the whistle blows.</p></div>';
+
+  var AD = '<div class="passage"><h4>Don’t Miss the Big Game!</h4><div class="by">An ad</div>' +
+    '<p><span class="pn">1</span>Everyone in town is coming to see the Riverside Rams play under the stadium lights! Don’t be the only one who stays home.</p>' +
+    '<p><span class="pn">2</span>This will be the most amazing game in the history of football! Cheer for the Rams, enjoy hot popcorn and see the halftime marching band.</p>' +
+    '<div style="max-width:320px;margin:4px 0 12px"><table style="width:100%;border-collapse:collapse;background:#FFFFFF;font-family:Arial,sans-serif">' +
+    '<tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #0A1F3D;font-size:15px">Ticket</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #0A1F3D;font-size:15px">Price</th></tr>' +
+    '<tr><td style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px">Adult</td><td style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px">$6</td></tr>' +
+    '<tr><td style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px">Student</td><td style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px">$3</td></tr>' +
+    '<tr><td style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px">Family Pack (2 adults and 2 students)</td><td style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px">$15</td></tr></table></div>' +
+    '<p><span class="pn">3</span>Buy your tickets at the front gate. Children under 5 get in free. Come early, because the best seats go fast!</p></div>';
+
+  var items = {
+    e1: { t: 'num', a: 9, q: 'Find the <b>missing numerator</b>: ' + FO.fr(3, 4) + ' = ' + FO.fr('?', 12), ph: 'Type the number', hint: '4 times what number is 12? Multiply the top by that same number.', why: '4 × 3 = 12, so multiply the top by 3 too: 3 × 3 = 9. So 3/4 = 9/12. If you got 11, you added 8 instead of multiplying.' },
+    e2: { t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 1, q: 'Finish the sentence: <b>' + FO.fr(2, 3) + '</b> is ___ <b>' + FO.fr(5, 6) + '</b>.', hint: 'Make the denominators match. 2/3 = ?/6', why: '2/3 = 4/6 (multiply the top and bottom by 2). 4/6 is less than 5/6, so 2/3 is less than 5/6.' },
+
+    s1: { t: 'mc', o: ['7/8', '7/16', '3/8', '10/8'], a: 0, q: 'Add: ' + FO.fr(5, 8) + ' + ' + FO.fr(2, 8) + ' = ?', hint: 'The denominators match. Add the numerators and keep the denominator.', why: '5 eighths + 2 eighths = 7 eighths, so the answer is 7/8. 7/16 adds the denominators too, but the pieces are still eighths.' },
+    s2: { t: 'mc', o: ['5/10', '13/10', '5/20', '4/10'], a: 0, q: 'The team water cooler was ' + FO.fr(9, 10) + ' full. The players drank ' + FO.fr(4, 10) + ' of the cooler. How full is it now?', hint: 'Subtract the numerators: 9 − 4. Keep the denominator.', why: '9 tenths − 4 tenths = 5 tenths, so the cooler is 5/10 full. 13/10 adds instead of subtracting, and 5/20 changes the denominator.' },
+
+    m1: { t: 'mc', o: ['17/5', '32/5', '15/5', '5/17'], a: 0, q: 'Which fraction equals ' + FO.mx(3, 2, 5) + '?', hint: 'Each whole is 5 fifths. 3 wholes is 3 × 5 fifths. Then add the 2 fifths.', why: '3 wholes = 15 fifths, and 15 + 2 = 17 fifths, so the answer is 17/5. 15/5 forgets the extra 2 fifths, and 32/5 just puts the digits together.' },
+    m2: { t: 'mc', o: ['3 5/6 hours', '3 5/12 hours', '2 5/6 hours', '4 5/6 hours'], a: 0, q: 'On a road trip, the team bus drove ' + FO.mx(2, 1, 6) + ' hours before lunch and ' + FO.mx(1, 4, 6) + ' hours after lunch. How many hours did it drive in all?', hint: 'Add the wholes: 2 + 1. Add the fractions: 1/6 + 4/6.', why: 'Wholes: 2 + 1 = 3. Fractions: 1/6 + 4/6 = 5/6. Total: 3 5/6 hours. 3 5/12 adds the denominators, which you never do.' },
+
+    t1: { t: 'mc', o: ['8/5', '8/10', '6/5', '4/10'], a: 0, q: 'Multiply: 2 × ' + FO.fr(4, 5) + ' = ?', hint: 'Think 4/5 + 4/5. Multiply only the numerator by 2.', why: '2 groups of 4 fifths is 8 fifths, so the answer is 8/5. 8/10 multiplies the denominator too, but the pieces are still fifths.' },
+    t2: { t: 'mc', o: ['2 4/5 miles', '14/35 miles', '9/5 miles', '1 4/5 miles'], a: 0, q: '<b>7 players</b> each jog ' + FO.fr(2, 5) + ' of a mile. How many miles do they jog <b>in all</b>?', hint: 'Find 7 × 2/5 = 14/5. How many wholes are in 14 fifths?', why: '7 × 2/5 = 14/5. 10 fifths make 2 wholes, with 4 fifths left, so 14/5 = 2 4/5 miles. 14/35 multiplies the denominator too.' },
+
+    d1: { t: 'num', a: 0.69, q: 'Write ' + FO.fr(6, 10) + ' + ' + FO.fr(9, 100) + ' as a <b>decimal</b>.', ph: 'Type a decimal, like 0.25', hint: '6 tenths goes in the tenths place. 9 hundredths goes in the hundredths place.', why: '6/10 = 0.60 and 9/100 = 0.09. Together that is 0.69. If you wrote 0.15, you added 6 + 9 without paying attention to the places.' },
+    d2: { t: 'mc', o: ['0.05, 3/10, 0.45, 0.5', '3/10, 0.05, 0.45, 0.5', '0.05, 0.45, 3/10, 0.5', '0.5, 0.45, 3/10, 0.05'], a: 0, q: 'Which list is in order from <b>least to greatest</b>?', hint: 'Write everything in hundredths: 3/10 = 0.30, and 0.5 = 0.50.', why: 'In hundredths: 0.05, 0.30, 0.45, 0.50. So 0.05, 3/10, 0.45, 0.5 is in order. Putting 0.45 before 3/10 forgets that 3/10 is only 0.30, and one list goes from greatest to least.', badge: 'mathfilm2' },
+
+    p1: { t: 'mc', o: ['A player on the team, telling about the game in first person', 'A fan in the stands, telling about the players in third person', 'The coach, talking to the team before the game', 'The sister, calling from the crowd'], a: 0, q: 'Who is the <b>speaker</b> of the poem, and what point of view is it told from?', hint: 'Look for the words I and my. What is the speaker doing in the first line?', why: 'The speaker says “I lace my cleats” and hears “my sister call my name,” so it is a player telling in first person. The sister is someone the speaker hears, not the speaker.' },
+    p2: { t: 'mc', o: ['Personification', 'Simile', 'Hyperbole', 'Idiom'], a: 0, q: 'In stanza 1, the poet writes, “The tall lights <b>yawn and stretch awake</b>.” What kind of figurative language is this?', hint: 'Can lights really yawn and stretch? Who usually does that?', why: 'Lights can’t really yawn or stretch. Giving a thing human actions is personification. It is not a simile, because it does not use like or as.' },
+    p3: { t: 'mc', o: ['alone', 'wave', 'name', 'rolls'], a: 0, q: 'Poems often <b>rhyme</b>. In stanza 2, which word rhymes with <b>zone</b>?', hint: 'Rhyming words end with the same sound. Say zone out loud.', why: 'Zone and alone end with the same “one” sound, so they rhyme. They are at the ends of lines 2 and 4 of stanza 2.' },
+
+    q1: { t: 'mc', o: ['Bandwagon: everyone is doing it, so you should too', 'A fact that can be proven', 'A chart that gives numbers', 'A simile that compares with like'], a: 0, q: 'In paragraph 1, the ad says, “Everyone in town is coming.” What <b>persuasion</b> trick is this?', hint: 'The ad wants you to feel left out if you stay home.', why: 'Saying everyone is going, and you don’t want to be the only one at home, is the bandwagon trick. It is not a proven fact. Not every single person in town will really come.' },
+    q2: { t: 'num', a: 3, show: '$3', unit: 'dollars', q: 'Use the <b>table</b> in the ad. A family of <b>2 adults and 2 students</b> buys the Family Pack instead of 4 separate tickets. How much do they <b>save</b>?', ph: 'Type the amount', hint: 'Separate tickets: 2 adults at $6 and 2 students at $3. Then compare with $15.', why: 'Separate tickets cost $6 + $6 + $3 + $3 = $18. The Family Pack is $15. $18 − $15 = $3 saved. The table gives facts the ad’s words leave out.' },
+    q3: { t: 'mc', o: ['The poem shares how a player feels before a game. The ad tries to get people to buy tickets.', 'The poem tries to get people to buy tickets. The ad shares how a player feels.', 'Both texts are mostly about ticket prices.', 'Both texts are written to get people to buy tickets.'], a: 0, q: 'Both texts are about a big game under the stadium lights. How are the poem and the ad <b>different</b>?', hint: 'Think about each author’s purpose. Which one wants you to do something?', why: 'The poem’s speaker tells how it feels to get ready for the game, with a thumping heart and then feeling fearless. The ad is trying to persuade you to come and buy tickets. The poem never asks anyone to buy tickets, so they do not share that purpose.', badge: 'elafilm2' },
+
+    k1: { t: 'num', a: 5, show: '$5', unit: 'dollars', q: 'You earn <b>$20</b> raking leaves. You put <b>half</b> in your save jar and <b>$5</b> in your share jar. The rest goes in your spend jar. How much goes in your <b>spend</b> jar?', ph: 'Type the amount', hint: 'Half of $20 is $10. Take away the save and share money from $20.', why: 'Save: half of $20 = $10. Share: $5. Spend: $20 − $10 − $5 = $5.' },
+    k2: { t: 'num', a: 25, show: '$25', unit: 'dollars', q: 'You put <b>$4</b> in the bank every week for <b>6 weeks</b>. Then the bank pays you <b>$1</b> extra for keeping your money there. How much money do you have now?', ph: 'Type the amount', hint: 'First find 6 × $4. Then add the $1 the bank paid.', why: '6 × $4 = $24 saved. The bank adds $1, so you have $25. If you got $24, you forgot the bank’s extra dollar.' },
+    k3: { t: 'mc', o: ['It is kept safe, and the bank pays a little extra called interest.', 'The bank lets you spend the same money twice.', 'Money in a bank can never be taken out.', 'The bank gives your money to anyone who asks for it.'], a: 0, q: 'Why do many people keep their savings in a <b>bank</b> instead of a shoebox at home?', hint: 'Think about what keeps money safe and what helps it grow.', why: 'A bank keeps money safe and pays you a little extra, called interest. You can take your money out when you need it, so “never be taken out” is not true.' },
+
+    k4: { t: 'num', a: 6, show: '$6', unit: 'dollars', q: 'Your family has a <b>$50</b> budget for a trip to an away game. Gas costs <b>$18</b>, food costs <b>$14</b> and tickets cost <b>$12</b>. How much is <b>left</b>?', ph: 'Type the amount', hint: 'Add the costs first. Then subtract the total from $50.', why: '$18 + $14 + $12 = $44. $50 − $44 = $6 left. You stayed under budget.' },
+    k5: { t: 'mc', keep: true, o: ['Buy 3 single drinks', 'Buy the 3 for $12 deal', 'They cost the same'], a: 0, q: 'An ad shouts, “BIG SAVINGS! <b>3 sports drinks for $12</b>!” Single drinks cost <b>$3.50</b> each. You need 3 drinks. Which is the <b>better buy</b>?', hint: 'Find the cost of 3 single drinks: $3.50 + $3.50 + $3.50.', why: '3 single drinks cost $10.50, and the deal costs $12. The singles save $1.50. The ad said “big savings,” but you had to do the math to find the real cost.' },
+    k6: { t: 'mc', o: ['Yes. Both sides are worth $9.', 'No. Nico gives $1 more than he gets.', 'No. Nico gets $1 more than he gives.', 'No. Nico gets $4 less than he gives.'], a: 0, q: 'Nico trades his <b>$9</b> football for <b>2 hats</b> worth <b>$4 each</b> and a <b>$1</b> sticker. Both boys agree, and nobody is tricked. Is the trade <b>fair</b>?', hint: 'Add the value Nico gets: $4 + $4 + $1.', why: 'Nico gets $4 + $4 + $1 = $9, and he gives a $9 football. Both sides are worth $9, so the trade is fair. If you counted only one hat, you got $5 and thought Nico got $4 less.', badge: 'moneyfilm2' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 14 · Film Review II</div><h2>Film Review II</h2>' +
+      '<p>Time to roll the tape again. A smart GM looks back at the last stretch of games to lock in what the team learned. This week, you’ll replay the skills from Weeks 7 to 13.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Math Film Review II.</b> Equivalent fractions, comparing, adding, mixed numbers, multiplying and decimals.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">ELA Film Review II.</b> Point of view, figurative language, poems, ads, charts, roots and two texts.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Money Film Review.</b> Jars, banks, saving, budgets, smart buys and fair trades.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Math Film Review II</span></div><h2>Replay: Equal and Compare</h2>' +
+      '<p><b>Weeks 7 and 8 rewind.</b> To make an <b>equivalent fraction</b>, multiply the top and bottom by the <b>same number</b>. To <b>compare</b> fractions, make the denominators match, then compare the numerators.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Equal:</b> ' + FO.fr(1, 2) + ' = ' + FO.fr(4, 8) + ', because 1 × 4 = 4 and 2 × 4 = 8.</div><div class="callout"><b>Compare:</b> ' + FO.fr(1, 2) + ' or ' + FO.fr(3, 8) + '? ' + FO.fr(1, 2) + ' = ' + FO.fr(4, 8) + ', and 4 eighths is more than 3 eighths.</div></div>' +
+      '<p>If the <b>numerators</b> match, compare the pieces: the smaller denominator means bigger pieces, so ' + FO.fr(3, 4) + ' > ' + FO.fr(3, 8) + '.</p>' +
+      '<div data-item="e1"></div><div data-item="e2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Math Film Review II</span></div><h2>Replay: Adding and Subtracting Fractions</h2>' +
+      '<p><b>Week 9 rewind.</b> When the denominators are the same, add or subtract the <b>numerators</b> only. The denominator stays the same, because the size of the pieces does not change.</p>' +
+      FO.bar(6, 4, { w: 300, label: '1/6 + 3/6 = 4/6' }) +
+      '<div class="callout blue">' + FO.fr(1, 6) + ' + ' + FO.fr(3, 6) + ' = <b>' + FO.fr(4, 6) + '</b>, and ' + FO.fr(5, 6) + ' − ' + FO.fr(2, 6) + ' = <b>' + FO.fr(3, 6) + '</b>. Never add the denominators.</div>' +
+      '<div data-item="s1"></div><div data-item="s2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Math Film Review II</span></div><h2>Replay: Mixed Numbers</h2>' +
+      '<p><b>Week 10 rewind.</b> A <b>mixed number</b> has a whole number and a fraction. To change it to a fraction, turn the wholes into pieces and add the extra pieces.</p>' +
+      FO.bars(4, 9, { w: 160, label: '2 1/4 = 9/4' }) +
+      '<div class="callout">' + FO.mx(2, 1, 4) + ': 2 wholes = 8 fourths, plus 1 fourth = <b>' + FO.fr(9, 4) + '</b>. To add mixed numbers, add the wholes, then add the fractions: ' + FO.mx(1, 1, 3) + ' + ' + FO.mx(2, 1, 3) + ' = <b>' + FO.mx(3, 2, 3) + '</b>.</div>' +
+      '<div data-item="m1"></div><div data-item="m2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Math Film Review II</span></div><h2>Replay: Fraction Times a Whole Number</h2>' +
+      '<p><b>Week 11 rewind.</b> Multiplying a fraction by a whole number is <b>repeated addition</b>. Multiply the <b>numerator</b> by the whole number and keep the denominator.</p>' +
+      '<div class="callout blue">4 × ' + FO.fr(2, 3) + ' = ' + FO.fr(2, 3) + ' + ' + FO.fr(2, 3) + ' + ' + FO.fr(2, 3) + ' + ' + FO.fr(2, 3) + ' = <b>' + FO.fr(8, 3) + '</b>. 6 thirds make 2 wholes, so ' + FO.fr(8, 3) + ' = <b>' + FO.mx(2, 2, 3) + '</b>.</div>' +
+      '<div data-item="t1"></div><div data-item="t2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Math Film Review II</span></div><h2>Replay: Decimals</h2>' +
+      '<p><b>Weeks 12 and 13 rewind.</b> The first place after the decimal point is <b>tenths</b>. The second place is <b>hundredths</b>. To compare decimals and fractions, write everything in hundredths.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Put together:</b> ' + FO.fr(3, 10) + ' + ' + FO.fr(4, 100) + ' = 0.30 + 0.04 = <b>0.34</b>.</div><div class="callout"><b>Compare:</b> ' + FO.fr(7, 10) + ' or 0.68? ' + FO.fr(7, 10) + ' = 0.70, so <b>' + FO.fr(7, 10) + ' is greater</b>.</div></div>' +
+      '<div data-item="d1"></div><div data-item="d2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">ELA Film Review II</span></div><h2>Replay: Poems, Point of View and Figurative Language</h2>' +
+      '<p>A poem is written in <b>lines</b> grouped into <b>stanzas</b>. The <b>speaker</b> is the voice telling the poem. <b>First person</b> uses I, me and my. <b>Third person</b> uses he, she and they.</p>' +
+      '<div class="callout"><b>Figurative language:</b> <b>simile</b> compares with like or as · <b>metaphor</b> says one thing is another · <b>personification</b> gives a thing human actions · <b>hyperbole</b> is a huge exaggeration · an <b>idiom</b> is a saying that doesn’t mean what the words say.</div>' +
+      POEM + '<div data-item="p1"></div><div data-item="p2"></div><div data-item="p3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">ELA Film Review II</span></div><h2>Replay: Ads, Charts and Two Texts</h2>' +
+      '<p>An <b>ad</b> is written to <b>persuade</b>. Watch for tricks like <b>bandwagon</b> (everyone is doing it) and <b>exaggeration</b>. A <b>chart or table</b> adds facts the words leave out. When you <b>compare two texts</b> on the same topic, ask what each author wants you to know, feel or do.</p>' +
+      '<div class="callout blue"><b>Root check:</b> the poem says the speaker is <b>fearless</b>. The suffix -less means without, so fearless means without fear.</div>' +
+      AD + '<div data-item="q1"></div><div data-item="q2"></div>' +
+      '<p>Now look at the poem again and compare it with the ad.</p>' + POEM + '<div data-item="q3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Money Film Review</span></div><h2>Replay: Saving and Banks</h2>' +
+      '<p><b>Weeks 7, 8 and 9 rewind.</b> Split your money into three jars: <b>spend, save and share</b>. A <b>bank</b> keeps savings safe and pays you a little extra, called <b>interest</b>. Saving the same amount every week adds up fast.</p>' +
+      '<div class="callout">Save <b>$3 a week for 5 weeks</b>: 5 × $3 = $15. If the bank pays $1 interest, you have <b>$16</b>.</div>' +
+      '<div data-item="k1"></div><div data-item="k2"></div><div data-item="k3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Money Film Review</span></div><h2>Replay: Smart Spending and Fair Trades</h2>' +
+      '<p><b>Weeks 10 to 13 rewind.</b> A <b>budget</b> is a spending plan: add the costs and stay under the total. <b>Ads</b> use loud words, so do the math to find the <b>real cost</b>. A <b>fair trade</b> has equal value, both people agree and nobody is tricked.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Better buy:</b> 4 for $8 or $2.50 each? 4 for $8 is $2 for one, so the pack is the better buy.</div><div class="callout"><b>Fair trade:</b> a $6 cap for 3 cards worth $2 each. 3 × $2 = $6. Equal value.</div></div>' +
+      '<div data-item="k4"></div><div data-item="k5"></div><div data-item="k6"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 14 in the Books</h2>' +
+      '<ul><li>Equivalent fractions: multiply the top and bottom by the same number. Compare with matching denominators.</li>' +
+      '<li>Add and subtract like fractions by working with the numerators only.</li>' +
+      '<li>Mixed numbers turn into fractions: wholes become pieces. Add the wholes, then add the fractions.</li>' +
+      '<li>A whole number times a fraction: multiply the numerator only.</li>' +
+      '<li>Decimals: tenths, then hundredths. Write everything in hundredths to compare.</li>' +
+      '<li>Speakers, point of view, figurative language, ads, charts, roots and two texts: you replayed them all.</li>' +
+      '<li>Save, share and spend smart. Use a budget, check the real cost and make fair trades.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice14.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L14', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 14 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'num', a: 4, q: 'Find the <b>missing numerator</b>: ' + FO.fr(2, 5) + ' = ' + FO.fr('?', 10), ph: 'Type the number', hint: '5 times what number is 10? Multiply the top by that same number.', why: '5 × 2 = 10, so multiply the top by 2 too: 2 × 2 = 4. So 2/5 = 4/10. If you got 7, you added 5 instead of multiplying.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 1, q: 'Finish the sentence: <b>' + FO.fr(3, 8) + '</b> is ___ <b>' + FO.fr(3, 6) + '</b>.', hint: 'The numerators match. Which pieces are bigger, eighths or sixths?', why: 'Both have 3 pieces. Sixths are bigger pieces than eighths, so 3/6 is more. That means 3/8 is less than 3/6. The 8 is bigger, but it makes the pieces smaller.' },
+    { s: 'Math', t: 'mc', o: ['9/12', '9/24', '1/12', '20/12'], a: 0, q: 'Add: ' + FO.fr(4, 12) + ' + ' + FO.fr(5, 12) + ' = ?', hint: 'The denominators match. Add the numerators and keep the denominator.', why: '4 twelfths + 5 twelfths = 9 twelfths, so the answer is 9/12. 9/24 adds the denominators too, but the pieces are still twelfths.' },
+    { s: 'Math', t: 'mc', o: ['2 3/4', '2 1/4', '1 3/4', '3 1/4'], a: 0, q: 'Which mixed number equals ' + FO.fr(11, 4) + '?', hint: 'Every 4 fourths make 1 whole. How many wholes fit in 11 fourths, and how many fourths are left?', why: '8 fourths make 2 wholes, and 11 − 8 = 3 fourths are left. So 11/4 = 2 3/4. 3 1/4 would be 13/4.' },
+    { s: 'Math', t: 'mc', o: ['2 2/5 bars', '12/20 bars', '7/5 bars', '1 2/5 bars'], a: 0, q: '<b>4 players</b> each eat ' + FO.fr(3, 5) + ' of a granola bar. How many granola bars do they eat <b>in all</b>?', hint: 'Find 4 × 3/5 = 12/5. How many wholes are in 12 fifths?', why: '4 × 3/5 = 12/5. 10 fifths make 2 wholes, with 2 fifths left, so 12/5 = 2 2/5 bars. 12/20 multiplies the denominator too.' },
+    { s: 'Math', t: 'num', a: 0.83, q: 'Write ' + FO.fr(8, 10) + ' + ' + FO.fr(3, 100) + ' as a <b>decimal</b>.', ph: 'Type a decimal, like 0.25', hint: '8 tenths goes in the tenths place. 3 hundredths goes in the hundredths place.', why: '8/10 = 0.80 and 3/100 = 0.03. Together that is 0.83. If you wrote 0.11, you added 8 + 3 without paying attention to the places.' },
+    { s: 'Math', t: 'mc', o: ['0.5', '0.48', '4/10', '0.05'], a: 0, q: 'Which number is the <b>greatest</b>?', hint: 'Write everything in hundredths: 4/10 = 0.40, and 0.5 = 0.50.', why: 'In hundredths: 0.50, 0.48, 0.40 and 0.05. 50 hundredths is the most, so 0.5 is the greatest. 0.48 has more digits, but 5 tenths beats 4 tenths.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['First person: a player tells the story using I and my.', 'Third person: a narrator outside the story tells about the players.', 'First person: Coach Okafor tells the story using I and my.', 'Third person: Rosa tells the story about her teammates.'], a: 0, q: 'From what <b>point of view</b> is “The Muddy Practice” told?', hint: 'Look at the first paragraph. What words does the narrator use about herself or himself?', why: 'The narrator says “our practice field” and “I stood at the edge,” so a player is telling the story in first person. Coach Okafor is called “she” in the story, so she is not the narrator.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Simile', 'Metaphor', 'Personification', 'Idiom'], a: 0, q: 'In paragraph 1, the field “looked <b>like a giant bowl of chocolate pudding</b>.” What kind of figurative language is this?', hint: 'Look for the word like or as.', why: 'It compares the muddy field to pudding using the word like, so it is a simile. A metaphor would say the field <i>was</i> pudding, without like or as.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Not bothered or upset', 'Bothered again', 'Very bothered', 'Bothered before'], a: 0, q: 'In paragraph 3, Rosa looked completely <b>unbothered</b> by the mess. What does unbothered mean?', hint: 'Find the prefix in unbothered and think about what it means. What was Rosa doing while she slid across the field?', why: 'Un- means not, so unbothered means not bothered. Rosa was laughing as she slid through the mud. Bothered again would need the prefix re-.' },
+
+    { s: 'Money', t: 'num', a: 2, show: '$2', unit: 'dollars', q: 'A <b>6-pack</b> of water bottles costs <b>$12</b>. Single bottles cost <b>$3</b> each. What is the price for <b>one</b> bottle in the 6-pack?', ph: 'Type the amount', hint: 'Share $12 equally among 6 bottles: $12 ÷ 6.', why: '$12 ÷ 6 = $2 for each bottle. That is less than $3, so the 6-pack is the better buy. Check: $2 × 6 = $12.' },
+    { s: 'Money', t: 'num', a: 5, show: '$5', unit: 'dollars', q: 'Your trip budget is <b>$40</b>. Gas costs <b>$16</b>, snacks cost <b>$9</b> and park tickets cost <b>$10</b>. How much money is <b>left</b>?', ph: 'Type the amount', hint: 'Add the costs first. Then subtract from $40.', why: '$16 + $9 + $10 = $35. $40 − $35 = $5 left.' },
+    { s: 'Money', t: 'mc', o: ['Ben, by $1', 'Jamal, by $1', 'Neither. The values are equal.', 'Ben, by $7'], a: 0, q: 'Jamal trades his <b>$7</b> hat to Ben for <b>3 keychains</b> worth <b>$2 each</b>. Who gets <b>more value</b> from the trade?', hint: 'Find the value of the keychains: 3 × $2. Compare it with $7.', why: 'The keychains are worth 3 × $2 = $6. Ben gives $6 and gets a $7 hat, so Ben gets $1 more value. Jamal gets $1 less.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 8, q: 'Find the <b>missing numerator</b>: ' + FO.fr(2, 3) + ' = ' + FO.fr('?', 12), ph: 'Type the number', hint: '3 times what number is 12? Multiply the top by that same number.', why: '3 × 4 = 12, so multiply the top by 4 too: 2 × 4 = 8. So 2/3 = 8/12. If you got 11, you added 9 instead of multiplying.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['greater than', 'less than', 'equal to'], a: 0, q: 'Finish the sentence: <b>' + FO.fr(2, 5) + '</b> is ___ <b>' + FO.fr(2, 10) + '</b>.', hint: 'The numerators match. Which pieces are bigger, fifths or tenths?', why: 'Both have 2 pieces. Fifths are bigger pieces than tenths, so 2/5 is greater than 2/10. The 10 is bigger, but it makes the pieces smaller.' },
+    { s: 'Math', t: 'mc', o: ['7/12', '15/12', '7/24', '8/12'], a: 0, q: 'Subtract: ' + FO.fr(11, 12) + ' − ' + FO.fr(4, 12) + ' = ?', hint: 'The denominators match. Subtract the numerators and keep the denominator.', why: '11 twelfths − 4 twelfths = 7 twelfths, so the answer is 7/12. 15/12 adds instead of subtracting.' },
+    { s: 'Math', t: 'mc', o: ['2 3/5', '3 2/5', '1 3/5', '2 1/5'], a: 0, q: 'Which mixed number equals ' + FO.fr(13, 5) + '?', hint: 'Every 5 fifths make 1 whole. How many wholes fit in 13 fifths, and how many fifths are left?', why: '10 fifths make 2 wholes, and 13 − 10 = 3 fifths are left. So 13/5 = 2 3/5. 3 2/5 would be 17/5.' },
+    { s: 'Math', t: 'mc', o: ['3 3/5 bottles', '18/30 bottles', '9/5 bottles', '2 3/5 bottles'], a: 0, q: '<b>6 players</b> each drink ' + FO.fr(3, 5) + ' of a bottle of water. How many bottles do they drink <b>in all</b>?', hint: 'Find 6 × 3/5 = 18/5. How many wholes are in 18 fifths?', why: '6 × 3/5 = 18/5. 15 fifths make 3 wholes, with 3 fifths left, so 18/5 = 3 3/5 bottles. 18/30 multiplies the denominator too.' },
+    { s: 'Math', t: 'num', a: 0.57, q: 'Write ' + FO.fr(5, 10) + ' + ' + FO.fr(7, 100) + ' as a <b>decimal</b>.', ph: 'Type a decimal, like 0.25', hint: '5 tenths goes in the tenths place. 7 hundredths goes in the hundredths place.', why: '5/10 = 0.50 and 7/100 = 0.07. Together that is 0.57. If you wrote 0.12, you added 5 + 7 without paying attention to the places.' },
+    { s: 'Math', t: 'mc', o: ['4/100', '0.2', '0.24', '0.9'], a: 0, q: 'Which number is the <b>least</b>?', hint: 'Write everything in hundredths: 4/100 = 0.04, 0.2 = 0.20, 0.9 = 0.90.', why: 'In hundredths: 0.04, 0.20, 0.24 and 0.90. 4 hundredths is the least, so 4/100 is the least. 0.2 looks small, but it is 20 hundredths.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Third person: a narrator outside the story tells about Darius and Mei.', 'First person: Darius tells the story using I and me.', 'First person: Mei tells the story using I and me.', 'First person: Coach Bell tells the story using I and me.'], a: 0, q: 'From what <b>point of view</b> is “The Long Bus Ride” told?', hint: 'Look at the words the narrator uses for the characters: names, he and she, or I?', why: 'The narrator calls the characters by name and uses he and she, like “She had made a playful quiz.” The narrator is not in the story, so it is third person. Darius says “we” only when he is talking out loud.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Hyperbole', 'Simile', 'Personification', 'Metaphor'], a: 0, q: 'In paragraph 1, Darius says, “This ride is taking <b>a million years</b>!” What kind of figurative language is this?', hint: 'Could a bus ride really take a million years?', why: 'The ride was three hours, not a million years. A huge exaggeration is hyperbole. It is not a simile, because it does not use like or as.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Full of fun and play', 'Without any play', 'Played over again', 'Played before'], a: 0, q: 'In paragraph 2, Mei made a <b>playful</b> quiz. What does playful mean?', hint: 'Find the suffix in playful and think about what it means. How did the team act when they took the quiz?', why: '-ful means full of, so playful means full of play and fun. Soon the whole back row was shouting answers. Without any play would need the suffix -less.' },
+
+    { s: 'Money', t: 'num', a: 4, show: '$4', unit: 'dollars', q: 'A <b>3-pack</b> of football socks costs <b>$12</b>. Single pairs cost <b>$5</b> each. What is the price for <b>one</b> pair in the 3-pack?', ph: 'Type the amount', hint: 'Share $12 equally among 3 pairs: $12 ÷ 3.', why: '$12 ÷ 3 = $4 for each pair. That is less than $5, so the 3-pack is the better buy. Check: $4 × 3 = $12.' },
+    { s: 'Money', t: 'num', a: 6, show: '$6', unit: 'dollars', q: 'Your trip budget is <b>$60</b>. Gas costs <b>$22</b>, lunch costs <b>$18</b> and museum tickets cost <b>$14</b>. How much money is <b>left</b>?', ph: 'Type the amount', hint: 'Add the costs first. Then subtract from $60.', why: '$22 + $18 + $14 = $54. $60 − $54 = $6 left.' },
+    { s: 'Money', t: 'mc', o: ['Elena, by $1', 'Max, by $1', 'Neither. The values are equal.', 'Elena, by $5'], a: 0, q: 'Elena trades <b>4 stickers</b> worth <b>$1 each</b> for Max’s water bottle worth <b>$5</b>. Who gets <b>more value</b> from the trade?', hint: 'Find the value of the stickers: 4 × $1. Compare it with $5.', why: 'The stickers are worth 4 × $1 = $4. Elena gives $4 and gets a $5 bottle, so Elena gets $1 more value. Max gets $1 less.' }
+  ];
+  var PA = '<div class="passage"><h4>The Muddy Practice</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>After three days of rain, our practice field looked like a giant bowl of chocolate pudding. I stood at the edge in my clean white socks and groaned.</p>' +
+    '<p><span class="pn">2</span>Coach Okafor blew her whistle. “Mud is part of football,” she called. “Let’s go!” I took one step, and my cleat sank so deep that I was sure I would never see it again.</p>' +
+    '<p><span class="pn">3</span>My teammate Rosa was already sliding across the field, laughing. Her jersey was brown from top to bottom. She looked completely unbothered by the mess.</p>' +
+    '<p><span class="pn">4</span>I decided to stop worrying. I ran, I slipped, and I caught a pass while sitting in a puddle. Everyone cheered, and Rosa helped me up with a muddy grin.</p>' +
+    '<p><span class="pn">5</span>That night, Dad had to wash my uniform two times to get it clean. I didn’t mind one bit. It was the most fun practice of the whole season.</p></div>';
+  var PB = '<div class="passage"><h4>The Long Bus Ride</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The Westfield Wildcats had a three-hour bus ride to the playoff game. Ten minutes after the bus pulled away, Darius groaned, “This ride is taking a million years!”</p>' +
+    '<p><span class="pn">2</span>His friend Mei pulled a small notebook from her bag. She had made a playful quiz about the team’s plays, with silly drawings and funny names for every play.</p>' +
+    '<p><span class="pn">3</span>Soon the whole back row was shouting answers and laughing. Even Coach Bell joined in from the front seat. Mei read each question in a game-show voice, and Darius forgot all about the long ride.</p>' +
+    '<p><span class="pn">4</span>When the bus finally stopped at the stadium, Darius looked out the window in surprise. “We’re here already?” he asked. Mei just grinned and closed her notebook.</p>' +
+    '<p><span class="pn">5</span>The Wildcats walked onto the field feeling relaxed and ready. They knew every play by heart.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 14, title: 'Film Review II', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w14win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

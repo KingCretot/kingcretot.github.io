@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 22 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=18"></script>
+<script>
+(function () {
+  function T(x, y, s, anchor, size, color) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="Arial" font-size="' + (size || 16) + '" font-weight="bold" fill="' + (color || '#0A1F3D') + '">' + s + '</text>'; }
+  function rad(d) { return d * Math.PI / 180; }
+  // An angle of `total` degrees (90 or 180) split by a ray at `part` degrees. lab1 = label of the part from 0 to `part`, lab2 = the rest.
+  function splitAng(total, part, lab1, lab2) {
+    var vx = total === 90 ? 34 : 150, vy = total === 90 ? 160 : 118, L = total === 90 ? 150 : 130, W = total === 90 ? 220 : 300, H = total === 90 ? 180 : 140, s = '';
+    [0, part, total].forEach(function (d) { s += '<line x1="' + vx + '" y1="' + vy + '" x2="' + (vx + L * Math.cos(rad(d))).toFixed(1) + '" y2="' + (vy - L * Math.sin(rad(d))).toFixed(1) + '" stroke="#0A1F3D" stroke-width="3"/>'; });
+    function arc(a, b, r, c) { return '<path d="M' + (vx + r * Math.cos(rad(a))).toFixed(1) + ' ' + (vy - r * Math.sin(rad(a))).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + (vx + r * Math.cos(rad(b))).toFixed(1) + ' ' + (vy - r * Math.sin(rad(b))).toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="3"/>'; }
+    s += arc(0, part, 30, '#0047BA') + arc(part, total, 42, '#DB2F30');
+    var m1 = part / 2, m2 = (part + total) / 2;
+    s += T((vx + 78 * Math.cos(rad(m1))).toFixed(1), (vy - 78 * Math.sin(rad(m1)) + 6).toFixed(1), lab1, 'middle', 18, '#0047BA');
+    s += T((vx + 82 * Math.cos(rad(m2))).toFixed(1), (vy - 82 * Math.sin(rad(m2)) + 6).toFixed(1), lab2, 'middle', 20, '#DB2F30');
+    return '<div style="max-width:' + W + 'px;margin:6px 0 10px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="An angle of ' + total + ' degrees split into two angles">' + s + '</svg></div>';
+  }
+  // Line plot with X marks. startQ = first tick in quarters (4 = 1 whole). counts = X marks at each tick.
+  function lineplot(startQ, counts, title) {
+    var n = counts.length, sp = 44, m = 30, W = m * 2 + (n - 1) * sp, mx = Math.max.apply(null, counts), top = 10, xh = 20, by = top + mx * xh + 12, H = by + 52, s = '';
+    s += '<line x1="' + (m - 16) + '" y1="' + by + '" x2="' + (W - m + 16) + '" y2="' + by + '" stroke="#0A1F3D" stroke-width="3"/>';
+    for (var i = 0; i < n; i++) {
+      var x = m + i * sp, q = startQ + i, w = Math.floor(q / 4), r = q % 4;
+      s += '<line x1="' + x + '" y1="' + (by - 6) + '" x2="' + x + '" y2="' + (by + 6) + '" stroke="#0A1F3D" stroke-width="2"/>';
+      s += T(x, by + 24, r === 0 ? String(w) : (w ? w + ' ' : '') + r + '/4', 'middle', 13);
+      for (var k = 0; k < counts[i]; k++) s += T(x, by - 10 - k * xh, 'X', 'middle', 18, '#DB2F30');
+    }
+    s += '<text x="' + (W / 2) + '" y="' + (by + 46) + '" text-anchor="middle" font-family="Arial" font-size="13" fill="#5A6275">' + title + '</text>';
+    return '<div style="max-width:' + W + 'px;margin:6px 0 10px"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Line plot: ' + title + '">' + s + '</svg></div>';
+  }
+
+  var A = [
+    { s: 'Math', t: 'num', a: 460000, show: '460,000', q: 'Round <b>462,718</b> to the nearest <b>ten thousand</b>.', ph: 'Type the number', hint: 'The ten thousands digit is 6. Look at the digit just to its right.', why: 'The digit to the right of the 6 is 2, which is less than 5, so round down: 460,000. 470,000 rounds up when it should not.' },
+    { s: 'Math', t: 'num', a: 268, unit: 'square feet', q: 'The weight room floor is <b>26 feet</b> long and <b>18 feet</b> wide. Mats already cover <b>200 square feet</b>. How many more square feet of mats are needed to cover the <b>whole floor</b>?', ph: 'Type the number', hint: 'Step 1: find the area, 26 × 18. Step 2: subtract the 200 square feet already covered.', why: '20 × 18 = 360 and 6 × 18 = 108, so the area is 468 square feet. 468 − 200 = 268 square feet. 468 is the whole floor, but part of it is already covered.' },
+    { s: 'Math', t: 'num', a: 13, unit: 'bags', q: 'Coach has <b>75 cones</b>. Each bag holds <b>6</b> cones. How many bags does he need to hold <b>all</b> of the cones?', ph: 'Type the number', hint: 'Find 75 ÷ 6. The leftover cones still need a bag.', why: '6 × 12 = 72, so 75 ÷ 6 = 12 R3. The 3 extra cones need one more bag, so he needs 13 bags. 12 bags would leave 3 cones out.' },
+    { s: 'Math', t: 'mc', o: ['46', '42', '54', '36'], a: 0, q: 'Which number is <b>not</b> a multiple of <b>6</b>?', hint: 'Skip count by 6: 6, 12, 18, 24, 30, 36, 42, 48, 54 …', why: '6 × 6 = 36, 6 × 7 = 42 and 6 × 9 = 54 are multiples of 6. 46 is not: 6 × 7 = 42 and 6 × 8 = 48, so 46 falls in between.' },
+    { s: 'Math', t: 'mc', o: ['12/5 liters', '12/30 liter', '8/5 liters', '6 2/5 liters'], a: 0, q: 'The trainer pours ' + FO.fr(2, 5) + ' of a liter of water for each of <b>6 players</b>. How many liters does she pour in all?', hint: 'Multiply the top number: 6 × 2. Keep the bottom number the same.', why: '6 × ' + FO.fr(2, 5) + ' = ' + FO.fr(12, 5) + ' liters, which is the same as ' + FO.mx(2, 2, 5) + '. 12/30 multiplies the bottom number too, and 8/5 adds 6 + 2 instead of multiplying.' },
+    { s: 'Math', t: 'mc', o: ['1 2/4 feet', '4 feet', '1 3/4 feet', '1 1/4 feet'], a: 0, pre: lineplot(4, [0, 2, 1, 3, 1, 2, 0, 1], 'How far 10 paper footballs slid (feet)'), q: 'Players flicked <b>10 paper footballs</b> across a table. Each X is one football. What is the <b>range</b> of the distances?', hint: 'Range = farthest − shortest. Look for the X farthest right and the X farthest left. No football stopped at exactly 1 foot.', why: 'The farthest slide is ' + FO.mx(2, 3, 4) + ' feet and the shortest is ' + FO.mx(1, 1, 4) + ' feet. ' + FO.mx(2, 3, 4) + ' − ' + FO.mx(1, 1, 4) + ' = ' + FO.mx(1, 2, 4) + ' feet. 4 feet adds them instead of subtracting, and 1 3/4 is the mode.' },
+    { s: 'Math', t: 'order', items: ['0.09', '0.3', '0.45', '0.5'], q: 'Put the decimals in order from <b>least to greatest</b>.', hint: 'Write each one in hundredths: 0.3 = 0.30 and 0.5 = 0.50.', why: '0.09 < 0.30 < 0.45 < 0.50. 0.3 can look smaller than 0.09, but 3 tenths is 30 hundredths, which is more than 9 hundredths.' },
+    { s: 'Math', t: 'num', a: 135, unit: 'minutes', q: 'Practice lasts <b>2 hours 15 minutes</b>. How many <b>minutes</b> is that?', ph: 'Type the number', hint: '1 hour = 60 minutes. Change the 2 hours to minutes, then add 15.', why: '2 × 60 = 120 minutes, and 120 + 15 = 135 minutes. 215 just writes the numbers side by side.' },
+    { s: 'Math', t: 'num', a: 52, unit: 'degrees', pre: splitAng(90, 38, '38°', '?'), q: 'A <b>right angle</b> is split into two angles. One angle measures <b>38°</b>. What is the measure of the <b>other</b> angle?', ph: 'Type the number of degrees', hint: 'A right angle is 90°. The two parts add up to 90°.', why: '38° + ? = 90°, so ? = 90 − 38 = 52°. 142 uses 180°, but a right angle is only 90°.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Steady practice can get you ready for a big chance.', 'Snapping a football is easy for everyone.', 'Coaches should always pick the oldest players.', 'It is better to leave practice early.'], a: 0, q: 'What is the <b>theme</b> of “Last One to Leave”?', hint: 'What did Rosa do every day, and how did it pay off?', why: 'Rosa practiced extra every day, and when the big game came, she was ready. Snapping was not easy for her: at first her snaps wobbled and bounced.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Pause because you are not sure', 'Cheer loudly', 'Feel sick', 'Run fast'], a: 0, q: 'In paragraph 3, Coach Pham “did not <b>hesitate</b>. He handed the ball to Rosa right away.” What does <b>hesitate</b> mean?', hint: 'The coach did NOT hesitate, so he acted right away. What would he have done if he DID hesitate?', why: 'Because he did not hesitate, he acted right away. So to hesitate means to pause because you are not sure. The center got sick, but that is not what hesitate means.' },
+    { s: 'Money', t: 'num', a: 6, show: '$6', unit: 'dollars a week', q: 'Your goal is to save <b>$48</b> for a new football in <b>8 weeks</b>. How much do you need to save <b>each week</b>?', ph: 'Type the amount', hint: 'Divide the goal by the number of weeks: $48 ÷ 8.', why: '$48 ÷ 8 = $6 a week. Check: $6 × 8 = $48.' },
+    { s: 'Money', t: 'mc', o: ['No. He would need $9 a week, but he only gets $7.', 'Yes. He only needs $5 a week.', 'Yes. He needs $7 a week, exactly what he gets.', 'No. He would need $45 a week.'], a: 0, q: 'Dev wants to save <b>$45 in 5 weeks</b>. He gets <b>$7 a week</b> in allowance. Is his goal <b>achievable</b>?', hint: 'Find how much he must save each week: $45 ÷ 5. Compare that with $7.', why: '$45 ÷ 5 = $9 a week, but Dev only gets $7. Even saving all of it gives $7 × 5 = $35. He needs more time or a smaller goal.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 740000, show: '740,000', q: 'Round <b>735,291</b> to the nearest <b>ten thousand</b>.', ph: 'Type the number', hint: 'The ten thousands digit is 3. Look at the digit just to its right.', why: 'The digit to the right of the 3 is 5, and 5 or more rounds up, so the 3 becomes 4: 740,000. 730,000 forgets to round up.' },
+    { s: 'Math', t: 'num', a: 330, unit: 'square feet', q: 'The locker room floor is <b>32 feet</b> long and <b>15 feet</b> wide. Carpet already covers <b>150 square feet</b>. How many more square feet of carpet are needed to cover the <b>whole floor</b>?', ph: 'Type the number', hint: 'Step 1: find the area, 32 × 15. Step 2: subtract the 150 square feet already covered.', why: '30 × 15 = 450 and 2 × 15 = 30, so the area is 480 square feet. 480 − 150 = 330 square feet. 480 is the whole floor, but part of it already has carpet.' },
+    { s: 'Math', t: 'num', a: 8, unit: 'boxes', q: 'The GM has <b>58 jerseys</b> to ship. Each box holds <b>8</b> jerseys. How many boxes does she need to ship <b>all</b> of the jerseys?', ph: 'Type the number', hint: 'Find 58 ÷ 8. The leftover jerseys still need a box.', why: '8 × 7 = 56, so 58 ÷ 8 = 7 R2. The 2 extra jerseys need one more box, so she needs 8 boxes. 7 boxes would leave 2 jerseys behind.' },
+    { s: 'Math', t: 'mc', o: ['6', '5', '8', '10'], a: 0, q: 'Which number is <b>not</b> a factor of <b>40</b>?', hint: 'Try dividing 40 by each number. Does it come out even?', why: '40 ÷ 5 = 8, 40 ÷ 8 = 5 and 40 ÷ 10 = 4. But 6 × 6 = 36 and 6 × 7 = 42, so 6 does not go into 40 evenly.' },
+    { s: 'Math', t: 'mc', o: ['20/8 miles', '20/32 mile', '9/8 miles', '4 5/8 miles'], a: 0, q: 'Each warm-up jog is ' + FO.fr(5, 8) + ' of a mile. The team jogs <b>4 times</b>. How many miles does the team jog in all?', hint: 'Multiply the top number: 4 × 5. Keep the bottom number the same.', why: '4 × ' + FO.fr(5, 8) + ' = ' + FO.fr(20, 8) + ' miles, which is the same as ' + FO.mx(2, 4, 8) + '. 20/32 multiplies the bottom number too, and 9/8 adds 4 + 5 instead of multiplying.' },
+    { s: 'Math', t: 'mc', o: ['1 3/4 inches', '7 3/4 inches', '4 inches', '4 3/4 inches'], a: 0, pre: lineplot(12, [1, 2, 1, 0, 3, 1, 1, 1], 'Length of 10 leaves (inches)'), q: 'On a field trip, the team collected <b>10 leaves</b> and measured them. Each X is one leaf. What is the <b>range</b> of the lengths?', hint: 'Range = longest − shortest. Find the X farthest right and the X farthest left.', why: 'The longest leaf is ' + FO.mx(4, 3, 4) + ' inches and the shortest is 3 inches. ' + FO.mx(4, 3, 4) + ' − 3 = ' + FO.mx(1, 3, 4) + ' inches. 7 3/4 adds them instead of subtracting, and 4 inches is the mode.' },
+    { s: 'Math', t: 'order', items: ['0.07', '0.2', '0.36', '0.4'], q: 'Put the decimals in order from <b>least to greatest</b>.', hint: 'Write each one in hundredths: 0.2 = 0.20 and 0.4 = 0.40.', why: '0.07 < 0.20 < 0.36 < 0.40. 0.2 can look smaller than 0.07, but 2 tenths is 20 hundredths, which is more than 7 hundredths.' },
+    { s: 'Math', t: 'num', a: 57, unit: 'ounces', q: 'A bag of footballs weighs <b>3 pounds 9 ounces</b>. How many <b>ounces</b> is that?', ph: 'Type the number', hint: '1 pound = 16 ounces. Change the 3 pounds to ounces, then add 9.', why: '3 × 16 = 48 ounces, and 48 + 9 = 57 ounces. 39 just writes the numbers side by side.' },
+    { s: 'Math', t: 'num', a: 55, unit: 'degrees', pre: splitAng(180, 125, '125°', '?'), q: 'A <b>straight angle</b> measures 180°. It is split into two angles. One angle measures <b>125°</b>. What is the measure of the <b>other</b> angle?', ph: 'Type the number of degrees', hint: 'The two parts add up to 180°.', why: '125° + ? = 180°, so ? = 180 − 125 = 55°. Using 90° does not work, because a straight angle is 180°.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Mouthguards are small, but they protect players’ teeth when players wear them.', 'A mouthguard fits over a player’s top teeth.', 'Players sometimes bump into each other.', 'Some mouthguards are left in bags.'], a: 0, q: 'What is the <b>central idea</b> of “Small Gear, Big Job”?', hint: 'Which choice is about the whole article, not just one paragraph?', why: 'Every paragraph is about how mouthguards protect teeth and why players must wear them. The other choices are details from single paragraphs.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Soaks up', 'Pushes away', 'Breaks apart', 'Makes louder'], a: 0, q: 'In paragraph 2, what does <b>absorbs</b> mean?', hint: 'Read the words right after it, between the commas.', why: 'The article tells you right there: absorbs means “soaks up.” The mouthguard soaks up the force like a cushion. It does not break apart.' },
+    { s: 'Money', t: 'num', a: 7, show: '$7', unit: 'dollars a week', q: 'Your goal is to save <b>$70</b> for new cleats in <b>10 weeks</b>. How much do you need to save <b>each week</b>?', ph: 'Type the amount', hint: 'Divide the goal by the number of weeks: $70 ÷ 10.', why: '$70 ÷ 10 = $7 a week. Check: $7 × 10 = $70.' },
+    { s: 'Money', t: 'mc', o: ['No. She will have $24, which is $6 short.', 'Yes. She will have exactly $30.', 'Yes. She will have $34.', 'No. She will have only $10.'], a: 0, q: 'Ana’s goal is <b>$30 in 6 weeks</b>. She saves <b>$4 a week</b>. Will she reach her goal on time?', hint: 'Find how much she will have after 6 weeks: $4 × 6.', why: '$4 × 6 = $24, and $30 − $24 = $6. Ana will be $6 short, so she should save $5 a week or give herself more time. $10 comes from adding $4 + 6, which is not the right operation.' }
+  ];
+  var PA = '<div class="passage"><h4>Last One to Leave</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Every day after practice, Rosa stayed on the field for ten extra minutes. While her teammates hurried to the parking lot, she practiced snapping the ball back to the spot where the quarterback would stand.</p>' +
+    '<p><span class="pn">2</span>At first, her snaps wobbled and bounced in the grass. Rosa did not give up. She kept a tally in her notebook of every snap that landed in the right spot.</p>' +
+    '<p><span class="pn">3</span>By the end of the season, nine out of ten snaps were perfect. When the team’s center got sick before the championship game, Coach Pham did not hesitate. He handed the ball to Rosa right away.</p>' +
+    '<p><span class="pn">4</span>“You earned this,” he said.</p></div>';
+  var PB = '<div class="passage"><h4>Small Gear, Big Job</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>A mouthguard is a soft piece of plastic that fits over a player’s top teeth. In football, it is one of the smallest pieces of gear, but it does a big job.</p>' +
+    '<p><span class="pn">2</span>When two players bump into each other, a player’s jaw can snap shut hard. The mouthguard acts like a cushion. It absorbs, or soaks up, some of the force, so teeth are less likely to chip or crack.</p>' +
+    '<p><span class="pn">3</span>Mouthguards only work when players wear them. That is why many coaches remind players to put them in before every drill. A mouthguard left in a bag protects no one.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 22, title: 'FAST Camp: Math', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w22win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>
