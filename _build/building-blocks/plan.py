@@ -482,3 +482,15 @@ PENDING["ethan"] = {4, 5, 13, 14, 15}
 # released. Lesson 4 opens with the Record Book (first lesson back), Lesson 5 opens with a carries warm-up, Lesson 13
 # carries the spring break line, Lesson 14 the welcome back, Lesson 15 neither. No teaching content changed.
 PENDING["ethan"] = set()
+
+# ── Dec 16, 2026: Bristol and Bailey. Tue Dec 15 was NOT HELD (Jonathan's emergency). His decision Dec 15, 8:12 PM:
+# Lesson 10 is Thu Dec 17 for both girls (in person, the last lesson before the winter break). Bristol now follows the
+# same dates as Bailey's Dec 13 plan: L11 Mon Jan 4 (Zoom, first lesson back, Holiday Gazette), L13 Tue Jan 5 ...
+# L48 Mon Apr 5. Dec 15 is a "no class" card for each girl (c6; bb_dec16_simon_shift.py), which also re-words
+# Lesson 10's task list and wrap-up for its new day, so Lesson 10 is released. Lesson 11 and Lessons 13-48 are held
+# (PENDING) until rewritten: Lesson 11 still reads as a Thursday in-person lesson before the break.
+STU_DATES["bristol"] = [(r[0], *_H_NEW[r[0]]) if r[0] in _H_NEW else r for r in STU_DATES["bristol"]]
+for _w in ("bristol", "bailey"):
+    PENDING[_w] = {11} | set(range(13, 49))
+PROJECT_AFTER_LESSON["bristol"] = dict(PROJECT_AFTER_LESSON["bailey"])
+PROJECTS["bristol"] = PROJECTS["bailey"]
