@@ -477,3 +477,8 @@ PENDING["ethan"] = {4, 5}
 # spring break (Mar 13-21, no lesson Mar 17) now falls after Lesson 13, not Lesson 14, so Lesson 13 needs the spring
 # break line, Lesson 14 the welcome-back opening, and Lesson 15 loses it (its Checkpoint day moves to Mon Apr 5).
 PENDING["ethan"] = {4, 5, 13, 14, 15}
+
+# ── Dec 16, 2026 (later the same morning): the wording edits are done (bb_dec16_ethan_reword.py), so Ethan's holds are
+# released. Lesson 4 opens with the Record Book (first lesson back), Lesson 5 opens with a carries warm-up, Lesson 13
+# carries the spring break line, Lesson 14 the welcome back, Lesson 15 neither. No teaching content changed.
+PENDING["ethan"] = set()
