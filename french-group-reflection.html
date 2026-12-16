@@ -9,16 +9,16 @@
 .top .t{color:#C9A84C;font-size:12px;letter-spacing:3px;margin-top:4px}
 .wrap{max-width:680px;margin:0 auto;padding:18px 14px 40px}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:14px 0 2px;line-height:1.25}
-h1 small{display:block;font-size:18px;font-weight:normal;color:#0047BA;margin-top:2px}
+h1 small{display:block;font-size:18px;font-weight:normal;color:#0047BA;margin-top:10px}
 .part{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:bold;margin:26px 0 0;padding:10px 14px;background:#0A1F3D;color:#fff;border-radius:10px;border-left:6px solid #C9A84C}
-.part small{display:block;font-size:15px;font-weight:normal;color:#C9A84C}
+.part small{display:block;font-size:15px;font-weight:normal;color:#C9A84C;margin-top:6px}
 .card{background:#fff;border:1px solid #0A1F3D;border-radius:10px;padding:16px;margin:14px 0}
 .q{font-weight:bold;margin:0;font-size:17px}
-.en{display:block;font-weight:normal;color:#0047BA;font-size:15px;margin-top:2px}
+.en{display:block;font-weight:normal;color:#0047BA;font-size:15px;margin-top:10px}
 .hint{font-size:14px;margin:6px 0 10px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .pill{appearance:none;border:2px solid #0A1F3D;background:#fff;color:#0A1F3D;border-radius:999px;padding:10px 18px;font:bold 16px Arial,Helvetica,sans-serif;cursor:pointer;text-align:center;min-height:48px;min-width:48px}
-.pill small{display:block;font-weight:normal;font-size:13px}
+.pill small{display:block;font-weight:normal;font-size:13px;margin-top:4px}
 .pill.on{background:#0A1F3D;color:#fff;border-color:#C9A84C;box-shadow:0 0 0 2px #C9A84C}
 .pill:focus-visible,.go:focus-visible{outline:3px solid #0047BA;outline-offset:2px}
 .scale{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;max-width:330px}
@@ -44,11 +44,11 @@ textarea{min-height:110px;resize:vertical}
 <div class="bar" aria-hidden="true"><i id="prog"></i></div><div class="count" id="count"></div>
 <div id="intro"><h1>Après le groupe : votre regard<small lang="en">After the group: your reflection</small></h1>
 <p style="margin:8px 0 4px">Merci d’avoir participé au groupe de conversation en français de Fabrice. Ce questionnaire prend environ dix minutes. Il n’y a pas de bonne ou de mauvaise réponse : votre regard nous intéresse, en tant que participant(e) et futur(e) guide de français. Répondez en français ou en anglais, comme vous préférez.</p>
-<p class="en" lang="en" style="margin:0 0 4px">Thank you for joining Fabrice's French Group Practice. This takes about ten minutes. There are no right or wrong answers: we want your view, as a participant and as a future French Language Guide. Answer in French or in English, whichever you prefer.</p>
+<p class="en" lang="en" style="margin:12px 0 4px">Thank you for joining Fabrice's French Group Practice. This takes about ten minutes. There are no right or wrong answers: we want your view, as a participant and as a future French Language Guide. Answer in French or in English, whichever you prefer.</p>
 <p class="hint">Les questions marquées d’un astérisque (<span class="req">*</span>) sont obligatoires. · Questions marked <span class="req">*</span> are required.</p>
 
 <div class="card" id="c0">
-<label for="nm">Nom complet <span class="req">*</span><span class="en" lang="en">Full name</span></label><input id="nm" aria-required="true" autocomplete="name">
+<label for="nm">Prénom <span class="req">*</span><span class="en" lang="en">First name</span></label><input id="nm" aria-required="true" autocomplete="given-name">
 <label for="dt" style="margin-top:14px">Date du groupe<span class="en" lang="en">Date of the group</span></label><input id="dt" type="date">
 </div></div>
 
@@ -114,7 +114,7 @@ function show(i){cur=i;steps.forEach(function(s,k){s.el.classList.toggle('cur',k
  document.getElementById('back').hidden=i===0;document.getElementById('next').hidden=i===steps.length-1;document.getElementById('go').hidden=i!==steps.length-1;
  window.scrollTo(0,0)}
 function okStep(i){var k=steps[i].key;if(!REQ[k])return true;
- if(k==='nm'){if(tx('nm'))return true;fail(document.getElementById('nm'),'Merci d\u2019indiquer votre nom complet. · Please type your full name.');return false}
+ if(k==='nm'){if(tx('nm'))return true;fail(document.getElementById('nm'),'Merci d\u2019indiquer votre prénom. · Please type your first name.');return false}
  var card=document.querySelector('.card[data-q='+k+']');
  if(card?val(card):tx(k))return true;
  fail(card||document.getElementById(k),'Merci de répondre à cette question. · Please answer this question.');return false}
@@ -133,7 +133,7 @@ document.getElementById('back').onclick=function(){clr();show(cur-1)};
 show(0);
 go.onclick=function(){
  for(var j=0;j<steps.length;j++){if(!okStep(j)){show(j);okStep(j);return}}
- var nm=tx('nm');if(!nm)return fail(document.getElementById('nm'),'Merci d’indiquer votre nom complet. · Please type your full name.');
+ var nm=tx('nm');if(!nm)return fail(document.getElementById('nm'),'Merci d’indiquer votre prénom. · Please type your first name.');
  var a={};cards.forEach(function(c){a[c.getAttribute('data-q')]=val(c)});
  var order=['q1','q2','q3','q8','q9','q10','q11','q12'];
  for(var i=0;i<order.length;i++){var k=order[i],card=document.querySelector('.card[data-q='+k+']'),ta=document.getElementById(k);
