@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KCE — Après le groupe de français · After the French Group</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F1E8;font-family:Arial,Helvetica,sans-serif;color:#0A1F3D;font-size:17px;line-height:1.55}
+.top{background:#0A1F3D;color:#fff;padding:22px 18px;text-align:center;border-bottom:4px solid #C9A84C}
+.top .k{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;letter-spacing:.5px}
+.top .t{color:#C9A84C;font-size:12px;letter-spacing:3px;margin-top:4px}
+.wrap{max-width:680px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:14px 0 2px;line-height:1.25}
+h1 small{display:block;font-size:18px;font-weight:normal;color:#0047BA;margin-top:2px}
+.part{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:bold;margin:26px 0 0;padding:10px 14px;background:#0A1F3D;color:#fff;border-radius:10px;border-left:6px solid #C9A84C}
+.part small{display:block;font-size:15px;font-weight:normal;color:#C9A84C}
+.card{background:#fff;border:1px solid #0A1F3D;border-radius:10px;padding:16px;margin:14px 0}
+.q{font-weight:bold;margin:0;font-size:17px}
+.en{display:block;font-weight:normal;color:#0047BA;font-size:15px;margin-top:2px}
+.hint{font-size:14px;margin:6px 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pill{appearance:none;border:2px solid #0A1F3D;background:#fff;color:#0A1F3D;border-radius:999px;padding:10px 18px;font:bold 16px Arial,Helvetica,sans-serif;cursor:pointer;text-align:center;min-height:48px;min-width:48px}
+.pill small{display:block;font-weight:normal;font-size:13px}
+.pill.on{background:#0A1F3D;color:#fff;border-color:#C9A84C;box-shadow:0 0 0 2px #C9A84C}
+.pill:focus-visible,.go:focus-visible{outline:3px solid #0047BA;outline-offset:2px}
+.scale{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;max-width:330px}
+label{display:block;font-weight:bold;margin:10px 0 4px;font-size:15px}
+input,textarea{width:100%;padding:12px;border:1px solid #0A1F3D;border-radius:8px;font:16px Arial,Helvetica,sans-serif;color:#0A1F3D;margin-top:10px}
+textarea{min-height:110px;resize:vertical}
+.go{display:block;width:100%;background:#C9A84C;color:#0A1F3D;border:0;border-radius:10px;padding:16px;font:bold 18px Georgia,'Times New Roman',serif;cursor:pointer;margin-top:18px}
+.go[disabled]{opacity:.6;cursor:default}
+.msg{margin:12px 0 0;font-weight:bold}.err{color:#DB2F30}
+.foot{font-size:12px;text-align:center;margin-top:26px;line-height:1.6}
+.done{text-align:center;padding:26px 16px}
+.req{color:#DB2F30}
+.step{display:none}.step.cur{display:block}
+.bar{height:8px;background:#fff;border:1px solid #0A1F3D;border-radius:99px;overflow:hidden;margin:14px 0 4px}.bar i{display:block;height:100%;background:#C9A84C;width:0;transition:width .25s}
+.count{font-size:13px;font-weight:bold;text-align:right}
+.nav{display:flex;gap:10px;margin-top:14px}.nav button{flex:1;border-radius:10px;padding:14px;font:bold 17px Georgia,'Times New Roman',serif;cursor:pointer;min-height:52px}
+.back{background:#fff;color:#0A1F3D;border:2px solid #0A1F3D}.next{background:#0A1F3D;color:#fff;border:2px solid #0A1F3D}
+.nav .go{margin-top:0}.back[hidden],.next[hidden],.go[hidden]{display:none}
+.part{margin:6px 0 0}
+</style></head><body>
+<div class="top"><div class="k">KingCretot Experience</div><div class="t">EDUCATE · EMPOWER · EXCEL</div></div>
+<div class="wrap" id="app">
+<div class="bar" aria-hidden="true"><i id="prog"></i></div><div class="count" id="count"></div>
+<div id="intro"><h1>Après le groupe : votre regard<small lang="en">After the group: your reflection</small></h1>
+<p style="margin:8px 0 4px">Merci d’avoir participé au groupe de conversation en français de Fabrice. Ce questionnaire prend environ dix minutes. Il n’y a pas de bonne ou de mauvaise réponse : votre regard nous intéresse, en tant que participant(e) et futur(e) guide de français. Répondez en français ou en anglais, comme vous préférez.</p>
+<p class="en" lang="en" style="margin:0 0 4px">Thank you for joining Fabrice's French Group Practice. This takes about ten minutes. There are no right or wrong answers: we want your view, as a participant and as a future French Language Guide. Answer in French or in English, whichever you prefer.</p>
+<p class="hint">Les questions marquées d’un astérisque (<span class="req">*</span>) sont obligatoires. · Questions marked <span class="req">*</span> are required.</p>
+
+<div class="card" id="c0">
+<label for="nm">Nom complet <span class="req">*</span><span class="en" lang="en">Full name</span></label><input id="nm" aria-required="true" autocomplete="name">
+<label for="dt" style="margin-top:14px">Date du groupe<span class="en" lang="en">Date of the group</span></label><input id="dt" type="date">
+</div></div>
+
+<div class="part">Partie 1 · En tant que participant(e)<small lang="en">Part 1 · As a participant</small></div>
+
+<div class="card" data-q="q1" data-req="1"><p class="q">1. Dans les cinq premières minutes, à quel point vous êtes-vous senti(e) accueilli(e) ? <span class="req">*</span><span class="en" lang="en">In the first five minutes, how welcome did you feel?</span></p>
+<div class="pills" role="group" aria-label="Question 1"><button type="button" class="pill" data-v="1">1</button><button type="button" class="pill" data-v="2">2</button><button type="button" class="pill" data-v="3">3</button><button type="button" class="pill" data-v="4">4</button><button type="button" class="pill" data-v="5">5</button></div>
+<div class="scale"><span>1 = pas du tout · not at all</span><span>5 = tout à fait · completely</span></div></div>
+
+<div class="card" data-q="q2" data-req="1"><p class="q">2. Les participants ont-ils eu assez de temps pour parler ? <span class="req">*</span><span class="en" lang="en">Did the learners get enough time to speak?</span></p>
+<div class="pills" role="group" aria-label="Question 2"><button type="button" class="pill" data-v="1">1</button><button type="button" class="pill" data-v="2">2</button><button type="button" class="pill" data-v="3">3</button><button type="button" class="pill" data-v="4">4</button><button type="button" class="pill" data-v="5">5</button></div>
+<div class="scale"><span>1 = très peu · very little</span><span>5 = beaucoup · a lot</span></div></div>
+
+<div class="card" data-q="q3" data-req="1"><p class="q">3. Le niveau convenait-il au groupe ? <span class="req">*</span><span class="en" lang="en">Was the level right for the group?</span></p>
+<div class="pills" role="group" aria-label="Question 3"><button type="button" class="pill" data-v="Too easy">Trop facile<small lang="en">Too easy</small></button><button type="button" class="pill" data-v="About right">Adapté<small lang="en">About right</small></button><button type="button" class="pill" data-v="Too hard">Trop difficile<small lang="en">Too hard</small></button></div></div>
+
+<div class="card"><p class="q">4. Quel moment a le mieux fonctionné pour les participants ?<span class="en" lang="en">Which moment worked best for the learners?</span></p><textarea id="q4" aria-label="Question 4"></textarea></div>
+
+<div class="card"><p class="q">5. Si vous payiez pour ce groupe, qu’est-ce qui vous donnerait envie de revenir la semaine prochaine ?<span class="en" lang="en">If you were paying for this group, what would make you come back next week?</span></p><textarea id="q5" aria-label="Question 5"></textarea></div>
+
+<div class="part">Partie 2 · En tant que futur(e) guide de français<small lang="en">Part 2 · As a future French Language Guide</small></div>
+
+<div class="card"><p class="q">6. Qu’avez-vous remarqué dans l’animation du groupe : le rythme, les corrections, la participation de chacun ?<span class="en" lang="en">What did you notice about how the group was led: the pacing, the corrections, keeping everyone involved?</span></p><textarea id="q6" aria-label="Question 6"></textarea></div>
+
+<div class="card"><p class="q">7. Que garderiez-vous exactement tel quel ?<span class="en" lang="en">What would you keep exactly as it is?</span></p><textarea id="q7" aria-label="Question 7"></textarea></div>
+
+<div class="card"><p class="q">8. Si c’était votre groupe, que feriez-vous différemment, et pourquoi ? <span class="req">*</span><span class="en" lang="en">If this were your group, what would you do differently, and why?</span></p><textarea id="q8" aria-required="true" aria-label="Question 8"></textarea></div>
+
+<div class="card"><p class="q">9. Un participant reste silencieux pendant presque toute l’heure. Que faites-vous ? <span class="req">*</span><span class="en" lang="en">A learner stays quiet for most of the hour. What do you do?</span></p><textarea id="q9" aria-required="true" aria-label="Question 9"></textarea></div>
+
+<div class="card"><p class="q">10. Si vous animiez ce même groupe la semaine prochaine, comment vous prépareriez-vous ? <span class="req">*</span><span class="en" lang="en">If you were leading this same group next week, how would you prepare?</span></p><textarea id="q10" aria-required="true" aria-label="Question 10"></textarea></div>
+
+<div class="part">Partie 3 · La suite<small lang="en">Part 3 · Next steps</small></div>
+
+<div class="card" data-q="q11" data-req="1"><p class="q">11. Après avoir vu le groupe, quel est votre niveau d’intérêt pour ce poste ? <span class="req">*</span><span class="en" lang="en">After seeing the group, how interested are you in the role?</span></p>
+<div class="pills" role="group" aria-label="Question 11"><button type="button" class="pill" data-v="1">1</button><button type="button" class="pill" data-v="2">2</button><button type="button" class="pill" data-v="3">3</button><button type="button" class="pill" data-v="4">4</button><button type="button" class="pill" data-v="5">5</button></div>
+<div class="scale"><span>1 = faible · low</span><span>5 = très fort · very high</span></div></div>
+
+<div class="card" data-q="q12" data-req="1"><p class="q">12. Dans quel format vous voyez-vous intervenir ? <span class="req">*</span><span class="en" lang="en">Which do you see yourself leading?</span></p>
+<div class="pills" role="group" aria-label="Question 12"><button type="button" class="pill" data-v="Group practice">Le groupe de conversation<small lang="en">Group practice</small></button><button type="button" class="pill" data-v="Private lessons">Les cours particuliers<small lang="en">Private lessons</small></button><button type="button" class="pill" data-v="Both">Les deux<small lang="en">Both</small></button></div></div>
+
+<div class="card"><p class="q">13. Avez-vous des questions ou des remarques pour Jonathan et Fabrice ?<span class="en" lang="en">Any questions or comments for Jonathan and Fabrice?</span></p><textarea id="q13" aria-label="Question 13"></textarea></div>
+
+<div class="nav"><button class="back" id="back" type="button">← Retour<small style="display:block;font:normal 12px Arial" lang="en">Back</small></button><button class="next" id="next" type="button">Suivant →<small style="display:block;font:normal 12px Arial" lang="en">Next</small></button><button class="go" id="go" type="button" hidden>Envoyer mes réponses<small style="display:block;font:normal 12px Arial" lang="en">Send my answers</small></button></div>
+<p class="msg" id="msg" role="status"></p>
+<div class="foot"><strong>KingCretot Experience, LLC</strong> · PO Box 2322, Arcadia, FL 34265 · kce@kingcretot.com · 914-809-0112<br>Approved Provider: Step Up For Students · Arizona ESA · West Virginia Hope Scholarship</div>
+</div>
+<script>
+(function(){
+var FORM='https://formspree.io/f/mvkgajjw';
+var cards=[].slice.call(document.querySelectorAll('.card[data-q]'));
+var app=document.getElementById('app'),steps=[],cur=0,lastPart=null;
+(function(){var intro=document.getElementById('intro');intro.className='step';steps.push({el:intro,key:'nm'});
+ [].slice.call(app.children).forEach(function(n){
+  if(n.className==='part'){lastPart=n;n.parentNode.removeChild(n);return}
+  if(n.classList&&n.classList.contains('card')){var w=document.createElement('div');w.className='step';n.parentNode.insertBefore(w,n);
+   if(lastPart)w.appendChild(lastPart.cloneNode(true));w.appendChild(n);
+   var ta=n.querySelector('textarea');steps.push({el:w,key:n.getAttribute('data-q')||(ta&&ta.id)})}})})();
+var REQ={nm:1,q1:1,q2:1,q3:1,q8:1,q9:1,q10:1,q11:1,q12:1};
+function show(i){cur=i;steps.forEach(function(s,k){s.el.classList.toggle('cur',k===i)});
+ document.getElementById('prog').style.width=Math.round((i+1)/steps.length*100)+'%';
+ document.getElementById('count').textContent=(i+1)+' / '+steps.length;
+ document.getElementById('back').hidden=i===0;document.getElementById('next').hidden=i===steps.length-1;document.getElementById('go').hidden=i!==steps.length-1;
+ window.scrollTo(0,0)}
+function okStep(i){var k=steps[i].key;if(!REQ[k])return true;
+ if(k==='nm'){if(tx('nm'))return true;fail(document.getElementById('nm'),'Merci d\u2019indiquer votre nom complet. · Please type your full name.');return false}
+ var card=document.querySelector('.card[data-q='+k+']');
+ if(card?val(card):tx(k))return true;
+ fail(card||document.getElementById(k),'Merci de répondre à cette question. · Please answer this question.');return false}
+var msg=document.getElementById('msg'),go=document.getElementById('go');
+var bad=null,tip=document.createElement('p');tip.className='msg err';tip.setAttribute('role','alert');tip.style.margin='10px 0 0';
+function clr(){if(msg.className.indexOf('err')>-1){msg.textContent='';msg.className='msg'}if(bad){bad.style.outline='';bad=null}if(tip.parentNode)tip.parentNode.removeChild(tip)}
+cards.forEach(function(c){[].forEach.call(c.querySelectorAll('.pill'),function(b){b.setAttribute('aria-pressed','false');b.onclick=function(){
+ [].forEach.call(c.querySelectorAll('.pill'),function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+ b.classList.add('on');b.setAttribute('aria-pressed','true');clr();if(cur<steps.length-1)setTimeout(function(){show(cur+1)},350)}})});
+[].forEach.call(document.querySelectorAll('input,textarea'),function(e){e.addEventListener('input',clr)});
+function val(c){var b=c.querySelector('.pill.on');return b?b.getAttribute('data-v'):''}
+function tx(id){return document.getElementById(id).value.trim()}
+function fail(el,t){clr();msg.className='msg err';msg.textContent=t;var card=el.closest('.card');bad=card||el;bad.style.outline='3px solid #DB2F30';tip.textContent=t;bad.appendChild(tip);bad.scrollIntoView({behavior:'smooth',block:'center'});if(el.tagName!=='DIV')el.focus()}
+document.getElementById('next').onclick=function(){clr();if(okStep(cur))show(cur+1)};
+document.getElementById('back').onclick=function(){clr();show(cur-1)};
+show(0);
+go.onclick=function(){
+ for(var j=0;j<steps.length;j++){if(!okStep(j)){show(j);okStep(j);return}}
+ var nm=tx('nm');if(!nm)return fail(document.getElementById('nm'),'Merci d’indiquer votre nom complet. · Please type your full name.');
+ var a={};cards.forEach(function(c){a[c.getAttribute('data-q')]=val(c)});
+ var order=['q1','q2','q3','q8','q9','q10','q11','q12'];
+ for(var i=0;i<order.length;i++){var k=order[i],card=document.querySelector('.card[data-q='+k+']'),ta=document.getElementById(k);
+  if(card?!a[k]:!tx(k))return fail(card||ta,'Merci de répondre à la question '+k.slice(1)+'. · Please answer question '+k.slice(1)+'.')}
+ var p={_subject:'French Group reflection: '+nm,form:'KCE French Group reflection (candidate observation follow-up)',name:nm,date_of_group:tx('dt'),
+  '01 Felt welcome in the first five minutes (1 to 5)':a.q1,'02 Learners had enough time to speak (1 to 5)':a.q2,'03 Level for the group':a.q3,
+  '04 Moment that worked best for the learners':tx('q4'),'05 What would make you come back next week':tx('q5'),
+  '06 What you noticed about how the group was led':tx('q6'),'07 What to keep exactly as it is':tx('q7'),
+  '08 If it were your group, what to do differently, and why':tx('q8'),'09 A learner stays quiet most of the hour':tx('q9'),'10 How you would prepare to lead it next week':tx('q10'),
+  '11 Interest in the role (1 to 5)':a.q11,'12 Sees himself or herself leading':a.q12,'13 Questions or comments for Jonathan and Fabrice':tx('q13')};
+ go.disabled=true;msg.className='msg';msg.textContent='Envoi en cours… · Sending…';
+ fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)})
+ .then(function(r){if(!r.ok)throw new Error(r.status);
+  var first=nm.split(' ')[0].replace(/[<>&]/g,'');
+  document.getElementById('app').innerHTML='<div class="card done"><h1>Merci, '+first+'.<small>Thank you, '+first+'.</small></h1><p>Vos réponses ont bien été envoyées à l’équipe KCE. Nous vous recontacterons très prochainement. Vous n’avez rien d’autre à faire.</p><p class="en">Your answers are on their way to the KCE team. We will be in touch very soon. You do not need to do anything else.</p></div>';window.scrollTo(0,0)})
+ .catch(function(){go.disabled=false;msg.className='msg err';msg.textContent='L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez. · That did not send. Check your internet connection and try again.'})};
+})();
+</script></body></html>
