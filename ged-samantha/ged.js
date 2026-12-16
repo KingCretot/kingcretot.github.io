@@ -100,7 +100,8 @@ function renderHome(){
   var p=prog(), h='';
   h+='<div class="hstrip"><div><b>12 weeks</b> · math every week, plus one more subject</div><div><b>Two tests, then two</b> · four tests, never all at once</div><div><b>Short sittings</b> · about 20 to 30 minutes at a time</div></div>';
   h+='<section class="hblock"><div class="fl"></div><h2>Start here</h2><p>A short page on how the GED works and how your plan works.</p></section><div class="hgrid">';
-  h+='<article class="hcard"><div class="wk">First</div><h3>The GED and Your Plan</h3><p class="hsub">The four tests, how they are scored, the calculator, and how each week of your plan works.</p><div class="tags"><span class="tag t-lesson">Read first</span></div><div class="links"><a class="hbtn" href="#intro">Open Start Here</a></div></article></div>';
+  h+='<article class="hcard"><div class="wk">First</div><h3>The GED and Your Plan</h3><p class="hsub">The four tests, how they are scored, the calculator, and how each week of your plan works.</p><div class="tags"><span class="tag t-lesson">Read first</span></div><div class="links"><a class="hbtn" href="#intro">Open Start Here</a></div></article>';
+  h+='<article class="hcard"><div class="wk">First lesson</div><h3>Welcome: Your First Lesson</h3><p class="hsub">Our first hour together: your classroom, your plan, and a few questions to try from each subject.</p><div class="tags"><span class="tag t-lesson">With Jonathan</span></div><div class="links"><a class="hbtn" href="first-lesson.html">Open First Lesson</a></div></article></div>';
   function card(w){
     var t=MAP[w], O=ord(w), b=BUILT[w];
     var x='<article class="wcard'+(b?'':' soon')+'"><div class="whead"><div class="wk">Week '+w+' of '+WEEKS+'</div><h3>Week '+w+'</h3></div><ul class="wsubs">';
