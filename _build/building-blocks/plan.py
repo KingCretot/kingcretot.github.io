@@ -471,3 +471,9 @@ STU_DATES["ethan"] = [(r[0], _E2_NEW[r[0]], "Wed", "In person") if r[0] in _E2_N
 PROJECTS["ethan"] = [(8,) + p[1:4] + ("Lesson 4 · Wed, Jan 6", _ethan_desc("Lesson 4 · Wed, Jan 6")) if p[1] == "ethan-holiday.html" else p
                      for p in PROJECTS["ethan"]]
 PENDING["ethan"] = {4, 5}
+
+# ── Dec 16, 2026: Ethan's Wed Dec 16 class was canceled by Jonathan (c4 is now a canceled card; bb_dec16_ethan_cancel.py).
+# The Dec 13 one-week shift went live Dec 16 on his "go live". Lessons 13, 14 and 15 are held with 4 and 5 until rewritten:
+# spring break (Mar 13-21, no lesson Mar 17) now falls after Lesson 13, not Lesson 14, so Lesson 13 needs the spring
+# break line, Lesson 14 the welcome-back opening, and Lesson 15 loses it (its Checkpoint day moves to Mon Apr 5).
+PENDING["ethan"] = {4, 5, 13, 14, 15}
