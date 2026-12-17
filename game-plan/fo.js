@@ -422,7 +422,7 @@
   FO.TPIN = '9110';
   FO.teacher = function () { try { return localStorage.getItem('kce_fo_teacher') === '1'; } catch (e) { return false; } };
   FO.today = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
-  FO.isOpen = function (iso) { return FO.teacher() || FO.today() >= iso; };
+  FO.isOpen = function (iso) { return true; };
   FO.teacherToggle = function (mount) {
     var on = FO.teacher();
     mount.innerHTML = '<button type="button" class="tbtn">' + (on ? 'Teacher mode is on: every lesson is open on this device (tap to turn off)' : 'Teacher: open every lesson on this device') + '</button>';
