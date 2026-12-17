@@ -512,3 +512,9 @@ for _w in ("bristol", "bailey"):
     STU_DATES[_w] = [(r[0], *_I_NEW[r[0]]) if r[0] in _I_NEW else r for r in STU_DATES[_w]]
     PENDING[_w] = {10, 11} | set(range(13, 49))
     PROJECT_AFTER_LESSON[_w] = {"holiday.html": 9, "spring.html": 40}
+
+# ── Dec 17, 2026 (later): Lessons 10, 11 and 13 are rewritten for the first week back (bb_dec17_simon_jan_week.py):
+# Lesson 10 Mon Jan 4 on Zoom with the Holiday Gazette welcome back, Lesson 11 Tue Jan 5 in person, Lesson 13 Thu Jan 7
+# in person. Their holds are released. Lessons 14-48 stay held until rewritten.
+for _w in ("bristol", "bailey"):
+    PENDING[_w] = set(range(14, 49))
