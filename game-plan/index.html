@@ -7,14 +7,7 @@
 <title>Game Plan · KingCretot Experience</title>
 <link rel="stylesheet" href="fo.css?v=10">
 <style>
-details.sci{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue,#0047BA);border-radius:14px;margin:0 0 12px;padding:0 16px}
-details.sci summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:14px 0;list-style:none}
-details.sci summary::-webkit-details-marker{display:none}
-details.sci summary::before{content:"+";font-weight:bold;color:#C9A84C;font-size:20px;width:16px}
-details.sci[open] summary::before{content:"–"}
-details.sci summary b{font-family:var(--serif);font-size:18px;color:var(--navy)}
-details.sci summary span{font-size:13px;color:var(--muted)}
-details.sci .tiles{padding:2px 0 16px}
+.subj .s{color:#1E6B3A}
 </style>
 </head>
 <body>
@@ -32,8 +25,6 @@ details.sci .tiles{padding:2px 0 16px}
   <div id="gm"></div>
   <h2 class="sec-h">Season Schedule</h2>
   <div id="season"></div>
-  <h2 class="sec-h">Science Lab<small>Grade 6 Life Science. Tap a unit to open its lessons. Each lesson opens in a new tab.</small></h2>
-  <div id="science"></div>
   <h2 class="sec-h">Trophy Case<small id="badge-count"></small></h2>
   <div class="trophy"><div class="badge-row" id="trophies"></div></div>
 </main>
@@ -77,22 +68,13 @@ details.sci .tiles{padding:2px 0 16px}
     { w: 25, d: '2027-05-20', t: 'Season Finale', m: 'GM Annual Report capstone', e: 'GM Annual Report capstone', f: 'Your personal money plan', review: true }
   ];
   var SCI_URL = 'https://kingcretot.github.io/KCE_Pathways_Curriculum/grade6/week';
-  var SCIENCE = [
-    { n: 'Unit 1 · Thinking Like a Scientist', l: ['Observations, Inferences and Questions', 'Designing a Fair Test: Variables', 'Measuring and Recording Data', 'Graphs, Models and Scientific Tools', 'Unit 1 Checkpoint and Investigation Project'] },
-    { n: 'Unit 2 · Cells', l: ['Cell Theory and the Microscope', 'Inside an Animal Cell', 'Plant Cells and Photosynthesis', 'How Things Move In and Out of Cells', 'Unit 2 Checkpoint and Cell Model Project'] },
-    { n: 'Unit 3 · Living Things and Microorganisms', l: ['Characteristics of Living Things', 'Classification and Scientific Names', 'Dichotomous Keys', 'Microorganisms', 'Mid-Year Review and Field Guide Project'] },
-    { n: 'Unit 4 · The Human Body', l: ['Levels of Organization', 'Skeletal and Muscular Systems', 'The Circulatory and Respiratory Systems', 'Digestive and Nervous Systems', 'Unit 4 Checkpoint and Body Systems Project'] },
-    { n: 'Unit 5 · Ecosystems', l: ['Living and Nonliving Parts of an Ecosystem', 'Food Chains, Food Webs and Energy', 'Cycles of Matter: Water and Carbon', 'How Organisms Interact', 'Unit 5 Checkpoint and Ecosystem Study Project'] },
-    { n: 'Unit 6 · Heredity and Adaptation', l: ['Traits and Inheritance', 'Punnett Squares', 'Adaptations', 'Natural Selection Over Time', 'End-of-Year Review and Capstone Investigation'] }
-  ];
-  function science() {
-    document.getElementById('science').innerHTML = SCIENCE.map(function (u, i) {
-      return '<details class="sci"><summary><b>' + esc(u.n) + '</b><span>' + u.l.length + ' lessons</span></summary><div class="tiles">' + u.l.map(function (t, k) {
-        var n = i * 5 + k + 1;
-        return '<div class="tile open"><div class="tl-top"><span class="tl-n">Science ' + n + '</span></div><h3>' + esc(t) + '</h3><div class="tl-st"><a class="btn navy" target="_blank" rel="noopener" href="' + SCI_URL + n + '/science.html">Lesson</a></div></div>';
-      }).join('') + '</div></details>';
-    }).join('');
-  }
+  var SCI = ['Cell Theory and the Microscope', 'Inside an Animal Cell', 'Plant Cells and Photosynthesis', 'How Things Move In and Out of Cells', 'Cells Checkpoint and Cell Model Project',
+    'Characteristics of Living Things', 'Classification and Scientific Names', 'Dichotomous Keys', 'Microorganisms', 'Mid-Year Review and Field Guide Project',
+    'Levels of Organization', 'Skeletal and Muscular Systems', 'The Circulatory and Respiratory Systems', 'Digestive and Nervous Systems', 'Human Body Checkpoint and Body Systems Project',
+    'Living and Nonliving Parts of an Ecosystem', 'Food Chains, Food Webs and Energy', 'Cycles of Matter: Water and Carbon', 'How Organisms Interact', 'Ecosystems Checkpoint and Ecosystem Study Project',
+    'Traits and Inheritance', 'Punnett Squares', 'Adaptations', 'Natural Selection Over Time', 'End-of-Year Review and Capstone Investigation'];
+  function sciT(w) { return SCI[w - 1]; }
+  function sciU(w) { return SCI_URL + (w + 5) + '/science.html'; }
   var PHASES = [
     { n: 'Preseason', s: 'Weeks 1–6', from: 1, to: 6 },
     { n: 'Regular Season', s: 'Weeks 7–14', from: 7, to: 14 },
@@ -113,8 +95,8 @@ details.sci .tiles{padding:2px 0 16px}
   function thisWeek() {
     var x = current(), r = FO.record()[x.w];
     document.getElementById('thisweek').innerHTML = '<section class="tw"><div><div class="when">Up next · Week ' + x.w + '</div><h2>' + esc(x.t) + '</h2>' +
-      '<div class="subj"><div><span class="m">Math</span>' + esc(x.m) + '</div><div><span class="e">ELA</span>' + esc(x.e) + '</div><div><span class="f">Money</span>' + esc(x.f) + '</div></div></div>' +
-      '<div class="go"><a class="btn navy" href="lesson' + pad(x.w) + '.html">Start lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a>' +
+      '<div class="subj"><div><span class="m">Math</span>' + esc(x.m) + '</div><div><span class="e">ELA</span>' + esc(x.e) + '</div><div><span class="f">Money</span>' + esc(x.f) + '</div><div><span class="s">Science</span>' + esc(sciT(x.w)) + '</div></div></div>' +
+      '<div class="go"><a class="btn navy" href="lesson' + pad(x.w) + '.html">Start lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a><a class="btn blue" target="_blank" rel="noopener" href="' + sciU(x.w) + '">Science</a>' +
       '<div class="last">' + (r ? 'Practice result: <b style="color:' + (r.wl === 'W' ? 'var(--ok)' : 'var(--bad)') + '">' + r.wl + ' · ' + r.score + '</b>' : 'Practice not played yet') + '</div></div></section>';
   }
 
@@ -151,16 +133,16 @@ details.sci .tiles{padding:2px 0 16px}
     document.getElementById('season').innerHTML = PHASES.map(function (ph) {
       return '<div class="ph2"><b>' + ph.n + '</b><span>' + ph.s + '</span></div><div class="tiles">' + WEEKS.filter(function (x) { return x.w >= ph.from && x.w <= ph.to; }).map(function (x) {
         var r = rec[x.w], open = !!x.built;
-        var st = (r ? '<span class="st ' + r.wl + '">Practice: ' + r.wl + ' · ' + r.score + '</span>' : '') + (open ? '<a class="btn navy" href="lesson' + pad(x.w) + '.html">Lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a>' : (FO.teacher() ? '<span class="st">Not built yet</span>' : '<span class="st">🔒 Coming soon</span>'));
+        var st = (r ? '<span class="st ' + r.wl + '">Practice: ' + r.wl + ' · ' + r.score + '</span>' : '') + (open ? '<a class="btn navy" href="lesson' + pad(x.w) + '.html">Lesson</a><a class="btn gold" href="practice' + pad(x.w) + '.html">Practice Here</a><a class="btn blue" target="_blank" rel="noopener" href="' + sciU(x.w) + '">Science</a>' : (FO.teacher() ? '<span class="st">Not built yet</span>' : '<span class="st">🔒 Coming soon</span>'));
         var inner = '<div class="tl-top"><span class="tl-n">Week ' + x.w + '</span></div><h3>' + esc(x.t) + '</h3>' +
-          '<div class="subj sm"><div><span class="m">Math</span>' + esc(x.m) + '</div><div><span class="e">ELA</span>' + esc(x.e) + '</div><div><span class="f">Money</span>' + esc(x.f) + '</div></div>' +
+          '<div class="subj sm"><div><span class="m">Math</span>' + esc(x.m) + '</div><div><span class="e">ELA</span>' + esc(x.e) + '</div><div><span class="f">Money</span>' + esc(x.f) + '</div><div><span class="s">Science</span>' + esc(sciT(x.w)) + '</div></div>' +
           '<div class="tl-st">' + st + '</div>';
         return '<div class="tile' + (open ? ' open' : '') + '">' + inner + '</div>';
       }).join('') + '</div>';
     }).join('');
   }
 
-  function render() { FO.renderBar(); FO.teacherToggle(document.getElementById('tmode')); thisWeek(); gm(); trophies(); season(); science(); }
+  function render() { FO.renderBar(); FO.teacherToggle(document.getElementById('tmode')); thisWeek(); gm(); trophies(); season(); }
   document.addEventListener('DOMContentLoaded', render);
 })();
 </script>
