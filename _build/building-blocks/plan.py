@@ -494,3 +494,21 @@ for _w in ("bristol", "bailey"):
     PENDING[_w] = {11} | set(range(13, 49))
 PROJECT_AFTER_LESSON["bristol"] = dict(PROJECT_AFTER_LESSON["bailey"])
 PROJECTS["bristol"] = PROJECTS["bailey"]
+
+# ── Dec 17, 2026: Bristol and Bailey. Thu Dec 17 was held on Zoom as a catch-up day; Lesson 10 was NOT taught (Jonathan,
+# Dec 17). Mon Dec 21 and Tue Dec 22 are catch-up lessons on Zoom. Cards c7, c8, c9 in data/catchup.json
+# (bb_dec17_simon_catchup.py). Lesson 10 moves to Mon Jan 4 (Zoom, first lesson back, Holiday Gazette), Lesson 11 to
+# Tue Jan 5, Lesson 13 to Thu Jan 7 ... Lesson 48 to Tue Apr 6. Lesson 10 was worded for Thu Dec 17 (last lesson before
+# the break), so it is held (PENDING) again with Lesson 11 and Lessons 13-48 until each is rewritten for its new day.
+# The Holiday Gazette card follows Lesson 9 and the catch-up cards; the spring break card follows Lesson 40 (Thu Mar 11).
+_I_SLOTS = _H_SLOTS[1:] + ["2027-04-06"]
+assert len(_H_ORDER) == len(_I_SLOTS) == 38 and _I_SLOTS[0] == "2027-01-04"
+_I_NEW = {n: _slot(s) for n, s in zip(_H_ORDER, _I_SLOTS)}
+PROJECTS["bristol"] = PROJECTS["bailey"] = [
+    _relabel(p, "Lesson 10 · Mon, Jan 4 (Zoom)", _simon_desc, p[0]) if p[1] == "holiday.html"
+    else _relabel(p, "Lesson 42 · Tue, Mar 23", _sisters_desc, p[0]) if p[1] == "spring.html" else p
+    for p in PROJECTS["bailey"]]
+for _w in ("bristol", "bailey"):
+    STU_DATES[_w] = [(r[0], *_I_NEW[r[0]]) if r[0] in _I_NEW else r for r in STU_DATES[_w]]
+    PENDING[_w] = {10, 11} | set(range(13, 49))
+    PROJECT_AFTER_LESSON[_w] = {"holiday.html": 9, "spring.html": 40}
