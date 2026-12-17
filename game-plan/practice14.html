@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 14 · KCE Game Plan</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var INK = '#0A1F3D', RED = '#DB2F30', BLUE = '#0047BA';
+  function mnum(v) { return v < 0 ? '−' + (-v) : String(v); }
+
+  /* ---------- inequality number line. a: boundary. dir: 1 shades right, -1 shades left. closed: filled circle. ---------- */
+  function nl(min, max, a, dir, closed) {
+    var L = 24, R = 296, y = 24, step = (R - L) / (max - min), s = '', v, x;
+    function X(n) { return L + (n - min) * step; }
+    var words = (closed ? 'closed' : 'open') + ' circle at ' + mnum(a) + ', shaded to the ' + (dir > 0 ? 'right' : 'left');
+    s += '<line x1="8" y1="' + y + '" x2="312" y2="' + y + '" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<path d="M2 ' + y + ' L10 ' + (y - 5) + ' V' + (y + 5) + ' Z M318 ' + y + ' L310 ' + (y - 5) + ' V' + (y + 5) + ' Z" fill="' + INK + '"/>';
+    for (v = min; v <= max; v++) {
+      x = X(v);
+      s += '<line x1="' + x + '" y1="' + (y - 6) + '" x2="' + x + '" y2="' + (y + 6) + '" stroke="' + INK + '" stroke-width="2"/>';
+      s += '<text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" fill="' + INK + '">' + mnum(v) + '</text>';
+    }
+    var end = dir > 0 ? 306 : 14;
+    s += '<line x1="' + X(a) + '" y1="' + y + '" x2="' + end + '" y2="' + y + '" stroke="' + BLUE + '" stroke-width="6"/>';
+    s += dir > 0 ? '<path d="M319 ' + y + ' L304 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>' : '<path d="M1 ' + y + ' L16 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>';
+    s += '<circle cx="' + X(a) + '" cy="' + y + '" r="8" fill="' + (closed ? BLUE : '#fff') + '" stroke="' + BLUE + '" stroke-width="3"/>';
+    return '<svg viewBox="0 0 320 56" width="100%" style="display:block;max-width:320px;height:auto;margin:4px auto 6px" role="img" aria-label="Number line from ' + mnum(min) + ' to ' + mnum(max) + ': ' + words + '" font-family="Arial" font-size="12" font-weight="bold">' + s + '</svg>';
+  }
+
+  /* ---------- box plot, drawn to scale. o: lo, hi, step (tick spacing), lab (label spacing), five [min, Q1, median, Q3, max], unit, label ---------- */
+  function boxplot(o) {
+    var W = 420, L = 24, R = 396, ay = 86, top = 22, bot = 58, mid = 40, s = '', v, x, f = o.five;
+    function X(n) { return L + (n - o.lo) * (R - L) / (o.hi - o.lo); }
+    s += '<line x1="' + X(f[0]) + '" y1="' + mid + '" x2="' + X(f[1]) + '" y2="' + mid + '" stroke="' + INK + '" stroke-width="3"/><line x1="' + X(f[3]) + '" y1="' + mid + '" x2="' + X(f[4]) + '" y2="' + mid + '" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<line x1="' + X(f[0]) + '" y1="' + (mid - 10) + '" x2="' + X(f[0]) + '" y2="' + (mid + 10) + '" stroke="' + INK + '" stroke-width="3"/><line x1="' + X(f[4]) + '" y1="' + (mid - 10) + '" x2="' + X(f[4]) + '" y2="' + (mid + 10) + '" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<rect x="' + X(f[1]) + '" y="' + top + '" width="' + (X(f[3]) - X(f[1])) + '" height="' + (bot - top) + '" fill="#DCE8FB" stroke="' + BLUE + '" stroke-width="3"/>';
+    s += '<line x1="' + X(f[2]) + '" y1="' + top + '" x2="' + X(f[2]) + '" y2="' + bot + '" stroke="' + RED + '" stroke-width="4"/>';
+    s += '<line x1="' + (L - 14) + '" y1="' + ay + '" x2="' + (R + 14) + '" y2="' + ay + '" stroke="' + INK + '" stroke-width="2"/>';
+    for (v = o.lo; v <= o.hi; v += o.step) {
+      x = X(v);
+      var big = (v - o.lo) % o.lab === 0;
+      s += '<line x1="' + x + '" y1="' + (ay - (big ? 7 : 4)) + '" x2="' + x + '" y2="' + (ay + (big ? 7 : 4)) + '" stroke="' + INK + '" stroke-width="' + (big ? 2 : 1.3) + '"/>';
+      if (big) s += '<text x="' + x + '" y="' + (ay + 23) + '" text-anchor="middle" font-size="13" fill="' + INK + '">' + v + '</text>';
+    }
+    s += '<text x="' + (W / 2) + '" y="' + (ay + 44) + '" text-anchor="middle" font-size="13" fill="#5A6275">' + o.unit + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' 136" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  /* ---------- ratio table. rows: [[row label, value, value, ...], ...]. A "?" cell is highlighted. ---------- */
+  function rtable(cap, rows) {
+    var TD = 'border:2px solid #0A1F3D;padding:8px 12px;text-align:center;font-weight:bold;';
+    return '<div style="overflow-x:auto;margin:10px 0"><table aria-label="' + cap + '" style="border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff">' + rows.map(function (r) {
+      return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row" style="' + TD + 'text-align:left;background:#EEF3FB;color:#0A1F3D">' + c + '</th>' : '<td style="' + TD + (c === '?' ? 'background:#FFF4D6;color:#DB2F30' : 'color:#0A1F3D') + '">' + c + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table></div>';
+  }
+
+  var G = {
+    a3: nl(-3, 7, 3, -1, true),
+    a6: boxplot({ lo: 10, hi: 70, step: 5, lab: 10, five: [15, 25, 30, 45, 60], unit: 'Minutes in the weight room', label: 'Box plot on a number line from 10 to 70. Minimum 15, first quartile 25, median 30, third quartile 45, maximum 60.' }),
+    a7: rtable('Ratio table for cups of peanuts and cups of raisins', [['Cups of peanuts', '3', '6', '12', '?'], ['Cups of raisins', '2', '4', '8', '14']]),
+    b3: nl(-6, 4, -1, 1, false),
+    b6: boxplot({ lo: 10, hi: 80, step: 5, lab: 10, five: [20, 30, 45, 55, 70], unit: 'Minutes of film study', label: 'Box plot on a number line from 10 to 80. Minimum 20, first quartile 30, median 45, third quartile 55, maximum 70.' }),
+    b7: rtable('Ratio table for rolls of tape and players', [['Rolls of tape', '4', '8', '12', '?'], ['Players', '6', '12', '18', '30']])
+  };
+
+  var A = [
+    { s: 'Math', t: 'num', a: 30, q: '<b>6 + 3 × 2³</b> = ?', ph: 'Type a number', hint: 'Exponent first, then multiply, then add.', why: '2³ = 2 × 2 × 2 = 8. Then 3 × 8 = 24. Then 6 + 24 = 30. Going left to right (6 + 3 = 9, then 9 × 8) gives 72, and treating 2³ as 2 × 3 gives 24. Both are wrong reads.' },
+    { s: 'Math', t: 'num', a: 70, q: 'Coach Ortiz splits the players into <b>5 equal position groups</b>. Each group has <b>14 players</b>. Solve <b>n ÷ 5 = 14</b> to find the number of players.', unit: 'players', ph: 'n =', hint: 'Undo “divided by 5.” Multiply both sides by 5.', why: 'n ÷ 5 × 5 = 14 × 5, so n = 70 players. Check: 70 ÷ 5 = 14. If you got 2.8, you divided 14 by 5 instead of undoing the division.' },
+    { s: 'Math', t: 'mc', o: ['x ≤ 3', 'x < 3', 'x ≥ 3', 'x > 3'], a: 0, q: 'Which inequality does this number line show?', pre: G.a3, hint: 'Check the circle first (open or closed), then the direction of the shading.', why: 'The circle at 3 is closed, so 3 is included. The shading goes left, toward smaller numbers. That is x ≤ 3. The common wrong answer is x < 3, which would need an open circle.' },
+    { s: 'Math', t: 'num', a: 11, q: 'The team hotel is at <b>(−7, −2)</b>. The stadium is at <b>(4, −2)</b>. How many blocks apart are they?', unit: 'blocks', hint: 'The y’s match. One point is left of the y-axis and one is right of it. Add the distances from 0.', why: 'Opposite sides of the y-axis, so add: |−7| + |4| = 7 + 4 = 11 blocks. Subtracting to get 3 forgets that the trip crosses the y-axis. The −2 is the same for both points, so it does not change the distance.' },
+    { s: 'Math', t: 'num', a: 20, q: 'Your team scored <b>12, 25, 17, 30 and 16</b> points in its last 5 games. What is the <b>mean</b>?', unit: 'points', hint: 'Add the 5 scores. Then divide the sum by 5.', why: '12 + 25 + 17 + 30 + 16 = 100, and 100 ÷ 5 = 20 points. An answer of 17 is the median (the middle score in order), not the mean, and 100 forgets to divide.' },
+    { s: 'Math', t: 'num', a: 20, q: 'This box plot shows how many minutes each player spent in the weight room this week. What is the <b>interquartile range (IQR)</b>?', pre: G.a6, unit: 'minutes', hint: 'IQR = Q3 − Q1. Those are the right and left edges of the box. Each small tick is 5.', why: 'The box runs from Q1 = 25 to Q3 = 45, so the IQR is 45 − 25 = 20 minutes. An answer of 45 is the range (60 − 15), which uses the ends of the whiskers, not the box.' },
+    { s: 'Math', t: 'num', a: 21, q: 'The trail mix for the bus uses <b>3 cups of peanuts for every 2 cups of raisins</b>. Find the missing number in the ratio table.', pre: G.a7, unit: 'cups of peanuts', hint: 'What do you multiply 2 by to get 14? Do the same to 3.', why: '14 is 2 × 7, so multiply 3 by 7 too: 21 cups of peanuts. Writing 24 keeps doubling the top row and ignores that the raisins went from 8 to 14, not to 16.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Showing respect for an opponent matters, whether you win or lose.', 'Handshake lines', 'Bo told the Herons’ quarterback that his third-down throw was perfect.', 'The team that loses should always be angry.'], a: 0, q: 'Which sentence best states the <b>theme</b> of “The Handshake Line”?', hint: 'Compare how the narrator feels in paragraph 1 with what the narrator says in paragraph 5.', why: 'The narrator dreads the handshake line after a loss, watches Bo praise the other quarterback, and then praises an opponent after a win. That change carries the message. “Handshake lines” is only a topic, and Bo’s compliment is one detail, not the theme.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['In a survey of 200 players, 164 said the handshake helps them calm down after a tough game.', 'The handshake line has been around forever.', 'The writer’s uncle says it is the best part of the game.', 'I believe every league should keep it.'], a: 0, q: 'Which detail from the <b>letter</b> gives the <b>strongest evidence</b> for the writer’s claim?', hint: 'Strong evidence is a fact you can check, and it connects to the claim.', why: 'The survey gives numbers that can be checked, and it shows how the handshake helps players. “I believe every league should keep it” is the claim itself, not evidence. That is the common mix-up. “Around forever” and one uncle’s opinion are not proof.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The story shows one player learning to respect an opponent. The letter argues, with reasons, that leagues should keep the handshake line.', 'The story argues that leagues should keep the handshake line. The letter tells about one player’s game.', 'Both texts are made-up stories about the same game.', 'The story says handshakes matter. The letter says they waste time.'], a: 0, q: 'How do the two texts handle the topic <b>differently</b>?', hint: 'One text has characters and events. One has a claim and reasons.', why: 'Text 1 is a story: we watch the narrator change. Text 2 is an argument: it states a claim and backs it up. The second choice has the two texts backwards, and the letter says the handshake takes almost no time, not that it wastes time.' },
+    { s: 'Money', t: 'sort', bins: ['Checking account', 'Savings account', 'Credit card'], items: [['The account a debit card is linked to', 0], ['Where rent and grocery money goes in and out', 0], ['Where money for next year’s goal waits and earns interest', 1], ['A safe home for a rainy day fund', 1], ['Borrowed money that has to be paid back', 2], ['Comes with a credit limit and a monthly bill', 2]], q: 'Sort each description: <b>checking account</b>, <b>savings account</b> or <b>credit card</b>?', hint: 'Checking: everyday money in and out. Savings: money waiting for later. Credit card: borrowed money.', why: 'Checking handles everyday spending, and a debit card pulls from it. Savings holds goal money and emergency money and earns interest. A credit card is borrowing, with a limit and a monthly bill. Putting the debit card with the credit card is the common mistake: debit spends your own money.' },
+    { s: 'Money', t: 'num', a: 60, q: 'Marcus puts <b>$600</b> into a savings account that pays <b>5%</b> simple interest each year. How much interest does he earn in <b>2 years</b>?', unit: 'dollars', hint: '5% = 0.05. Multiply 600 × 0.05 × 2.', why: 'I = P × r × t = 600 × 0.05 × 2. One year earns $30, and 2 years earn $60. Stopping at $30 forgets the time, and $600 comes from using 0.5 instead of 0.05.', show: '$60' },
+    { s: 'Money', t: 'mc', keep: true, o: ['The 30 oz Family Size bag for $7.50', 'The 16 oz bag for $3.20', 'They cost the same per ounce'], a: 1, q: 'A sign shouts <b>“FAMILY SIZE! BEST DEAL!”</b> over a <b>30 oz</b> bag of trail mix for <b>$7.50</b>. A plain <b>16 oz</b> bag costs <b>$3.20</b>. Which is really the <b>better buy</b>?', hint: 'Ignore the sign. Find the price for 1 ounce of each bag.', why: '$7.50 ÷ 30 = $0.25 per ounce. $3.20 ÷ 16 = $0.20 per ounce. The plain bag has the lower unit price. “Best deal” on a sign is a marketing trick: trusting the sign instead of dividing is the mistake.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 14, q: '<b>50 − 4 × 3²</b> = ?', ph: 'Type a number', hint: 'Exponent first, then multiply, then subtract.', why: '3² = 9. Then 4 × 9 = 36. Then 50 − 36 = 14. Going left to right (50 − 4 = 46, then 46 × 9) gives 414, and treating 3² as 3 × 2 gives 26. Both are wrong reads.' },
+    { s: 'Math', t: 'num', a: 65, q: 'Your punter’s second punt traveled <b>18 yards less</b> than his first. The second punt went <b>47 yards</b>. Solve <b>p − 18 = 47</b> to find the length of his first punt.', unit: 'yards', ph: 'p =', hint: 'Undo “− 18.” Add 18 to both sides.', why: 'p − 18 + 18 = 47 + 18, so p = 65 yards. Check: 65 − 18 = 47. If you got 29, you subtracted again instead of undoing the subtraction.' },
+    { s: 'Math', t: 'mc', o: ['x > −1', 'x ≥ −1', 'x < −1', 'x ≤ −1'], a: 0, q: 'Which inequality does this number line show?', pre: G.b3, hint: 'Check the circle first (open or closed), then the direction of the shading.', why: 'The circle at −1 is open, so −1 is not included. The shading goes right, toward greater numbers. That is x > −1. The common wrong answer is x ≥ −1, which would need a closed circle.' },
+    { s: 'Math', t: 'num', a: 13, q: 'A radio tower is at <b>(−2, −8)</b>. A rest stop is at <b>(−2, 5)</b>. How many units apart are they?', unit: 'units', hint: 'The x’s match. One point is below the x-axis and one is above it. Add the distances from 0.', why: 'Opposite sides of the x-axis, so add: |−8| + |5| = 8 + 5 = 13 units. Subtracting to get 3 forgets that the path crosses the x-axis. The −2 is the same for both points, so it does not change the distance.' },
+    { s: 'Math', t: 'num', a: 10, q: 'Your return man gained <b>12, 8, 15, 4, 9 and 12</b> yards on 6 punt returns. What is the <b>mean</b>?', unit: 'yards', hint: 'Add the 6 numbers. Then divide the sum by 6.', why: '12 + 8 + 15 + 4 + 9 + 12 = 60, and 60 ÷ 6 = 10 yards. An answer of 12 is the mode (the value that appears most often), not the mean, and 60 forgets to divide.' },
+    { s: 'Math', t: 'num', a: 25, q: 'This box plot shows how many minutes each rookie spent studying film this week. What is the <b>interquartile range (IQR)</b>?', pre: G.b6, unit: 'minutes', hint: 'IQR = Q3 − Q1. Those are the right and left edges of the box. Each small tick is 5.', why: 'The box runs from Q1 = 30 to Q3 = 55, so the IQR is 55 − 30 = 25 minutes. An answer of 50 is the range (70 − 20), which uses the ends of the whiskers, not the box.' },
+    { s: 'Math', t: 'num', a: 20, q: 'The trainers use <b>4 rolls of tape for every 6 players</b>. Find the missing number in the ratio table.', pre: G.b7, unit: 'rolls of tape', hint: 'What do you multiply 6 by to get 30? Do the same to 4.', why: '30 is 6 × 5, so multiply 4 by 5 too: 20 rolls. Writing 16 keeps adding 4 to the top row and ignores that the players went from 18 to 30, not to 24.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Careful preparation matters, even for people who think they do not need it.', 'Taking notes in meetings', 'Jalen filled three pages of his new notebook.', 'Veterans are always better players than rookies.'], a: 0, q: 'Which sentence best states the <b>theme</b> of “The Notebook”?', hint: 'Compare how Jalen acts in paragraph 1 with what he does in paragraph 5.', why: 'Jalen starts out sure he will remember everything, gets burned for a touchdown, and ends up in the front row with a full notebook. That change carries the message. “Taking notes in meetings” is only a topic, and the three pages are one detail, not the theme.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['On a playbook quiz, the 6 rookies who took notes averaged 88 percent, and the 6 who did not averaged 61 percent.', 'Notebooks come in our team colors.', 'Everyone says writing things down is just smart.', 'I believe our team should give every rookie a notebook.'], a: 0, q: 'Which detail from the <b>memo</b> gives the <b>strongest evidence</b> for Coach Ortiz’s claim?', hint: 'Strong evidence is a fact you can check, and it connects to the claim.', why: 'The quiz scores are facts that can be checked, and they show that note-takers remembered more. “I believe our team should give every rookie a notebook” is the claim itself, not evidence. That is the common mix-up. Team colors are not relevant, and “everyone says” gives no facts.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The story shows one rookie learning why notes matter. The memo argues, with reasons, that every rookie should take notes.', 'The story argues that every rookie should take notes. The memo tells about one rookie’s bad game.', 'Both texts are made-up stories about the same game.', 'The story says notes help. The memo says notebooks cost too much.'], a: 0, q: 'How do the two texts handle the topic <b>differently</b>?', hint: 'One text has characters and events. One has a claim and reasons.', why: 'Text 1 is a story: we watch Jalen change. Text 2 is an argument: it states a claim and backs it up. The second choice has the two texts backwards, and the memo says notebooks are cheap, not that they cost too much.' },
+    { s: 'Money', t: 'sort', bins: ['Helps a credit score', 'Hurts a credit score'], items: [['Paying the electric bill on time every month', 0], ['Paying off the whole credit card bill', 0], ['Keeping card balances far below the limit', 0], ['Missing two car payments', 1], ['Paying the credit card bill a month late', 1], ['Maxing out three credit cards', 1]], q: 'A credit score shows lenders how well a person handles borrowed money. Sort each habit: does it <b>help</b> or <b>hurt</b> a credit score?', hint: 'Lenders want to see bills paid on time and borrowing kept under control.', why: 'On-time payments, paying in full and low balances show that a person can be trusted with a loan. Missed or late payments and maxed-out cards are warning signs. Thinking that a maxed-out card looks good to lenders is the common mistake.' },
+    { s: 'Money', t: 'num', a: 1380, q: 'Marcus’s teammate Devon borrows <b>$1,200</b> at <b>5%</b> simple interest each year for <b>3 years</b>. How much will he pay back <b>in all</b>?', unit: 'dollars', hint: 'Find the interest first: 1,200 × 0.05 × 3. Then add it to what he borrowed.', why: 'Interest: 1,200 × 0.05 × 3 = $180. Total: 1,200 + 180 = $1,380. The common wrong answer is $180, which is only the interest. He also has to pay back the $1,200 he borrowed.', show: '$1,380' },
+    { s: 'Money', t: 'mc', o: ['The cleats, because they are the best thing he gave up', 'The emergency fund, because that is where the money went', '$600, the cost of both choices together', 'Nothing, because saving money never has a cost'], a: 0, q: 'Devon gets a <b>$300</b> bonus. He can buy new cleats or add the money to his emergency fund, but not both. He picks the emergency fund. What is Devon’s <b>opportunity cost</b>?', hint: 'Opportunity cost is not what you get. It is the next-best choice you gave up.', why: 'Choosing the emergency fund means giving up the cleats, so the cleats are the opportunity cost. Naming the emergency fund is the common mistake: that is what he chose, not what he gave up. Even a smart choice like saving has an opportunity cost.' }
+  ];
+
+  var PA = '<div class="passage"><h4>Text 1: The Handshake Line</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The Herons had beaten us by three touchdowns, and I wanted to be anywhere except the handshake line. My face was as hot as a stadium light.</p>' +
+    '<p><span class="pn">2</span>Ahead of me, our captain, Bo Lindqvist, stopped in front of the Herons’ quarterback. “That third-down throw was perfect,” Bo said. “You earned this one.”</p>' +
+    '<p><span class="pn">3</span>I stared. Bo hated losing more than any of us, and he had been sacked four times that night.</p>' +
+    '<p><span class="pn">4</span>“Why be nice to him?” I asked later. Bo shrugged. “Losing is one thing. Losing and being a sore loser is two things.”</p>' +
+    '<p><span class="pn">5</span>The next week, we won. When the other team’s kicker walked past with his head down, I heard myself say, “Good game. That last kick was a rocket.” Bo grinned at me.</p></div>' +
+    '<div class="passage" style="margin-top:12px"><h4>Text 2: Keep the Handshake</h4><div class="by">A letter to a youth football league</div>' +
+    '<p><span class="pn">1</span>Some youth leagues have dropped the handshake line after games. I believe every league should keep it.</p>' +
+    '<p><span class="pn">2</span>The handshake line helps players. In a survey of 200 players in our league, 164 said the handshake helps them calm down after a tough game.</p>' +
+    '<p><span class="pn">3</span>It also takes almost no time. Our league timed it, and the line takes about two minutes.</p>' +
+    '<p><span class="pn">4</span>Besides, the handshake line has been around forever, and my uncle says it is the best part of the game.</p></div>';
+  var PB = '<div class="passage"><h4>Text 1: The Notebook</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>Rookie safety Jalen Navarro thought notebooks were for school. In team meetings he leaned back with his arms crossed, sure he would remember everything.</p>' +
+    '<p><span class="pn">2</span>On game day, the other offense shifted into a formation the coaches had covered on Wednesday. Jalen’s mind was a blank chalkboard. He guessed wrong, and a receiver ran past him for a touchdown.</p>' +
+    '<p><span class="pn">3</span>On the sideline, veteran cornerback Tariq Porter flipped open a small, beat-up notebook. There was the formation, drawn in pencil, with an arrow and two words: <i>watch seam</i>.</p>' +
+    '<p><span class="pn">4</span>“Twelve years in this league,” Tariq said, “and I still write it down. Memory is a leaky bucket, rookie.”</p>' +
+    '<p><span class="pn">5</span>At the next meeting, Jalen sat in the front row. He had a new notebook, and by the end of the hour, three pages were full.</p></div>' +
+    '<div class="passage" style="margin-top:12px"><h4>Text 2: A Notebook for Every Rookie</h4><div class="by">A memo from Coach Ortiz to the general manager</div>' +
+    '<p><span class="pn">1</span>I believe our team should give every rookie a notebook and expect notes in every meeting.</p>' +
+    '<p><span class="pn">2</span>Writing helps players remember. Last season, our coaches gave a playbook quiz to our 12 rookies. The 6 who took notes averaged 88 percent. The 6 who did not averaged 61 percent.</p>' +
+    '<p><span class="pn">3</span>Notebooks are also cheap. One costs about two dollars.</p>' +
+    '<p><span class="pn">4</span>Also, notebooks come in our team colors, and everyone says writing things down is just smart.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-02-25', 'Week 14', document.getElementById('practice'))) return;
+    FO.practice({ week: 14, title: 'Film Review II', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w14win', home: 'index.html' });
+  });
+})();
+</script>
+</body>
+</html>

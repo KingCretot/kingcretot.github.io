@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 14: Film Review II · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var INK = '#0A1F3D', RED = '#DB2F30', BLUE = '#0047BA';
+  function mnum(v) { return v < 0 ? '−' + (-v) : String(v); }
+
+  /* ---------- coordinate grid (drawn to scale: every square is 1 unit) ---------- */
+  function grid(o) {
+    var lo = o.lo === undefined ? -6 : o.lo, hi = o.hi === undefined ? 6 : o.hi, n = hi - lo, c = n > 10 ? 24 : 30;
+    var pl = 26, pr = 22, pt = 22, pb = 26, W = pl + pr + n * c, H = pt + pb + n * c, s = '', v;
+    function X(a) { return pl + (a - lo) * c; }
+    function Y(a) { return pt + (hi - a) * c; }
+    var HALO = ' stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"';
+    s += '<rect x="' + X(lo) + '" y="' + Y(hi) + '" width="' + n * c + '" height="' + n * c + '" fill="#fff"/>';
+    if (o.quad) [[3, 3, 'I'], [-3, 3, 'II'], [-3, -3, 'III'], [3, -3, 'IV']].forEach(function (q) { s += '<text x="' + X(q[0]) + '" y="' + (Y(q[1]) + 12) + '" text-anchor="middle" font-size="34" fill="' + INK + '" opacity=".16">' + q[2] + '</text>'; });
+    for (v = lo; v <= hi; v++) s += '<line x1="' + X(v) + '" y1="' + Y(lo) + '" x2="' + X(v) + '" y2="' + Y(hi) + '" stroke="' + INK + '" stroke-width="1" opacity=".18"/><line x1="' + X(lo) + '" y1="' + Y(v) + '" x2="' + X(hi) + '" y2="' + Y(v) + '" stroke="' + INK + '" stroke-width="1" opacity=".18"/>';
+    s += '<line x1="' + (X(lo) - (lo < 0 ? 8 : 0)) + '" y1="' + Y(0) + '" x2="' + (X(hi) + 8) + '" y2="' + Y(0) + '" stroke="' + INK + '" stroke-width="2.5"/><line x1="' + X(0) + '" y1="' + (Y(lo) + (lo < 0 ? 8 : 0)) + '" x2="' + X(0) + '" y2="' + (Y(hi) - 8) + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<path d="M' + (X(hi) + 14) + ' ' + Y(0) + ' l-8 -5 v10 Z M' + X(0) + ' ' + (Y(hi) - 14) + ' l-5 8 h10 Z" fill="' + INK + '"/>';
+    s += '<text x="' + (X(hi) + 14) + '" y="' + (Y(0) - 9) + '" text-anchor="middle" font-size="14" font-style="italic" fill="' + INK + '">x</text><text x="' + (X(0) + 12) + '" y="' + (Y(hi) - 8) + '" text-anchor="middle" font-size="14" font-style="italic" fill="' + INK + '">y</text>';
+    for (v = lo; v <= hi; v++) {
+      if (v === 0) continue;
+      s += '<text x="' + X(v) + '" y="' + (Y(0) + 15) + '" text-anchor="middle" font-size="12" fill="' + INK + '"' + HALO + '>' + mnum(v) + '</text>';
+      s += '<text x="' + (X(0) - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="' + INK + '"' + HALO + '>' + mnum(v) + '</text>';
+    }
+    s += '<text x="' + (X(0) - 6) + '" y="' + (Y(0) + 15) + '" text-anchor="end" font-size="12" fill="' + INK + '"' + HALO + '>0</text>';
+    (o.pts || []).forEach(function (p) {
+      var a = p.a || 'start', dx = p.dx === undefined ? (a === 'end' ? -9 : 9) : p.dx, dy = p.dy === undefined ? -9 : p.dy;
+      s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="6" fill="' + (p.c || BLUE) + '" stroke="#fff" stroke-width="2"/>';
+      if (p.l) s += '<text x="' + (X(p.x) + dx) + '" y="' + (Y(p.y) + dy) + '" text-anchor="' + a + '" font-size="14" fill="' + (p.c || BLUE) + '"' + HALO + '>' + p.l + '</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  /* ---------- inequality number line. a: boundary. dir: 1 shades right, -1 shades left. closed: filled circle. ---------- */
+  function nl(min, max, a, dir, closed) {
+    var L = 24, R = 296, y = 24, step = (R - L) / (max - min), s = '', v, x;
+    function X(n) { return L + (n - min) * step; }
+    var words = (closed ? 'closed' : 'open') + ' circle at ' + mnum(a) + ', shaded to the ' + (dir > 0 ? 'right' : 'left');
+    s += '<line x1="8" y1="' + y + '" x2="312" y2="' + y + '" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<path d="M2 ' + y + ' L10 ' + (y - 5) + ' V' + (y + 5) + ' Z M318 ' + y + ' L310 ' + (y - 5) + ' V' + (y + 5) + ' Z" fill="' + INK + '"/>';
+    for (v = min; v <= max; v++) {
+      x = X(v);
+      s += '<line x1="' + x + '" y1="' + (y - 6) + '" x2="' + x + '" y2="' + (y + 6) + '" stroke="' + INK + '" stroke-width="2"/>';
+      s += '<text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" fill="' + INK + '">' + mnum(v) + '</text>';
+    }
+    var end = dir > 0 ? 306 : 14;
+    s += '<line x1="' + X(a) + '" y1="' + y + '" x2="' + end + '" y2="' + y + '" stroke="' + BLUE + '" stroke-width="6"/>';
+    s += dir > 0 ? '<path d="M319 ' + y + ' L304 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>' : '<path d="M1 ' + y + ' L16 ' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + BLUE + '"/>';
+    s += '<circle cx="' + X(a) + '" cy="' + y + '" r="8" fill="' + (closed ? BLUE : '#fff') + '" stroke="' + BLUE + '" stroke-width="3"/>';
+    return '<svg viewBox="0 0 320 56" width="100%" style="display:block;max-width:320px;height:auto;margin:4px auto 6px" role="img" aria-label="Number line from ' + mnum(min) + ' to ' + mnum(max) + ': ' + words + '" font-family="Arial" font-size="12" font-weight="bold">' + s + '</svg>';
+  }
+
+  /* ---------- box plot, drawn to scale. o: lo, hi, step (tick spacing), lab (label spacing), five [min, Q1, median, Q3, max], unit, label ---------- */
+  function boxplot(o) {
+    var W = 420, L = 24, R = 396, ay = 86, top = 22, bot = 58, mid = 40, s = '', v, x, f = o.five;
+    function X(n) { return L + (n - o.lo) * (R - L) / (o.hi - o.lo); }
+    s += '<line x1="' + X(f[0]) + '" y1="' + mid + '" x2="' + X(f[1]) + '" y2="' + mid + '" stroke="' + INK + '" stroke-width="3"/><line x1="' + X(f[3]) + '" y1="' + mid + '" x2="' + X(f[4]) + '" y2="' + mid + '" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<line x1="' + X(f[0]) + '" y1="' + (mid - 10) + '" x2="' + X(f[0]) + '" y2="' + (mid + 10) + '" stroke="' + INK + '" stroke-width="3"/><line x1="' + X(f[4]) + '" y1="' + (mid - 10) + '" x2="' + X(f[4]) + '" y2="' + (mid + 10) + '" stroke="' + INK + '" stroke-width="3"/>';
+    s += '<rect x="' + X(f[1]) + '" y="' + top + '" width="' + (X(f[3]) - X(f[1])) + '" height="' + (bot - top) + '" fill="#DCE8FB" stroke="' + BLUE + '" stroke-width="3"/>';
+    s += '<line x1="' + X(f[2]) + '" y1="' + top + '" x2="' + X(f[2]) + '" y2="' + bot + '" stroke="' + RED + '" stroke-width="4"/>';
+    s += '<line x1="' + (L - 14) + '" y1="' + ay + '" x2="' + (R + 14) + '" y2="' + ay + '" stroke="' + INK + '" stroke-width="2"/>';
+    for (v = o.lo; v <= o.hi; v += o.step) {
+      x = X(v);
+      var big = (v - o.lo) % o.lab === 0;
+      s += '<line x1="' + x + '" y1="' + (ay - (big ? 7 : 4)) + '" x2="' + x + '" y2="' + (ay + (big ? 7 : 4)) + '" stroke="' + INK + '" stroke-width="' + (big ? 2 : 1.3) + '"/>';
+      if (big) s += '<text x="' + x + '" y="' + (ay + 23) + '" text-anchor="middle" font-size="13" fill="' + INK + '">' + v + '</text>';
+    }
+    s += '<text x="' + (W / 2) + '" y="' + (ay + 44) + '" text-anchor="middle" font-size="13" fill="#5A6275">' + o.unit + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' 136" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  /* ---------- histogram, drawn to scale. o: bins (labels), n (counts), ymax, xt, yt, label ---------- */
+  function hist(o) {
+    var W = 420, H = 250, L = 52, R = 404, T = 16, B = 190, s = '', k, y, bw = (R - L) / o.bins.length;
+    function Y(c) { return B - c * (B - T) / o.ymax; }
+    s += '<rect x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '" fill="#fff"/>';
+    for (k = 0; k <= o.ymax; k++) {
+      y = Y(k);
+      s += '<line x1="' + L + '" y1="' + y + '" x2="' + R + '" y2="' + y + '" stroke="' + INK + '" stroke-width="1" opacity="' + (k === 0 ? 1 : .18) + '"/>';
+      s += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="' + INK + '">' + k + '</text>';
+    }
+    o.n.forEach(function (c, i) {
+      s += '<rect x="' + (L + i * bw) + '" y="' + Y(c) + '" width="' + bw + '" height="' + (B - Y(c)) + '" fill="' + BLUE + '" stroke="#fff" stroke-width="2"/>';
+      s += '<text x="' + (L + (i + .5) * bw) + '" y="' + (B + 18) + '" text-anchor="middle" font-size="12" fill="' + INK + '">' + o.bins[i] + '</text>';
+    });
+    s += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + B + '" stroke="' + INK + '" stroke-width="2"/><line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<text x="' + ((L + R) / 2) + '" y="' + (B + 42) + '" text-anchor="middle" font-size="13" fill="#5A6275">' + o.xt + '</text>';
+    s += '<text transform="translate(16 ' + ((T + B) / 2) + ') rotate(-90)" text-anchor="middle" font-size="13" fill="#5A6275">' + o.yt + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  /* ---------- ratio table. rows: [[row label, value, value, ...], ...]. A "?" cell is highlighted. ---------- */
+  function rtable(cap, rows) {
+    var TD = 'border:2px solid #0A1F3D;padding:8px 12px;text-align:center;font-weight:bold;';
+    return '<div style="overflow-x:auto;margin:10px 0"><table aria-label="' + cap + '" style="border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff">' + rows.map(function (r) {
+      return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row" style="' + TD + 'text-align:left;background:#EEF3FB;color:#0A1F3D">' + c + '</th>' : '<td style="' + TD + (c === '?' ? 'background:#FFF4D6;color:#DB2F30' : 'color:#0A1F3D') + '">' + c + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table></div>';
+  }
+
+  var STORY = '<div class="passage"><h4>Text 1: The Empty Locker</h4><div class="by">A short story</div>' +
+    '<p><span class="pn">1</span>The news hit the locker room on Tuesday morning: Sam Okoro had been traded. By lunch, his locker was a bare metal box with a strip of tape where his name used to be.</p>' +
+    '<p><span class="pn">2</span>Malik Hayes stared at it. For three seasons, he and Sam had lined up side by side on the offensive line. Sam was the one who had taught him to read a blitz. Now Sam was gone, and nobody had even asked Malik what he thought. His anger burned like a hot coal in his chest.</p>' +
+    '<p><span class="pn">3</span>At practice, a new guard named Cole Tanaka jogged into Sam’s old spot. “Which way do I slide on this one?” Cole asked. Malik shrugged and looked away. On the next snap, a linebacker shot through the gap between them and knocked the quarterback flat.</p>' +
+    '<p><span class="pn">4</span>That night, Malik’s phone buzzed. It was Sam. “New city, same job,” the message said. “Somebody here is teaching me their calls. Be that guy for the new kid.”</p>' +
+    '<p><span class="pn">5</span>Malik read it twice. He remembered being a rookie, lost and silent, until Sam leaned over and said, “Stick with me.”</p>' +
+    '<p><span class="pn">6</span>The next morning, Malik got to practice early. He dragged a stool over to Cole’s locker and opened the playbook. “Okay,” he said. “Let’s start with the blitz calls.”</p></div>';
+
+  var TC = 'border:1px solid #C9CED8;padding:6px 12px;';
+  var ARTICLE = '<div class="passage" style="margin-top:12px"><h4>Text 2: Why Teams Trade</h4><div class="by">An informational article</div>' +
+    '<p><span class="pn">1</span>In pro football, a trade sends a player from one team to another. In return, the first team gets something back, such as a different player or a future draft pick. Teams may trade only until a date called the trade deadline.</p>' +
+    '<p><span class="pn">2</span>Teams trade for different reasons. A team with a strong record may trade for one more starter to help it win right away. A team with a losing record may trade a veteran for draft picks to build for the future.</p>' +
+    '<p><span class="pn">3</span>A trade is hard on the people involved. A traded player has to move to a new city, often within a day or two, and learn a new playbook fast. The teammates he leaves behind have to adjust to a new player in his spot.</p>' +
+    '<p><span class="pn">4</span>Many teams wait until the last moment to decide. The table shows when the teams in one league made their trades last season.</p>' +
+    '<table aria-label="Trades made in one league last season" style="border-collapse:collapse;margin:4px auto 10px;font-family:Arial,sans-serif;font-size:15px;background:#fff"><caption style="font-weight:bold;padding-bottom:6px;color:#0A1F3D">Trades Made in One League Last Season</caption>' +
+    '<tr><th scope="col" style="' + TC + 'background:#EEF3FB;text-align:left">Part of the season</th><th scope="col" style="' + TC + 'background:#EEF3FB">Trades</th></tr>' +
+    '<tr><td style="' + TC + '">Weeks 1 to 4</td><td style="' + TC + 'text-align:center">3</td></tr>' +
+    '<tr><td style="' + TC + '">Weeks 5 to 8</td><td style="' + TC + 'text-align:center">7</td></tr>' +
+    '<tr><td style="' + TC + '">Week 9, the final week before the deadline</td><td style="' + TC + 'text-align:center">18</td></tr></table></div>';
+
+  var AD = '<div class="passage"><h4>Text A: ZipCatch Receiver Gloves</h4><div class="by">An advertisement</div>' +
+    '<p style="text-align:center;font-weight:bold;font-size:19px;color:#0A1F3D">Every starter in the league is switching to ZipCatch.<br>Don’t be the only one left behind!</p>' +
+    '<p style="text-align:center">“I never drop a pass in my ZipCatch gloves.”<br>Flash Carter, all-star receiver</p>' +
+    '<p style="text-align:center">Feel unstoppable on every catch. A pair costs $39.99.</p>' +
+    '<p style="text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#5A6275;margin-bottom:0">Flash Carter is a paid spokesperson for ZipCatch.</p></div>';
+
+  var MEMO = '<div class="passage" style="margin-top:12px"><h4>Text B: Move Film Study to the Morning</h4><div class="by">A memo from Coach Ortiz to the general manager</div>' +
+    '<p><span class="pn">1</span>I believe we should move film study from 4:00 in the afternoon to 8:00 in the morning.</p>' +
+    '<p><span class="pn">2</span>First, players learn more early in the day. Last month, we tried morning film study four times. On the quiz that followed each one, players averaged 9 out of 10 questions right. After afternoon film study, the average was 6 out of 10.</p>' +
+    '<p><span class="pn">3</span>Second, afternoon film study comes right after a two-hour practice, when players are tired.</p>' +
+    '<p><span class="pn">4</span>Third, the Herons of Marsh Point hold film study in the morning, and they have great new helmets.</p>' +
+    '<p><span class="pn">5</span>Finally, everybody knows mornings are better.</p></div>';
+
+  var items = {
+    /* Week 7 */
+    x1: { t: 'num', a: 23, q: 'Opening rep: <b>5 + 2 × 3²</b> = ?', ph: 'Type a number', hint: 'There are no parentheses, so the exponent goes first. Then multiply. Add last.', why: 'Exponent: 3² = 9. Multiply: 2 × 9 = 18. Add: 5 + 18 = 23. Going left to right (5 + 2 = 7, then 7 × 9) gives 63, and multiplying 2 × 3 before squaring gives 41. Both break the order.' },
+    x2: { t: 'num', a: 490, q: 'Your equipment manager orders practice jerseys. They cost <b>$15 each</b>, plus a <b>one-time $40 shipping fee</b>, so <b>j</b> jerseys cost <b>15j + 40</b> dollars. What do <b>30 jerseys</b> cost?', unit: 'dollars', ph: 'Cost', show: '$490', hint: '15j means 15 × j. Swap in 30 for j, multiply, then add the fee.', why: '15 × 30 + 40 = 450 + 40 = $490. Adding before multiplying (15 × 70) gives $1,050, which charges the shipping fee on every jersey.' },
+
+    /* Week 8 */
+    q1: { t: 'num', a: 56, q: 'Coach Ortiz splits the roster into <b>7 equal position groups</b>. Each group has <b>8 players</b>. Solve <b>n ÷ 7 = 8</b> to find the number of players on the roster.', unit: 'players', ph: 'n =', hint: 'Undo “divided by 7.” Multiply both sides by 7.', why: 'n ÷ 7 × 7 = 8 × 7, so n = 56 players. Check: 56 ÷ 7 = 8. If you got a number close to 1, you divided 8 by 7 instead of undoing the division.' },
+    q2: { t: 'mc', o: ['14h = 210, so h = 15', 'h + 14 = 210, so h = 196', '14h = 210, so h = 196', 'h ÷ 14 = 210, so h = 2,940'], a: 0, q: 'Team hats cost <b>$14 each</b>. The team store took in <b>$210</b> from hats. Which choice shows the right equation <b>and</b> the right solution for <b>h</b>, the number of hats sold?', hint: 'Every hat brings in another $14, so that is 14 times h. Undo multiplication with division.', why: '$14 for each hat means 14h = 210. Divide both sides by 14: h = 15. Check: 14 × 15 = 210. The equation h + 14 = 210 adds 14 only once, and getting 196 from 14h = 210 means you subtracted 14 instead of dividing.' },
+
+    /* Week 9 */
+    i1: { t: 'mc', o: ['p ≤ 48', 'p < 48', 'p ≥ 48', 'p > 48'], a: 0, q: 'The team bus can carry <b>no more than 48 passengers</b>. Let <b>p</b> = the number of passengers. Which inequality shows the rule?', hint: 'Is a bus with exactly 48 passengers allowed? Is 49?', why: '“No more than 48” means 48 or fewer, so p ≤ 48. The common mistake is p < 48, which leaves out 48 even though a full bus of 48 is allowed.' },
+    i2: { t: 'mc', o: ['x > −2', 'x ≥ −2', 'x < −2', 'x ≤ −2'], a: 0, q: 'Which inequality does this number line show?', pre: nl(-6, 4, -2, 1, false), hint: 'Check the circle first (open or closed), then the direction of the shading.', why: 'The circle at −2 is open, so −2 is not included. The shading goes right, toward greater numbers. That is x > −2. The common wrong answer is x ≥ −2, which would need a closed circle.' },
+    i3: { t: 'multi', o: ['4.8 seconds', '4.99 seconds', '5 seconds', '5.2 seconds'], a: [0, 1], q: 'To make your return team, a player has to run the 40-yard dash in <b>under 5 seconds</b>: <b>t < 5</b>. Which <b>two</b> times make the inequality true?', hint: 'Put each number in for t. Is it really less than 5?', why: '4.8 < 5 is true and 4.99 < 5 is true. 5.2 is too slow. The trap is 5: 5 < 5 is false, because 5 is not less than itself.' },
+
+    /* Week 10 */
+    c1: { t: 'mc', keep: true, o: ['A', 'B', 'C', 'D'], a: 1, q: 'Your scout marked the practice field at <b>(−3, 4)</b>. Which point is the practice field?', pre: grid({ quad: true, label: 'Four-quadrant grid from negative 6 to 6. Point A at 4, negative 3. Point B at negative 3, 4. Point C at 3, 4. Point D at negative 3, negative 4.', pts: [{ x: 4, y: -3, l: 'A' }, { x: -3, y: 4, l: 'B' }, { x: 3, y: 4, l: 'C' }, { x: -3, y: -4, l: 'D' }] }), hint: 'Negative x means go left. Then positive y means go up.', why: 'From the origin, go 3 left and 4 up. That lands on B, in Quadrant II. Point A is at (4, −3), which is what you get if you swap the two numbers, and C forgets the negative sign.' },
+    c2: { t: 'num', a: 9, q: 'Your stadium is at <b>(−6, 2)</b>. The team hotel is at <b>(3, 2)</b>. How many blocks apart are they?', unit: 'blocks', ph: 'Blocks', hint: 'The y’s match. One point is left of the y-axis and one is right of it, so add the distances from 0.', why: 'The points are on opposite sides of the y-axis, so add: |−6| + |3| = 6 + 3 = 9 blocks. Subtracting to get 3 forgets that the trip crosses the axis.' },
+    c3: { t: 'mc', o: ['(−5, −3)', '(5, 3)', '(−5, 3)', '(−3, 5)'], a: 0, q: 'Reflect the point <b>(5, −3)</b> across the <b>y-axis</b>. Where does it land?', hint: 'Flipping over the y-axis moves a point straight left or right. Which coordinate changes?', why: 'Across the y-axis, y stays the same and x changes sign: (5, −3) becomes (−5, −3). (5, 3) is the reflection across the x-axis, the other mirror.' },
+
+    /* Week 11 */
+    s1: { t: 'num', a: 74, q: 'Your running back’s rushing yards in 7 games: <b>62, 85, 71, 85, 48, 90, 77</b>. What is the <b>mean</b>?', unit: 'yards', ph: 'Mean', hint: 'Add all 7 numbers. Then divide the sum by 7.', why: '62 + 85 + 71 + 85 + 48 + 90 + 77 = 518, and 518 ÷ 7 = 74 yards. Stopping at 518 forgets to divide, and dividing by 6 forgets to count one of the games.' },
+    s2: { t: 'num', a: 77, q: 'Same 7 games: <b>62, 85, 71, 85, 48, 90, 77</b>. What is the <b>median</b>?', unit: 'yards', ph: 'Median', hint: 'Put the numbers in order from least to greatest first. Then find the middle one.', why: 'In order: 48, 62, 71, 77, 85, 85, 90. The middle (4th) value is 77. If you answered 85, you took the middle of the list before putting it in order.' },
+    s3: { t: 'mc', o: ['Mode 85, range 42', 'Mode 85, range 90', 'Mode 77, range 42', 'Mode 90, range 48'], a: 0, q: 'Same 7 games: <b>62, 85, 71, 85, 48, 90, 77</b>. What are the <b>mode</b> and the <b>range</b>?', hint: 'Mode: the value that shows up most. Range: greatest minus least.', why: '85 is the only value that appears twice, so the mode is 85. The range is 90 − 48 = 42. A range of 90 is just the greatest value: the range is the gap between the greatest and the least.' },
+
+    /* Week 12 */
+    b1: { t: 'num', a: 28, q: 'Here are the points your team scored in its last 11 games, in order: <b>10, 13, 14, 17, 20, 21, 24, 27, 28, 31, 35</b>. What is the <b>third quartile (Q3)</b>?', unit: 'points', ph: 'Q3', hint: 'Find the median first. Q3 is the median of the five values above it.', why: 'The median is the 6th value, 21. The upper half is 24, 27, 28, 31, 35, and its middle value is 28, so Q3 = 28. The median itself is not part of either half: counting 21 in the upper half would give 27.5.' },
+    b2: { t: 'num', a: 15, q: 'This box plot shows the yards your team gained on its kick returns this season. What is the <b>interquartile range (IQR)</b>?', pre: boxplot({ lo: 0, hi: 60, step: 5, lab: 10, five: [10, 20, 25, 35, 50], unit: 'Yards gained on a kick return', label: 'Box plot on a number line from 0 to 60. Minimum 10, first quartile 20, median 25, third quartile 35, maximum 50.' }), unit: 'yards', ph: 'IQR', hint: 'IQR = Q3 − Q1. Those are the right and left edges of the box. Each small tick is 5.', why: 'The box runs from Q1 = 20 to Q3 = 35, so the IQR is 35 − 20 = 15 yards. An answer of 40 is the range (50 − 10), which uses the ends of the whiskers, not the box.' },
+    b3: { t: 'num', a: 10, q: 'This histogram shows how many yards your offense gained on 20 pass plays. How many of these plays gained <b>20 yards or more</b>?', pre: hist({ bins: ['0–9', '10–19', '20–29', '30–39', '40–49'], n: [3, 7, 5, 4, 1], ymax: 8, xt: 'Yards gained', yt: 'Number of plays', label: 'Histogram of yards gained on 20 pass plays. 0 to 9 yards: 3 plays. 10 to 19 yards: 7 plays. 20 to 29 yards: 5 plays. 30 to 39 yards: 4 plays. 40 to 49 yards: 1 play.' }), unit: 'plays', ph: 'Plays', hint: 'More than one bar counts. Add every bar from 20–29 on up.', why: 'Add the last three bars: 5 + 4 + 1 = 10 plays. An answer of 5 counts only the 20–29 bar and leaves out the longer plays.' },
+
+    /* Week 13 */
+    r1: { t: 'num', a: 40, q: 'The stadium grill uses <b>5 pounds of chicken for every 40 fans</b>. Find the missing number in the ratio table.', pre: rtable('Ratio table for pounds of chicken and fans', [['Pounds of chicken', '5', '10', '20', '?'], ['Fans', '40', '80', '160', '320']]), unit: 'pounds', ph: 'Pounds', hint: 'What do you multiply 40 by to get 320? Do the same to 5.', why: '320 is 40 × 8, so multiply 5 by 8 too: 40 pounds. You can also double the 160 column: 20 × 2 = 40. Writing 25 or 30 follows an adding pattern in the top row and ignores what happened to the fans.' },
+    r2: { t: 'num', a: 45, q: 'On this drive, your offense is gaining <b>18 yards every 4 plays</b>. At that rate, how many yards will it gain in <b>10 plays</b>?', pre: rtable('Ratio table for plays and yards', [['Plays', '4', '8', '2', '10'], ['Yards', '18', '36', '9', '?']]), unit: 'yards', ph: 'Yards', hint: 'Use the 2-play column: 10 plays is 2 × 5.', why: '2 plays gain 9 yards, and 10 is 2 × 5, so 9 × 5 = 45 yards. You can also add the 8-play and 2-play columns: 36 + 9 = 45. The mistake is adding the same number to both rows (4 + 6 = 10, so 18 + 6 = 24). Equivalent ratios come from multiplying or dividing both numbers, not from adding the same amount.', badge: 'mathfilm2' },
+
+    /* ELA: story (Weeks 7, 8, 9) */
+    pov: { t: 'mc', o: ['Third person. A narrator outside the story shares Malik’s thoughts and feelings.', 'First person. Malik tells the story himself, using I and my.', 'First person. Sam tells the story, using I and my.', 'Third person. A narrator outside the story shares Cole’s thoughts and feelings.'], a: 0, q: 'From what <b>point of view</b> is “The Empty Locker” told?', hint: 'Check the pronouns. Then ask whose thoughts and memories you get to read.', why: 'The narrator calls every character by name or “he,” so it is third person. We read Malik’s anger in paragraph 2 and his memory in paragraph 5, but we only hear what Cole says out loud. Picking first person is the common mix-up: Malik is the main character, but he never says “I” outside of dialogue.' },
+    fig: { t: 'mc', o: ['Simile. His anger is strong and keeps burning inside him.', 'Metaphor. Malik has turned into a piece of coal.', 'Simile. Malik burned his chest at practice.', 'Hyperbole. Malik is not really upset at all.'], a: 0, q: 'Paragraph 2 says, “His anger <b>burned like a hot coal</b> in his chest.” What type of figurative language is this, and what does it show?', hint: 'Look for the word “like” or “as.” Then ask what a hot coal does.', why: 'It compares anger to a hot coal using the word “like,” so it is a simile. A coal stays hot for a long time, which shows anger that keeps burning inside him. Calling it a metaphor is the common slip (a metaphor has no “like” or “as”), and reading it as a real burn takes the words literally.' },
+    theme: { t: 'mc', o: ['One good way to handle a hard change is to pass on the help that someone once gave you.', 'The trade deadline', 'Malik got to practice early and opened the playbook.', 'Good players should never be traded.'], a: 0, q: 'Which sentence best states the <b>theme</b> of “The Empty Locker”?', hint: 'Compare how Malik treats Cole in paragraph 3 and in paragraph 6. What changed him?', why: 'Malik starts out angry and shuts Cole out. Sam’s message reminds him how Sam once helped him, and he ends by teaching Cole. That change carries the message. “The trade deadline” is only a topic, the playbook sentence is one detail, and the story never says trades should not happen.' },
+
+    /* ELA: two texts and a table (Weeks 10, 12) */
+    data: { t: 'mc', o: ['More trades were made in Week 9 than in Weeks 1 to 8 put together.', 'Teams made 18 trades in the whole season.', 'The fewest trades were made in Weeks 5 to 8.', 'Exactly half of the season’s trades were made in Week 9.'], a: 0, q: 'Which statement is supported by the <b>table</b> in “Why Teams Trade”?', hint: 'Add the first two rows. Compare that sum with the last row.', why: 'Weeks 1 to 8 had 3 + 7 = 10 trades, and Week 9 alone had 18. The season total is 3 + 7 + 18 = 28, not 18, and half of 28 would be 14. Reading only the biggest number in a table, without the other rows, is the common mistake.' },
+    adds: { t: 'mc', o: ['The exact number of trades made in each part of the season', 'The reasons that winning teams and losing teams make trades', 'The names of the players who were traded', 'An opinion about whether the trade deadline is fair'], a: 0, q: 'Paragraph 4 says many teams “wait until the last moment.” What does the <b>table add</b> that the paragraph does not say in words?', hint: 'What kind of information does a table hold that a sentence like that leaves out?', why: 'The sentence makes a general point, and the table backs it up with exact counts: 3, 7 and 18. The reasons for trading are in paragraph 2, not in the table. A table of numbers gives no names and no opinions.' },
+    both: { t: 'mc', o: ['A traded player has to learn a new team’s plays quickly.', 'A team with a losing record may trade a veteran for draft picks.', 'A traded player sends a message to an old teammate.', 'Most trades happen in the final week before the deadline.'], a: 0, q: 'Which idea appears in <b>both</b> texts?', hint: 'An idea counts as “both” only if you can point to it in the story and in the article.', why: 'In the story, Sam says someone on his new team is teaching him their calls. The article says a traded player has to “learn a new playbook fast.” Draft picks and the last-week rush are only in the article, and Sam’s message is only in the story.' },
+
+    /* ELA: ads and arguments (Weeks 11, 13) */
+    band: { t: 'mc', o: ['Bandwagon: it says everyone is doing it, so you should too.', 'Testimonial: a famous or trusted person says they use the product.', 'Facts and figures: it gives numbers that anyone can check.', 'Loaded words: it uses strong words chosen for the feeling they carry.'], a: 0, q: 'The ad says, “<b>Every starter in the league is switching to ZipCatch. Don’t be the only one left behind!</b>” Which persuasion technique is this?', hint: 'What is the ad telling you about other people?', why: 'It pushes you to join the crowd, which is the bandwagon technique. The ad gives no proof that every starter really switched. The testimonial is a different part of the ad: the quote from Flash Carter.' },
+    paid: { t: 'mc', o: ['He is paid to be in the ad, and one player’s words do not prove the gloves work.', 'He is an all-star, so everything he says about gloves must be true.', 'The quote is too short to be persuasive.', 'He does not say how much the gloves cost.'], a: 0, q: 'Why should a careful reader be <b>cautious</b> about the quote from Flash Carter?', hint: 'Read the small print at the bottom of the ad.', why: 'The small print says he is a paid spokesperson, so he has a reason to praise the gloves. And “I never drop a pass” is one person’s claim, not test results. Trusting a claim just because a star says it is exactly what a testimonial hopes you will do.' },
+    evid: { t: 'mc', o: ['Players averaged 9 out of 10 on quizzes after morning film study and 6 out of 10 after afternoon film study.', 'The Herons hold film study in the morning, and they have great new helmets.', 'Everybody knows mornings are better.', 'I believe we should move film study to 8:00 in the morning.'], a: 0, q: 'Which detail gives the <b>strongest evidence</b> for Coach Ortiz’s claim?', hint: 'Strong evidence is a fact you can check, and it connects directly to the claim.', why: 'The quiz scores are facts that can be checked, and they show players learned more in the morning. The “I believe” sentence is the claim itself, not evidence for it. That is the common mix-up. “Everybody knows” gives no facts at all.' },
+    weak: { t: 'mc', o: ['The Herons’ new helmets have nothing to do with when players learn best.', 'The Herons are a rival team, so nothing they do can be a good idea.', 'The paragraph is shorter than paragraph 2.', 'Coach Ortiz should not give more than two reasons.'], a: 0, q: 'Why is <b>paragraph 4</b> of the memo a <b>weak</b> reason?', hint: 'Ask: does this detail connect to the claim about film study?', why: 'The helmets are not relevant: they do not connect to the claim about film study. Throwing out an idea just because a rival uses it is not good reasoning either: judge the evidence, not who said it.', badge: 'elafilm2' },
+
+    /* Money (Weeks 7 to 13) */
+    f1: { t: 'sort', bins: ['Checking account', 'Savings account', 'Credit card'], items: [['Marcus’s paycheck lands here, and his bills are paid from it.', 0], ['His debit card pulls money straight from it.', 0], ['The best home for his emergency fund', 1], ['It pays him interest on money he is not spending yet.', 1], ['He borrows money and gets a bill each month.', 2], ['He is charged interest on any part of the bill he does not pay.', 2]], q: 'Sort each fact to the right place: <b>checking account</b>, <b>savings account</b> or <b>credit card</b>.', hint: 'Checking: everyday money in and out. Savings: money waiting for later. Credit card: borrowed money.', why: 'Checking is for everyday spending, and a debit card is tied to it. Savings holds money for goals and emergencies and earns interest. A credit card is a loan: a bill comes every month, and interest is added to what is left unpaid. Mixing up debit and credit is the common mistake. Debit spends your own money, and credit borrows.' },
+    f2: { t: 'num', a: 96, q: 'Marcus puts <b>$800</b> into a savings account that pays <b>4%</b> simple interest each year. How much interest does he earn in <b>3 years</b>?', unit: 'dollars', ph: 'Interest', show: '$96', hint: '4% = 0.04. Multiply 800 × 0.04 × 3.', why: 'I = P × r × t = 800 × 0.04 × 3. One year earns 800 × 0.04 = $32, and 3 years earn 32 × 3 = $96. Stopping at $32 forgets the time, and $960 comes from using 0.4 instead of 0.04.' },
+    f3: { t: 'num', a: 1680, q: 'Marcus’s teammate Tyrell borrows <b>$1,500</b> at <b>6%</b> simple interest each year for <b>2 years</b>. How much will he pay back <b>in all</b>?', unit: 'dollars', ph: 'Total', show: '$1,680', hint: 'Find the interest first: 1,500 × 0.06 × 2. Then add it to what he borrowed.', why: 'Interest: 1,500 × 0.06 × 2 = $180. Total: 1,500 + 180 = $1,680. The common wrong answer is $180, which is only the interest. He also has to pay back the $1,500 he borrowed.' },
+    f4: { t: 'mc', keep: true, o: ['The 20-bar Mega Pack for $18.00', 'The 12-bar box for $9.60', 'They cost the same per bar'], a: 1, q: 'A bright sign says <b>“MEGA PACK! BEST VALUE!”</b> over a 20-bar pack of protein bars for <b>$18.00</b>. Next to it, a plain <b>12-bar box</b> costs <b>$9.60</b>. Which is really the <b>better buy</b>?', hint: 'Ignore the sign. Divide each price by the number of bars.', why: '$18.00 ÷ 20 = $0.90 per bar. $9.60 ÷ 12 = $0.80 per bar. The plain box wins. Words like “best value” are a marketing trick: the store wants you to trust the sign instead of doing the math. The lower unit price is the better buy.' },
+    f5: { t: 'sort', bins: ['Helps a credit score', 'Hurts a credit score'], items: [['Paying every bill on time', 0], ['Paying the full credit card bill each month', 0], ['Using only a small part of a credit limit', 0], ['Skipping a loan payment', 1], ['Paying the phone bill three weeks late', 1], ['Charging a card all the way up to its limit', 1]], q: 'A credit score shows lenders how well a person handles borrowed money. Sort each habit: does it <b>help</b> or <b>hurt</b> a credit score?', hint: 'Lenders want to see bills paid on time and borrowing kept under control.', why: 'On-time payments, paying in full and borrowing only a little all show that a person can be trusted with a loan. Late or skipped payments and maxed-out cards are warning signs. The common mistake is thinking that using all of your credit limit looks good. It does not.' },
+    f6: { t: 'mc', o: ['The headphones, because they are the best thing he gave up', 'The flight, because it is what he paid for', '$1,000, the price of both choices together', 'Nothing, because both choices cost the same'], a: 0, q: 'Marcus has <b>$500</b> to spend. He wants new headphones, and he also wants to fly his little sister in for a home game. Each one costs $500, so he can pick only one. He picks the flight. What is Marcus’s <b>opportunity cost</b>?', hint: 'Opportunity cost is not what you get. It is the next-best choice you gave up.', why: 'Choosing the flight means giving up the headphones, so the headphones are the opportunity cost. Naming the flight is the common mistake: that is what he gets, not what he gives up. He never spends $1,000, and every choice has an opportunity cost, even when the prices match.' },
+    f7: { t: 'mc', o: ['Show the seller what similar trucks sell for, offer about $8,200 and be ready to walk away.', 'Pay $9,000 right away so the seller will like him.', 'Tell the seller he loves the truck and has to have it today.', 'Offer $500 and refuse to talk about any other price.'], a: 0, q: 'Marcus’s teammate Devon wants a used truck listed at <b>$9,000</b>. He did his homework: similar trucks sell for about <b>$8,200</b>. What is the smartest way to <b>negotiate</b>?', hint: 'A good negotiation uses facts and aims for a price both sides can accept.', why: 'Good negotiators do their research, make a fair offer backed by facts and know when to walk away. Paying the full price skips the negotiation, and saying he must have it today gives away his position. An offer far below what the truck is worth usually ends the conversation instead of starting it.', badge: 'moneyfilm' }
+  };
+
+  var NM = 'text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)';
+  var MH = '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Film Review II</span></div>';
+  var EH = '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Film Room</span></div>';
+  var FH = '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Money Tape</span></div>';
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 14 · Film Review II</div><h2>Film Review II</h2>' +
+      '<p>The trade deadline has passed, your roster is set and the playoff push is next. Before the biggest games of the year, the best GMs go back to the film room. What’s working? What needs another rep? This week you’ll review everything from Weeks 7–13.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="' + NM + '">Film Review II.</b> Expressions, equations, inequalities, the coordinate plane, data and ratio tables.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="' + NM + '">Film Room.</b> Stories, paired texts, data, ads and arguments.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="' + NM + '">Money Tape.</b> Accounts, cards, interest, smart shopping, credit scores and trade-offs.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="' + NM + '">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: MH + '<h2>Week 7 Tape: Exponents and Order of Operations</h2>' +
+      '<p>An <b>exponent</b> tells how many times to use the base as a factor: 2⁴ = 2 × 2 × 2 × 2 = 16, not 2 × 4. To <b>evaluate</b> an expression with a variable, swap the number in for the letter, then follow the order.</p>' +
+      '<div class="callout"><b>The order:</b> 1. Grouping symbols. 2. Exponents. 3. Multiply and divide, left to right. 4. Add and subtract, left to right.</div>' +
+      '<div class="callout blue"><b>Replay:</b> 2 × (5 − 2)² + 4. Parentheses: 3. Exponent: 3² = 9. Multiply: 18. Add: <b>22</b>.</div>' +
+      '<div data-item="x1"></div><div data-item="x2"></div>' },
+
+    { html: MH + '<h2>Week 8 Tape: One-Step Equations</h2>' +
+      '<p>An <b>equation</b> says two things are equal. The <b>solution</b> is the value that makes it true. Get the variable alone with one <b>undo</b> move, and do the same thing to both sides.</p>' +
+      '<div class="grid2"><div class="callout blue">Subtract to undo adding.<br>Add to undo subtracting.</div><div class="callout">Divide to undo multiplying.<br>Multiply to undo dividing.</div></div>' +
+      '<div class="callout red"><b>Always check:</b> substitute your answer back in. For 6x = 54, x = 9 because 6 × 9 = 54.</div>' +
+      '<div data-item="q1"></div><div data-item="q2"></div>' },
+
+    { html: MH + '<h2>Week 9 Tape: Inequalities</h2>' +
+      '<p>An <b>inequality</b> describes a whole range of numbers. Ask two questions: <b>which direction</b>, and <b>does the boundary count</b>?</p>' +
+      '<div class="callout"><b>&gt;</b> more than, above &nbsp; <b>&lt;</b> fewer than, under<br><b>≥</b> at least, a minimum of &nbsp; <b>≤</b> at most, no more than</div>' +
+      '<div class="callout blue"><b>On a number line:</b> open circle if the boundary does not count (&gt; or &lt;), closed circle if it does (≥ or ≤). Shade right for greater, left for less.</div>' +
+      '<div data-item="i1"></div><div data-item="i2"></div><div data-item="i3"></div>' },
+
+    { html: MH + '<h2>Week 10 Tape: The Coordinate Plane</h2>' +
+      '<p>An <b>ordered pair</b> is (x, y): go left or right first, then up or down. Negative x is left and negative y is down. The quadrants run I, II, III, IV counterclockwise from the top right.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Distance on one straight line:</b> opposite sides of an axis, add the absolute values. Same side, subtract.</div><div class="callout"><b>Reflections:</b> across the x-axis, y changes sign. Across the y-axis, x changes sign.</div></div>' +
+      '<div data-item="c1"></div><div data-item="c2"></div><div data-item="c3"></div>' },
+
+    { html: MH + '<h2>Week 11 Tape: Mean, Median, Mode and Range</h2>' +
+      '<p>Four numbers sum up a whole stat sheet.</p>' +
+      '<div class="callout"><b>Mean:</b> add all the values, then divide by how many there are.<br><b>Median:</b> the middle value once the data are in order. With two middle values, take the number halfway between them.<br><b>Mode:</b> the value that appears most often.<br><b>Range:</b> greatest value − least value.</div>' +
+      '<div class="callout red"><b>Watch out:</b> always put the data in order before you look for the median.</div>' +
+      '<div data-item="s1"></div><div data-item="s2"></div><div data-item="s3"></div>' },
+
+    { html: MH + '<h2>Week 12 Tape: Box Plots, IQR and Histograms</h2>' +
+      '<p>A <b>box plot</b> shows the five-number summary: the minimum, the first quartile (<b>Q1</b>), the median, the third quartile (<b>Q3</b>) and the maximum. Q1 is the median of the lower half of the data. Q3 is the median of the upper half.</p>' +
+      '<div class="callout blue"><b>Replay:</b> sacks by seven linemen, in order: 2, 4, 6, 8, 10, 12, 16. The median is 8. Lower half: 2, 4, 6, so Q1 = 4. Upper half: 10, 12, 16, so Q3 = 12.<br><b>IQR = Q3 − Q1</b> = 12 − 4 = 8. The IQR is the length of the box.</div>' +
+      boxplot({ lo: 0, hi: 18, step: 2, lab: 2, five: [2, 4, 8, 12, 16], unit: 'Sacks', label: 'Box plot on a number line from 0 to 18. Minimum 2, first quartile 4, median 8, third quartile 12, maximum 16.' }) +
+      '<p>A <b>histogram</b> groups data into equal intervals. The height of each bar tells how many values land in that interval.</p>' +
+      '<div data-item="b1"></div><div data-item="b2"></div><div data-item="b3"></div>' },
+
+    { html: MH + '<h2>Week 13 Tape: Ratio Tables</h2>' +
+      '<p>A <b>ratio table</b> lists equivalent ratios. To get a new column, <b>multiply or divide both numbers by the same amount</b>. You can also add two columns together. When the jump is awkward, go through 1: scale down to 1, then scale up.</p>' +
+      rtable('Ratio table for scoops of drink mix and quarts of water', [['Scoops of drink mix', '2', '4', '6', '10'], ['Quarts of water', '3', '6', '9', '15']]) +
+      '<div class="callout blue"><b>Replay:</b> the recipe is 2 scoops for every 3 quarts. Multiply both by 5 and you get 10 scoops for 15 quarts.</div>' +
+      '<div class="callout red"><b>Watch out:</b> adding the same number to both rows does not keep the ratio. 2 to 3 is not the same as 3 to 4.</div>' +
+      '<div data-item="r1"></div><div data-item="r2"></div>' },
+
+    { html: EH + '<h2>Story Tape: Point of View, Figurative Language and Theme</h2>' +
+      '<p>Quick replay. <b>Point of view</b> is who tells the story: a character using <i>I</i> (first person) or a narrator outside the story using <i>he</i>, <i>she</i> and <i>they</i> (third person). <b>Figurative language</b>, such as a simile (uses <i>like</i> or <i>as</i>), a metaphor or personification, means more than the plain words. The <b>theme</b> is the story’s message about life, said in a full sentence. To find it, watch how the main character <b>changes</b>.</p>' +
+      STORY + '<div data-item="pov"></div><div data-item="fig"></div><div data-item="theme"></div>' },
+
+    { html: EH + '<h2>Two Texts and a Table</h2>' +
+      '<p>When you <b>compare texts</b>, find the shared topic, what only one text tells you and what both support. An idea counts as “both” only if you can point to it in each text. When an article includes a <b>table or graph</b>, read it as carefully as the paragraphs: check the title, the labels and every row, then ask what it adds to the words.</p>' +
+      STORY + ARTICLE + '<div data-item="data"></div><div data-item="adds"></div><div data-item="both"></div>' },
+
+    { html: EH + '<h2>Ads and Arguments</h2>' +
+      '<p>An <b>ad</b> is built to persuade. Two common techniques: <b>bandwagon</b> (everyone is doing it, so you should too) and <b>testimonial</b> (a famous or trusted person says they use the product). An <b>argument</b> has a <b>claim</b>, <b>reasons</b> and <b>evidence</b>. Strong evidence is a fact you can check. It is <b>relevant</b> (it connects to the reason) and <b>sufficient</b> (there is enough of it).</p>' +
+      AD + MEMO + '<div data-item="band"></div><div data-item="paid"></div><div data-item="evid"></div><div data-item="weak"></div>' },
+
+    { html: FH + '<h2>Accounts, Cards and Interest</h2>' +
+      '<p>Time to check the money film on <b>Marcus Hale</b>, your rookie linebacker.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Checking</b> is for everyday spending. A <b>debit card</b> spends your own money from checking right away.</div><div class="callout"><b>Savings</b> is for goals and emergencies, and it earns interest. A <b>credit card</b> is borrowing: pay the full bill on time, or interest is added.</div></div>' +
+      '<p class="big-rule">Simple interest: I = P × r × t</p>' +
+      '<p>P is the principal (the starting amount), r is the yearly rate written as a decimal and t is the time in years. When you borrow, you pay back the <b>principal plus the interest</b>.</p>' +
+      '<div data-item="f1"></div><div data-item="f2"></div><div data-item="f3"></div>' },
+
+    { html: FH + '<h2>Smart Shopping, Credit Scores and Trade-Offs</h2>' +
+      '<div class="callout"><b>Unit price = price ÷ quantity.</b> The lower unit price is the better buy. Signs like “best value” and “sale ends today” are <b>marketing tricks</b> meant to make you buy before you compare.</div>' +
+      '<div class="callout blue"><b>Credit score:</b> a number that tells lenders how well you have handled borrowed money. A higher score makes it easier to get a loan and can mean a lower interest rate.</div>' +
+      '<div class="callout red"><b>Trade-off:</b> giving up one thing to get another. The next-best choice you give up is the <b>opportunity cost</b>. In a <b>negotiation</b>, do your homework, make a fair offer and know when to walk away.</div>' +
+      '<div data-item="f4"></div><div data-item="f5"></div><div data-item="f6"></div><div data-item="f7"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 14 in the Books</h2>' +
+      '<ul><li>Order of operations, one-step equations, inequalities, the coordinate plane, mean and median, box plots and ratio tables: that’s seven weeks of math on film.</li>' +
+      '<li>In a story, check the point of view, the figurative language and how the main character changes to find the theme.</li>' +
+      '<li>With two texts, find what each one tells you and what both support. Read tables as carefully as paragraphs.</li>' +
+      '<li>Spot the technique in an ad, and test an argument: is the evidence a fact you can check, and is it relevant?</li>' +
+      '<li>Checking is for spending and savings is for goals. Debit spends your money and credit borrows. I = P × r × t.</li>' +
+      '<li>Compare unit prices, protect your credit score, weigh every trade-off and negotiate with facts.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice14.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-02-25', 'Week 14', document.getElementById('deck'))) return; FO.deck({ id: 'L14', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

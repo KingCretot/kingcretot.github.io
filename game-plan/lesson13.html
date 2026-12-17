@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 13: Trade Deadline · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  /* ---------- ratio tables: first cell of each row is the row label ---------- */
+  var TD = 'border:1px solid #cdd5e0;padding:6px 14px;text-align:center';
+  var Q = '<b style="color:#DB2F30">?</b>';
+  function table(rows, cap) {
+    return '<div style="overflow-x:auto"><table style="border-collapse:collapse;margin:12px 0;font-size:16px">' + (cap ? '<caption style="caption-side:top;text-align:left;font-weight:bold;padding-bottom:4px">' + cap + '</caption>' : '') + rows.map(function (r) {
+      return '<tr><th scope="row" style="' + TD + ';background:var(--navy);color:#fff;text-align:left">' + r[0] + '</th>' + r.slice(1).map(function (c) { return '<td style="' + TD + '">' + c + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</table></div>';
+  }
+
+  var PASSAGE = '<div class="passage"><h4>Dear GM: Get Us a Kicker</h4><div class="by">An open letter by Rudy Castellan, sports radio host</div>' +
+    '<p><span class="pn">1</span>The trade deadline is three days away, and your phone should be ringing. Here is the call to make: trade our fourth-round draft pick to the Copper Valley Miners for kicker Dez Whitlow.</p>' +
+    '<p><span class="pn">2</span>First, kicking is costing us games. We have lost three games this season by 3 points or fewer. In those three games, our kicker missed four field goals. Whitlow has made 27 of his 30 field goal tries this season.</p>' +
+    '<p><span class="pn">3</span>Second, Whitlow is a winner. Everybody in town knows he is the best kicker in the league. My neighbor once watched him make a 50-yard kick in the rain.</p>' +
+    '<p><span class="pn">4</span>Third, deadline trades work. Two years ago we made a trade at the deadline and then won four games in a row. That proves a trade this week will put us on a winning streak again.</p>' +
+    '<p><span class="pn">5</span>Some people say a fourth-round pick is too much to give up for a kicker. But look at our record with those picks. Of our last five fourth-round picks, only one is still on the roster.</p>' +
+    '<p><span class="pn">6</span>The answer is clear. Make the call before the deadline passes.</p></div>';
+
+  var items = {
+    m1: { t: 'num', a: 20, q: 'Your equipment manager orders <b>5 practice jerseys for every 2 new players</b>. How many jerseys go in the empty box?', pre: table([['New players', 2, 4, 6, 8], ['Jerseys', 5, 10, 15, Q]]), unit: 'jerseys', ph: 'Jerseys', hint: '8 players is 4 times as many as 2 players. Do the same thing to the jerseys.', why: '2 × 4 = 8, so multiply the jerseys by 4 too: 5 × 4 = 20. An answer of 17 adds 2 to both rows. Adding the same number does not keep a ratio equal.' },
+    m2: { t: 'num', a: 2, q: 'The travel list keeps the same ratio of <b>players to trainers</b>. How many trainers go in the empty box?', pre: table([['Players', 36, 18, 6], ['Trainers', 12, 6, Q]]), unit: 'trainers', ph: 'Trainers', hint: 'To get from 18 players to 6 players, you divide by 3. Divide the trainers by 3 too.', why: '18 ÷ 3 = 6, so 6 ÷ 3 = 2 trainers. Check: 36:12, 18:6 and 6:2 all simplify to 3:1. An answer of 3 cuts the trainers in half again, but the players were divided by 3, not 2.' },
+    m3: { t: 'mc', keep: true, o: ['2 coolers and 7 gallons', '4 coolers and 14 gallons', '6 coolers and 20 gallons', '10 coolers and 35 gallons'], a: 2, q: 'An assistant filled in this ratio table for sideline water, but <b>one column is wrong</b>. Which one?', pre: table([['Coolers', 2, 4, 6, 10], ['Gallons', 7, 14, 20, 35]]), hint: 'Every column should be 2:7 multiplied by one number. Test each column.', why: '2 × 3 = 6, so the gallons should be 7 × 3 = 21, not 20. The other columns work: 2:7 times 2 is 4:14, and 2:7 times 5 is 10:35. The 20 is easy to miss because it looks like a round number in the pattern.' },
+
+    m4: { t: 'num', a: 1050, q: '<b>4 scouting trips</b> cost your team <b>$600</b>. At the same rate, how much do <b>7 trips</b> cost?', pre: table([['Trips', 4, 1, 7], ['Cost', '$600', Q, Q]]), unit: 'dollars', ph: 'Dollars', show: '$1,050', hint: 'Find the cost of 1 trip first: 600 ÷ 4. Then multiply by 7.', why: '$600 ÷ 4 = $150 for 1 trip. $150 × 7 = $1,050. An answer of $603 adds 3 to both rows because 7 is 3 more than 4. A ratio table multiplies and divides. It never adds the same number to both rows.' },
+    m5: { t: 'num', a: 20, q: '<b>8 helmets</b> weigh <b>32 pounds</b>. At the same rate, how much do <b>5 helmets</b> weigh?', pre: table([['Helmets', 8, 1, 5], ['Pounds', 32, Q, Q]]), unit: 'pounds', ph: 'Pounds', hint: 'Go through 1. How much does 1 helmet weigh?', why: '32 ÷ 8 = 4 pounds for 1 helmet. 4 × 5 = 20 pounds. An answer of 29 subtracts 3 from both rows. Subtracting the same number does not keep the ratio equal.' },
+    m6: { t: 'num', a: 10, q: 'Your film crew edits <b>9 clips every 2 hours</b>. How many <b>hours</b> will it take to edit <b>45 clips</b>?', pre: table([['Hours', 2, 4, 6, Q], ['Clips', 9, 18, 27, 45]]), unit: 'hours', ph: 'Hours', hint: 'What do you multiply 9 by to get 45? Multiply the hours by the same number.', why: '9 × 5 = 45, so multiply the hours by 5 too: 2 × 5 = 10 hours. An answer of 5 is only the multiplier, not the hours. An answer of 8 follows the “add 2” pattern one more step, but the next column would be 36 clips, not 45.' },
+
+    m7: { t: 'mc', keep: true, o: ['Dario Finch', 'Kell Brandt', 'They gain yards at the same rate'], a: 1, q: 'Two running backs are on your trade board. <b>Dario Finch</b> gains <b>9 yards every 2 carries</b>. <b>Kell Brandt</b> gains <b>14 yards every 3 carries</b>. Who gains <b>more yards per carry</b>?', pre: '<div class="grid2">' + table([['Carries', 2, 4, 6], ['Yards', 9, 18, Q]], 'Finch') + table([['Carries', 3, 6], ['Yards', 14, Q]], 'Brandt') + '</div>', hint: 'Make the carries match. Both tables can reach 6 carries.', why: 'At 6 carries, Finch has 9 × 3 = 27 yards and Brandt has 14 × 2 = 28 yards. Same carries, more yards: Brandt. Picking Finch because 2 carries is the smaller number compares only one row. You have to match one row, then compare the other.' },
+    m8: { t: 'mc', keep: true, o: ['Mix A', 'Mix B', 'They are equally strong'], a: 0, q: 'Your trainer tests two sports-drink recipes. <b>Mix A</b> uses <b>2 scoops of powder for every 5 cups of water</b>. <b>Mix B</b> uses <b>3 scoops for every 8 cups</b>. Which mix has the <b>stronger flavor</b> (more powder for the same water)?', pre: '<div class="grid2">' + table([['Scoops', 2, Q], ['Cups of water', 5, 40]], 'Mix A') + table([['Scoops', 3, Q], ['Cups of water', 8, 40]], 'Mix B') + '</div>', hint: 'Make the water match at 40 cups. 5 × 8 = 40 and 8 × 5 = 40.', why: 'At 40 cups of water, Mix A has 2 × 8 = 16 scoops and Mix B has 3 × 5 = 15 scoops. Same water, more powder: Mix A is stronger. Picking Mix B because 3 scoops is more than 2 forgets that Mix B also uses more water.' },
+
+    m9: { t: 'num', a: 75, q: 'A deep pass travels <b>25 yards</b>. How many <b>feet</b> is that?', pre: table([['Yards', 1, 5, 25], ['Feet', 3, 15, Q]]), unit: 'feet', ph: 'Feet', hint: '1 yard = 3 feet. Multiply both rows by 25.', why: '1 yard is 3 feet, so 25 yards is 25 × 3 = 75 feet. Dividing 25 by 3 goes the wrong way: feet are smaller than yards, so you need more of them.' },
+    m10: { t: 'num', a: 5, q: 'A box of kicking gear weighs <b>80 ounces</b>. How many <b>pounds</b> is that?', pre: table([['Pounds', 1, 2, Q], ['Ounces', 16, 32, 80]]), unit: 'pounds', ph: 'Pounds', hint: '1 pound = 16 ounces. What do you multiply 16 by to get 80?', why: '16 × 5 = 80, so 80 ounces is 5 pounds. Multiplying 80 × 16 = 1,280 goes the wrong way: pounds are bigger than ounces, so you need fewer of them.' },
+    m11: { t: 'num', a: 150, q: 'Trade talks with the Miners lasted <b>2.5 hours</b>. How many <b>minutes</b> is that?', pre: table([['Hours', 1, 2, 0.5, 2.5], ['Minutes', 60, 120, 30, Q]]), unit: 'minutes', ph: 'Minutes', hint: 'Add the 2-hour column and the half-hour column.', why: '2 hours is 120 minutes and half an hour is 30 minutes. 120 + 30 = 150 minutes. You can also multiply: 2.5 × 60 = 150. An answer of 250 treats an hour as 100 minutes.', badge: 'tradeboard' },
+
+    e1: { t: 'sort', bins: ['Claim', 'Reason', 'Evidence'], items: [['Trade our fourth-round pick for kicker Dez Whitlow.', 0], ['Kicking is costing us games.', 1], ['Deadline trades work.', 1], ['Our kicker missed four field goals in three close losses.', 2], ['Whitlow has made 27 of his 30 field goal tries this season.', 2], ['Only one of our last five fourth-round picks is still on the roster.', 2]], q: 'Track the argument. Sort each part of the letter: <b>claim</b>, <b>reason</b> or <b>evidence</b>.', hint: 'The claim is what the author wants the GM to do. A reason says why. Evidence is a fact you could check.', why: 'The claim is the action the author wants: make the trade. “Kicking is costing us games” and “Deadline trades work” are reasons, the author’s “because” statements. The missed kicks, the 27 of 30 and the draft-pick count are facts you could look up, so they are evidence. Calling a reason “evidence” is the common mistake: a reason still needs proof.' },
+    e2: { t: 'mc', o: ['Kicking is costing us games (paragraph 2).', 'Whitlow is a winner (paragraph 3).', 'Deadline trades work (paragraph 4).', 'The answer is clear (paragraph 6).'], a: 0, q: 'Which part of the letter is backed by evidence that is both <b>relevant</b> and <b>sufficient</b>?', hint: 'Look for the paragraph with several facts that connect straight to its reason.', why: 'Paragraph 2 gives three connected facts: three close losses, four missed kicks in those games and Whitlow’s 27 of 30. All of them are about kicking, and together they are enough to back the reason. Paragraph 3 has “Everybody in town knows” and one neighbor’s story, and paragraph 4 has only one past trade. Sounding sure, like paragraph 6, is not evidence.' },
+    e3: { t: 'multi', o: ['“Everybody in town knows he is the best kicker in the league.”', '“That proves a trade this week will put us on a winning streak again.”', '“Whitlow has made 27 of his 30 field goal tries this season.”', '“In those three games, our kicker missed four field goals.”'], a: [0, 1], q: 'Which <b>two sentences</b> are claims the author <b>does not support</b> with sound evidence?', hint: 'Two of these are numbers you could check. The other two just tell you to believe.', why: '“Everybody in town knows” is an opinion dressed up as a fact, and nothing in the letter shows that Whitlow is the best in the league. “That proves” promises a winning streak that one past trade cannot prove. The other two sentences are facts with numbers. Choosing a sentence because it sounds confident is the trap.' },
+
+    e4: { t: 'mc', o: ['One trade that was followed by wins does not show that the trade caused the wins or that it will happen again.', 'Four wins in a row is not very many wins.', 'The trade happened too long ago for anyone to remember it.', 'Authors should never use numbers in an argument.'], a: 0, q: 'What is the problem with the <b>reasoning</b> in paragraph 4?', hint: 'How many trades does the author use to “prove” what will happen this week?', why: 'The author uses a single example and jumps to “that proves.” The team may have won those four games for other reasons, and one trade cannot tell you what the next one will do. The facts in the paragraph may be true. The problem is the leap from the facts to the conclusion. Thinking “it has a number, so it is sound” is the common mistake.' },
+    e5: { t: 'mc', o: ['He answers it with a fact about how past fourth-round picks have worked out, which is relevant to what the pick is worth.', 'He ignores the other side and changes the subject.', 'He makes fun of the people who disagree with him.', 'He repeats that everybody knows Whitlow is the best.'], a: 0, q: 'In paragraph 5, the author brings up an <b>opposing view</b>. How well does he respond to it?', hint: 'The other side says the pick is worth too much. What does the author say about those picks?', why: 'The worry is that a fourth-round pick is too valuable to trade. The author answers with a fact that speaks to that exact worry: only one of the last five such picks is still on the roster. That is a sound response. He does not ignore or insult the other side.' },
+    e6: { t: 'mc', o: ['It is partly sound. Paragraphs 2 and 5 use relevant facts, but paragraphs 3 and 4 lean on opinion and a weak leap in reasoning.', 'It is completely sound, because every paragraph gives a reason.', 'It is not sound at all, because the author already wants the trade.', 'It is completely sound, because the author sounds very sure of himself.'], a: 0, q: 'Which statement is the <b>best overall evaluation</b> of the letter’s argument?', hint: 'Grade each reason on its own. Did they all earn the same grade?', why: 'A careful reader grades each part. Paragraphs 2 and 5 hold up because their facts are relevant and enough. Paragraphs 3 and 4 do not, because they use “Everybody in town knows,” one story and one past trade. Having a reason is not the same as proving it, and an author can want something and still argue part of it well.', badge: 'soundcheck' },
+
+    f1: { t: 'mc', o: ['The roomier bus you did not get', 'The price of the hotel rooms', 'The game against the Herons', 'Nothing, because you got what you picked'], a: 0, q: 'You have enough travel money left for <b>one</b> upgrade before the next game against the Herons: a roomier bus <b>or</b> a hotel night before the game. You choose the hotel night. What is your <b>opportunity cost</b>?', hint: 'Opportunity cost is the next-best choice you gave up.', why: 'You gave up the roomier bus to get the hotel night, so the bus is your opportunity cost. The price of the hotel is what you paid in dollars, which is a different idea. And there is always an opportunity cost when you can pick only one.' },
+    f2: { t: 'mc', o: ['You get a proven kicker now, but you give up the chance to draft a young player later.', 'You get a kicker and keep your draft pick too.', 'You lose both the kicker and the draft pick.', 'You get a kicker for free.'], a: 0, q: 'Suppose you trade your fourth-round pick for kicker Dez Whitlow. Which sentence describes the <b>trade-off</b>?', hint: 'A trade-off has two sides: what you get and what you give up.', why: 'A trade-off names both sides of a choice. You gain a kicker who can help today, and you give up a pick that could have become a player for years. Saying the kicker is “free” ignores what you gave up, and that is the mistake smart GMs avoid.' },
+    f3: { t: 'sort', bins: ['Smart move', 'Mistake'], items: [['Look up what similar items sell for before you make an offer', 0], ['Decide your walk-away price ahead of time', 0], ['Ask questions and listen to what the other side needs', 0], ['Tell the seller the most you are able to pay', 1], ['Say yes to the first price because you feel rushed', 1], ['Insult the other side so they give up', 1]], q: 'Sort each negotiating play: <b>smart move</b> or <b>mistake</b>?', hint: 'Smart moves are about being prepared, polite and patient.', why: 'Research, a walk-away price and good listening put you in control. Telling the seller your top number means the price will climb right to it. Rushing skips your research, and insults make people stop wanting to deal with you. Being tough is not the same as being rude.' },
+    f4: { t: 'num', a: 5700, q: '<b>Marcus Hale</b> wants a used car listed at <b>$6,400</b>. He offers <b>$5,400</b>. The seller makes a counteroffer of <b>$6,000</b>. They agree to <b>meet in the middle</b> of Marcus’s offer and the counteroffer. What price does Marcus pay?', unit: 'dollars', ph: 'Dollars', show: '$5,700', hint: 'Find the number halfway between $5,400 and $6,000.', why: 'The gap is $6,000 − $5,400 = $600. Half of $600 is $300. $5,400 + $300 = $5,700. An answer of $5,900 is halfway between Marcus’s offer and the <i>listed</i> price, but the seller had already come down to $6,000.' },
+    f5: { t: 'mc', o: ['Thank the seller, walk away and keep looking.', 'Pay $6,300, because he has already spent time on the deal.', 'Borrow the extra $300 from a teammate so he doesn’t lose the car.', 'Tell the seller the car is junk.'], a: 0, q: 'Before he started, Marcus set a <b>walk-away price</b> of <b>$6,000</b>. Suppose the seller had refused to go below <b>$6,300</b>. What is the smartest move?', hint: 'A walk-away price only works if you really walk away.', why: '$6,300 is above the $6,000 limit Marcus set with a clear head, so the smart move is to walk away politely. Paying more because he already spent time on it lets the time he can’t get back push him into a bad deal. There will be other cars.', badge: 'dealmaker' }
+  };
+
+  var NM = 'text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)';
+  var slides = [
+    { html: '<div class="eyebrow">Week 13 · Trade Deadline</div><h2>Trade Deadline</h2>' +
+      '<p>The trade deadline is almost here, and every GM in the league is working the phones. Offers come with numbers, opinions and pressure. This week you learn to line up the numbers in a table, test whether an argument really holds up, and make a deal without giving away too much.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="' + NM + '">Trade Board.</b> Ratio tables.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="' + NM + '">Sound Check.</b> Evaluate an argument.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="' + NM + '">Deal Maker.</b> Trade-offs and negotiation.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="' + NM + '">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Trade Board</span></div><h2>Ratio Tables: Line Up the Numbers</h2>' +
+      '<p>In Week 2 you made equivalent ratios by multiplying both numbers by the same number. A <b>ratio table</b> puts a whole set of equivalent ratios in one place, so you can see the pattern and find any value you need.</p>' +
+      '<p>Your scouts watch <b>3 hours of film for every 2 players</b> on the trade board.</p>' +
+      table([['Players', 2, 4, 6, 8, 20], ['Film hours', 3, 6, 9, 12, 30]]) +
+      '<div class="callout"><b>Worked example:</b> how many film hours for 20 players? 2 × <b>10</b> = 20, so do the same to the hours: 3 × <b>10</b> = <b>30 hours</b>. Every column is the first column multiplied by one number.</div>' +
+      '<div class="grid2"><div class="callout blue"><b>Scale up:</b> multiply both rows by the same number.<br><b>Scale down:</b> divide both rows by the same number.</div><div class="callout red"><b>Watch out:</b> never add or subtract the same number in both rows. 2:3 is not the same as 4:5.</div></div>' +
+      '<div data-item="m1"></div><div data-item="m2"></div><div data-item="m3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Trade Board</span></div><h2>Missing Values: Go Through 1</h2>' +
+      '<p>Sometimes the number you need is not an easy jump. Getting from 6 to 10 takes an awkward multiplier. So make a stop on the way: scale <b>down to 1</b>, then scale <b>up</b> to what you need.</p>' +
+      table([['Footballs', 6, 1, 10], ['Cost', '$90', '$15', '$150']]) +
+      '<div class="callout"><b>Worked example:</b> 6 footballs cost $90. How much do 10 cost?<br>Divide both rows by 6: <b>1 football costs $15</b>.<br>Multiply both rows by 10: <b>10 footballs cost $150</b>.</div>' +
+      '<div class="callout blue"><b>Works both ways:</b> you can find a missing number in the top row too. Ask what the bottom row was multiplied by, then do the same to the top.</div>' +
+      '<div data-item="m4"></div><div data-item="m5"></div><div data-item="m6"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Trade Board</span></div><h2>Compare Two Offers</h2>' +
+      '<p>At the deadline you often have to choose between two players. If their numbers come in different-sized groups, you can’t compare them yet. Build a ratio table for each one until <b>one row matches</b>. Then compare the other row.</p>' +
+      '<div class="grid2">' + table([['Targets', 4, 20], ['Catches', 3, 15]], 'Tyrell Boone') + table([['Targets', 10, 20], ['Catches', 7, 14]], 'Nico Varga') + '</div>' +
+      '<div class="callout"><b>Worked example:</b> Boone catches <b>3 of every 4</b> passes thrown to him. Varga catches <b>7 of every 10</b>. Scale both to <b>20 targets</b>: Boone 4 × 5 = 20, so 3 × 5 = <b>15 catches</b>. Varga 10 × 2 = 20, so 7 × 2 = <b>14 catches</b>. Same targets, more catches: Boone has the better hands.</div>' +
+      '<div class="callout red"><b>Watch out:</b> 7 catches is more than 3 catches, but that doesn’t make Varga better. He needed 10 targets to get them. Match one row first.</div>' +
+      '<div data-item="m7"></div><div data-item="m8"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Trade Board</span></div><h2>Convert Units with a Ratio Table</h2>' +
+      '<p>A measurement fact is a ratio. <b>1 yard = 3 feet</b> means feet and yards are always in the ratio 3 to 1. Put the fact in the first column, and a ratio table will convert any amount.</p>' +
+      table([['Yards', 1, 2, 5, 10], ['Feet', 3, 6, 15, 30]]) +
+      '<div class="callout"><b>Worked example:</b> a first down is 10 yards. 1 × <b>10</b> = 10 yards, so 3 × <b>10</b> = <b>30 feet</b>.</div>' +
+      '<div class="callout blue"><b>Facts to know:</b> 1 yard = 3 feet &nbsp;·&nbsp; 1 foot = 12 inches &nbsp;·&nbsp; 1 pound = 16 ounces &nbsp;·&nbsp; 1 hour = 60 minutes</div>' +
+      '<div class="callout red"><b>Check your answer:</b> changing to a <b>smaller</b> unit should give you a <b>bigger</b> number. Changing to a bigger unit should give you a smaller number.</div>' +
+      '<div data-item="m9"></div><div data-item="m10"></div><div data-item="m11"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Sound Check</span></div><h2>Track the Argument</h2>' +
+      '<p>In Week 3 you found an author’s claim and the evidence behind it. Now you are the judge. Deadline week is full of people telling you what to do, and a GM has to decide which arguments hold up. Start by <b>tracking</b> the argument, piece by piece.</p>' +
+      '<div class="callout"><b>Claim:</b> what the author wants you to believe or do.<br><b>Reasons:</b> the author’s “because” statements.<br><b>Evidence:</b> the facts, numbers and examples offered to prove each reason.</div>' +
+      '<div class="callout blue"><b>Two tests for evidence:</b> Is it <b>relevant</b> (does it connect to this reason)? Is it <b>sufficient</b> (is there enough of it to convince a careful reader)?</div>' +
+      PASSAGE + '<div data-item="e1"></div><div data-item="e2"></div><div data-item="e3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Sound Check</span></div><h2>Is the Reasoning Sound?</h2>' +
+      '<p>True facts are not enough. The author’s thinking has to get from the facts to the conclusion without a leap. That is what <b>sound reasoning</b> means: the conclusion really follows from the evidence.</p>' +
+      '<div class="callout red"><b>Weak plays to watch for:</b><br>“Everybody knows…” A crowd’s opinion is not proof.<br>One story or one example used to prove a big rule.<br>“It happened after, so it happened because.” One thing following another does not prove the first caused the second.<br>Sounding very sure. Confidence is not evidence.</div>' +
+      '<div class="callout"><b>Grade each reason on its own.</b> An argument can be strong in one paragraph and weak in the next. A fair evaluation says which parts hold up and which don’t.</div>' +
+      PASSAGE + '<div data-item="e4"></div><div data-item="e5"></div><div data-item="e6"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Deal Maker</span></div><h2>Every Trade Has a Trade-Off</h2>' +
+      '<p>You can’t have everything. Money, time and roster spots all run out. A <b>trade-off</b> is what you give up to get something else. Every choice has one, even a good choice.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Trade-off:</b> giving up one thing to get another.</div><div class="callout"><b>Opportunity cost:</b> the <b>next-best choice</b> you gave up.</div></div>' +
+      '<div class="callout"><b>Worked example:</b> you have one open roster spot and two players you like, a veteran lineman and a speedy rookie receiver. You sign the lineman. Your opportunity cost is the rookie receiver, the best thing you passed up.</div>' +
+      '<p>Smart GMs don’t pretend the cost is zero. They name what they are giving up, and then decide if the deal is still worth it.</p>' +
+      '<div data-item="f1"></div><div data-item="f2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Deal Maker</span></div><h2>Negotiate Like a GM</h2>' +
+      '<p>To <b>negotiate</b> is to talk with someone until you reach a deal that works for both sides. You will do it when you buy a used bike, ask for a raise or split chores with a brother or sister. The best deals leave both sides glad they made it.</p>' +
+      '<div class="callout"><b>The game plan:</b><br><b>1. Scout first.</b> Find out what the item usually sells for.<br><b>2. Set a walk-away price.</b> Decide the most you will pay before you start, and keep it to yourself.<br><b>3. Make a fair offer.</b> The other side may answer with a <b>counteroffer</b>, a new price in between.<br><b>4. Stay polite.</b> You can say no and still be kind.</div>' +
+      '<div class="callout blue"><b>Meet in the middle:</b> if you offer $40 and the seller counters with $50, the middle is $45. Find the gap ($10), cut it in half ($5) and add it to the lower number.</div>' +
+      '<div data-item="f3"></div><div data-item="f4"></div><div data-item="f5"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 13 in the Books</h2>' +
+      '<ul><li>A ratio table is a set of equivalent ratios. Multiply or divide both rows by the same number. Never add or subtract the same number in both rows.</li>' +
+      '<li>When the jump is awkward, go through 1: scale down to 1, then scale up.</li>' +
+      '<li>To compare two ratios, build tables until one row matches, then compare the other row.</li>' +
+      '<li>A measurement fact like 1 yard = 3 feet is a ratio, so a ratio table can convert units.</li>' +
+      '<li>To evaluate an argument, track the claim, reasons and evidence. Ask if the evidence is relevant and sufficient, and if the reasoning gets from the facts to the conclusion without a leap.</li>' +
+      '<li>Every choice has a trade-off. The opportunity cost is the next-best choice you gave up.</li>' +
+      '<li>Before you negotiate, do your research and set a walk-away price. Then stick to it.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice13.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-02-18', 'Week 13', document.getElementById('deck'))) return; FO.deck({ id: 'L13', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

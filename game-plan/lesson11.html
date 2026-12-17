@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 11: Super Bowl Week · KCE</title>
+<link rel="stylesheet" href="fo.css?v=9">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  /* ---------- dot plots (drawn to scale: one dot is one game, ticks are evenly spaced) ---------- */
+  var INK = '#0A1F3D', BLUE = '#0047BA';
+  function dots(o) {
+    var n = o.max - o.min, c = 40, r = 9, gap = 2 * r + 3, pl = 40, pr = 40, pt = 12, top = 0, i, k, s = '';
+    for (i = 0; i < o.counts.length; i++) top = Math.max(top, o.counts[i]);
+    var base = pt + top * gap + 6, W = pl + pr + n * c, H = base + 46;
+    function X(v) { return pl + (v - o.min) * c; }
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff" rx="8"/>';
+    s += '<line x1="' + (X(o.min) - 16) + '" y1="' + base + '" x2="' + (X(o.max) + 16) + '" y2="' + base + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    for (i = 0; i <= n; i++) {
+      s += '<line x1="' + X(o.min + i) + '" y1="' + base + '" x2="' + X(o.min + i) + '" y2="' + (base + 7) + '" stroke="' + INK + '" stroke-width="2"/>';
+      s += '<text x="' + X(o.min + i) + '" y="' + (base + 22) + '" text-anchor="middle" font-size="13" fill="' + INK + '">' + (o.min + i) + '</text>';
+      for (k = 0; k < (o.counts[i] || 0); k++) s += '<circle cx="' + X(o.min + i) + '" cy="' + (base - 5 - r - k * gap) + '" r="' + r + '" fill="' + BLUE + '"/>';
+    }
+    s += '<text x="' + W / 2 + '" y="' + (H - 6) + '" text-anchor="middle" font-size="13" fill="' + INK + '">' + o.title + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block;max-width:' + W + 'px;height:auto;margin:10px auto" role="img" aria-label="' + o.label + '" font-family="Arial" font-weight="bold">' + s + '</svg>';
+  }
+
+  var PASSAGE = '<div class="passage"><h4>ThunderGulp: “The Kid Nobody Picked”</h4><div class="by">Script for a 30-second commercial that airs during the championship game</div>' +
+    '<p><span class="pn">1</span><i>(A packed stadium. A young player sits alone at the end of the bench, head down.)</i> NARRATOR: Remember the kid nobody picked? The one who stayed after practice until the lights shut off?</p>' +
+    '<p><span class="pn">2</span><i>(The same player, older now, runs out of the tunnel. The crowd roars.)</i> NARRATOR: Champions don’t quit. Champions drink ThunderGulp.</p>' +
+    '<p><span class="pn">3</span>REX DALTON, star quarterback, holding a bottle: “I’ve played in three championship games, and I never take the field without it.”</p>' +
+    '<p><span class="pn">4</span>NARRATOR: ThunderGulp has 6 electrolytes and half the sugar of regular soda. In a taste test, 4 out of 5 players picked it over plain water.</p>' +
+    '<p><span class="pn">5</span>NARRATOR: Everybody at the big game is drinking it. Don’t be the only one left out. Grab a ThunderGulp, the drink of champions!</p></div>';
+
+  var items = {
+    m1: { t: 'num', a: 20, q: 'Your team scored <b>21, 14, 28, 17, 24 and 16</b> points in its last six games. What is the <b>mean</b> number of points per game?', unit: 'points', ph: 'Mean', hint: 'Add all six scores. Then divide by the number of games.', why: '21 + 14 + 28 + 17 + 24 + 16 = 120. 120 ÷ 6 = 20 points per game. Stopping at 120 is the common mistake: that is the total, not the mean. You still have to share it across 6 games.' },
+    m2: { t: 'num', a: 2, q: 'Your kicker made <b>3, 0, 2, 4 and 1</b> field goals in five playoff games. What is the <b>mean</b> number of field goals per game?', unit: 'field goals', ph: 'Mean', hint: 'The game with 0 field goals still counts as a game. How many games are there?', why: '3 + 0 + 2 + 4 + 1 = 10. There are 5 games, so 10 ÷ 5 = 2 field goals per game. Leaving out the 0 and dividing by 4 gives 2.5, which is the common mistake. A zero adds nothing to the total, but it still counts as a game.' },
+
+    m3: { t: 'num', a: 50, q: 'Your top receiver’s yards in seven games: <b>45, 62, 38, 71, 50, 38, 66</b>. What is the <b>median</b>?', unit: 'yards', ph: 'Median', hint: 'Put the seven numbers in order from least to greatest first. Then find the one in the middle.', why: 'In order: 38, 38, 45, <b>50</b>, 62, 66, 71. The 4th number is in the middle, with three on each side, so the median is 50 yards. Picking 71 is the common mistake: it is in the middle of the list only before you put the numbers in order.' },
+    m4: { t: 'num', a: 87.5, q: 'Your running back’s yards in eight games: <b>80, 95, 60, 110, 75, 90, 100, 85</b>. What is the <b>median</b>?', unit: 'yards', ph: 'Median', hint: 'Put the numbers in order. With eight numbers, there are two in the middle. Find the number halfway between them.', why: 'In order: 60, 75, 80, <b>85, 90</b>, 95, 100, 110. The two middle numbers are 85 and 90. (85 + 90) ÷ 2 = 175 ÷ 2 = 87.5 yards. Choosing just 85 or just 90 is the common mistake. With an even count, the median is the mean of the two middle numbers.' },
+
+    m5: { t: 'num', a: 4, q: 'Penalties called on your team in eight games: <b>4, 7, 5, 4, 9, 5, 4, 6</b>. What is the <b>mode</b>?', unit: 'penalties', ph: 'Mode', hint: 'Which number shows up the most times?', why: '4 appears three times, more than any other number, so the mode is 4. An answer of 3 is the common mistake: 3 is how many times the mode appears, not the mode itself. An answer of 9 is the greatest value, not the most common one.' },
+    m6: { t: 'num', a: 25, q: 'Your kicker’s five longest field goals this season were <b>38, 52, 27, 45 and 41</b> yards. What is the <b>range</b>?', unit: 'yards', ph: 'Range', hint: 'Range = greatest value − least value.', why: 'The greatest is 52 and the least is 27. 52 − 27 = 25 yards. Subtracting the first and last numbers as listed (41 − 38 = 3) is the common mistake. Find the greatest and the least first.' },
+    m7: { t: 'mc', keep: true, o: ['4', '6', '7', '10'], a: 1, q: 'The dot plot shows <b>Marcus Hale’s</b> tackles in each of his next 12 games. Each dot is one game. What is the <b>mode</b>?', pre: dots({ min: 5, max: 10, counts: [1, 4, 2, 3, 1, 1], title: 'Tackles in a game', label: 'Dot plot of tackles in a game for 12 games. 5 tackles: 1 dot. 6 tackles: 4 dots. 7 tackles: 2 dots. 8 tackles: 3 dots. 9 tackles: 1 dot. 10 tackles: 1 dot.' }), hint: 'The mode is the value under the tallest stack of dots. Read it from the number line.', why: 'The tallest stack is above 6, so Marcus’s most common game was 6 tackles. Answering 4 is the common mistake: 4 is how many dots are in that stack, not the number of tackles. 10 is the greatest value, and 7 is the median.' },
+
+    m8: { t: 'num', a: 34, q: 'Your return man’s six kick returns in the playoffs went for <b>20, 25, 22, 18, 25 and 94</b> yards. What is the <b>mean</b> of all six returns?', unit: 'yards', ph: 'Mean', hint: 'Add all six, including the 94. Then divide by 6.', why: '20 + 25 + 22 + 18 + 25 + 94 = 204. 204 ÷ 6 = 34 yards. Notice that five of his six returns were shorter than 34 yards. One huge return pulled the mean up. Leaving out the 94 gives 22, which is the common mistake here: the question asks for all six.' },
+    m9: { t: 'mc', o: ['The mean drops by 12 yards, but the median drops by only 1.5 yards.', 'The mean and the median both drop by 12 yards.', 'The mean does not change, because taking out one return cannot change it.', 'The mode changes from 94 to 25.'], a: 0, q: 'The 94-yard return is an <b>outlier</b>. Take it out of the data: <b>20, 25, 22, 18, 25</b>. What happens to the measures?', hint: 'Find the new mean (add five numbers, divide by 5). Then find the median before and after by putting the numbers in order.', why: 'Without the 94: 110 ÷ 5 = 22, so the mean falls 12 yards. The median was (22 + 25) ÷ 2 = 23.5 with the outlier and is 22 without it, a drop of only 1.5. Thinking both measures fall by the same amount is the common mistake: an outlier moves the mean a lot and the median only a little. The mode was 25 both times, never 94: an outlier appears once, so it is not the most common value.' },
+
+    m10: { t: 'mc', keep: true, o: ['Finch is more consistent, because his range is 5 yards and Tamura’s is 27 yards.', 'Tamura is more consistent, because his range is bigger.', 'They are equally consistent, because their means are equal.', 'Tamura has the higher mean, because he made the longest kick.'], a: 0, q: 'You need a kicker you can count on. Their last five field goals, in yards:<br><b>Dario Finch:</b> 38, 40, 41, 43, 38<br><b>Wes Tamura:</b> 25, 52, 33, 50, 40<br>Both kickers have a <b>mean of 40 yards</b>. Which statement is true?', hint: 'Find each kicker’s range. A small range means the numbers stay close together.', why: 'Finch: 43 − 38 = 5. Tamura: 52 − 25 = 27. A smaller range means less spread, so Finch is steadier from kick to kick. Saying they are equally consistent is the common mistake: the mean tells you the center of the data, not how spread out it is. Both totals are 200, so the means really are equal.' },
+    m11: { t: 'mc', o: ['The median, $4 million, because one huge salary pulls the mean above what six of the seven players earn.', 'The mean, $7 million, because the mean is always the best measure.', 'The range, $27 million, because it shows what most players earn.', 'The greatest value, $28 million, because it is the biggest number in the data.'], a: 0, q: 'Seven players on your roster earn <b>1, 2, 3, 4, 5, 6 and 28</b> million dollars. A reporter writes, “The typical player on this team earns $7 million.” Which measure <b>best</b> describes a typical salary?', hint: 'Find the mean and the median. Then ask how many of the seven players actually earn $7 million or more.', why: 'Mean: 49 ÷ 7 = 7. Median: the 4th of seven values in order, 4. Only one player earns $7 million or more, so the mean does not describe a typical player. The $28 million salary is an outlier, and the median is not pulled by it. Choosing the mean out of habit is the common mistake. The range measures spread, not a typical value.' },
+    m12: { t: 'sort', bins: ['Mean', 'Median', 'Mode', 'Range'], items: [['If the total were shared equally, how much would each game get?', 0], ['What is the middle value when the data are in order?', 1], ['Which value shows up most often?', 2], ['How far apart are the greatest and least values?', 3], ['Which jersey size did the most fans buy?', 2], ['Half of the players are heavier than which weight, and half are lighter?', 1]], q: 'Which measure answers each question? Sort each question to <b>mean</b>, <b>median</b>, <b>mode</b> or <b>range</b>.', hint: 'Mean = fair share. Median = middle. Mode = most often. Range = spread from least to greatest.', why: 'Sharing a total equally is the mean. The middle value, with half the data above it and half below, is the median. The value that appears most often, like the best-selling jersey size, is the mode. The distance from least to greatest is the range. Mixing up median and mode is the common mistake: median is the <i>middle</i>, and mode is the <i>most</i>.', badge: 'statsheet' },
+
+    e1: { t: 'mc', o: ['To persuade viewers to buy ThunderGulp', 'To inform viewers about how the body uses water', 'To entertain viewers with a story about a quarterback', 'To explain the rules of the championship game'], a: 0, q: 'What is the <b>main purpose</b> of this commercial?', hint: 'Look at the last paragraph. What does the narrator tell you to do?', why: 'The ad ends with a command: “Grab a ThunderGulp.” Everything before it is there to make you want the drink. The ad does include a little story and a few facts, and choosing “entertain” or “inform” because of them is the common mistake. In an ad, the story and the facts are tools for selling.' },
+    e2: { t: 'sort', bins: ['Feelings (pathos)', 'Trust (ethos)', 'Facts and logic (logos)'], items: [['“Remember the kid nobody picked?”', 0], ['“Don’t be the only one left out.”', 0], ['“I’ve played in three championship games, and I never take the field without it.”', 1], ['“ThunderGulp has 6 electrolytes and half the sugar of regular soda.”', 2], ['“In a taste test, 4 out of 5 players picked it over plain water.”', 2]], q: 'Which <b>appeal</b> does each line from the ad use? Sort each line.', hint: 'Does the line make you feel something, ask you to trust a person or give you a number you could check?', why: 'The lonely kid and the fear of being left out go after your <b>feelings</b>. Rex Dalton’s line asks you to <b>trust</b> him because he is a star. The electrolytes, the sugar and the taste test are numbers, so they appeal to <b>logic</b>. Putting the quarterback’s line under facts is the common mistake: “three championship games” is a number, but its job is to make him sound like someone worth trusting.' },
+    e3: { t: 'mc', o: ['It makes viewers feel for the player, so they connect the drink with never giving up.', 'It proves that ThunderGulp makes players stronger.', 'It gives facts about what is in the drink.', 'It shows that the narrator once played football.'], a: 0, q: 'Why does the ad <b>open</b> with “the kid nobody picked” in paragraph 1?', hint: 'Paragraph 1 never mentions the drink. What does it make you feel?', why: 'Paragraph 1 builds sympathy. Then paragraph 2 ties that feeling to the product: “Champions don’t quit. Champions drink ThunderGulp.” Saying the scene proves something is the common mistake. A scene in a commercial is made up, and no evidence in it shows that the drink helped the player.' },
+
+    e4: { t: 'mc', o: ['Bandwagon', 'Testimonial', 'Facts and figures', 'Humor'], a: 0, q: 'Read paragraph 5 again: “Everybody at the big game is drinking it. Don’t be the only one left out.” Which <b>technique</b> is this?', hint: 'The ad is not telling you the drink is good. It is telling you what everybody else is doing.', why: 'Bandwagon says “everyone is doing it, so you should too.” Testimonial is the common mix-up, but a testimonial needs a named person vouching for the product, the way Rex Dalton does in paragraph 3. These two sentences have no numbers and no jokes.' },
+    e5: { t: 'mc', o: ['“ThunderGulp has … half the sugar of regular soda.”', '“Champions drink ThunderGulp.”', '“Grab a ThunderGulp, the drink of champions!”', '“Don’t be the only one left out.”'], a: 0, q: 'Which claim from the ad could a viewer <b>check with evidence</b>?', hint: 'Which one could you test by reading two nutrition labels?', why: 'You can compare the grams of sugar on a ThunderGulp label and a soda label, so that claim can be checked. “The drink of champions” and “Champions drink ThunderGulp” are slogans built from loaded words. They sound like facts, which is why picking one is the common mistake, but no test could prove them true or false.', badge: 'adbreak' },
+
+    f1: { t: 'mc', keep: true, o: ['About $30', 'About $40', 'About $39', 'About $399'], a: 1, q: 'A championship hoodie has a tag that says <b>$39.99</b>. What is the smart way for a GM to think about that price?', hint: 'How far is $39.99 from the next whole dollar?', why: '$39.99 is one penny less than $40, so think “$40.” Stores use prices that end in .99 because shoppers tend to read the first digit and stop, which makes $39.99 feel like “thirty-something.” Thinking “about $30” is exactly the mistake the price tag is built to cause.' },
+    f2: { t: 'mc', o: ['Urgency: it rushes you so you buy before you think.', 'Charm pricing: the price ends in .99.', 'Anchor price: it shows a higher “was” price.', 'Bandwagon: it says everybody already has one.'], a: 0, q: 'A website selling championship caps flashes: <b>“Only 3 left! Sale ends in 10 minutes!”</b> Which marketing trick is this?', hint: 'What does a countdown clock do to a shopper?', why: 'A countdown and an “only 3 left” warning create urgency. The goal is to get you to buy fast, before you compare prices or ask whether you need the cap. Bandwagon is the common mix-up, but the message never says what other people are doing. It only says time and supplies are running out.' },
+    f3: { t: 'mc', keep: true, o: ['Store A: “Was $80, now $60!”', 'Store B: $55 every day', 'They are the same deal'], a: 1, q: 'You want one team jersey. <b>Store A</b> has a big red sign: <b>“Was $80, now $60!”</b> <b>Store B</b> sells the same jersey for <b>$55</b> every day, with no sign at all. Which is the <b>better deal</b>?', hint: 'Ignore the “was” price. Compare only what you would pay today.', why: 'You pay $60 at Store A and $55 at Store B, so Store B is $5 cheaper. Picking Store A because it is “$20 off” is the common mistake. The $80 is an anchor: a high number shown first so that $60 feels like a win. What matters is the price you pay, not the price you are told you skipped.' },
+
+    f4: { t: 'num', a: 18, q: 'You walk into the fan shop to buy <b>one</b> cap for <b>$18</b>. A sign says <b>“Buy 2, get 1 free!”</b> so you walk out with three caps. How many dollars <b>more than you planned</b> did you spend?', unit: 'dollars more', ph: 'Dollars', hint: 'With the deal, you pay for 2 caps. Your plan was to pay for 1.', why: 'Three caps with the deal cost 2 × $18 = $36. Your plan was 1 × $18 = $18. $36 − $18 = $18 more than planned. Answering 0 because “the third cap was free” is the common mistake. The free cap only shows up after you pay for a second cap you did not come for.', show: '$18' },
+    f5: { t: 'num', a: 10.8, q: 'A banner says <b>“Up to 50% off!”</b> You pick up a foam finger with a regular price of <b>$12.00</b>. Its small sticker says <b>10% off</b>. What is the sale price? Write your answer in dollars as a decimal.', unit: 'dollars', ph: 'Like 2.50', hint: 'Use the sticker, not the banner. Find 10% of $12.00, then subtract it.', why: '10% of $12.00 is $1.20. $12.00 − $1.20 = $10.80. Answering $6.00 is the common mistake: that uses the banner’s 50%. “Up to 50% off” means 50% is the biggest discount in the store. Most items can be marked down much less.', show: '$10.80', badge: 'hypecheck' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 11 · Super Bowl Week</div><h2>Super Bowl Week</h2>' +
+      '<p>Your team made it to the championship game, and the whole country is watching. Reporters are throwing statistics at you all week. The commercials cost more than some players’ contracts. And every store in town has a “championship sale.” A GM keeps a cool head: you read the numbers, you see how an ad works on you, and you keep your money until a deal is really a deal.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Stat Sheet.</b> Mean, median, mode and range.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Ad Break.</b> How ads persuade you.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Hype Check.</b> Marketing tricks and real prices.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Stat Sheet</span></div><h2>Mean: The Fair Share</h2>' +
+      '<p>A stat sheet is a long list of numbers. A <b>measure of center</b> boils the list down to one number that stands for the whole set. The one you hear most on TV is the <b>mean</b>, also called the average.</p>' +
+      '<p class="big-rule">Mean = sum of the values ÷ number of values</p>' +
+      '<div class="callout"><b>Worked example:</b> rookie linebacker <b>Marcus Hale</b> made <b>6, 9, 7, 10 and 8</b> tackles in five games.<br>Add: 6 + 9 + 7 + 10 + 8 = 40<br>Divide by the number of games: 40 ÷ 5 = <b>8 tackles per game</b></div>' +
+      '<div class="callout blue"><b>What it means:</b> the mean is the fair share. If Marcus’s 40 tackles were spread evenly over the 5 games, every game would get 8.</div>' +
+      '<div data-item="m1"></div><div data-item="m2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Stat Sheet</span></div><h2>Median: The Middle of the Lineup</h2>' +
+      '<p>The <b>median</b> is the middle value when the data are <b>in order</b>. Half of the values are at or below it, and half are at or above it. Line the numbers up from least to greatest, like players lined up by height, and find the one standing in the middle.</p>' +
+      '<div class="grid2"><div class="callout"><b>Odd count:</b> 12, 5, 9, 15, 7<br>In order: 5, 7, <b>9</b>, 12, 15<br>One number is in the middle. The median is <b>9</b>.</div><div class="callout blue"><b>Even count:</b> 4, 8, 12, 14<br>Two numbers are in the middle: 8 and 12.<br>Find the number halfway between them: (8 + 12) ÷ 2 = <b>10</b>.</div></div>' +
+      '<div class="callout red"><b>Watch out:</b> order first, every time. The number in the middle of a list that is out of order is not the median.</div>' +
+      '<div data-item="m3"></div><div data-item="m4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Stat Sheet</span></div><h2>Mode and Range</h2>' +
+      '<p>The <b>mode</b> is the value that shows up <b>most often</b>. A data set can have one mode, more than one mode or no mode at all, if every value appears just once.</p>' +
+      '<p>The <b>range</b> tells how spread out the data are. It is a <b>measure of variation</b>, not a measure of center.</p>' +
+      '<p class="big-rule">Range = greatest value − least value</p>' +
+      dots({ min: 1, max: 6, counts: [1, 2, 4, 2, 0, 1], title: 'Touchdowns in a game', label: 'Dot plot of touchdowns in a game for 10 games. 1 touchdown: 1 dot. 2 touchdowns: 2 dots. 3 touchdowns: 4 dots. 4 touchdowns: 2 dots. 5 touchdowns: no dots. 6 touchdowns: 1 dot.' }) +
+      '<div class="callout"><b>Worked example:</b> this dot plot shows your team’s touchdowns in 10 games. Each dot is one game.<br><b>Mode:</b> the tallest stack is above 3, so the mode is <b>3 touchdowns</b>.<br><b>Range:</b> the greatest value is 6 and the least is 1. 6 − 1 = <b>5 touchdowns</b>.</div>' +
+      '<div data-item="m5"></div><div data-item="m6"></div><div data-item="m7"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Stat Sheet</span></div><h2>The Outlier: One Play That Changes the Story</h2>' +
+      '<p>An <b>outlier</b> is a value that is much greater or much less than the rest of the data. One outlier can drag the mean a long way. The median barely moves.</p>' +
+      '<div class="callout"><b>Worked example:</b> your running back gained <b>60, 70, 65, 75 and 80</b> yards in five games.<br>Mean: 350 ÷ 5 = <b>70</b>. Median: 60, 65, <b>70</b>, 75, 80 → <b>70</b>.<br>Then he has the game of his life: <b>250</b> yards.<br>New mean: 600 ÷ 6 = <b>100</b>. New median: (70 + 75) ÷ 2 = <b>72.5</b>.</div>' +
+      '<div class="callout blue"><b>What happened:</b> one game pushed the mean up by 30 yards and the median up by only 2.5. Is he a “100 yards per game” back? In five of his six games he never gained more than 80.</div>' +
+      '<div data-item="m8"></div><div data-item="m9"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Stat Sheet</span></div><h2>Pick the Right Stat</h2>' +
+      '<p>Each measure answers a different question. A sharp GM picks the measure that tells the truth about the data, and notices when somebody else picked the one that sounds best.</p>' +
+      '<div class="grid2"><div class="callout"><b>Mean:</b> a good “typical” value when the data have no outliers.<br><b>Median:</b> the better “typical” value when an outlier is pulling the mean.</div><div class="callout blue"><b>Mode:</b> the most common value. Useful for things like sizes.<br><b>Range:</b> how spread out the data are. A small range means consistent. A big range means up and down.</div></div>' +
+      '<div class="callout red"><b>Watch out:</b> two players can have the same mean and be very different players. Always look at the spread too.</div>' +
+      '<div data-item="m10"></div><div data-item="m11"></div><div data-item="m12"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Ad Break</span></div><h2>Every Ad Wants Something</h2>' +
+      '<p>Companies pay a fortune to run a commercial during the championship game, because so many people are watching. An ad is a piece of <b>persuasive</b> writing: it has a claim (“buy this”) and it uses <b>appeals</b> to win you over. There are three main appeals.</p>' +
+      '<div class="callout"><b>Feelings (pathos):</b> the ad makes you feel something, like pride, worry, sympathy or the fear of missing out.<br><b>Trust (ethos):</b> the ad uses someone you admire or believe, like a star player, a coach or a doctor.<br><b>Facts and logic (logos):</b> the ad gives numbers, facts or reasons.</div>' +
+      '<div class="callout blue"><b>How to do it:</b> for each line of an ad, ask what job it is doing. Is it working on my heart, on my trust or on my brain?</div>' +
+      PASSAGE + '<div data-item="e1"></div><div data-item="e2"></div><div data-item="e3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Ad Break</span></div><h2>Name the Play</h2>' +
+      '<p>Ad writers run the same plays again and again. Once you know their names, you can spot them from the couch.</p>' +
+      '<div class="callout"><b>Bandwagon:</b> “Everyone is doing it, so you should too.”<br><b>Testimonial:</b> a famous or trusted person says they use the product.<br><b>Loaded words:</b> strong words chosen for the feeling they carry, like <i>champion</i>, <i>legendary</i> or <i>unstoppable</i>.</div>' +
+      '<div class="callout red"><b>Fact or slogan?</b> A fact can be checked with evidence. A slogan only sounds good. Before you believe a claim in an ad, ask: how could anyone check this?</div>' +
+      PASSAGE + '<div data-item="e4"></div><div data-item="e5"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Hype Check</span></div><h2>The Price Tag Playbook</h2>' +
+      '<p>The selling doesn’t stop when the commercial ends. Stores use <b>marketing tricks</b> on the price tag itself. None of them are secret, and none of them work on a shopper who knows the play.</p>' +
+      '<div class="callout"><b>Charm pricing:</b> a price that ends in .99 so it feels smaller. $19.99 is $20.<br><b>Anchor price:</b> a high “was” price shown first so the sale price feels like a steal.<br><b>Urgency:</b> “Today only!” “Only 2 left!” The rush keeps you from stopping to think.</div>' +
+      '<div class="callout blue"><b>Worked example:</b> a sign says “Was $50, now $34.99!” Round the charm price: you would pay about <b>$35</b>. Ignore the anchor: the $50 is not money in your pocket. The only question is whether the item is worth $35 <b>to you</b>, and whether another store sells it for less.</div>' +
+      '<div data-item="f1"></div><div data-item="f2"></div><div data-item="f3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Hype Check</span></div><h2>Do the Math on the Deal</h2>' +
+      '<p>Some tricks only fall apart when you run the numbers. <b>Marcus Hale</b> comes back from the fan shop with three pennants. “They were buy 2, get 1 free!” he says. He went in for one.</p>' +
+      '<div class="callout"><b>Worked example:</b> pennants cost $10 each. With “buy 2, get 1 free,” Marcus paid 2 × $10 = <b>$20</b> for three pennants. His plan was one pennant for <b>$10</b>. The deal got him to spend <b>$10 more</b> than he planned.</div>' +
+      '<div class="grid2"><div class="callout blue"><b>“Buy more, save more”</b> is a real saving only if you were going to buy that many anyway.</div><div class="callout red"><b>“Up to 50% off”</b> means the <i>biggest</i> discount in the store is 50%. Check the tag on the item in your hand.</div></div>' +
+      '<p style="font-size:15px;color:var(--muted)">Ads use your math from this week too. “The average fan saves $40!” might be a mean pulled up by one shopper who saved a lot. Ask what a typical shopper saves.</p>' +
+      '<div data-item="f4"></div><div data-item="f5"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 11 in the Books</h2>' +
+      '<ul><li>Mean = sum of the values ÷ number of values. A zero still counts as a value.</li>' +
+      '<li>Median = the middle value after you put the data in order. With an even count, find the number halfway between the two middle values.</li>' +
+      '<li>Mode = the value that shows up most often. Range = greatest − least, and it measures spread.</li>' +
+      '<li>An outlier moves the mean a lot and the median only a little. When the data have an outlier, the median is usually the better “typical” value.</li>' +
+      '<li>Ads persuade with feelings, trust, and facts and logic. Watch for bandwagon, testimonials and loaded words, and ask which claims can be checked.</li>' +
+      '<li>Round .99 prices up, ignore the “was” price, don’t let a countdown rush you, and do the math on every “deal.”</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice11.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can edit it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); if (!FO.gate('2027-02-04', 'Week 11', document.getElementById('deck'))) return; FO.deck({ id: 'L11', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

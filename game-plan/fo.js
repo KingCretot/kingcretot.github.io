@@ -87,7 +87,23 @@
     roadmap:   { n: 'Road Map', d: 'Finished Road Map (coordinate plane)', c: '#1E6B3A', i: 'ball' },
     twoangles: { n: 'Two Angles', d: 'Finished Two Angles (comparing texts)', c: '#DB2F30', i: 'doc' },
     pricecheck:{ n: 'Price Check', d: 'Finished Price Check (unit price)', c: '#0047BA', i: 'cash' },
-    w10win:    { n: 'Week 10 W', d: 'Won Practice Here, Week 10', c: '#0A1F3D', i: 'trophy' }
+    w10win:    { n: 'Week 10 W', d: 'Won Practice Here, Week 10', c: '#0A1F3D', i: 'trophy' },
+    statsheet: { n: 'Stat Sheet', d: 'Finished Stat Sheet (mean, median, mode and range)', c: '#1E6B3A', i: 'ball' },
+    adbreak:   { n: 'Ad Break', d: 'Finished Ad Break (persuasion in ads)', c: '#DB2F30', i: 'doc' },
+    hypecheck: { n: 'Hype Check', d: 'Finished Hype Check (marketing tricks)', c: '#0047BA', i: 'cash' },
+    w11win:    { n: 'Week 11 W', d: 'Won Practice Here, Week 11', c: '#0A1F3D', i: 'trophy' },
+    boxscore:  { n: 'Box Score', d: 'Finished Box Score (box plots and histograms)', c: '#1E6B3A', i: 'ball' },
+    datadesk:  { n: 'Data Desk', d: 'Finished Data Desk (reading data in text)', c: '#DB2F30', i: 'doc' },
+    creditcheck:{ n: 'Credit Check', d: 'Finished Credit Check (credit scores)', c: '#0047BA', i: 'cash' },
+    w12win:    { n: 'Week 12 W', d: 'Won Practice Here, Week 12', c: '#0A1F3D', i: 'trophy' },
+    tradeboard:{ n: 'Trade Board', d: 'Finished Trade Board (ratio tables)', c: '#1E6B3A', i: 'ball' },
+    soundcheck:{ n: 'Sound Check', d: 'Finished Sound Check (evaluating arguments)', c: '#DB2F30', i: 'doc' },
+    dealmaker: { n: 'Deal Maker', d: 'Finished Deal Maker (trade-offs and negotiation)', c: '#0047BA', i: 'cash' },
+    w13win:    { n: 'Week 13 W', d: 'Won Practice Here, Week 13', c: '#0A1F3D', i: 'trophy' },
+    mathfilm2: { n: 'Math Film Review II', d: 'Finished the Weeks 7–13 math review', c: '#1E6B3A', i: 'ball' },
+    elafilm2:  { n: 'ELA Film Review II', d: 'Finished the Weeks 7–13 reading review', c: '#DB2F30', i: 'doc' },
+    moneyfilm: { n: 'Money Film Review', d: 'Finished the Weeks 7–13 money review', c: '#0047BA', i: 'cash' },
+    w14win:    { n: 'Week 14 W', d: 'Won Practice Here, Week 14', c: '#0A1F3D', i: 'trophy' }
   };
   FO.addBadges = function (o) { for (var k in o) FO.BADGES[k] = o[k]; };
   function icon(kind, c) {
@@ -339,7 +355,7 @@
     mount.innerHTML = '<div class="callout blue" style="margin-top:0"><b>You’re the GM.</b> GM is short for <b>general manager</b>, the boss who runs a football team. The GM picks the players, signs the contracts and decides how the team spends its money. In Game Plan, that’s your job.</div><div class="builder"><div>' +
       '<div class="field-row"><label for="b-gm">Your name or nickname</label><input id="b-gm" maxlength="40" value="' + esc(p.gm) + '" placeholder="Like Dre or Coach K"></div>' +
       '<div class="grid2"><div class="field-row"><label for="b-city">Home city</label><input id="b-city" maxlength="22" value="' + esc(p.city) + '" placeholder="Make one up or pick a real city"></div>' +
-      '<div class="field-row"><label for="b-team">Team name</label><input id="b-team" maxlength="18" value="' + esc(p.team) + '" placeholder="Like the Storm or the Gators"></div></div>' +
+      '<div class="field-row"><label for="b-team">Team name</label><input id="b-team" maxlength="18" value="' + esc(p.team) + '" placeholder="Pick your own team name"></div></div>' +
       '<div class="field-row"><label>Primary color</label><div class="swatches" data-k="c1">' + FO.COLORS.map(function (c) { return '<button type="button" class="sw' + (c === p.c1 ? ' sel' : '') + '" style="background:' + c + '" data-c="' + c + '" aria-label="Color ' + c + '"></button>'; }).join('') + '</div></div>' +
       '<div class="field-row"><label>Trim color</label><div class="swatches" data-k="c2">' + FO.COLORS.concat(['#FFFFFF']).map(function (c) { return '<button type="button" class="sw' + (c === p.c2 ? ' sel' : '') + '" style="background:' + c + '" data-c="' + c + '" aria-label="Color ' + c + '"></button>'; }).join('') + '</div></div>' +
       '<div class="field-row"><label>Logo shape</label><div class="shapes">' + FO.SHAPES.map(function (s) { return '<button type="button" class="shapebtn' + (s === p.shape ? ' sel' : '') + '" data-s="' + s + '" aria-label="' + s + '">' + FO.logo({ team: p.team || 'F', c1: '#0A1F3D', c2: '#C9A84C', shape: s }, 44) + '</button>'; }).join('') + '</div></div>' +
