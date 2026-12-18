@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 19 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'num', a: 38, q: 'What number comes next? <b>14, 20, 26, 32, ___</b>', hint: 'How much does the pattern grow each time?', why: 'The rule is add 6: 32 + 6 = 38.' },
+    { s: 'Math', t: 'mc', o: ['Multiply by 3', 'Add 2', 'Add 6', 'Multiply by 2'], a: 0, q: 'What is the <b>rule</b>? <b>2, 6, 18, 54</b>', hint: 'Check every jump: 2 to 6, then 6 to 18.', why: 'Each number is 3 times the one before: 2 × 3 = 6, 6 × 3 = 18, 18 × 3 = 54.' },
+    { s: 'Math', t: 'num', a: 40, q: 'The rule is <b>multiply by 8</b>. If <b>5</b> goes in, what comes out?', hint: 'Multiply 5 × 8.', why: '5 × 8 = 40.' },
+    { s: 'Math', t: 'num', a: 36, q: 'Find the unknown number: <b>n + 27 = 63</b>', hint: 'Subtract: 63 − 27.', why: '63 − 27 = 36, so n = 36. Check: 36 + 27 = 63.' },
+    { s: 'Math', t: 'num', a: 9, q: 'Find the unknown number: <b>8 × n = 72</b>', hint: 'Think 72 ÷ 8.', why: '72 ÷ 8 = 9, so n = 9. Check: 8 × 9 = 72.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['True', 'False'], a: 0, q: 'Is this equation true or false? <b>6 × 4 = 30 − 6</b>', hint: 'Work out each side.', why: '6 × 4 = 24 and 30 − 6 = 24. Both sides are 24, so it is true.' },
+    { s: 'Math', t: 'mc', o: ['n − 8 = 20', 'n + 8 = 20', '8 × n = 20', '20 − n = 8'], a: 0, q: 'A team had some footballs. They lost <b>8</b>. Now they have <b>20</b>. Which equation matches?', hint: 'Start with the unknown, then take away 8.', why: 'Unknown footballs (n) minus 8 lost equals 20, so n − 8 = 20. Then n = 28.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Paragraph 1', 'Paragraph 2', 'Paragraph 3', 'Paragraph 4'], a: 0, q: 'Which paragraph is the <b>lead</b> (who, what, when, where)?', hint: 'Which paragraph gives the teams, the score, the day and the place?', why: 'Paragraph 1 tells who played, what the score was, when (Friday) and where (Oak Park Field).' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The team bus was painted green.', 'Lily Chen ran for a touchdown.', 'Sam Ward made an interception.', 'The Hawks scored first.'], a: 0, q: 'Which detail does <b>not</b> belong in a game recap?', hint: 'Which detail does not explain what happened in the game?', why: 'The color of the bus does not explain the game, so a strong recap would leave it out.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Then', 'Hawks', 'Field', 'Said'], a: 0, q: 'Which word is a <b>transition word</b> that shows time order?', hint: 'Transition words tell when things happened.', why: '“Then” shows what happened next. Hawks, Field and Said are not time-order words.' },
+
+    { s: 'Money', t: 'num', a: 15, show: '$15', unit: 'dollars', q: 'You have <b>$40</b> in your bank account. You use your <b>debit card</b> to buy a <b>$25</b> ball. How much is left?', hint: 'Subtract: $40 − $25.', why: '$40 − $25 = $15 left in your account.' },
+    { s: 'Money', t: 'mc', o: ['A credit card', 'A debit card', 'Cash', 'A coin'], a: 0, q: 'Which way to pay <b>borrows</b> money that you pay back later?', hint: 'Which one sends you a bill later?', why: 'A credit card borrows money now, and you get a bill to pay later.' },
+    { s: 'Money', t: 'mc', o: ['Pay the whole bill on time.', 'Ignore the bill.', 'Pay only part and forget the rest.', 'Get a new card to pay the old one.'], a: 0, q: 'How can you avoid paying <b>interest</b> on a credit card?', hint: 'Interest comes when you don’t pay all of what you owe.', why: 'If you pay the whole bill on time, you usually don’t pay interest.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 45, q: 'What number comes next? <b>65, 60, 55, 50, ___</b>', hint: 'Does the pattern go up or down? By how much?', why: 'The rule is subtract 5: 50 − 5 = 45.' },
+    { s: 'Math', t: 'mc', o: ['Add 9', 'Multiply by 2', 'Add 3', 'Multiply by 9'], a: 0, q: 'What is the <b>rule</b>? <b>4, 13, 22, 31</b>', hint: 'Check every jump.', why: 'Each number is 9 more than the one before: 4 + 9 = 13, 13 + 9 = 22, 22 + 9 = 31.' },
+    { s: 'Math', t: 'num', a: 54, q: 'The rule is <b>multiply by 6</b>. If <b>9</b> goes in, what comes out?', hint: 'Multiply 9 × 6.', why: '9 × 6 = 54.' },
+    { s: 'Math', t: 'num', a: 19, q: 'Find the unknown number: <b>n + 46 = 65</b>', hint: 'Subtract: 65 − 46.', why: '65 − 46 = 19, so n = 19. Check: 19 + 46 = 65.' },
+    { s: 'Math', t: 'num', a: 6, q: 'Find the unknown number: <b>48 ÷ n = 8</b>', hint: '48 divided by what number is 8? Think 8 × ? = 48.', why: '8 × 6 = 48, so 48 ÷ 6 = 8. n = 6.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['True', 'False'], a: 1, q: 'Is this equation true or false? <b>7 × 3 = 25 − 3</b>', hint: 'Work out each side.', why: '7 × 3 = 21, but 25 − 3 = 22. The sides are not equal, so it is false.' },
+    { s: 'Math', t: 'mc', o: ['4 × n = 32', 'n + 4 = 32', 'n − 4 = 32', '32 × 4 = n'], a: 0, q: 'Each player gets the same number of water bottles. <b>4</b> players get <b>32</b> bottles in all. Which equation finds how many each player gets?', hint: '4 groups of an unknown number make 32.', why: '4 groups of n make 32, so 4 × n = 32. Then n = 8.' },
+
+    { s: 'ELA', passage: 1, t: 'order', items: ['The Bears kick a field goal.', 'Noah Price throws a touchdown pass.', 'The game is tied at halftime.', 'Ava Brooks returns a punt for the winning score.'], q: 'Put the events in the order they happened.', hint: 'Look for the transition words in the recap.', why: 'First the Bears kicked a field goal, then Noah Price threw a touchdown, the game was tied 10 to 10 at halftime, and finally Ava Brooks returned a punt for the win.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Comets Win on Late Punt Return', 'A Nice Day', 'Football Is a Sport', 'My Favorite Snack'], a: 0, q: 'Which is the best <b>headline</b> for this recap?', hint: 'A headline tells the main news in a few words.', why: '“Comets Win on Late Punt Return” tells the main news of the game. The others don’t tell what happened.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To share Ava’s own words about the big play', 'To give the final score', 'To tell the date of the game', 'To describe the weather'], a: 0, q: 'Why does the recap include a <b>quote</b> from Ava Brooks?', hint: 'A quote is someone’s exact words.', why: 'The quote lets readers hear from the player who made the big play, in her own words.' },
+
+    { s: 'Money', t: 'num', a: 34, show: '$34', unit: 'dollars', q: 'You have <b>$60</b> in your bank account. You use your <b>debit card</b> to buy a <b>$26</b> pair of gloves. How much is left?', hint: 'Subtract: $60 − $26.', why: '$60 − $26 = $34 left.' },
+    { s: 'Money', t: 'mc', o: ['A debit card', 'A credit card', 'A loan', 'Interest'], a: 0, q: 'Which card takes money from your <b>own bank account</b> right away?', hint: 'It uses money you already have.', why: 'A debit card takes money from your own bank account right away.' },
+    { s: 'Money', t: 'mc', o: ['Because you don’t see the money leave, so it is easy to lose track', 'Because cards are always free', 'Because cards never run out of money', 'Because cards pay you interest'], a: 0, q: 'Why is it smart to <b>keep track</b> of what you spend with a card?', hint: 'Think about paying with cash compared to a card.', why: 'With a card, you don’t see the money leave your hand, so it is easy to spend more than you planned. Keeping track helps.' }
+  ];
+  var PA = '<div class="passage"><h4>Hawks Hold On to Beat the Rams</h4><div class="by">A game recap</div>' +
+    '<p><span class="pn">1</span>The Hillside Hawks beat the Ridgeview Rams 17 to 14 on Friday at Oak Park Field.</p>' +
+    '<p><span class="pn">2</span>The Hawks scored first when running back Lily Chen ran 20 yards for a touchdown. Then the Rams answered with two touchdowns of their own. The team bus was painted green.</p>' +
+    '<p><span class="pn">3</span>In the third quarter, the Hawks tied the game 14 to 14 with a touchdown pass. Then, in the fourth quarter, Sam Ward made an interception that set up the winning field goal.</p>' +
+    '<p><span class="pn">4</span>“We never gave up,” Ward said.</p></div>';
+  var PB = '<div class="passage"><h4>A Big Game for the Comets</h4><div class="by">A game recap</div>' +
+    '<p><span class="pn">1</span>The Clayton Comets beat the Brookside Bears 17 to 10 on Sunday at Clayton Park.</p>' +
+    '<p><span class="pn">2</span>First, the Bears kicked a field goal. Then Comets quarterback Noah Price threw a touchdown pass. The Bears scored a touchdown, but the Comets kicked a field goal, and the game was tied 10 to 10 at halftime.</p>' +
+    '<p><span class="pn">3</span>The second half had no scoring until the last minute. Finally, Ava Brooks returned a punt 60 yards for the winning score.</p>' +
+    '<p><span class="pn">4</span>“I saw a hole and ran as fast as I could,” Brooks said.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 19, title: 'Championship Week', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w19win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

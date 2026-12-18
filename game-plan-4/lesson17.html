@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 17: Divisional Round · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var PAR = FO.draw([{ line: [20, 45, 180, 45], arrows: true }, { line: [20, 95, 180, 95], arrows: true }], { label: '<b>Parallel</b>: never cross, always the same distance apart', alt: 'Two parallel lines' });
+  var PERP = FO.draw([{ line: [100, 12, 100, 128], arrows: true }, { line: [20, 70, 180, 70], arrows: true }, { box: [100, 58, 12, 12] }], { label: '<b>Perpendicular</b>: cross to make square corners', alt: 'Two perpendicular lines' });
+  var INTR = FO.draw([{ line: [20, 30, 180, 110], arrows: true }, { line: [20, 110, 180, 30], arrows: true }], { label: '<b>Intersecting</b>: cross at one point', alt: 'Two intersecting lines' });
+
+  var BIO = '<div class="passage"><h4>Jim Thorpe: The Greatest Athlete</h4><div class="by">A biography</div>' +
+    '<p><span class="pn">1</span>Jim Thorpe was born in the late 1880s in what is now Oklahoma. He was a member of the Sac and Fox Nation. As a boy, he loved to run, swim and play outside.</p>' +
+    '<p><span class="pn">2</span>As a young man, Thorpe went to the Carlisle Indian School in Pennsylvania. There, he played football and ran track. He became one of the best college football players in the country.</p>' +
+    '<p><span class="pn">3</span>In 1912, Thorpe went to the Olympic Games in Stockholm, Sweden. He won two gold medals, in the pentathlon and the decathlon. These contests test an athlete in many different events, like running, jumping and throwing.</p>' +
+    '<p><span class="pn">4</span>The next year, his medals were taken away. Olympic leaders learned that he had been paid to play baseball before the Games. At that time, Olympic athletes were not allowed to be paid to play a sport.</p>' +
+    '<p><span class="pn">5</span>Thorpe kept playing. He played professional baseball and professional football. In 1920, he became the first president of the football league that later became the NFL. In 1963, he was one of the first players chosen for the Pro Football Hall of Fame.</p>' +
+    '<p><span class="pn">6</span>Thorpe died in 1953. Years later, in 1982, Olympic leaders gave back his titles. In 2022, they named him the only winner of both events. Today, many people say he was one of the greatest athletes who ever lived.</p></div>';
+
+  var items = {
+    l1: { t: 'mc', o: ['Parallel', 'Perpendicular', 'Intersecting, but not perpendicular'], a: 0, keep: true, pre: FO.draw([{ line: [30, 20, 30, 120], arrows: true }, { line: [90, 20, 90, 120], arrows: true }], { alt: 'Two lines' }), q: 'The two sidelines of a football field are drawn here. How are these lines related?', hint: 'Will the lines ever cross, no matter how far they go?', why: 'The lines run side by side, always the same distance apart, and never cross. So they are parallel, just like the two sidelines.' },
+    l2: { t: 'mc', o: ['Perpendicular', 'Parallel', 'Intersecting, but not perpendicular'], a: 0, keep: true, pre: FO.draw([{ line: [20, 40, 180, 40], arrows: true }, { line: [70, 12, 70, 128], arrows: true }, { box: [70, 28, 12, 12] }], { alt: 'Two lines' }), q: 'A yard line crosses a sideline. The small square shows a square corner. How are these lines related?', hint: 'What does the small square mean?', why: 'The lines cross and make a square corner (90°), so they are perpendicular.' },
+    l3: { t: 'sort', bins: ['Parallel', 'Perpendicular'], items: [['The two sidelines of a field', 0], ['Railroad tracks', 0], ['The top and bottom edges of a door', 0], ['The corner where a wall meets the floor', 1], ['The lines of a plus sign (+)', 1]], q: 'Sort each pair of lines.', hint: 'Parallel lines never cross. Perpendicular lines cross at a square corner.', why: 'Sidelines, railroad tracks and the top and bottom of a door never cross, so they are parallel. A wall meeting the floor and the lines of a plus sign cross at square corners, so they are perpendicular.' },
+
+    y1: { t: 'mc', o: ['Yes', 'No'], a: 0, keep: true, pre: FO.draw([{ poly: [[100, 15], [165, 125], [35, 125]] }, { line: [100, 8, 100, 132], dash: true }], { alt: 'A triangle with a dashed line' }), q: 'Is the <b>dashed line</b> a line of symmetry? If you folded the shape on it, would the two halves match exactly?', hint: 'Imagine folding the paper on the dashed line. Would the left side land right on top of the right side?', why: 'Both halves of this triangle are the same size and shape, so they would match when folded. Yes, it is a line of symmetry.' },
+    y2: { t: 'mc', o: ['No', 'Yes'], a: 0, keep: true, pre: FO.draw([{ poly: [[40, 40], [170, 40], [170, 100], [40, 100]] }, { line: [20, 20, 190, 120], dash: true }], { alt: 'A rectangle with a dashed line' }), q: 'Is the <b>dashed line</b> a line of symmetry for this rectangle?', hint: 'Fold the rectangle on the slanted line in your mind. Would the corners match?', why: 'If you fold this rectangle on the slanted line, the corners stick out and the halves do not match. So no, it is not a line of symmetry. A rectangle’s lines of symmetry go straight up and down and straight across the middle.' },
+    y3: { t: 'num', a: 4, unit: 'lines', pre: FO.draw([{ poly: [[55, 25], [145, 25], [145, 115], [55, 115]] }], { alt: 'A square' }), q: 'How many lines of symmetry does a <b>square</b> have?', ph: 'Type the number', hint: 'Count the up-and-down fold, the side-to-side fold and the folds from corner to corner.', why: 'A square has 4 lines of symmetry: up and down, side to side, and the 2 lines from corner to corner.' },
+
+    q1: { t: 'sort', bins: ['Has a right angle', 'Has no right angle'], items: [['Square', 0], ['Rectangle', 0], ['Rhombus that is not a square', 1], ['Trapezoid with slanted sides', 1]], q: 'Sort each shape. Does it have a <b>right angle</b>?', hint: 'Squares and rectangles have four square corners.', why: 'Squares and rectangles have four right angles. A rhombus that is not a square and a trapezoid with slanted sides do not have square corners.' },
+    q2: { t: 'mc', o: ['Trapezoid', 'Square', 'Rectangle', 'Rhombus'], a: 0, pre: FO.draw([{ poly: [[60, 35], [140, 35], [180, 105], [20, 105]] }], { alt: 'A four-sided shape' }), q: 'This shape has <b>exactly one pair</b> of parallel sides. What is it?', hint: 'Only the top and bottom are parallel. The other two sides slant.', why: 'A shape with 4 sides and exactly one pair of parallel sides is a trapezoid. A square, a rectangle and a rhombus all have two pairs of parallel sides.' },
+    q3: { t: 'mc', o: ['Right triangle', 'Obtuse triangle', 'Acute triangle', 'It is not a triangle'], a: 0, pre: FO.draw([{ poly: [[40, 115], [40, 25], [165, 115]] }, { box: [40, 103, 12, 12] }], { alt: 'A triangle' }), q: 'What kind of triangle is this?', hint: 'Look at the small square in one corner.', why: 'The small square shows one right angle (90°), so this is a right triangle.', badge: 'shapescout' },
+
+    b1: { t: 'mc', o: ['A biography: a true story of a person’s life, written by someone else', 'An autobiography: a story a person writes about their own life', 'A fairy tale', 'A play'], a: 0, q: 'What kind of text is “Jim Thorpe: The Greatest Athlete”?', hint: 'Who is the text about, and who wrote it?', why: 'It tells the true story of Jim Thorpe’s life, and he did not write it himself. That makes it a biography. If he had written it about himself, it would be an autobiography.' },
+    b2: { t: 'order', items: ['Thorpe goes to the Carlisle Indian School.', 'Thorpe wins two gold medals in Stockholm.', 'His medals are taken away.', 'He becomes the first president of the league that became the NFL.'], q: 'Biographies often tell events in <b>time order</b>. Put these events in the order they happened.', hint: 'Look for dates and the order of the paragraphs.', why: 'Carlisle came first (paragraph 2), then the 1912 Olympics (paragraph 3), then the next year the medals were taken (paragraph 4), then in 1920 he became league president (paragraph 5).' },
+    b3: { t: 'mc', o: ['He had been paid to play baseball before the Olympics.', 'He lost his races in Stockholm.', 'He stopped playing sports.', 'He was too young to compete.'], a: 0, q: 'According to paragraph 4, <b>why</b> were Thorpe’s medals taken away?', hint: 'Reread paragraph 4.', why: 'Paragraph 4 says Olympic leaders learned he had been paid to play baseball before the Games, which was not allowed at that time. He did not lose: he won two gold medals.' },
+
+    f1: { t: 'sort', bins: ['Fact', 'Opinion'], items: [['In 1912, Thorpe won two gold medals.', 0], ['Thorpe was chosen for the Pro Football Hall of Fame in 1963.', 0], ['Thorpe was the coolest athlete ever.', 1], ['Everyone should love track.', 1]], q: 'Biographies are built on <b>facts</b>. Sort each sentence.', hint: 'A fact can be checked in a record or a book. An opinion is what someone thinks.', why: 'The 1912 gold medals and the 1963 Hall of Fame are facts you can check. “Coolest athlete ever” and “everyone should love track” are opinions.' },
+    f2: { t: 'mc', o: ['To tell the true story of Jim Thorpe’s life and why he is remembered', 'To persuade readers to join a track team', 'To explain how to play football', 'To tell a funny made-up story'], a: 0, q: 'What is the author’s <b>main purpose</b> for writing this biography?', hint: 'What is every paragraph about?', why: 'Every paragraph tells about a part of Jim Thorpe’s life, from his birth to why people remember him. The author wants to inform readers about his life.', badge: 'biopro' },
+
+    j1: { t: 'sort', bins: ['Uses math every day', 'Uses writing and speaking every day'], items: [['Team accountant who tracks the money', 0], ['Stadium builder who measures the field', 0], ['Sports reporter', 1], ['Game announcer', 1]], q: 'Every job uses school skills. Sort each job by the skill it uses most.', hint: 'Who works with numbers? Who works with words?', why: 'An accountant tracks money and a builder measures, so they use math all day. A reporter writes and an announcer speaks, so they use words.' },
+    j2: { t: 'num', a: 75, show: '$75', unit: 'dollars', q: 'A stadium groundskeeper earns <b>$15 an hour</b>. How much does the groundskeeper earn for working <b>5 hours</b>?', ph: 'Type the amount', hint: 'Multiply the pay for one hour by the number of hours: 15 × 5.', why: '$15 × 5 = $75. Money you earn for working is called income. Pay for each hour you work is called an hourly wage.' },
+    j3: { t: 'mc', o: ['Jobs that need special skills or more training often pay more.', 'Every job pays the same amount.', 'Training makes pay go down.', 'Only athletes can work in football.'], a: 0, q: 'A team doctor goes to school for many years. Why do many jobs that need lots of <b>training</b> pay more?', hint: 'Think about how hard it is to find someone who can do the job.', why: 'Jobs that need special skills or long training are harder to fill, so they often pay more. And football needs many workers besides athletes: doctors, coaches, builders, reporters and more.', badge: 'careerpath' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 17 · Divisional Round</div><h2>Divisional Round</h2>' +
+      '<p>The divisional round! Your field crew is painting fresh lines, the program has a story about a football legend, and the team is hiring for game day.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Shape Scout.</b> Parallel and perpendicular lines, symmetry and shapes.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Biography Pro.</b> Read the true story of a famous athlete’s life.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Career Path.</b> Jobs, skills and how people earn income.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Shape Scout</span></div><h2>Lines on the Field</h2>' +
+      '<p>A <b>line</b> goes on forever in both directions (the arrows show that). Two lines can be related in different ways.</p>' +
+      '<div>' + PAR + PERP + INTR + '</div>' +
+      '<div class="callout">The small square where two lines cross means a <b>right angle</b>. Lines that cross at a right angle are <b>perpendicular</b>.</div>' +
+      '<div data-item="l1"></div><div data-item="l2"></div><div data-item="l3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Shape Scout</span></div><h2>Line of Symmetry</h2>' +
+      '<p>A <b>line of symmetry</b> splits a shape into two halves that match exactly. If you fold the shape on that line, the halves land right on top of each other.</p>' +
+      FO.draw([{ poly: [[40, 30], [160, 30], [160, 110], [40, 110]] }, { line: [100, 15, 100, 125], dash: true }], { label: 'Fold here: the halves match.', alt: 'A rectangle with a line of symmetry' }) +
+      '<div class="callout blue">Some shapes have <b>more than one</b> line of symmetry. Some shapes have <b>none</b>.</div>' +
+      '<div data-item="y1"></div><div data-item="y2"></div><div data-item="y3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Shape Scout</span></div><h2>Sort the Shapes</h2>' +
+      '<p>You can sort shapes by their <b>sides</b> and <b>angles</b>.</p>' +
+      '<div>' + FO.draw([{ poly: [[55, 25], [145, 25], [145, 115], [55, 115]] }], { label: '<b>Square</b>: 4 equal sides, 4 right angles', w: 150, alt: 'Square' }) +
+      FO.draw([{ poly: [[25, 40], [175, 40], [175, 100], [25, 100]] }], { label: '<b>Rectangle</b>: 4 right angles, 2 pairs of parallel sides', w: 150, alt: 'Rectangle' }) +
+      FO.draw([{ poly: [[100, 12], [165, 70], [100, 128], [35, 70]] }], { label: '<b>Rhombus</b>: 4 equal sides', w: 150, alt: 'Rhombus' }) +
+      FO.draw([{ poly: [[60, 35], [140, 35], [180, 105], [20, 105]] }], { label: '<b>Trapezoid</b>: exactly 1 pair of parallel sides', w: 150, alt: 'Trapezoid' }) + '</div>' +
+      '<div class="callout">Triangles can be sorted by their angles: a <b>right</b> triangle has one right angle, an <b>obtuse</b> triangle has one obtuse angle, and an <b>acute</b> triangle has three acute angles.</div>' +
+      '<div data-item="q1"></div><div data-item="q2"></div><div data-item="q3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Biography Pro</span></div><h2>A Life Story</h2>' +
+      '<p>A <b>biography</b> is the true story of a real person’s life, written by someone else. (<b>Bio</b> means life and <b>graph</b> means write.) If a person writes about their own life, it is an <b>autobiography</b>. Biographies usually tell events in <b>time order</b>, using dates as clues.</p>' +
+      BIO + '<div data-item="b1"></div><div data-item="b2"></div><div data-item="b3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Biography Pro</span></div><h2>Facts and Purpose</h2>' +
+      '<p>A good biography is built on <b>facts</b>: dates, places and events that can be checked. The author’s <b>purpose</b> is to inform readers about the person and show why the person matters.</p>' +
+      BIO + '<div data-item="f1"></div><div data-item="f2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Career Path</span></div><h2>Jobs and Careers</h2>' +
+      '<p>A <b>job</b> is work you do to earn money. A <b>career</b> is the kind of work you do over many years. The money you earn is your <b>income</b>. Football needs much more than players: coaches, doctors, builders, reporters, ticket sellers and more.</p>' +
+      '<div class="callout"><b>Hourly wage:</b> pay for each hour of work. $12 an hour for 3 hours = 12 × 3 = <b>$36</b>.</div>' +
+      '<div data-item="j1"></div><div data-item="j2"></div><div data-item="j3"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 17 in the Books</h2>' +
+      '<ul><li>Parallel lines never cross. Perpendicular lines cross at a right angle. Intersecting lines cross at one point.</li>' +
+      '<li>A line of symmetry splits a shape into two matching halves. A square has 4.</li>' +
+      '<li>Sort shapes by sides and angles: square, rectangle, rhombus, trapezoid; right, acute and obtuse triangles.</li>' +
+      '<li>A biography is a true life story written by someone else, usually in time order and built on facts.</li>' +
+      '<li>Jobs pay income. Hourly pay × hours = what you earn. Jobs that need more training often pay more.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice17.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L17', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

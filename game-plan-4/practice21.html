@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 21 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'num', a: 32, unit: 'ounces', q: 'A trophy weighs <b>2 pounds</b>. How many <b>ounces</b> is that?', hint: '1 pound = 16 ounces.', why: '2 × 16 = 32 ounces.' },
+    { s: 'Math', t: 'num', a: 110, unit: 'degrees', pre: FO.angle(110, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', hint: 'Start at 0 on the right and follow the scale to the red ray.', why: 'The red ray crosses at 110, so the angle is 110°. It is obtuse, so more than 90 makes sense.' },
+    { s: 'Math', t: 'num', a: 145, unit: 'degrees', q: 'A straight angle (180°) is split into two parts. One part is <b>35°</b>. What is the other part?', hint: 'Subtract: 180 − 35.', why: '180 − 35 = 145°.' },
+    { s: 'Math', t: 'mc', o: ['Trapezoid', 'Square', 'Rectangle', 'Rhombus'], a: 0, q: 'A float is shaped like a 4-sided shape with <b>exactly one pair</b> of parallel sides. What shape is it?', hint: 'Squares and rectangles have two pairs.', why: 'A 4-sided shape with exactly one pair of parallel sides is a trapezoid.' },
+    { s: 'Math', t: 'num', a: 21, unit: 'yards', q: 'The yards gained on five plays were <b>15, 30, 21, 9, 24</b>. What is the <b>range</b>?', hint: 'Greatest minus least.', why: 'The greatest is 30 and the least is 9. 30 − 9 = 21.' },
+    { s: 'Math', t: 'num', a: 34, q: 'Find the unknown: <b>n + 29 = 63</b>', hint: 'Subtract: 63 − 29.', why: '63 − 29 = 34, so n = 34.' },
+    { s: 'Math', t: 'num', a: 7, unit: 'vans', q: '<b>3 teams</b> of <b>17 players</b> ride to the parade in vans that hold <b>8</b>. How many vans are needed so everyone gets a ride?', hint: 'Step 1: 3 × 17. Step 2: divide by 8. What about the players left over?', why: 'Step 1: 3 × 17 = 51 players. Step 2: 51 ÷ 8 = 6 R3. The 3 extra players need a ride too, so 7 vans.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To inform', 'To persuade', 'To entertain'], a: 0, keep: true, q: 'What is the author’s purpose?', hint: 'Does it give facts about a real event?', why: 'The article gives facts about a real ceremony, so its purpose is to inform.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['It was the most exciting night ever.', 'The ceremony was held on Tuesday.', 'Each player got a ring.', 'The coach gave a speech.'], a: 0, q: 'Which sentence is an <b>opinion</b>?', hint: 'An opinion is what someone thinks.', why: '“The most exciting night ever” is what someone thinks, so it is an opinion. The others can be checked.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To let readers hear the coach’s own words', 'To give the date', 'To list the players', 'To describe the rings'], a: 0, q: 'Why does the article include a <b>quote</b> from the coach?', hint: 'A quote is someone’s exact words.', why: 'The quote lets readers hear exactly what the coach said.' },
+
+    { s: 'Money', t: 'num', a: 24, show: '$24', unit: 'dollars', q: 'Your stand brings in <b>$60</b>. Costs are <b>$36</b>. What is your profit?', hint: 'Profit = revenue − costs.', why: '$60 − $36 = $24.' },
+    { s: 'Money', t: 'mc', o: ['A credit card', 'A debit card', 'Cash', 'A donation'], a: 0, q: 'Which way to pay can cost <b>interest</b> if you don’t pay the bill in full?', hint: 'Which one borrows?', why: 'A credit card borrows money, so unpaid bills can cost interest.' },
+    { s: 'Money', t: 'mc', o: ['It could be a scam. Tell a trusted adult.', 'Send the money fast.', 'Share your password.', 'Keep it a secret.'], a: 0, q: 'A stranger messages: “Send $10 now and win a signed football!” What should you do?', hint: 'Look for red flags.', why: 'A stranger asking for money for a prize is a red flag. Tell a trusted adult.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 120, unit: 'minutes', q: 'The parade lasts <b>2 hours</b>. How many <b>minutes</b> is that?', hint: '1 hour = 60 minutes.', why: '2 × 60 = 120 minutes.' },
+    { s: 'Math', t: 'num', a: 40, unit: 'degrees', pre: FO.angle(40, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', hint: 'Start at 0 on the right and follow the scale to the red ray.', why: 'The red ray crosses at 40, so the angle is 40°. It is acute.' },
+    { s: 'Math', t: 'num', a: 15, unit: 'degrees', q: 'A right angle (90°) is split into two parts. One part is <b>75°</b>. What is the other part?', hint: 'Subtract: 90 − 75.', why: '90 − 75 = 15°.' },
+    { s: 'Math', t: 'mc', o: ['Perpendicular', 'Parallel', 'Intersecting, but not perpendicular'], a: 0, keep: true, q: 'Main Street crosses Oak Avenue at a <b>square corner</b>. How are the two streets related?', hint: 'A square corner is a right angle.', why: 'Lines that cross at a right angle are perpendicular.' },
+    { s: 'Math', t: 'num', a: 10, unit: 'floats', q: 'The number of floats in five parades was <b>8, 13, 10, 6, 11</b>. What is the <b>median</b>?', hint: 'Put the numbers in order first.', why: 'In order: 6, 8, 10, 11, 13. The middle is 10.' },
+    { s: 'Math', t: 'num', a: 8, q: 'Find the unknown: <b>9 × n = 72</b>', hint: 'Think 72 ÷ 9.', why: '72 ÷ 9 = 8, so n = 8.' },
+    { s: 'Math', t: 'num', a: 11, unit: 'tables', q: '<b>4 classes</b> of <b>21 students</b> come to the team picnic. Each table seats <b>8</b>. How many tables are needed so everyone has a seat?', hint: 'Step 1: 4 × 21. Step 2: divide by 8. What about the students left over?', why: 'Step 1: 4 × 21 = 84 students. Step 2: 84 ÷ 8 = 10 R4. The 4 extra students need seats too, so 11 tables.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To inform', 'To persuade', 'To entertain'], a: 0, keep: true, q: 'What is the author’s purpose?', hint: 'Does it give facts about a real event?', why: 'The article gives facts about the team’s visit, so its purpose is to inform.' },
+    { s: 'ELA', passage: 1, t: 'order', items: ['The players arrive at the hospital.', 'They hand out team hats.', 'They read stories to the kids.'], q: 'Put the events in order.', hint: 'Look for First, Then and Finally.', why: 'First the players arrived, then they handed out hats, and finally they read stories.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Giving time', 'Giving money', 'Borrowing', 'Selling'], a: 0, q: 'The players read stories to the kids. What kind of giving is this?', hint: 'They gave their own time.', why: 'Reading to the kids gives their time, which is volunteering.' },
+
+    { s: 'Money', t: 'num', a: 42, show: '$42', unit: 'dollars', q: 'You borrow <b>$40</b> and pay <b>$2</b> in interest. How much do you pay back?', hint: 'Add the loan and the interest.', why: '$40 + $2 = $42.' },
+    { s: 'Money', t: 'num', a: 39, show: '$39', unit: 'dollars', q: 'You have <b>$55</b> in your account. You use your <b>debit card</b> to buy a <b>$16</b> poster. How much is left?', hint: 'Subtract: $55 − $16.', why: '$55 − $16 = $39.' },
+    { s: 'Money', t: 'num', a: 65, show: '$65', unit: 'dollars', q: 'A parade worker earns <b>$13 an hour</b> for <b>5 hours</b>. How much does the worker earn?', hint: 'Multiply: 13 × 5.', why: '$13 × 5 = $65.' }
+  ];
+  var PA = '<div class="passage"><h4>Panthers Get Their Rings</h4><div class="by">A news article</div>' +
+    '<p><span class="pn">1</span>The Westfield Panthers held a ring ceremony on Tuesday. Each player got a championship ring.</p>' +
+    '<p><span class="pn">2</span>The coach gave a speech. “Every one of you earned this,” she said.</p>' +
+    '<p><span class="pn">3</span>It was the most exciting night ever.</p></div>';
+  var PB = '<div class="passage"><h4>Champions Visit the Children’s Hospital</h4><div class="by">A news article</div>' +
+    '<p><span class="pn">1</span>On Saturday, the Westfield Panthers visited the children’s hospital.</p>' +
+    '<p><span class="pn">2</span>First, the players arrived with boxes of team hats. Then they handed out a hat to every child. Finally, they read stories to the kids.</p>' +
+    '<p><span class="pn">3</span>“The kids were the real champions today,” one player said.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 21, title: 'Victory Parade', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w21win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

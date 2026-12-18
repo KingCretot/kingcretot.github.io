@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 17 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'mc', keep: true, o: ['Parallel', 'Perpendicular', 'Intersecting, but not perpendicular'], a: 1, pre: FO.draw([{ line: [100, 12, 100, 128], arrows: true }, { line: [20, 70, 180, 70], arrows: true }, { box: [100, 58, 12, 12] }], { alt: 'Two lines' }), q: 'How are these two lines related?', hint: 'What does the small square where they cross mean?', why: 'The lines cross at a right angle (the small square), so they are perpendicular.' },
+    { s: 'Math', t: 'mc', o: ['The two long edges of a ruler', 'The two hands of a clock at 3:00', 'The letter T', 'The letter X'], a: 0, q: 'Which pair of lines is <b>parallel</b>?', hint: 'Parallel lines never cross.', why: 'The two long edges of a ruler run side by side and never cross, so they are parallel. Clock hands at 3:00 and the letter T make square corners, and the letter X crosses.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['Yes', 'No'], a: 0, pre: FO.draw([{ poly: [[100, 12], [165, 70], [100, 128], [35, 70]] }, { line: [100, 4, 100, 136], dash: true }], { alt: 'A diamond shape with a dashed line' }), q: 'Is the <b>dashed line</b> a line of symmetry?', hint: 'Fold the shape on the dashed line in your mind. Do the halves match?', why: 'The left and right halves are mirror images, so they match when folded. Yes, it is a line of symmetry.' },
+    { s: 'Math', t: 'num', a: 2, unit: 'lines', pre: FO.draw([{ poly: [[25, 40], [175, 40], [175, 100], [25, 100]] }], { alt: 'A rectangle' }), q: 'How many lines of symmetry does this <b>rectangle</b> have?', hint: 'Try folding up and down, then side to side. Do corner-to-corner folds work for a long rectangle?', why: 'A rectangle that is not a square has 2 lines of symmetry: straight up and down through the middle, and straight across the middle. Corner-to-corner folds do not match.' },
+    { s: 'Math', t: 'mc', o: ['Square', 'Trapezoid', 'Triangle', 'Rhombus with no right angles'], a: 0, q: 'Which shape has <b>4 equal sides</b> and <b>4 right angles</b>?', hint: 'Think of a shape with four square corners and sides that are all the same length.', why: 'A square has 4 equal sides and 4 right angles. A rhombus has 4 equal sides, but it does not always have right angles.' },
+    { s: 'Math', t: 'mc', o: ['Obtuse triangle', 'Right triangle', 'Acute triangle', 'Rectangle'], a: 0, pre: FO.draw([{ poly: [[60, 115], [185, 115], [15, 35]] }], { alt: 'A triangle' }), q: 'One angle of this triangle is <b>wider than a square corner</b>. What kind of triangle is it?', hint: 'An angle wider than 90° is obtuse.', why: 'A triangle with one obtuse angle is an obtuse triangle.' },
+    { s: 'Math', t: 'mc', o: ['Trapezoid', 'Rectangle', 'Square', 'Triangle'], a: 0, q: 'A shape has <b>4 sides</b> and <b>exactly one pair</b> of parallel sides. What is it?', hint: 'Squares and rectangles have two pairs of parallel sides.', why: 'A 4-sided shape with exactly one pair of parallel sides is a trapezoid.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['It is the true story of Jackie Robinson’s life, written by someone else.', 'Jackie Robinson wrote it about himself.', 'It is a made-up story about a baseball player.', 'It is a play with stage directions.'], a: 0, q: 'Why is this text a <b>biography</b>?', hint: 'Who is it about, and who wrote it?', why: 'It tells the true story of Jackie Robinson’s life, written by someone else. If he had written it about himself, it would be an autobiography.' },
+    { s: 'ELA', passage: 1, t: 'order', items: ['Robinson plays four sports at UCLA.', 'He plays his first game for the Brooklyn Dodgers.', 'He is chosen for the Baseball Hall of Fame.', 'Every team retires the number 42.'], q: 'Put these events in the order they happened.', hint: 'Use the dates in the biography.', why: 'First UCLA (paragraph 1), then 1947 with the Dodgers, then the Hall of Fame in 1962, then number 42 retired in 1997.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['He was the first Black player in modern major league baseball.', 'He was the tallest player in baseball.', 'He invented the game of baseball.', 'He never played any sport but baseball.'], a: 0, q: 'Why is Jackie Robinson <b>remembered</b>?', hint: 'Reread paragraph 2.', why: 'In 1947, he became the first Black player in modern major league baseball, which opened the door for many others. Paragraph 1 says he played four sports, so “only baseball” is wrong.' },
+
+    { s: 'Money', t: 'num', a: 60, show: '$60', unit: 'dollars', q: 'A ticket seller earns <b>$12 an hour</b> and works <b>5 hours</b> on game day. How much does she earn?', hint: 'Multiply: 12 × 5.', why: '$12 × 5 = $60. Her income for the day is $60.' },
+    { s: 'Money', t: 'mc', o: ['Income', 'Interest', 'A loan', 'A donation'], a: 0, q: 'What is the money you earn from working called?', hint: 'It is the money that comes in.', why: 'Money you earn from work is called income.' },
+    { s: 'Money', t: 'mc', o: ['A team trainer', 'A sports reporter', 'A ticket seller', 'A game announcer'], a: 0, q: 'Which game-day job needs training in how to care for <b>injuries</b>?', hint: 'Who helps a player who gets hurt?', why: 'A team trainer is trained to care for injuries and help players stay healthy.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', keep: true, o: ['Parallel', 'Perpendicular', 'Intersecting, but not perpendicular'], a: 0, pre: FO.draw([{ line: [20, 45, 180, 45], arrows: true }, { line: [20, 95, 180, 95], arrows: true }], { alt: 'Two lines' }), q: 'How are these two lines related?', hint: 'Will they ever cross?', why: 'The lines run side by side, the same distance apart, and never cross, so they are parallel.' },
+    { s: 'Math', t: 'mc', o: ['The edges where a wall meets the floor', 'Two lane lines on a straight part of a track', 'The rails of a ladder', 'The top and bottom of a page'], a: 0, q: 'Which pair of lines is <b>perpendicular</b>?', hint: 'Perpendicular lines cross at a square corner.', why: 'The edge of a wall and the floor meet at a square corner, so those lines are perpendicular. Lane lines, ladder rails and the top and bottom of a page are parallel.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['No', 'Yes'], a: 0, pre: FO.draw([{ poly: [[30, 115], [30, 25], [170, 115]] }, { line: [100, 10, 100, 130], dash: true }], { alt: 'A right triangle with a dashed line' }), q: 'Is the <b>dashed line</b> a line of symmetry for this triangle?', hint: 'Fold on the dashed line in your mind. Would the left part land on the right part?', why: 'The left part is tall and the right part is a thin point, so they do not match. No, it is not a line of symmetry.' },
+    { s: 'Math', t: 'num', a: 4, unit: 'lines', q: 'How many lines of symmetry does a <b>square</b> have?', hint: 'Count up and down, side to side and both corner-to-corner folds.', why: 'A square has 4 lines of symmetry: up and down, side to side, and 2 from corner to corner.' },
+    { s: 'Math', t: 'mc', o: ['Rectangle', 'Trapezoid', 'Rhombus with no right angles', 'Triangle'], a: 0, q: 'Which shape <b>always</b> has <b>4 right angles</b> and <b>2 pairs of parallel sides</b>, but its sides do not have to be all equal?', hint: 'Think about the shape of a football field.', why: 'A rectangle has 4 right angles and 2 pairs of parallel sides. Its long sides and short sides can be different lengths, like a football field.' },
+    { s: 'Math', t: 'mc', o: ['Right triangle', 'Obtuse triangle', 'Acute triangle', 'Square'], a: 0, q: 'A triangle has <b>one square corner</b>. What kind of triangle is it?', hint: 'A square corner is a right angle.', why: 'A triangle with one right angle is a right triangle.' },
+    { s: 'Math', t: 'mc', o: ['Acute triangle', 'Right triangle', 'Obtuse triangle', 'Trapezoid'], a: 0, pre: FO.draw([{ poly: [[100, 18], [165, 120], [35, 120]] }], { alt: 'A triangle' }), q: 'All three angles of this triangle are <b>less than 90°</b>. What kind of triangle is it?', hint: 'Angles less than 90° are acute.', why: 'A triangle with three acute angles is an acute triangle.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['She had polio and wore a brace on her leg.', 'She was the fastest runner in her town.', 'She lived in Rome.', 'She won three gold medals.'], a: 0, q: 'In paragraph 1, what <b>problem</b> did Wilma Rudolph face as a child?', hint: 'Reread paragraph 1.', why: 'Paragraph 1 says she had polio and wore a metal brace on her leg. Winning gold medals came much later.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['1960', '1940', '1956', '1952'], a: 0, q: 'In what year did Wilma Rudolph win <b>three gold medals</b>?', hint: 'Look for the year in paragraph 3.', why: 'Paragraph 3 says she won three gold medals at the 1960 Olympic Games in Rome. 1940 is the year she was born.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To tell the true story of Wilma Rudolph’s life and why she is remembered', 'To convince readers to buy running shoes', 'To explain how to run a race', 'To tell a made-up story about a runner'], a: 0, q: 'What is the author’s <b>main purpose</b>?', hint: 'What is every paragraph about?', why: 'Every paragraph tells a part of Wilma Rudolph’s real life, so the author’s purpose is to inform readers about her life.' },
+
+    { s: 'Money', t: 'num', a: 90, show: '$90', unit: 'dollars', q: 'A stadium painter earns <b>$18 an hour</b> and works <b>5 hours</b>. How much does the painter earn?', hint: 'Multiply: 18 × 5.', why: '$18 × 5 = $90.' },
+    { s: 'Money', t: 'mc', o: ['A career', 'A loan', 'A donation', 'A budget'], a: 0, q: 'The kind of work a person does for many years is called a ___.', hint: 'It is bigger than a single job.', why: 'A career is the kind of work you do over many years, like being a coach or a nurse.' },
+    { s: 'Money', t: 'mc', o: ['A sports reporter', 'A groundskeeper', 'A ticket seller', 'A team bus driver'], a: 0, q: 'Which job uses <b>writing</b> the most?', hint: 'Who writes stories about the game?', why: 'A sports reporter writes stories about games, so writing is the skill used most.' }
+  ];
+  var PA = '<div class="passage"><h4>Jackie Robinson: Number 42</h4><div class="by">A biography</div>' +
+    '<p><span class="pn">1</span>Jackie Robinson was born in 1919 in Georgia and grew up in California. At UCLA, he was a star in four sports: baseball, basketball, football and track.</p>' +
+    '<p><span class="pn">2</span>In 1947, Robinson played his first game for the Brooklyn Dodgers. He became the first Black player in modern major league baseball. Some fans and players treated him badly, but he stayed calm and kept playing hard. That year, he was named Rookie of the Year.</p>' +
+    '<p><span class="pn">3</span>In 1962, Robinson was chosen for the Baseball Hall of Fame. In 1997, every major league team retired his number, 42. Today, on Jackie Robinson Day, every player wears 42 to honor him.</p></div>';
+  var PB = '<div class="passage"><h4>Wilma Rudolph: Born to Run</h4><div class="by">A biography</div>' +
+    '<p><span class="pn">1</span>Wilma Rudolph was born in 1940 in Tennessee. As a young child, she had a sickness called polio, and she wore a metal brace on her leg. Doctors were not sure she would ever walk well.</p>' +
+    '<p><span class="pn">2</span>Wilma worked hard to get stronger. By the time she was 12, she could walk without the brace. In high school, she became a star in basketball and track.</p>' +
+    '<p><span class="pn">3</span>At the 1960 Olympic Games in Rome, Italy, Wilma Rudolph won three gold medals in running. She was the first American woman to win three gold medals in track and field at one Olympics. People called her the fastest woman in the world.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 17, title: 'Divisional Round', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w17win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

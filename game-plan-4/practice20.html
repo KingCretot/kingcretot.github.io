@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 20 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'num', a: 29, unit: 'towels', q: 'The team has <b>5 stacks</b> of <b>9 towels</b>. The players use <b>16</b>. How many towels are left?', hint: 'Step 1: 5 × 9. Step 2: subtract 16.', why: 'Step 1: 5 × 9 = 45. Step 2: 45 − 16 = 29 towels left.' },
+    { s: 'Math', t: 'num', a: 68, show: '$68', unit: 'dollars', q: 'Coach buys <b>6 footballs</b> for <b>$8 each</b> and a pump for <b>$20</b>. How much does Coach spend in all?', hint: 'Step 1: 6 × $8. Step 2: add $20.', why: 'Step 1: 6 × $8 = $48. Step 2: $48 + $20 = $68.' },
+    { s: 'Math', t: 'num', a: 7, unit: 'tables', q: '<b>45 fans</b> come to a team dinner. Each table seats <b>7</b>. How many tables are needed so <b>everyone</b> has a seat?', hint: 'Divide 45 by 7. What about the fans left over?', why: '45 ÷ 7 = 6 R3. The 3 extra fans need a seat too, so you need 7 tables.' },
+    { s: 'Math', t: 'mc', o: ['6 each, with 2 left over', '7 each, with 0 left over', '6 each, with 0 left over', '5 each, with 8 left over'], a: 0, q: '<b>38 stickers</b> are shared equally by <b>6 players</b>. How many does each get, and how many are left over?', hint: '6 × 6 = 36. How many are left after 36?', why: '6 × 6 = 36, and 38 − 36 = 2. Each player gets 6 stickers, and 2 are left over.' },
+    { s: 'Math', t: 'mc', o: ['About 900', 'About 800', 'About 90', 'About 9,000'], a: 0, q: 'About how much is <b>602 + 289</b>? Round to the nearest hundred.', hint: '602 is about 600, and 289 is about 300.', why: '600 + 300 = 900. The exact answer is 891, which is close to 900.' },
+    { s: 'Math', t: 'num', a: 1428, unit: 'fans', q: '<b>5,102</b> fans came to the semifinal. <b>3,674</b> fans came to the quarterfinal. How many <b>more</b> fans came to the semifinal?', hint: 'Subtract: 5,102 − 3,674.', why: '5,102 − 3,674 = 1,428. Check: 3,674 + 1,428 = 5,102.' },
+    { s: 'Math', t: 'num', a: 52, show: '$52', unit: 'dollars', q: 'The team sells <b>12 pennants</b> for <b>$6 each</b>. The pennants cost <b>$20</b> to make. How much money is left after paying for them?', hint: 'Step 1: 12 × $6. Step 2: subtract $20.', why: 'Step 1: 12 × $6 = $72. Step 2: $72 − $20 = $52.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Halftime shows', 'How to buy tickets', 'Football rules', 'Team uniforms'], a: 0, q: 'What <b>topic</b> do both passages share?', hint: 'What is each passage mostly about?', why: 'Both passages are about halftime shows. Passage 1 gives facts, and Passage 2 tells a story about performing in one.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Marching bands practice for many weeks.', 'The drum was heavy.', 'The crowd cheered.', 'The band played on the field.'], a: 0, q: 'Which detail is in <b>Passage 1 only</b>?', hint: 'Check each detail. Is it in Passage 2 too?', why: 'Only Passage 1 says marching bands practice for many weeks. Both passages mention the crowd cheering and the band on the field.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Passage 1 informs with facts. Passage 2 tells one person’s experience.', 'Both are made-up stories.', 'Both only give facts.', 'Passage 1 tells a story. Passage 2 gives facts.'], a: 0, q: 'How are the passages <b>different</b>?', hint: 'Which one uses “I”?', why: 'Passage 1 gives facts about halftime shows. Passage 2 is told by a drummer using “I,” sharing what it felt like.' },
+
+    { s: 'Money', t: 'mc', o: ['It is a scam: you never entered, and it asks for money.', 'It is a great deal.', 'It is safe because it says FREE.', 'It is from your coach.'], a: 0, q: 'A text says: “<b>FREE game tickets! Just send $20 in gift cards.</b>” What is it?', hint: 'Real free things don’t cost money, and gift cards are a red flag.', why: 'You didn’t enter a contest, and “free” tickets that cost $20 in gift cards are a trick. It is a scam.' },
+    { s: 'Money', t: 'mc', o: ['Tell a trusted adult and don’t reply.', 'Send the code right away.', 'Keep it a secret.', 'Call the number back and give your password.'], a: 0, q: 'Someone online asks for the <b>secret code</b> sent to your parent’s phone. What should you do?', hint: 'Codes and passwords are private.', why: 'Never share codes or passwords. Don’t reply, and tell a trusted adult right away.' },
+    { s: 'Money', t: 'mc', o: ['“Hurry! You have only 2 minutes to claim your prize!”', '“Practice is at 4:00 on Tuesday.”', '“The game starts at noon.”', '“Bring a water bottle.”'], a: 0, q: 'Which message has a <b>red flag</b>?', hint: 'Scammers try to rush you.', why: 'Rushing you to “claim your prize” in 2 minutes is a red flag. The others are normal team messages.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 38, unit: 'cones', q: 'The team has <b>6 bags</b> of <b>8 cones</b>. <b>10</b> cones are lost. How many cones are left?', hint: 'Step 1: 6 × 8. Step 2: subtract 10.', why: 'Step 1: 6 × 8 = 48. Step 2: 48 − 10 = 38 cones.' },
+    { s: 'Math', t: 'num', a: 63, show: '$63', unit: 'dollars', q: 'A fan buys <b>3 jerseys</b> for <b>$15 each</b> and a hat for <b>$18</b>. How much does the fan spend?', hint: 'Step 1: 3 × $15. Step 2: add $18.', why: 'Step 1: 3 × $15 = $45. Step 2: $45 + $18 = $63.' },
+    { s: 'Math', t: 'num', a: 9, unit: 'boxes', q: '<b>50 trophies</b> are packed in boxes. Each box holds <b>6</b>. How many boxes are needed to pack <b>all</b> the trophies?', hint: 'Divide 50 by 6. What about the trophies left over?', why: '50 ÷ 6 = 8 R2. The 2 extra trophies need a box too, so you need 9 boxes.' },
+    { s: 'Math', t: 'mc', o: ['7 each, with 4 left over', '8 each, with 0 left over', '7 each, with 0 left over', '6 each, with 11 left over'], a: 0, q: '<b>53 granola bars</b> are shared equally by <b>7 players</b>. How many does each get, and how many are left over?', hint: '7 × 7 = 49. How many are left after 49?', why: '7 × 7 = 49, and 53 − 49 = 4. Each player gets 7 bars, and 4 are left over.' },
+    { s: 'Math', t: 'mc', o: ['About 500', 'About 400', 'About 50', 'About 5,000'], a: 0, q: 'About how much is <b>812 − 297</b>? Round to the nearest hundred.', hint: '812 is about 800, and 297 is about 300.', why: '800 − 300 = 500. The exact answer is 515, which is close to 500.' },
+    { s: 'Math', t: 'num', a: 7175, unit: 'fans', q: '<b>3,486</b> fans sat on the home side and <b>3,689</b> sat on the visitor side. How many fans came in all?', hint: 'Add: 3,486 + 3,689.', why: '3,486 + 3,689 = 7,175 fans.' },
+    { s: 'Math', t: 'num', a: 99, show: '$99', unit: 'dollars', q: 'The team sells <b>15 hats</b> for <b>$9 each</b>. The hats cost <b>$36</b> to make. How much money is left after paying for them?', hint: 'Step 1: 15 × $9. Step 2: subtract $36.', why: 'Step 1: 15 × $9 = $135. Step 2: $135 − $36 = $99.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Football helmets', 'Soccer balls', 'Team mascots', 'Stadium food'], a: 0, q: 'What <b>topic</b> do both passages share?', hint: 'What is each passage mostly about?', why: 'Both passages are about football helmets. Passage 1 gives facts, and Passage 2 tells a story about a new helmet.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Helmets have padding inside to protect the head.', 'Leo’s helmet was too big.', 'Leo’s dad helped him.', 'Leo felt nervous.'], a: 0, q: 'Which detail is in <b>both</b> passages?', hint: 'Passage 1 tells it, and Passage 2 shows it.', why: 'Passage 1 says helmets have padding to protect the head, and in Passage 2 the coach adds padding so Leo’s helmet fits. The other details are only in Passage 2.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Passage 1 informs with facts. Passage 2 tells a story about one boy.', 'Both are made-up stories.', 'Both only give facts.', 'Passage 2 gives facts. Passage 1 tells a story.'], a: 0, q: 'How are the passages <b>different</b>?', hint: 'Which one has a character?', why: 'Passage 1 is an article with facts about helmets. Passage 2 is a story about Leo and his helmet.' },
+
+    { s: 'Money', t: 'mc', o: ['It is a scam: real winners don’t pay to get a prize.', 'It is a real prize.', 'It is safe because it has a picture of a trophy.', 'It is a gift from your school.'], a: 0, q: 'An email says: “<b>You won a signed jersey! Pay $15 to unlock it.</b>” You never entered a contest. What is it?', hint: 'Did you enter? Should a prize cost money?', why: 'You never entered, and real prizes don’t make you pay to get them. It is a scam.' },
+    { s: 'Money', t: 'mc', o: ['Passwords and card numbers', 'Your favorite team', 'Your favorite color', 'The name of a sport'], a: 0, q: 'What should you <b>never</b> share with someone you don’t know online?', hint: 'Think about private information.', why: 'Passwords and card numbers are private. Sharing them can let someone steal money.' },
+    { s: 'Money', t: 'mc', o: ['Stop, don’t click, and tell a trusted adult.', 'Click the link to see what happens.', 'Reply with your address.', 'Send it to your friends.'], a: 0, q: 'What are the <b>three steps</b> when something looks like a scam?', hint: 'The lesson gave three words.', why: 'Stop, don’t click any links or reply, and tell a trusted adult.' }
+  ];
+  var PA = '<div class="passage"><h4>Passage 1: The Halftime Show</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>At many football games, a marching band performs at halftime. Marching bands practice for many weeks to learn their music and their steps on the field.</p>' +
+    '<p><span class="pn">2</span>The band plays on the field while the teams rest. The music and the shapes the band makes on the field get the crowd cheering.</p></div>' +
+    '<div class="passage"><h4>Passage 2: My First Halftime</h4><div class="by">A story</div>' +
+    '<p><span class="pn">1</span>My drum was so heavy that my shoulders ached before we even marched onto the field. But when the band played the first note, I forgot all about it.</p>' +
+    '<p><span class="pn">2</span>We made the shape of a giant star, and the whole crowd cheered. I have never felt so proud.</p></div>';
+  var PB = '<div class="passage"><h4>Passage 1: How Helmets Protect Players</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Football helmets have a hard outer shell and padding inside to protect the head. A helmet must fit well to do its job.</p>' +
+    '<p><span class="pn">2</span>Coaches check each player’s helmet before games to make sure it fits snugly.</p></div>' +
+    '<div class="passage"><h4>Passage 2: Leo’s New Helmet</h4><div class="by">A story</div>' +
+    '<p><span class="pn">1</span>Leo’s new helmet wobbled every time he turned his head. He felt nervous. What if it slipped during a play?</p>' +
+    '<p><span class="pn">2</span>His coach added thicker padding inside, and his dad helped him buckle the strap. Now the helmet fit snugly, and Leo grinned as he jogged onto the field.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 20, title: 'The Big Game', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w20win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

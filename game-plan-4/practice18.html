@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 18 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var LPA = FO.lineplot(['2', '2 ½', '3', '3 ½', '4'], [1, 2, 5, 3, 1], { title: 'Minutes Each Player Ran in the Warm-Up', unit: 'minutes' });
+  var LPB = FO.lineplot(['1/8', '2/8', '3/8', '4/8', '5/8'], [2, 1, 4, 2, 1], { title: 'Rain at Each Practice', unit: 'inches of rain' });
+  var A = [
+    { s: 'Math', t: 'mc', o: ['3 minutes', '2 minutes', '3 ½ minutes', '4 minutes'], a: 0, pre: LPA, q: 'What is the <b>mode</b> of this data?', hint: 'Find the tallest stack of X marks.', why: '3 minutes has 5 X marks, the most, so the mode is 3 minutes.' },
+    { s: 'Math', t: 'num', a: 12, unit: 'players', pre: LPA, q: 'How many players are shown in all?', hint: 'Add all the X marks: 1 + 2 + 5 + 3 + 1.', why: '1 + 2 + 5 + 3 + 1 = 12 players.' },
+    { s: 'Math', t: 'mc', o: ['2 minutes', '4 minutes', '6 minutes', '1 ½ minutes'], a: 0, pre: LPA, q: 'What is the <b>range</b> of this data?', hint: 'Greatest value minus least value: 4 − 2.', why: 'The greatest is 4 and the least is 2, so the range is 4 − 2 = 2 minutes.' },
+    { s: 'Math', t: 'num', a: 4, unit: 'players', pre: LPA, q: 'How many players ran <b>more than 3 minutes</b>?', hint: 'More than 3 means 3 ½ and 4. Players at exactly 3 do not count.', why: '3 ½ has 3 players and 4 has 1 player, so 3 + 1 = 4 players ran more than 3 minutes.' },
+    { s: 'Math', t: 'num', a: 21, unit: 'points', q: 'The Tigers scored these points in 5 games: <b>14, 28, 35, 10, 21</b>. What is the <b>median</b>?', hint: 'Put them in order first. Then find the middle number.', why: 'In order: 10, 14, 21, 28, 35. The middle number is 21, so the median is 21 points. If you got 35, you took the middle before putting them in order.' },
+    { s: 'Math', t: 'num', a: 25, unit: 'points', q: 'Use the same data: <b>14, 28, 35, 10, 21</b>. What is the <b>range</b>?', hint: 'Greatest minus least.', why: 'The greatest is 35 and the least is 10. 35 − 10 = 25.' },
+    { s: 'Math', t: 'num', a: 7, unit: 'catches', q: 'A receiver made these catches in 6 games: <b>5, 7, 3, 7, 9, 4</b>. What is the <b>mode</b>?', hint: 'Which number shows up more than once?', why: '7 shows up twice, and the other numbers show up once, so the mode is 7.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To persuade', 'To inform', 'To entertain'], a: 0, keep: true, q: 'What is the author’s purpose in <b>Text 1</b>?', hint: 'Does the text tell you to do something?', why: 'Text 1 says you should try out and “don’t miss your chance,” so it is trying to get you to act. Its purpose is to persuade.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To inform', 'To persuade', 'To entertain'], a: 0, keep: true, q: 'What is the author’s purpose in <b>Text 2</b>?', hint: 'Does it give facts, try to sell something, or tell a story?', why: 'Text 2 gives facts about how a football is made, so its purpose is to inform.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['A goat eats the coach’s playbook, and the team has to make up new plays.', 'Pro footballs are made of leather.', 'Tryouts are on Monday.', 'There are 11 players on each side.'], a: 0, q: 'Text 3 was written to <b>entertain</b>. Which detail is the best clue?', hint: 'Which one is a silly, made-up event?', why: 'A goat eating the playbook is a funny made-up event, a clue that the author wants to entertain. The other details are facts.' },
+
+    { s: 'Money', t: 'num', a: 50, show: '$50', unit: 'dollars', q: 'Your popcorn stand sells <b>25 bags</b> for <b>$2 each</b>. What is your <b>revenue</b>?', hint: 'Multiply: 25 × $2.', why: '25 × $2 = $50 of revenue.' },
+    { s: 'Money', t: 'num', a: 32, show: '$32', unit: 'dollars', q: 'Your revenue is <b>$50</b> and your costs are <b>$18</b>. What is your <b>profit</b>?', hint: 'Profit = revenue − costs.', why: '$50 − $18 = $32 profit.' },
+    { s: 'Money', t: 'mc', o: ['Buying popcorn kernels', 'Selling a bag of popcorn', 'A customer paying $2', 'Revenue from the game'], a: 0, q: 'Which of these is a <b>cost</b> for your popcorn stand?', hint: 'A cost is money going out.', why: 'Buying popcorn kernels is money going out, so it is a cost. Selling popcorn brings money in.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['3/8 inch', '1/8 inch', '4/8 inch', '5/8 inch'], a: 0, pre: LPB, q: 'What is the <b>mode</b> of this data?', hint: 'Find the tallest stack of X marks.', why: '3/8 has 4 X marks, the most, so the mode is 3/8 inch.' },
+    { s: 'Math', t: 'num', a: 10, unit: 'practices', pre: LPB, q: 'Each X stands for one practice. How many practices are shown in all?', hint: 'Add the X marks: 2 + 1 + 4 + 2 + 1.', why: '2 + 1 + 4 + 2 + 1 = 10 practices.' },
+    { s: 'Math', t: 'mc', o: ['4/8 inch', '6/8 inch', '5/8 inch', '1/8 inch'], a: 0, pre: LPB, q: 'What is the <b>range</b> of this data?', hint: 'Greatest minus least: 5/8 − 1/8.', why: '5/8 − 1/8 = 4/8, so the range is 4/8 inch (which is also ½ inch). 6/8 adds instead of subtracting.' },
+    { s: 'Math', t: 'num', a: 3, unit: 'practices', pre: LPB, q: 'How many practices had <b>more than 3/8 inch</b> of rain?', hint: 'More than 3/8 means 4/8 and 5/8.', why: '4/8 has 2 practices and 5/8 has 1 practice, so 2 + 1 = 3 practices had more than 3/8 inch of rain.' },
+    { s: 'Math', t: 'num', a: 40, unit: 'yards', q: 'A punter kicked these distances: <b>38, 45, 52, 40, 36</b>. What is the <b>median</b>?', hint: 'Put them in order first, then find the middle.', why: 'In order: 36, 38, 40, 45, 52. The middle is 40, so the median is 40 yards. If you got 52, you took the middle number before putting them in order.' },
+    { s: 'Math', t: 'num', a: 16, unit: 'yards', q: 'Use the same data: <b>38, 45, 52, 40, 36</b>. What is the <b>range</b>?', hint: 'Greatest minus least.', why: 'The greatest is 52 and the least is 36. 52 − 36 = 16 yards.' },
+    { s: 'Math', t: 'num', a: 3, unit: 'sacks', q: 'A linebacker made these sacks in 7 games: <b>1, 3, 0, 3, 2, 3, 1</b>. What is the <b>mode</b>?', hint: 'Which number shows up the most?', why: '3 shows up three times, more than any other number, so the mode is 3.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To inform', 'To persuade', 'To entertain'], a: 0, keep: true, q: 'What is the author’s purpose in <b>Text 1</b>?', hint: 'Does it give facts, try to sell something, or tell a story?', why: 'Text 1 gives facts about when the stadium opened and how many fans it holds, so its purpose is to inform.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['To entertain', 'To inform', 'To persuade'], a: 0, keep: true, q: 'What is the author’s purpose in <b>Text 2</b>?', hint: 'Is it a made-up story?', why: 'Text 2 is a funny made-up story about a football that wants to fly, so its purpose is to entertain.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['“Sign up today!”', '“Our camp”', '“This summer”', '“Kids”'], a: 0, q: 'Text 3 was written to <b>persuade</b>. Which words are the biggest clue?', hint: 'Which words tell the reader to do something?', why: '“Sign up today!” tells the reader to act, which shows the author wants to persuade.' },
+
+    { s: 'Money', t: 'num', a: 45, show: '$45', unit: 'dollars', q: 'Your water bottle stand sells <b>15 bottles</b> for <b>$3 each</b>. What is your <b>revenue</b>?', hint: 'Multiply: 15 × $3.', why: '15 × $3 = $45 of revenue.' },
+    { s: 'Money', t: 'num', a: 25, show: '$25', unit: 'dollars', q: 'Your revenue is <b>$45</b> and your costs are <b>$20</b>. What is your <b>profit</b>?', hint: 'Profit = revenue − costs.', why: '$45 − $20 = $25 profit.' },
+    { s: 'Money', t: 'mc', o: ['The business loses money.', 'The business makes a big profit.', 'Costs do not matter.', 'The profit is the same as the revenue.'], a: 0, q: 'A stand spends <b>$30</b> on supplies but only brings in <b>$22</b>. What happened?', hint: 'Compare the money out to the money in.', why: 'The stand spent $30 and only brought in $22, so it lost $8. When costs are bigger than revenue, a business loses money.' }
+  ];
+  var PA = '<div class="passage"><h4>Three Short Texts</h4>' +
+    '<p><span class="pn">1</span><b>Text 1:</b> You should try out for the flag football team! It is the best way to make new friends and get stronger. Tryouts are on Monday, so don’t miss your chance!</p>' +
+    '<p><span class="pn">2</span><b>Text 2:</b> Pro footballs are made of leather. A pro football has a set of laces that helps players grip the ball when they throw.</p>' +
+    '<p><span class="pn">3</span><b>Text 3:</b> On the morning of the big game, a goat wandered into the locker room and ate the coach’s playbook. The team had to make up brand-new plays, and somehow they won.</p></div>';
+  var PB = '<div class="passage"><h4>Three Short Texts</h4>' +
+    '<p><span class="pn">1</span><b>Text 1:</b> Riverside Stadium opened in 1998. It holds 20,000 fans and has a grass field.</p>' +
+    '<p><span class="pn">2</span><b>Text 2:</b> Fred the football did not want to be thrown. He wanted to fly on his own. So one night, he tied a balloon to his laces and floated over the goalposts.</p>' +
+    '<p><span class="pn">3</span><b>Text 3:</b> Our summer football camp is the most fun way to spend July. Kids learn new skills every day. Sign up today!</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 18, title: 'Conference Championship', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w18win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

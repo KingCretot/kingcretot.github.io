@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 15: Locker Room Build · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  function table(head, rows) {
+    var th = 'style="text-align:left;padding:6px 10px;border-bottom:2px solid #0A1F3D;font-size:15px"', td = 'style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px"';
+    return '<div style="max-width:360px;margin:6px 0 10px"><table style="width:100%;border-collapse:collapse;background:#FFFFFF">' +
+      '<tr>' + head.map(function (h) { return '<th ' + th + '>' + h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td ' + td + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+
+  var LETTER = '<div class="passage"><h4>Our Team Needs a New Locker Room</h4><div class="by">An opinion letter by Jordan, age 10</div>' +
+    '<p><span class="pn">1</span>Dear Principal Ruiz,</p>' +
+    '<p><span class="pn">2</span>I think our school should build a new locker room for the Panthers. The old one is too small, and it is not safe.</p>' +
+    '<p><span class="pn">3</span>First, there is not enough room. Our team has 30 players, but the locker room has only 18 lockers. Twelve players have to leave their bags on the floor, and people trip over them.</p>' +
+    '<p><span class="pn">4</span>Also, the old locker room has a leaky roof. When it rains, puddles form near the door. Last month, two players slipped and got hurt.</p>' +
+    '<p><span class="pn">5</span>Finally, a new locker room would make the team proud. Players would have a clean place to get ready, and visiting teams would see that our school cares about sports.</p>' +
+    '<p><span class="pn">6</span>For these reasons, a new locker room is the best choice for our team and our school. Please think about it at the next school board meeting.</p>' +
+    '<p><span class="pn">7</span>Sincerely, Jordan</p></div>';
+
+  var items = {
+    c1: { t: 'num', a: 48, unit: 'inches', q: 'A locker is <b>4 feet</b> tall. How many <b>inches</b> tall is it?', ph: 'Type the number', hint: '1 foot = 12 inches. Feet are bigger, so multiply: 4 × 12.', why: '4 × 12 = 48, so the locker is 48 inches tall. Going from a bigger unit (feet) to a smaller unit (inches), you multiply. If you got 16, you added 4 + 12.' },
+    c2: { t: 'num', a: 15, unit: 'feet', q: 'A bench is <b>5 yards</b> long. How many <b>feet</b> long is it?', ph: 'Type the number', hint: '1 yard = 3 feet. Multiply 5 × 3.', why: '5 × 3 = 15, so the bench is 15 feet long. Every yard is 3 feet, so 5 yards is 5 groups of 3.' },
+
+    w1: { t: 'num', a: 48, unit: 'ounces', q: 'A bag of new jerseys weighs <b>3 pounds</b>. How many <b>ounces</b> is that?', ph: 'Type the number', hint: '1 pound = 16 ounces. Multiply 3 × 16.', why: '3 × 16 = 48, so the bag weighs 48 ounces. Pounds are bigger than ounces, so you multiply.' },
+    w2: { t: 'mc', o: ['8 quarts', '2 quarts', '6 quarts', '12 quarts'], a: 0, q: 'The trainer fills a water cooler that holds <b>2 gallons</b>. How many <b>quarts</b> does it hold?', hint: '1 gallon = 4 quarts. How many quarts are in 2 gallons?', why: '2 × 4 = 8 quarts. 2 quarts is too small, because just 1 gallon is already 4 quarts.' },
+
+    h1: { t: 'num', a: 180, unit: 'minutes', q: 'The locker room crew works for <b>3 hours</b>. How many <b>minutes</b> is that?', ph: 'Type the number', hint: '1 hour = 60 minutes. Multiply 3 × 60.', why: '3 × 60 = 180, so the crew works 180 minutes. If you got 63, you added instead of multiplying.' },
+    h2: { t: 'mc', o: ['75 minutes', '115 minutes', '60 minutes', '90 minutes'], a: 0, q: 'Practice lasts <b>1 hour 15 minutes</b>. How many <b>minutes</b> is that in all?', hint: 'Change the 1 hour to minutes first. Then add the extra 15 minutes.', why: '1 hour = 60 minutes, and 60 + 15 = 75 minutes. 115 minutes treats the hour like 100 minutes, but an hour is only 60.' },
+
+    k1: { t: 'num', a: 400, unit: 'centimeters', q: 'A new mirror is <b>4 meters</b> wide. How many <b>centimeters</b> is that?', ph: 'Type the number', hint: '1 meter = 100 centimeters. Multiply 4 × 100.', why: '4 × 100 = 400, so the mirror is 400 centimeters wide. Metric units grow by tens, hundreds and thousands, so the zeros are your friend.' },
+    k2: { t: 'num', a: 6000, unit: 'grams', q: 'A box of weights has a mass of <b>6 kilograms</b>. How many <b>grams</b> is that?', ph: 'Type the number', hint: '1 kilogram = 1,000 grams. Multiply 6 × 1,000.', why: '6 × 1,000 = 6,000 grams. If you got 600, you multiplied by 100, but a kilogram is 1,000 grams.' },
+
+    p1: { t: 'mc', o: ['62 inches', '5 feet', 'They are the same length'], a: 0, keep: true, q: 'Which is <b>longer</b>: a shelf that is <b>5 feet</b> long or a shelf that is <b>62 inches</b> long?', hint: 'Change 5 feet to inches first: 5 × 12.', why: '5 feet = 5 × 12 = 60 inches. 62 inches is 2 inches more than 60, so the 62-inch shelf is longer. Change to the same unit before you compare.' },
+    p2: { t: 'num', a: 4, unit: 'players', q: 'A new bench is <b>2 yards</b> long. Each player needs <b>18 inches</b> of space. How many players fit on the bench?', ph: 'Type the number', hint: 'Change 2 yards to inches: 1 yard = 36 inches. Then divide by 18.', why: '2 yards = 2 × 36 = 72 inches. 72 ÷ 18 = 4, so 4 players fit. Change the yards to inches first, so both numbers use the same unit.', badge: 'convertpro' },
+
+    o1: { t: 'mc', o: ['I think our school should build a new locker room for the Panthers.', 'Our team has 30 players.', 'When it rains, puddles form near the door.', 'Sincerely, Jordan'], a: 0, q: 'Which sentence from the letter states Jordan’s <b>opinion</b>?', hint: 'An opinion tells what the writer thinks or believes. Look for words like I think.', why: '“I think our school should build a new locker room” tells what Jordan believes, so it is the opinion. The number of players is a fact that can be checked.' },
+    o2: { t: 'mc', o: ['There is not enough room for all the players.', 'Jordan is 10 years old.', 'The principal’s name is Ruiz.', 'The team is called the Panthers.'], a: 0, q: 'Which is one <b>reason</b> Jordan gives to support the opinion?', hint: 'A reason tells why the writer thinks the opinion is right. Look at paragraphs 3, 4 and 5.', why: 'Paragraph 3 says there is not enough room: 30 players but only 18 lockers. That is a reason. Jordan’s age and the team name do not explain why a new locker room is needed.' },
+    o3: { t: 'sort', bins: ['Fact (can be checked)', 'Opinion (what someone thinks)'], items: [['The locker room has 18 lockers.', 0], ['Two players slipped last month.', 0], ['The team has 30 players.', 0], ['A new locker room is the best choice.', 1], ['Visiting teams would be impressed.', 1], ['The old locker room is ugly.', 1]], q: 'Sort each sentence. Is it a <b>fact</b> or an <b>opinion</b>?', hint: 'A fact can be counted, measured or checked. An opinion is what someone thinks or feels.', why: 'You can count lockers, players and who slipped, so those are facts. “Best choice,” “would be impressed” and “ugly” are what someone thinks, so they are opinions.' },
+
+    l1: { t: 'mc', o: ['so', 'but', 'although', 'before'], a: 0, q: 'Choose the best <b>linking word</b>: “Players get thirsty during practice, ___ the team needs a water station.”', hint: 'The first part is a reason. The second part is what happens because of it.', why: '“So” links a reason to what happens because of it: players get thirsty, so the team needs water. “But” would show something opposite.' },
+    l2: { t: 'multi', o: ['First,', 'Also,', 'Finally,', 'Dear'], a: [0, 1, 2], q: 'Jordan uses <b>linking words</b> to start the reason paragraphs. Which <b>three</b> are they?', hint: 'Look at the first word of paragraphs 3, 4 and 5.', why: 'Paragraph 3 starts with First, paragraph 4 with Also, and paragraph 5 with Finally. Linking words help the reader follow each reason. Dear is the greeting, not a linking word.' },
+    l3: { t: 'mc', o: ['For these reasons, a new locker room is the best choice for our team and our school.', 'Our team has 30 players.', 'Last month, two players slipped and got hurt.', 'I like football.'], a: 0, q: 'A strong opinion piece ends with a <b>conclusion</b> that repeats the opinion. Which sentence is Jordan’s conclusion?', hint: 'Look near the end. Which sentence says the opinion again?', why: '“For these reasons, a new locker room is the best choice” sums up the reasons and repeats the opinion. The other sentences are details or have nothing to do with the opinion.', badge: 'opinionpro' },
+
+    b1: { t: 'mc', o: ['Someone who uses money now and promises to pay it back later', 'Someone who gives money away for free', 'Someone who saves money in a bank', 'Someone who sells things at a store'], a: 0, q: 'What is a <b>borrower</b>?', hint: 'To borrow means to use something that belongs to someone else, then give it back.', why: 'A borrower uses money now and promises to pay it back later. The person who lends the money is called the lender. Giving money away is a gift, not a loan.' },
+    b2: { t: 'num', a: 4, unit: 'weeks', q: 'You borrow <b>$12</b> from your sister to buy a ball. You pay her back <b>$3 every week</b>. How many weeks until you have paid it all back?', ph: 'Type the number', hint: 'How many groups of $3 make $12? Find 12 ÷ 3.', why: '12 ÷ 3 = 4, so it takes 4 weeks. Check: $3 + $3 + $3 + $3 = $12.' },
+    b3: { t: 'mc', o: ['People will trust you and be willing to lend to you again.', 'You never have to pay the rest.', 'The lender has to give you more money.', 'It does not matter when you pay back.'], a: 0, q: 'Why is it important to pay back a loan <b>on time</b>?', hint: 'Think about how the lender feels when you keep your promise.', why: 'When you pay back on time, you keep your promise, and people learn they can trust you. If you pay late, they may not lend to you again.' },
+
+    i1: { t: 'num', a: 22, show: '$22', unit: 'dollars', q: 'Coach borrows <b>$20</b> for new cones. The lender charges <b>$2</b> extra for borrowing. How much must Coach pay back in all?', ph: 'Type the amount', hint: 'Add the amount borrowed and the extra charge: $20 + $2.', why: '$20 + $2 = $22. The extra $2 is called interest. It is the cost of borrowing money.' },
+    i2: { t: 'mc', o: ['Lender A', 'Lender B', 'They cost the same'], a: 0, keep: true, pre: table(['Lender', 'You borrow', 'You pay back'], [['Lender A', '$30', '$33'], ['Lender B', '$30', '$36']]), q: 'You want to borrow <b>$30</b>. Which lender costs <b>less</b> to borrow from?', hint: 'Find the extra cost for each one: what you pay back minus what you borrow.', why: 'Lender A costs $33 − $30 = $3 extra. Lender B costs $36 − $30 = $6 extra. Lender A costs less.' },
+    i3: { t: 'mc', o: ['Your only pair of cleats tore before the big game, and you will get paid on Friday.', 'You want a third video game this month.', 'Your friend has a cool hat, so you want one too.', 'You want candy every day this week.'], a: 0, q: 'When is borrowing money the <b>wisest</b> choice?', hint: 'Is it a need or a want? Do you have a plan to pay it back?', why: 'Torn cleats before a game is a real need, and you will have money on Friday to pay it back. The other choices are wants, and borrowing for wants can leave you owing money you did not need to spend.', badge: 'payback' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 15 · Locker Room Build</div><h2>Locker Room Build</h2>' +
+      '<p>Your team is building a brand-new locker room. A smart GM measures everything twice, writes a strong letter to get it approved and knows how to borrow money the right way.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Conversion Pro.</b> Change feet to inches, pounds to ounces, hours to minutes and more.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Opinion Writer.</b> State an opinion, back it up with reasons and wrap it up.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Pay It Back.</b> Learn how borrowing works and why paying back matters.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Conversion Pro</span></div><h2>Big Unit to Small Unit</h2>' +
+      '<p>To change a <b>bigger</b> unit into a <b>smaller</b> unit, <b>multiply</b>. You need more of the small unit to cover the same length.</p>' +
+      table(['Length', 'Equals'], [['1 foot (ft)', '12 inches (in)'], ['1 yard (yd)', '3 feet = 36 inches']]) +
+      '<div class="callout"><b>2 feet = how many inches?</b> Each foot is 12 inches, so 2 × 12 = <b>24 inches</b>.</div>' +
+      '<div data-item="c1"></div><div data-item="c2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Conversion Pro</span></div><h2>Weight and Liquid</h2>' +
+      '<p>The same rule works for weight and for liquids. Bigger unit to smaller unit: <b>multiply</b>.</p>' +
+      table(['Unit', 'Equals'], [['1 pound (lb)', '16 ounces (oz)'], ['1 gallon (gal)', '4 quarts (qt)'], ['1 quart', '2 pints (pt)'], ['1 pint', '2 cups (c)']]) +
+      '<div class="callout blue"><b>2 pounds = how many ounces?</b> 2 × 16 = <b>32 ounces</b>.</div>' +
+      '<div data-item="w1"></div><div data-item="w2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Conversion Pro</span></div><h2>Time</h2>' +
+      '<p>Time is measured with units too. Remember: an hour is <b>60</b> minutes, not 100.</p>' +
+      table(['Time', 'Equals'], [['1 minute', '60 seconds'], ['1 hour', '60 minutes'], ['1 day', '24 hours'], ['1 week', '7 days']]) +
+      '<div class="callout"><b>2 hours 10 minutes = how many minutes?</b> 2 × 60 = 120, then 120 + 10 = <b>130 minutes</b>.</div>' +
+      '<div data-item="h1"></div><div data-item="h2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Conversion Pro</span></div><h2>Metric Units</h2>' +
+      '<p>Metric units grow by <b>10</b>, <b>100</b> or <b>1,000</b>. That makes them easy to multiply.</p>' +
+      table(['Metric unit', 'Equals'], [['1 centimeter (cm)', '10 millimeters (mm)'], ['1 meter (m)', '100 centimeters'], ['1 kilometer (km)', '1,000 meters'], ['1 kilogram (kg)', '1,000 grams (g)'], ['1 liter (L)', '1,000 milliliters (mL)']]) +
+      '<div class="callout blue"><b>3 meters = how many centimeters?</b> 3 × 100 = <b>300 centimeters</b>.</div>' +
+      '<div data-item="k1"></div><div data-item="k2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Conversion Pro</span></div><h2>Same Units First</h2>' +
+      '<p>To compare or solve, change everything to the <b>same unit</b> first. Then compare or do the math.</p>' +
+      '<div class="callout"><b>Which is heavier, 2 pounds or 30 ounces?</b> 2 pounds = 32 ounces. 32 ounces is more than 30 ounces, so <b>2 pounds is heavier</b>.</div>' +
+      '<div data-item="p1"></div><div data-item="p2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Opinion Writer</span></div><h2>Opinion and Reasons</h2>' +
+      '<p>An <b>opinion</b> is what you think or believe. A strong opinion piece states the opinion clearly, then gives <b>reasons</b> that explain why. Each reason is backed up with <b>facts</b> or examples.</p>' +
+      '<div class="callout"><b>Opinion:</b> I think recess should be longer. <b>Reason:</b> Kids focus better after they move. <b>Fact:</b> Our class finished more math problems on days with long recess.</div>' +
+      LETTER + '<div data-item="o1"></div><div data-item="o2"></div><div data-item="o3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Opinion Writer</span></div><h2>Link It and Wrap It Up</h2>' +
+      '<p><b>Linking words</b> connect your opinion to your reasons and help the reader follow along. A <b>conclusion</b> at the end says the opinion again.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Linking words:</b> because · so · for example · first · also · another reason · finally</div><div class="callout"><b>Conclusion starters:</b> For these reasons… · That is why… · In the end…</div></div>' +
+      LETTER + '<div data-item="l1"></div><div data-item="l2"></div><div data-item="l3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Pay It Back</span></div><h2>Borrowing Money</h2>' +
+      '<p>To <b>borrow</b> money means you use someone else’s money now and <b>promise</b> to pay it back later. The money you borrow is called a <b>loan</b>. The person who lends it is the <b>lender</b>, and the person who borrows it is the <b>borrower</b>.</p>' +
+      '<div class="callout"><b>A loan is a promise.</b> When you borrow, you will have less money later, because part of it goes to paying back the loan.</div>' +
+      '<div data-item="b1"></div><div data-item="b2"></div><div data-item="b3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Pay It Back</span></div><h2>The Cost of Borrowing</h2>' +
+      '<p>Many lenders charge <b>interest</b>, extra money you pay for borrowing. Borrowing makes things cost <b>more</b>, so smart GMs borrow only for real needs and always have a plan to pay it back.</p>' +
+      '<div class="callout blue"><b>Borrow $10, pay back $11.</b> The extra $1 is the interest. The bigger the interest, the more the loan costs you.</div>' +
+      '<div data-item="i1"></div><div data-item="i2"></div><div data-item="i3"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 15 in the Books</h2>' +
+      '<ul><li>To change a bigger unit to a smaller unit, multiply: 1 ft = 12 in, 1 yd = 3 ft, 1 lb = 16 oz, 1 gal = 4 qt, 1 hr = 60 min, 1 m = 100 cm, 1 kg = 1,000 g.</li>' +
+      '<li>Change to the same unit before you compare or solve.</li>' +
+      '<li>An opinion piece states an opinion, gives reasons with facts, uses linking words and ends with a conclusion.</li>' +
+      '<li>A fact can be checked. An opinion is what someone thinks.</li>' +
+      '<li>Borrowing means using money now and paying it back later. Interest is the extra cost of borrowing. Pay back on time to build trust.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice15.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L15', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

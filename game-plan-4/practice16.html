@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 16 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'mc', o: ['Acute', 'Right', 'Obtuse', 'Straight'], a: 0, pre: FO.angle(40, { w: 260 }), q: 'What type of angle is this?', hint: 'Compare it to a square corner (90°).', why: 'The angle is narrower than a square corner, so it is acute. It measures 40°.' },
+    { s: 'Math', t: 'mc', o: ['Obtuse', 'Acute', 'Right', 'Straight'], a: 0, q: 'An angle measures <b>110°</b>. What type of angle is it?', hint: 'Is 110 more or less than 90? Is it less than 180?', why: '110° is more than 90° and less than 180°, so it is obtuse.' },
+    { s: 'Math', t: 'num', a: 30, unit: 'degrees', pre: FO.angle(30, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', hint: 'Start at 0 on the right and follow the scale to the red ray.', why: 'The red ray crosses the scale at 30, so the angle is 30°. It is acute, so a number less than 90 makes sense.' },
+    { s: 'Math', t: 'num', a: 120, unit: 'degrees', pre: FO.angle(120, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', hint: 'Start at 0 on the right. Count by tens to the red ray.', why: 'The red ray crosses the scale at 120, so the angle is 120°. It is obtuse, so the number must be more than 90.' },
+    { s: 'Math', t: 'num', a: 85, unit: 'degrees', q: 'A running back cuts <b>60°</b>, then cuts <b>25°</b> more in the same direction. How many degrees did he turn in all?', hint: 'Add the two angles.', why: '60 + 25 = 85, so he turned 85° in all.' },
+    { s: 'Math', t: 'num', a: 70, unit: 'degrees', q: 'A right angle (90°) is cut into two parts. One part is <b>20°</b>. How many degrees is the other part?', hint: 'Subtract: 90 − 20.', why: '90 − 20 = 70, so the other part is 70°. Check: 20 + 70 = 90.' },
+    { s: 'Math', t: 'num', a: 135, unit: 'degrees', q: 'A straight angle (180°) is cut into two parts. One part is <b>45°</b>. How many degrees is the other part?', hint: 'Subtract: 180 − 45.', why: '180 − 45 = 135, so the other part is 135°. Check: 45 + 135 = 180.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['(pacing back and forth)', 'Coach, I can’t find my cleat!', 'LUIS, a running back', 'The team locker room'], a: 0, q: 'Which of these is a <b>stage direction</b>?', hint: 'Stage directions tell the actors what to do. They are in parentheses.', why: '“(pacing back and forth)” tells the actor what to do, so it is a stage direction. “Coach, I can’t find my cleat!” is dialogue that Luis says out loud.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Luis is worried.', 'Luis is sleepy.', 'Luis is proud.', 'Luis is bored.'], a: 0, q: 'In line 1, how does Luis <b>feel</b>?', hint: 'What does someone do when they pace back and forth and say they can’t find something before a game?', why: 'Luis paces back and forth and cannot find his cleat right before the game, so he is worried.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['The team locker room, before the playoff game', 'The field during halftime', 'Luis’s house after school', 'A shoe store'], a: 0, q: 'What is the <b>setting</b> of the scene?', hint: 'Look at the line that starts with SETTING.', why: 'The setting line says the scene takes place in the team locker room before the playoff game.' },
+
+    { s: 'Money', t: 'mc', o: ['Giving time', 'Giving money', 'Giving things', 'Borrowing'], a: 0, q: 'The team spends Saturday morning painting a shelter for families. What kind of giving is this?', hint: 'Did they give dollars, stuff, or their own work?', why: 'They gave their work and their time, so it is giving time. That is called volunteering.' },
+    { s: 'Money', t: 'num', a: 3, show: '$3', unit: 'dollars', q: 'You earn <b>$30</b> this month. You give <b>$1 of every $10</b> to a food bank. How much do you give?', hint: 'How many groups of $10 are in $30?', why: '$30 has 3 groups of $10, and you give $1 for each, so you give $3.' },
+    { s: 'Money', t: 'mc', o: ['Check that the charity is real with a trusted adult.', 'Send money right away so you do not miss out.', 'Give your password so they can take the money.', 'Keep it a secret from your family.'], a: 0, q: 'A message asks you to give money to help hurt puppies <b>right now</b>. What should you do?', hint: 'Real charities do not rush you or ask for secrets.', why: 'Check with a trusted adult first. A message that rushes you can be a scam. Never share a password.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'mc', o: ['Obtuse', 'Acute', 'Right', 'Straight'], a: 0, pre: FO.angle(150, { w: 260 }), q: 'What type of angle is this?', hint: 'Compare it to a square corner (90°) and a flat line (180°).', why: 'The angle is wider than a square corner but not flat, so it is obtuse. It measures 150°.' },
+    { s: 'Math', t: 'mc', o: ['Right', 'Acute', 'Obtuse', 'Straight'], a: 0, q: 'The corner of a football card is a square corner. What type of angle is it?', hint: 'A square corner measures exactly 90°.', why: 'A square corner is exactly 90°, so it is a right angle.' },
+    { s: 'Math', t: 'num', a: 60, unit: 'degrees', pre: FO.angle(60, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', hint: 'Start at 0 on the right and follow the scale to the red ray.', why: 'The red ray crosses the scale at 60, so the angle is 60°.' },
+    { s: 'Math', t: 'num', a: 160, unit: 'degrees', pre: FO.angle(160, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', hint: 'Start at 0 on the right. Count by tens to the red ray.', why: 'The red ray crosses the scale at 160, so the angle is 160°. It is obtuse, so a number more than 90 makes sense.' },
+    { s: 'Math', t: 'num', a: 95, unit: 'degrees', q: 'Two angles sit side by side. One is <b>50°</b> and the other is <b>45°</b>. What is the whole angle?', hint: 'Add the two angles.', why: '50 + 45 = 95, so the whole angle is 95°.' },
+    { s: 'Math', t: 'num', a: 25, unit: 'degrees', q: 'A right angle (90°) is cut into two parts. One part is <b>65°</b>. How many degrees is the other part?', hint: 'Subtract: 90 − 65.', why: '90 − 65 = 25, so the other part is 25°. Check: 65 + 25 = 90.' },
+    { s: 'Math', t: 'num', a: 100, unit: 'degrees', q: 'A straight angle (180°) is cut into two parts. One part is <b>80°</b>. How many degrees is the other part?', hint: 'Subtract: 180 − 80.', why: '180 − 80 = 100, so the other part is 100°.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Words the actor says out loud', 'Directions for what the actor does', 'The name of the setting', 'The title of the play'], a: 0, q: 'In line 2, Grandpa says, “Remember, the snow is the same for both teams.” What is this called?', hint: 'Is it said out loud or acted out?', why: 'It is dialogue, words the actor says out loud. It comes right after the character’s name.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Tia feels calmer and ready to play.', 'Tia wants to go home.', 'Tia is angry at Grandpa.', 'Tia is still afraid of the snow.'], a: 0, q: 'In line 3, Tia <b>smiles and grabs her helmet</b>. What does this stage direction show?', hint: 'How does Tia act at the start, and how does she act now?', why: 'At first she frowns at the snow. Now she smiles and grabs her helmet, which shows she feels calmer and ready to play.' },
+    { s: 'ELA', passage: 1, t: 'multi', o: ['TIA', 'GRANDPA', 'THE REFEREE', 'THE SNOW'], a: [0, 1], q: 'Which <b>two</b> characters are in the <b>cast</b>?', hint: 'Look at the cast list at the top.', why: 'The cast list names Tia and Grandpa. Snow is part of the setting, not a character.' },
+
+    { s: 'Money', t: 'mc', o: ['Giving things', 'Giving time', 'Giving money', 'Saving'], a: 0, q: 'The team collects old coats and gives them to a coat drive. What kind of giving is this?', hint: 'Coats are things you can hold.', why: 'Coats are things, so this is giving things.' },
+    { s: 'Money', t: 'num', a: 5, show: '$5', unit: 'dollars', q: 'You earn <b>$25</b> washing cars. You give <b>$1 of every $5</b> to a children’s hospital. How much do you give?', hint: 'How many groups of $5 are in $25?', why: '$25 has 5 groups of $5, and you give $1 for each, so you give $5.' },
+    { s: 'Money', t: 'mc', o: ['Volunteering', 'Borrowing', 'Interest', 'A loan'], a: 0, q: 'What is it called when you give your <b>time</b> to help others for free?', hint: 'Think of helping at a park cleanup without getting paid.', why: 'Giving your time to help others is called volunteering.' }
+  ];
+  var PA = '<div class="passage"><h4>The Missing Cleat</h4><div class="by">A play in one scene</div>' +
+    '<p><b>CAST OF CHARACTERS</b><br>LUIS, a running back<br>COACH KIM, the coach</p>' +
+    '<p><b>SETTING:</b> <i>The team locker room, before the playoff game.</i></p>' +
+    '<p><span class="pn">1</span><b>LUIS:</b> <i>(pacing back and forth)</i> Coach, I can’t find my cleat!</p>' +
+    '<p><span class="pn">2</span><b>COACH KIM:</b> <i>(pointing at the bench)</i> Is that it under your bag?</p>' +
+    '<p><span class="pn">3</span><b>LUIS:</b> <i>(laughing and pulling it out)</i> It was right there the whole time!</p></div>';
+  var PB = '<div class="passage"><h4>Snow Day Playoff</h4><div class="by">A play in one scene</div>' +
+    '<p><b>CAST OF CHARACTERS</b><br>TIA, a linebacker<br>GRANDPA, her biggest fan</p>' +
+    '<p><b>SETTING:</b> <i>A snowy sideline, just before kickoff.</i></p>' +
+    '<p><span class="pn">1</span><b>TIA:</b> <i>(frowning at the snow)</i> How can we play in this?</p>' +
+    '<p><span class="pn">2</span><b>GRANDPA:</b> Remember, the snow is the same for both teams.</p>' +
+    '<p><span class="pn">3</span><b>TIA:</b> <i>(smiling and grabbing her helmet)</i> Then we’ll just play harder.</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 16, title: 'Wild Card', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w16win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

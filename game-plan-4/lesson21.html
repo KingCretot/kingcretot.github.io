@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 21: Victory Parade · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var NEWS = '<div class="passage"><h4>Champions Celebrate with a Victory Parade</h4><div class="by">A news article by Kiara Bell, Team Reporter</div>' +
+    '<p><span class="pn">1</span>Thousands of fans lined Main Street on Monday morning to cheer for the Westfield Panthers, the new champions.</p>' +
+    '<p><span class="pn">2</span>First, the marching band led the parade from City Hall. Then the players rode by on two big trucks, waving the championship trophy. Finally, the parade ended at Westfield Stadium, where the mayor gave a speech.</p>' +
+    '<p><span class="pn">3</span>“This team never gave up,” the mayor said. “They made our whole city proud.”</p>' +
+    '<p><span class="pn">4</span>The parade route was 2 miles long. It was the best parade in the history of Westfield.</p></div>';
+
+  var SCENE = '<div class="passage"><h4>A Scene from the Parade</h4><div class="by">A short play</div>' +
+    '<p><b>SETTING:</b> <i>A truck rolling down Main Street.</i></p>' +
+    '<p><span class="pn">1</span><b>MAYA:</b> <i>(lifting the trophy over her head)</i> We did it!</p>' +
+    '<p><span class="pn">2</span><b>DEV:</b> <i>(wiping away a happy tear)</i> I still can’t believe I made that kick.</p></div>';
+
+  var items = {
+    v1: { t: 'num', a: 60, unit: 'inches', q: '<b>Conversion Pro:</b> The parade banner is <b>5 feet</b> tall. How many <b>inches</b> is that?', ph: 'Type the number', hint: '1 foot = 12 inches. Multiply 5 × 12.', why: '5 × 12 = 60 inches. Bigger unit to smaller unit: multiply.' },
+    v2: { t: 'num', a: 80, unit: 'degrees', pre: FO.angle(80, { proto: true }), q: '<b>Angle Pro:</b> Read the protractor. How many degrees is the angle?', ph: 'Type the number', hint: 'Start at 0 on the right and follow the scale to the red ray.', why: 'The red ray crosses at 80, so the angle is 80°. It is acute (less than 90°).' },
+    v3: { t: 'num', a: 50, unit: 'degrees', q: '<b>Angle Pro:</b> A right angle (90°) is split into two parts. One part is <b>40°</b>. What is the other part?', ph: 'Type the number', hint: 'Subtract: 90 − 40.', why: '90 − 40 = 50°. Check: 40 + 50 = 90.' },
+    v4: { t: 'mc', o: ['Parallel', 'Perpendicular', 'Intersecting, but not perpendicular'], a: 0, keep: true, q: '<b>Shape Scout:</b> The two edges of Main Street run side by side and never cross. How are they related?', hint: 'Lines that never cross are…', why: 'Lines that run side by side and never cross are parallel.' },
+    v5: { t: 'num', a: 14, unit: 'floats', q: '<b>Data Pro:</b> The number of floats in five parades was <b>12, 18, 9, 14, 15</b>. What is the <b>median</b>?', ph: 'Type the number', hint: 'Put the numbers in order first.', why: 'In order: 9, 12, 14, 15, 18. The middle is 14. If you got 9, you took the middle before ordering.' },
+    v6: { t: 'num', a: 9, q: '<b>Pattern Pro:</b> Find the unknown: <b>7 × n = 63</b>', ph: 'Type the number', hint: 'Think 63 ÷ 7.', why: '63 ÷ 7 = 9, so n = 9. Check: 7 × 9 = 63.' },
+    v7: { t: 'num', a: 13, unit: 'buses', q: '<b>Multi-Step Pro:</b> <b>4 schools</b> each send <b>25 students</b> to the parade. Each bus holds <b>8 students</b>. How many buses are needed for everyone?', ph: 'Type the number', hint: 'Step 1: 4 × 25. Step 2: divide by 8. What about the leftovers?', why: 'Step 1: 4 × 25 = 100 students. Step 2: 100 ÷ 8 = 12 R4. The 4 extra students need a bus too, so 13 buses.', badge: 'parademath' },
+
+    w1: { t: 'mc', o: ['To inform readers about the parade', 'To persuade readers to buy a trophy', 'To entertain readers with a made-up story', 'To teach readers how to march'], a: 0, q: '<b>Purpose Pro:</b> What is the author’s main purpose for writing the news article?', hint: 'Does it tell about a real event with facts?', why: 'The article tells facts about a real parade: when, where and what happened. Its purpose is to inform.' },
+    w2: { t: 'sort', bins: ['Fact', 'Opinion'], items: [['The parade route was 2 miles long.', 0], ['The parade ended at Westfield Stadium.', 0], ['It was the best parade in the history of Westfield.', 1]], q: '<b>Opinion Writer:</b> Sort each sentence from paragraphs 2 and 4.', hint: 'A fact can be checked. An opinion is what someone thinks.', why: 'You can measure the route and check where the parade ended, so those are facts. “The best parade in history” is what the writer thinks, so it is an opinion.' },
+    w3: { t: 'order', items: ['The marching band leads the parade.', 'The players ride by on trucks.', 'The parade ends at the stadium.'], q: '<b>Recap Writer:</b> Put the parade events in order.', hint: 'Look for First, Then and Finally in paragraph 2.', why: 'First the band led, then the players rode by, and finally the parade ended at the stadium.' },
+    w4: { t: 'mc', o: ['To share the mayor’s own words', 'To list the players', 'To give the length of the route', 'To describe the trucks'], a: 0, q: '<b>Recap Writer:</b> Why does the reporter include the mayor’s <b>quote</b>?', hint: 'A quote is someone’s exact words.', why: 'The quote lets readers hear the mayor’s own words about the team.' },
+    w5: { t: 'mc', o: ['Dev is happy and amazed.', 'Dev is angry.', 'Dev is bored.', 'Dev is scared of the trophy.'], a: 0, q: '<b>Stage Pro:</b> Read the short play. In line 2, how does Dev feel? Use the stage direction.', hint: 'What does “wiping away a happy tear” show?', why: 'He wipes away a happy tear and says he still can’t believe he made the kick, so he is happy and amazed.' },
+    w6: { t: 'mc', o: ['A biography is written by someone else. An autobiography is written by the person about their own life.', 'They mean the same thing.', 'A biography is always made up.', 'An autobiography is a play.'], a: 0, q: '<b>Biography Pro:</b> What is the difference between a biography and an autobiography?', hint: 'Auto means self.', why: 'A biography is a true life story written by someone else. An autobiography is written by the person about their own life.', badge: 'paradeela' },
+
+    x1: { t: 'num', a: 33, show: '$33', unit: 'dollars', q: '<b>Pay It Back:</b> You borrow <b>$30</b> and must pay <b>$3</b> in interest. How much do you pay back in all?', ph: 'Type the amount', hint: 'Add the loan and the interest.', why: '$30 + $3 = $33.' },
+    x2: { t: 'num', a: 18, show: '$18', unit: 'dollars', q: '<b>Business Owner:</b> Your parade snack stand brings in <b>$50</b>. Supplies cost <b>$32</b>. What is your profit?', ph: 'Type the amount', hint: 'Profit = revenue − costs.', why: '$50 − $32 = $18 profit.' },
+    x3: { t: 'num', a: 56, show: '$56', unit: 'dollars', q: '<b>Career Path:</b> A parade cleanup worker earns <b>$14 an hour</b> for <b>4 hours</b>. How much does the worker earn?', ph: 'Type the amount', hint: 'Multiply: 14 × 4.', why: '$14 × 4 = $56.' },
+    x4: { t: 'sort', bins: ['Debit card', 'Credit card'], items: [['Uses money from your own bank account', 0], ['The money comes out right away', 0], ['Borrows money you pay back later', 1], ['Can cost interest if the bill is not paid in full', 1]], q: '<b>Pay Ways:</b> Sort each description.', hint: 'Debit uses your own money now. Credit borrows.', why: 'A debit card uses your own bank money right away. A credit card borrows, and unpaid bills can cost interest.' },
+    x5: { t: 'mc', o: ['Giving time', 'Giving money', 'Giving things', 'Borrowing'], a: 0, q: '<b>Team Giver:</b> The players spend an afternoon reading to kids at the library. What kind of giving is this?', hint: 'Did they give dollars, stuff or their own time?', why: 'They gave their time, which is volunteering.' },
+    x6: { t: 'mc', o: ['Stop, don’t click and tell a trusted adult.', 'Send the money to claim the trophy.', 'Share your password.', 'Keep it a secret.'], a: 0, q: '<b>Scam Spotter:</b> A message says, “Pay $25 to get your own championship trophy. Hurry, only 1 hour left!” What should you do?', hint: 'Rushing you and asking for money are red flags.', why: 'Rushing and asking for money are red flags. Stop, don’t click and tell a trusted adult.', badge: 'parademoney' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 21 · Victory Parade</div><h2>Victory Parade</h2>' +
+      '<p>Champions! The whole city is throwing your team a parade. Before you ride down Main Street, run one more review of everything you learned in the playoffs, Weeks 15 to 20.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Parade Math.</b> Conversions, angles, shapes, data, equations and multi-step problems.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Parade Reading.</b> Opinion, drama, biography, author’s purpose, recaps.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Parade Money.</b> Borrowing, giving, careers, business, paying and scams.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Parade Math</span></div><h2>Measure and Angles</h2>' +
+      '<div class="callout">Bigger unit to smaller unit: <b>multiply</b> (1 ft = 12 in, 1 lb = 16 oz, 1 hr = 60 min). Angles: acute &lt; 90°, right = 90°, obtuse between 90° and 180°, straight = 180°.</div>' +
+      '<div data-item="v1"></div><div data-item="v2"></div><div data-item="v3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Parade Math</span></div><h2>Shapes, Data and Equations</h2>' +
+      '<div class="callout blue">Parallel lines never cross. Median = middle after ordering. Use the opposite operation to find an unknown. For multi-step problems, go one step at a time and think about remainders.</div>' +
+      '<div data-item="v4"></div><div data-item="v5"></div><div data-item="v6"></div><div data-item="v7"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Parade Reading</span></div><h2>Read the News</h2>' +
+      '<p>Use your playoff reading skills: author’s purpose, facts and opinions, time order and quotes.</p>' +
+      NEWS + '<div data-item="w1"></div><div data-item="w2"></div><div data-item="w3"></div><div data-item="w4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Parade Reading</span></div><h2>Plays and Life Stories</h2>' +
+      SCENE + '<div data-item="w5"></div><div data-item="w6"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Parade Money</span></div><h2>Money Review</h2>' +
+      '<div class="callout">Interest is the cost of borrowing. Profit = revenue − costs. Hourly wage × hours = income. Debit uses your money now; credit borrows. Give money, things or time. Scams rush you and ask for money or passwords.</div>' +
+      '<div data-item="x1"></div><div data-item="x2"></div><div data-item="x3"></div><div data-item="x4"></div><div data-item="x5"></div><div data-item="x6"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Champions!</h2>' +
+      '<p>You finished the playoffs, Weeks 15 to 20. Next up: <b>FAST Camp</b>, where you get ready for the big test.</p>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice21.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L21', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

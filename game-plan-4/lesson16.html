@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 16: Wild Card · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var PLAY = '<div class="passage"><h4>The Wild Card Huddle</h4><div class="by">A play in one scene</div>' +
+    '<p><b>CAST OF CHARACTERS</b><br>MAYA, the quarterback<br>DEV, a nervous kicker<br>COACH REED, the head coach</p>' +
+    '<p><b>SETTING:</b> <i>The sideline of a football field on a cold night. The scoreboard shows the Falcons are losing 17 to 20. There are 10 seconds left.</i></p>' +
+    '<p><span class="pn">1</span><b>COACH REED:</b> <i>(clapping her hands)</i> Huddle up! This is our last chance.</p>' +
+    '<p><span class="pn">2</span><b>DEV:</b> <i>(staring at the ground and twisting his gloves)</i> Coach, what if I miss the kick?</p>' +
+    '<p><span class="pn">3</span><b>MAYA:</b> <i>(putting a hand on his shoulder)</i> Dev, you made that same kick every day at practice. You’ve got this.</p>' +
+    '<p><span class="pn">4</span><b>COACH REED:</b> A field goal ties the game. Then we win it in overtime.</p>' +
+    '<p><span class="pn">5</span><b>DEV:</b> <i>(taking a deep breath and standing up straight)</i> Okay. Let’s do this.</p>' +
+    '<p><span class="pn">6</span><i>(DEV jogs onto the field. The crowd stands. The lights go dark.)</i></p></div>';
+
+  var items = {
+    a1: { t: 'sort', bins: ['Acute (less than 90°)', 'Right (exactly 90°)', 'Obtuse (more than 90°, less than 180°)'], items: [['30°', 0], ['75°', 0], ['90°', 1], ['a square corner', 1], ['120°', 2], ['165°', 2]], q: 'Sort each angle by its <b>type</b>.', hint: 'Compare each angle to 90°, the square corner of a piece of paper.', why: '30° and 75° are less than 90°, so they are acute. 90° is a right angle, like a square corner. 120° and 165° are more than 90° but less than 180°, so they are obtuse.' },
+    a2: { t: 'mc', o: ['Obtuse', 'Acute', 'Right', 'Straight'], a: 0, pre: FO.angle(130, { w: 260 }), q: 'What type of angle is this?', hint: 'Is it wider or narrower than a square corner?', why: 'The angle opens wider than a square corner (90°) but is not a flat line (180°), so it is obtuse. It measures 130°.' },
+
+    m1: { t: 'num', a: 50, unit: 'degrees', pre: FO.angle(50, { proto: true }), q: 'The <b>navy</b> ray lines up with 0 on the protractor. What does the <b>red</b> ray show? How many degrees is the angle?', ph: 'Type the number', hint: 'Start at 0 on the right. Follow the scale up to where the red ray crosses it.', why: 'Counting up from 0, the red ray crosses the scale at 50, so the angle is 50°. It is acute, because 50 is less than 90.' },
+    m2: { t: 'num', a: 140, unit: 'degrees', pre: FO.angle(140, { proto: true }), q: 'Read the protractor. How many degrees is the angle?', ph: 'Type the number', hint: 'Start at 0 on the right. Count by tens to the red ray.', why: 'The red ray crosses the scale at 140, so the angle is 140°. It is obtuse, so the answer must be more than 90. That is a good way to check your reading.' },
+
+    d1: { t: 'num', a: 75, unit: 'degrees', q: 'A receiver turns <b>45°</b>, then turns <b>30°</b> more in the same direction. How many degrees did he turn in all?', ph: 'Type the number', hint: 'When angles sit side by side, add them: 45 + 30.', why: '45 + 30 = 75, so he turned 75° in all. Angles that sit next to each other with no gap or overlap add up to the whole angle.' },
+    d2: { t: 'num', a: 55, unit: 'degrees', q: 'A right angle (90°) is cut into <b>two</b> angles. One part is <b>35°</b>. How many degrees is the other part?', ph: 'Type the number', hint: 'The two parts add up to 90. Subtract: 90 − 35.', why: '90 − 35 = 55, so the other part is 55°. Check: 35 + 55 = 90.' },
+    d3: { t: 'num', a: 60, unit: 'degrees', q: 'A <b>straight angle</b> (a flat line) is 180°. It is cut into two angles. One part is <b>120°</b>. How many degrees is the other part?', ph: 'Type the number', hint: 'The two parts add up to 180. Subtract: 180 − 120.', why: '180 − 120 = 60, so the other part is 60°. Check: 120 + 60 = 180.', badge: 'anglepro' },
+
+    s1: { t: 'mc', o: ['They tell the actors what to do and how to act.', 'They are words the actors say out loud.', 'They list the names of the audience.', 'They are the title of the play.'], a: 0, q: 'In a play, the words in <i>(parentheses and slanted letters)</i> are <b>stage directions</b>. What do stage directions do?', hint: 'Look at line 2. Does Dev say those words, or do them?', why: 'Stage directions tell actors what to do and how to act, like “staring at the ground.” Actors do not say them out loud. The words after a character’s name are the dialogue they speak.' },
+    s2: { t: 'mc', o: ['Dev is nervous.', 'Dev is bored.', 'Dev is angry at Maya.', 'Dev is excited to kick.'], a: 0, q: 'Read line 2. How does Dev <b>feel</b>? The stage direction is a clue.', hint: 'What does someone do when they stare at the ground and twist their gloves?', why: 'Staring at the ground and twisting his gloves shows Dev is nervous, and he asks, “What if I miss the kick?” He is not angry at Maya. She is helping him.' },
+    s3: { t: 'multi', o: ['MAYA', 'DEV', 'COACH REED', 'THE CROWD'], a: [0, 1, 2], q: 'The <b>cast of characters</b> lists who is in the play. Which <b>three</b> characters are in the cast?', hint: 'Look at the list at the top of the play.', why: 'The cast list names Maya, Dev and Coach Reed. The crowd is in the stage directions, but it is not a character with lines.' },
+
+    t1: { t: 'sort', bins: ['Drama (a play)', 'Story'], items: [['A cast of characters', 0], ['Stage directions', 0], ['Lines that start with a character’s name', 0], ['Paragraphs told by a narrator', 1], ['Quotation marks around what characters say', 1]], q: 'Sort each feature. Is it part of a <b>drama</b> or a <b>story</b>?', hint: 'Think about what a play script looks like next to a chapter book.', why: 'A drama has a cast list, stage directions and lines that start with each character’s name. A story has a narrator and puts what characters say in quotation marks.' },
+    t2: { t: 'mc', o: ['A sideline on a cold night, with 10 seconds left', 'A classroom in the morning', 'A bus ride home after a win', 'The team’s locker room before practice'], a: 0, q: 'What is the <b>setting</b> of this scene?', hint: 'Look at the line that starts with SETTING.', why: 'The setting is the sideline of a football field on a cold night, with 10 seconds left. The setting tells where and when the scene happens.' },
+    t3: { t: 'mc', o: ['He takes a deep breath and stands up straight.', 'He runs away from the field.', 'He asks Coach Reed to kick instead.', 'He stares at the ground.'], a: 0, q: 'Dev changes by the end of the scene. Which <b>stage direction</b> shows that he feels <b>braver</b>?', hint: 'Look at line 5.', why: 'In line 5, Dev takes a deep breath and stands up straight, then says, “Let’s do this.” That shows he feels braver. Staring at the ground was how he acted when he was nervous.', badge: 'stagepro' },
+
+    g1: { t: 'sort', bins: ['Giving money', 'Giving things', 'Giving time'], items: [['Putting $5 in a food bank jar', 0], ['Paying $10 to sponsor a charity run', 0], ['Donating old cleats', 1], ['Bringing cans of soup to a food drive', 1], ['Helping clean up the park', 2], ['Reading to kids at the library', 2]], q: 'There are many ways to give. Sort each one.', hint: 'Is the person giving dollars, stuff, or their own time and work?', why: 'Putting money in a jar and paying to sponsor a run give money. Cleats and soup are things. Cleaning the park and reading to kids give your time. That is called volunteering.' },
+    g2: { t: 'num', a: 4, show: '$4', unit: 'dollars', q: 'You earn <b>$20</b> for raking leaves. You decide to give <b>$1 of every $5</b> you earn to an animal shelter. How much do you give?', ph: 'Type the amount', hint: 'How many groups of $5 are in $20? You give $1 for each group.', why: '$20 ÷ $5 = 4 groups, and you give $1 for each group, so you give $4. You still have $16 to spend and save.' },
+    g3: { t: 'mc', o: ['Find out what the charity does and ask a trusted adult to help you check it.', 'Give to anyone who sends you a message asking for money.', 'Give all of your money so you have none left.', 'Only give if a stranger promises you a prize.'], a: 0, q: 'You want to give money to a <b>charity</b>, a group that helps people or animals. What is the <b>smartest</b> first step?', hint: 'How do you know your money will really help?', why: 'Learning what the charity does and checking it with a trusted adult helps make sure your money really helps. Strangers asking for money, or promising prizes, can be scams.', badge: 'giver' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 16 · Wild Card</div><h2>Wild Card</h2>' +
+      '<p>Your team made the playoffs as a wild card! Now every angle on every play matters, the team puts on a playoff skit for the fans, and the players give back to the city.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Angle Pro.</b> Name angles, measure them with a protractor and add them.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Stage Pro.</b> Read a play: cast, setting, dialogue and stage directions.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Team Giver.</b> Give money, things or time, and give wisely.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Angle Pro</span></div><h2>Name That Angle</h2>' +
+      '<p>An <b>angle</b> is made by two rays that meet at a point called the <b>vertex</b>. Angles are measured in <b>degrees</b> (°).</p>' +
+      '<div class="grid2">' + FO.angle(45, { label: '<b>Acute</b>: less than 90°', w: 200 }) + FO.angle(90, { label: '<b>Right</b>: exactly 90°, a square corner', w: 200 }) + FO.angle(135, { label: '<b>Obtuse</b>: more than 90°, less than 180°', w: 200 }) + FO.angle(180, { label: '<b>Straight</b>: exactly 180°, a flat line', w: 200, arc: false }) + '</div>' +
+      '<div data-item="a1"></div><div data-item="a2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Angle Pro</span></div><h2>Use a Protractor</h2>' +
+      '<p>A <b>protractor</b> measures angles. Put its center dot on the <b>vertex</b>. Line up one ray with <b>0</b>. Then read the number where the other ray crosses the scale.</p>' +
+      FO.angle(70, { proto: true, label: 'This angle measures 70°.' }) +
+      '<div class="callout"><b>Check your reading.</b> If the angle looks acute, the number must be less than 90. If it looks obtuse, the number must be more than 90.</div>' +
+      '<div data-item="m1"></div><div data-item="m2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Angle Pro</span></div><h2>Angles Add Up</h2>' +
+      '<p>When two angles sit side by side with no gap and no overlap, the whole angle is their <b>sum</b>. If you know the whole and one part, <b>subtract</b> to find the missing part.</p>' +
+      '<div class="callout blue"><b>Whole from parts:</b> 40° + 50° = 90°. <b>Missing part:</b> a right angle is 90°. If one part is 25°, the other is 90 − 25 = <b>65°</b>.</div>' +
+      '<div class="callout">A full turn all the way around is <b>360°</b>. Half a turn is a straight angle: <b>180°</b>. A quarter turn is a right angle: <b>90°</b>.</div>' +
+      '<div data-item="d1"></div><div data-item="d2"></div><div data-item="d3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Stage Pro</span></div><h2>Reading a Play</h2>' +
+      '<p>A <b>drama</b>, or play, is a story written to be acted out. It has a <b>cast of characters</b>, a <b>setting</b>, <b>dialogue</b> (the words the characters say) and <b>stage directions</b> (what the actors do). Plays are split into <b>scenes</b>.</p>' +
+      PLAY + '<div data-item="s1"></div><div data-item="s2"></div><div data-item="s3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Stage Pro</span></div><h2>Drama vs. Story</h2>' +
+      '<p>A story uses a <b>narrator</b> to tell what happens. A play has no narrator. You learn about the characters from their <b>dialogue</b> and from the <b>stage directions</b>.</p>' +
+      '<div class="grid2"><div class="callout blue"><b>Story:</b> “What if I miss?” Dev asked, staring at the ground.</div><div class="callout"><b>Play:</b> DEV: <i>(staring at the ground)</i> What if I miss?</div></div>' +
+      PLAY + '<div data-item="t1"></div><div data-item="t2"></div><div data-item="t3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Team Giver</span></div><h2>Ways to Give</h2>' +
+      '<p>To <b>donate</b> means to give something to help others. You can give <b>money</b>, <b>things</b> like clothes or food, or your <b>time</b>. Giving your time to help is called <b>volunteering</b>.</p>' +
+      '<div class="callout"><b>Remember your share jar?</b> Many people plan their giving. They set aside part of what they earn to help others.</div>' +
+      '<div data-item="g1"></div><div data-item="g2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Team Giver</span></div><h2>Give Wisely</h2>' +
+      '<p>A <b>charity</b> is a group that raises money to help people, animals or places. Before you give, make sure the charity is real and does what it says. A trusted adult can help you check.</p>' +
+      '<div class="callout blue"><b>Red flag:</b> a stranger online asks you for money and promises a prize. Real charities do not need you to rush or keep a secret.</div>' +
+      '<div data-item="g3"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 16 in the Books</h2>' +
+      '<ul><li>Acute is less than 90°. Right is exactly 90°. Obtuse is between 90° and 180°. Straight is 180°.</li>' +
+      '<li>To use a protractor, put the center on the vertex, line up one ray with 0 and read where the other ray crosses.</li>' +
+      '<li>Angles side by side add up. To find a missing part, subtract from the whole.</li>' +
+      '<li>A play has a cast, a setting, dialogue and stage directions. Stage directions tell actors what to do and are not spoken.</li>' +
+      '<li>You can give money, things or time. Check that a charity is real before you give.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice16.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L16', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

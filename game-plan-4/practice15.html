@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Practice Here · Week 15 · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="practice" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var A = [
+    { s: 'Math', t: 'num', a: 72, unit: 'inches', q: 'A goalpost pad is <b>6 feet</b> tall. How many <b>inches</b> tall is it?', hint: '1 foot = 12 inches. Multiply 6 × 12.', why: '6 × 12 = 72, so the pad is 72 inches tall. Bigger unit to smaller unit: multiply.' },
+    { s: 'Math', t: 'num', a: 21, unit: 'feet', q: 'A row of lockers is <b>7 yards</b> long. How many <b>feet</b> long is it?', hint: '1 yard = 3 feet. Multiply 7 × 3.', why: '7 × 3 = 21, so the row is 21 feet long.' },
+    { s: 'Math', t: 'num', a: 80, unit: 'ounces', q: 'A box of towels weighs <b>5 pounds</b>. How many <b>ounces</b> is that?', hint: '1 pound = 16 ounces. Multiply 5 × 16.', why: '5 × 16 = 80, so the box weighs 80 ounces.' },
+    { s: 'Math', t: 'mc', o: ['12 quarts', '3 quarts', '7 quarts', '16 quarts'], a: 0, q: 'A team cooler holds <b>3 gallons</b> of water. How many <b>quarts</b> is that?', hint: '1 gallon = 4 quarts. Multiply 3 × 4.', why: '3 × 4 = 12 quarts. 7 quarts adds 3 + 4 instead of multiplying.' },
+    { s: 'Math', t: 'num', a: 140, unit: 'minutes', q: 'The painters work <b>2 hours 20 minutes</b>. How many <b>minutes</b> is that in all?', hint: '2 hours = 2 × 60 minutes. Then add 20.', why: '2 × 60 = 120, and 120 + 20 = 140 minutes. An hour is 60 minutes, not 100.' },
+    { s: 'Math', t: 'num', a: 5000, unit: 'meters', q: 'The team bus drives <b>5 kilometers</b> to the new stadium. How many <b>meters</b> is that?', hint: '1 kilometer = 1,000 meters. Multiply 5 × 1,000.', why: '5 × 1,000 = 5,000 meters. If you got 500, you multiplied by 100, but a kilometer is 1,000 meters.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['3 feet', '34 inches', 'They are the same length'], a: 0, q: 'Which is <b>longer</b>: a mat that is <b>3 feet</b> long or a mat that is <b>34 inches</b> long?', hint: 'Change 3 feet to inches: 3 × 12.', why: '3 feet = 36 inches. 36 inches is more than 34 inches, so the 3-foot mat is longer.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Our team should get new helmets this season.', 'Each new helmet costs $90.', 'Last season, four players had helmets with cracks.', 'Sincerely, Ava'], a: 0, q: 'Which sentence states Ava’s <b>opinion</b>?', hint: 'An opinion tells what the writer thinks should happen.', why: '“Our team should get new helmets this season” tells what Ava thinks, so it is her opinion. The price and the number of cracked helmets are facts.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Also,', 'Dear', 'Sincerely,', 'Coach'], a: 0, q: 'Which <b>linking word</b> does Ava use to start her second reason?', hint: 'Look at the first word of paragraph 3.', why: 'Paragraph 3 starts with “Also,” which tells the reader another reason is coming. Dear and Sincerely start and end the letter.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['That is why new helmets are the right choice for our team.', 'Each new helmet costs $90.', 'Football is my favorite sport.', 'The old helmets are blue.'], a: 0, q: 'Which sentence is Ava’s <b>conclusion</b>?', hint: 'A conclusion says the opinion again at the end.', why: '“That is why new helmets are the right choice” sums up the reasons and repeats the opinion. The other sentences are details.' },
+
+    { s: 'Money', t: 'num', a: 5, unit: 'weeks', q: 'You borrow <b>$20</b> from your uncle. You pay him back <b>$4 every week</b>. How many weeks until the loan is paid back?', hint: 'Find 20 ÷ 4.', why: '20 ÷ 4 = 5, so it takes 5 weeks. Check: 5 × $4 = $20.' },
+    { s: 'Money', t: 'num', a: 44, show: '$44', unit: 'dollars', q: 'The team borrows <b>$40</b> for new pads. The lender charges <b>$4</b> in interest. How much does the team pay back in all?', hint: 'Add the loan and the interest.', why: '$40 + $4 = $44. The $4 interest is the cost of borrowing.' },
+    { s: 'Money', t: 'mc', o: ['The lender', 'The borrower', 'The interest', 'The loan'], a: 0, q: 'Mr. Lopez lets a player use $10 and the player promises to pay it back. What is Mr. Lopez called?', hint: 'One person lends the money. One person borrows it.', why: 'Mr. Lopez gives the money for a while, so he is the lender. The player is the borrower, and the $10 is the loan.' }
+  ];
+  var B = [
+    { s: 'Math', t: 'num', a: 36, unit: 'inches', q: 'A towel rack is <b>3 feet</b> wide. How many <b>inches</b> wide is it?', hint: '1 foot = 12 inches. Multiply 3 × 12.', why: '3 × 12 = 36, so the rack is 36 inches wide.' },
+    { s: 'Math', t: 'num', a: 12, unit: 'feet', q: 'A carpet is <b>4 yards</b> long. How many <b>feet</b> long is it?', hint: '1 yard = 3 feet. Multiply 4 × 3.', why: '4 × 3 = 12, so the carpet is 12 feet long.' },
+    { s: 'Math', t: 'num', a: 64, unit: 'ounces', q: 'A bag of footballs weighs <b>4 pounds</b>. How many <b>ounces</b> is that?', hint: '1 pound = 16 ounces. Multiply 4 × 16.', why: '4 × 16 = 64, so the bag weighs 64 ounces.' },
+    { s: 'Math', t: 'mc', o: ['10 pints', '5 pints', '7 pints', '2 pints'], a: 0, q: 'A sports drink jug holds <b>5 quarts</b>. How many <b>pints</b> is that?', hint: '1 quart = 2 pints. Multiply 5 × 2.', why: '5 × 2 = 10 pints. 7 pints adds 5 + 2 instead of multiplying.' },
+    { s: 'Math', t: 'num', a: 105, unit: 'minutes', q: 'Film study lasts <b>1 hour 45 minutes</b>. How many <b>minutes</b> is that in all?', hint: '1 hour = 60 minutes. Then add 45.', why: '60 + 45 = 105 minutes. 145 treats the hour like 100 minutes, but it is only 60.' },
+    { s: 'Math', t: 'num', a: 700, unit: 'centimeters', q: 'A new bench is <b>7 meters</b> long. How many <b>centimeters</b> is that?', hint: '1 meter = 100 centimeters. Multiply 7 × 100.', why: '7 × 100 = 700 centimeters.' },
+    { s: 'Math', t: 'mc', keep: true, o: ['3 pounds', '50 ounces', 'They weigh the same'], a: 1, q: 'Which is <b>heavier</b>: a bag of helmets that weighs <b>3 pounds</b> or a box of pads that weighs <b>50 ounces</b>?', hint: 'Change 3 pounds to ounces: 3 × 16.', why: '3 pounds = 48 ounces. 50 ounces is more than 48 ounces, so the 50-ounce box is heavier. Big numbers can fool you: change to the same unit first.' },
+
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Our school should let students play flag football at recess.', 'Recess is 30 minutes long.', 'Our school has a big grass field.', 'From, Mateo'], a: 0, q: 'Which sentence states Mateo’s <b>opinion</b>?', hint: 'An opinion tells what the writer thinks should happen.', why: '“Our school should let students play flag football at recess” tells what Mateo thinks. Recess length and the grass field are facts.' },
+    { s: 'ELA', passage: 1, t: 'mc', o: ['Flag football helps kids get exercise.', 'Recess is 30 minutes long.', 'Mateo is in fourth grade.', 'The principal is Mrs. Green.'], a: 0, q: 'Which is one <b>reason</b> Mateo gives for his opinion?', hint: 'A reason explains why the opinion is a good idea. Look at paragraphs 2 and 3.', why: 'Paragraph 2 says flag football helps kids get exercise. That explains why it is a good idea. Mateo’s grade and the principal’s name are not reasons.' },
+    { s: 'ELA', passage: 1, t: 'sort', bins: ['Fact (can be checked)', 'Opinion (what someone thinks)'], items: [['Recess is 30 minutes long.', 0], ['The field has two goal lines painted on it.', 0], ['Flag football is the most fun game.', 1], ['Everyone would love it.', 1]], q: 'Sort each sentence. Is it a <b>fact</b> or an <b>opinion</b>?', hint: 'A fact can be measured or checked. An opinion is what someone thinks or feels.', why: 'You can time recess and look at the field, so those are facts. “Most fun” and “everyone would love it” are what someone thinks.' },
+
+    { s: 'Money', t: 'num', a: 3, unit: 'weeks', q: 'You borrow <b>$15</b> from your mom. You pay her back <b>$5 every week</b>. How many weeks until the loan is paid back?', hint: 'Find 15 ÷ 5.', why: '15 ÷ 5 = 3, so it takes 3 weeks.' },
+    { s: 'Money', t: 'mc', keep: true, o: ['Lender A', 'Lender B', 'They cost the same'], a: 1, q: 'You need to borrow <b>$50</b>. Lender A wants you to pay back <b>$58</b>. Lender B wants you to pay back <b>$54</b>. Which lender costs <b>less</b>?', hint: 'Find the extra cost for each lender: pay back minus $50.', why: 'Lender A costs $58 − $50 = $8 extra. Lender B costs $54 − $50 = $4 extra. Lender B costs less.' },
+    { s: 'Money', t: 'mc', o: ['Interest', 'A gift', 'A refund', 'Change'], a: 0, q: 'You borrow $10 and pay back $12. What is the extra $2 called?', hint: 'It is the cost of borrowing money.', why: 'The extra money you pay for borrowing is called interest. A gift is free, and a refund is money given back to you.' }
+  ];
+  var PA = '<div class="passage"><h4>New Helmets for the Hawks</h4><div class="by">An opinion letter by Ava</div>' +
+    '<p><span class="pn">1</span>Dear Coach Brooks, our team should get new helmets this season.</p>' +
+    '<p><span class="pn">2</span>First, safety comes first. Last season, four players had helmets with cracks. A cracked helmet cannot protect a player’s head.</p>' +
+    '<p><span class="pn">3</span>Also, many of our helmets do not fit. Some players have to wear helmets that are too big, so the helmets slide around during plays. Each new helmet costs $90, and we could raise the money with a car wash.</p>' +
+    '<p><span class="pn">4</span>That is why new helmets are the right choice for our team. Sincerely, Ava</p></div>';
+  var PB = '<div class="passage"><h4>Flag Football at Recess</h4><div class="by">An opinion letter by Mateo</div>' +
+    '<p><span class="pn">1</span>Dear Mrs. Green, our school should let students play flag football at recess. Recess is 30 minutes long, and our school has a big grass field with two goal lines painted on it.</p>' +
+    '<p><span class="pn">2</span>First, flag football helps kids get exercise. Kids run, throw and catch the whole time.</p>' +
+    '<p><span class="pn">3</span>Another reason is that it teaches teamwork. Players have to plan each play together. Flag football is the most fun game, and everyone would love it.</p>' +
+    '<p><span class="pn">4</span>For these reasons, please let us play flag football at recess. From, Mateo</p></div>';
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.practice({ week: 15, title: 'Locker Room Build', sets: { A: A, B: B }, passages: { A: PA, B: PB }, winBadge: 'w15win', home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

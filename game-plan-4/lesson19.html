@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 19: Championship Week · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  function table(head, rows) {
+    var th = 'style="text-align:left;padding:6px 10px;border-bottom:2px solid #0A1F3D;font-size:15px"', td = 'style="padding:6px 10px;border-bottom:1px solid #D8D2C2;font-size:15px"';
+    return '<div style="max-width:320px;margin:6px 0 10px"><table style="width:100%;border-collapse:collapse;background:#FFFFFF">' +
+      '<tr>' + head.map(function (h) { return '<th ' + th + '>' + h + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td ' + td + '>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+  }
+
+  var RECAP = '<div class="passage"><h4>Panthers Rally to Win the Championship</h4><div class="by">A game recap by Kiara Bell, Team Reporter</div>' +
+    '<p><span class="pn">1</span>The Westfield Panthers beat the Lakeside Lions 24 to 21 on Saturday night to win the championship at Westfield Stadium.</p>' +
+    '<p><span class="pn">2</span>The Lions started fast. First, they scored a touchdown on the opening drive. Then they scored another touchdown to lead 14 to 0 after the first quarter.</p>' +
+    '<p><span class="pn">3</span>Next, the Panthers fought back. Quarterback Maya Ortiz threw two touchdown passes in the second quarter, and the game was tied 14 to 14 at halftime. The Panthers’ mascot wore a brand-new costume.</p>' +
+    '<p><span class="pn">4</span>Each team scored a touchdown in the second half. With 30 seconds left, the score was tied 21 to 21. Finally, kicker Dev Patel made a 35-yard field goal to win the game.</p>' +
+    '<p><span class="pn">5</span>“I just kept my eyes on the ball,” Patel said after the game. “The whole team made that kick possible.”</p>' +
+    '<p><span class="pn">6</span>It was the Panthers’ first championship in ten years.</p></div>';
+
+  var items = {
+    n1: { t: 'num', a: 23, q: 'What number comes next? <b>7, 11, 15, 19, ___</b>', ph: 'Type the number', hint: 'How much does the pattern grow each time?', why: 'The rule is add 4: 7 + 4 = 11, 11 + 4 = 15, 15 + 4 = 19, and 19 + 4 = 23.' },
+    n2: { t: 'mc', o: ['Multiply by 2', 'Add 3', 'Add 2', 'Multiply by 3'], a: 0, q: 'What is the <b>rule</b> for this pattern? <b>3, 6, 12, 24, 48</b>', hint: 'Does it add the same amount each time? Check: 3 to 6, then 6 to 12.', why: 'Each number is double the one before: 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24. Add 3 works only for the first jump (3 to 6), not 6 to 12.' },
+    n3: { t: 'mc', o: ['No, because every number in the pattern ends in 0 or 5', 'Yes, because the numbers keep going up', 'Yes, because 93 is odd', 'No, because 93 is too big'], a: 0, q: 'The pattern is <b>5, 10, 15, 20, 25, …</b> (add 5). Will <b>93</b> ever be in this pattern?', hint: 'Look at the ones digits in the pattern.', why: 'Counting by 5s, every number ends in 0 or 5. 93 ends in 3, so it will never be in the pattern. Looking for a feature like this is a smart way to check.' },
+
+    t1: { t: 'num', a: 35, pre: table(['Touchdowns (in)', 'Points (out)'], [['2', '14'], ['3', '21'], ['4', '28'], ['5', '?']]), q: 'Each touchdown plus extra point is worth the same number of points. Find the missing number in the table.', ph: 'Type the number', hint: 'What do you multiply the in number by to get the out number? 2 × ? = 14.', why: 'The rule is multiply by 7: 2 × 7 = 14, 3 × 7 = 21, 4 × 7 = 28, so 5 × 7 = 35.' },
+    t2: { t: 'num', a: 42, q: 'Use the same rule. How many points do <b>6</b> touchdowns with extra points make?', ph: 'Type the number', hint: 'Multiply 6 by 7.', why: '6 × 7 = 42 points.' },
+
+    e1: { t: 'num', a: 27, q: 'Find the unknown number: <b>n + 18 = 45</b>', ph: 'Type the number', hint: 'What plus 18 equals 45? Subtract: 45 − 18.', why: '45 − 18 = 27, so n = 27. Check: 27 + 18 = 45.' },
+    e2: { t: 'num', a: 7, q: 'Find the unknown number: <b>6 × n = 42</b>', ph: 'Type the number', hint: '6 times what number is 42? Think 42 ÷ 6.', why: '42 ÷ 6 = 7, so n = 7. Check: 6 × 7 = 42.' },
+    e3: { t: 'sort', bins: ['True', 'False'], items: [['4 × 6 = 3 × 8', 0], ['5 + 9 = 7 + 7', 0], ['36 ÷ 4 = 3 × 3', 0], ['30 − 12 = 20', 1], ['8 × 5 = 45', 1]], q: 'The equal sign means <b>both sides have the same value</b>. Sort each equation: true or false?', hint: 'Work out each side, then compare.', why: '4 × 6 and 3 × 8 are both 24. 5 + 9 and 7 + 7 are both 14. 36 ÷ 4 and 3 × 3 are both 9. But 30 − 12 = 18, not 20, and 8 × 5 = 40, not 45.' },
+    e4: { t: 'mc', o: ['n + 15 = 40', 'n − 15 = 40', '15 × n = 40', 'n + 40 = 15'], a: 0, q: 'A running back had some yards. Then he gained <b>15</b> more yards. Now he has <b>40</b> yards. Which equation matches the story?', hint: 'He started with an unknown number, then added 15, to get 40.', why: 'Unknown yards (n) plus 15 more yards makes 40, so n + 15 = 40. Then n = 25.', badge: 'patternpro' },
+
+    r1: { t: 'mc', o: ['Paragraph 1', 'Paragraph 3', 'Paragraph 5', 'Paragraph 6'], a: 0, q: 'A recap starts with a <b>lead</b> that tells <b>who</b> played, <b>what</b> happened, <b>when</b> and <b>where</b>. Which paragraph is the lead?', hint: 'Which paragraph gives the score, the day and the stadium all at once?', why: 'Paragraph 1 tells who (Panthers and Lions), what (Panthers won 24 to 21), when (Saturday night) and where (Westfield Stadium). That is the lead.' },
+    r2: { t: 'order', items: ['The Lions score on the opening drive.', 'Maya Ortiz throws two touchdown passes.', 'The score is tied with 30 seconds left.', 'Dev Patel makes the winning field goal.'], q: 'A recap tells the big plays in <b>time order</b>. Put these events in order.', hint: 'Look for the time-order words: first, then, next, finally.', why: 'The opening drive came first, then the two touchdown passes in the second quarter, then the 21-to-21 tie, and finally the winning kick.' },
+    r3: { t: 'multi', o: ['First', 'Then', 'Finally', 'Mascot'], a: [0, 1, 2], q: 'Which <b>three</b> words are <b>transition words</b> the reporter uses to show time order?', hint: 'Transition words help the reader follow the order of events.', why: 'First, Then and Finally all show time order. (Next is one too.) Mascot is just a noun.' },
+    r4: { t: 'mc', o: ['The Panthers’ mascot wore a brand-new costume.', 'Maya Ortiz threw two touchdown passes.', 'Dev Patel made a 35-yard field goal.', 'The score was tied 21 to 21.'], a: 0, q: 'A good recap sticks to <b>important</b> details about the game. Which sentence does <b>not</b> belong?', hint: 'Which detail does not tell how the game was won?', why: 'The mascot’s costume does not help explain how the game was won, so a strong recap would leave it out. The touchdowns, the tie and the kick are all key plays.' },
+    r5: { t: 'mc', o: ['To let a player tell in his own words how it felt', 'To tell the final score again', 'To list the players on the team', 'To describe the stadium'], a: 0, q: 'Why does the reporter include a <b>quote</b> from Dev Patel in paragraph 5?', hint: 'A quote is someone’s exact words.', why: 'Reporters use quotes so readers can hear from the people who were there, in their own words. It makes the recap feel real.', badge: 'recapwriter' },
+
+    c1: { t: 'sort', bins: ['Cash', 'Debit card', 'Credit card'], items: [['Paper bills and coins', 0], ['Takes money out of your bank account right away', 1], ['Uses money you already have in the bank', 1], ['Borrows money that you pay back later', 2], ['Can cost extra interest if you don’t pay the bill in full', 2]], q: 'Sort each description.', hint: 'Debit uses your own bank money now. Credit borrows money now and you pay later.', why: 'Cash is bills and coins. A debit card takes your own money out of your bank account right away. A credit card borrows money that you pay back later, and it can cost interest if you do not pay the whole bill on time.' },
+    c2: { t: 'num', a: 32, show: '$32', unit: 'dollars', q: 'You have <b>$50</b> in your bank account. You use your <b>debit card</b> to buy an <b>$18</b> jersey. How much is left in your account?', ph: 'Type the amount', hint: 'A debit card takes the money out right away. Subtract: $50 − $18.', why: '$50 − $18 = $32. The money comes out of your account right away, so you have $32 left.' },
+    c3: { t: 'mc', o: ['You may have to pay interest, so the jersey ends up costing more.', 'The store gives you the jersey for free.', 'The money comes out of your piggy bank.', 'Nothing happens, because credit is free money.'], a: 0, q: 'You buy a <b>$40</b> jersey with a <b>credit card</b> and don’t pay the whole bill on time. What can happen?', hint: 'A credit card is a loan. What do lenders often charge?', why: 'A credit card is borrowing. If you don’t pay the whole bill on time, you may pay interest, so the jersey costs more than $40. Credit is never free money.' },
+    c4: { t: 'mc', o: ['Keep track of what you spend so you know how much money is left.', 'Never check your account.', 'Buy everything with credit so you never run out.', 'Lend your card to friends.'], a: 0, q: 'What is the <b>smartest</b> habit when you use a card to pay?', hint: 'With a card, you don’t see the money leave your hand.', why: 'With cards, it is easy to lose track because you don’t see the money leave. Keeping track of what you spend helps you avoid spending more than you have.', badge: 'payways' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 19 · Championship Week</div><h2>Championship Week</h2>' +
+      '<p>It’s championship week! A smart GM spots patterns in the plays, writes up the big win for the fans and knows the best way to pay at the team store.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Pattern Pro.</b> Find rules for patterns and solve equations with unknowns.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Recap Writer.</b> Read and write a game recap.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Pay Ways.</b> Cash, debit cards and credit cards.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Pattern Pro</span></div><h2>Find the Rule</h2>' +
+      '<p>A <b>pattern</b> follows a <b>rule</b>. To find the rule, look at how each number changes to the next. Check that the rule works for <b>every</b> step, not just the first one.</p>' +
+      '<div class="callout"><b>2, 5, 8, 11, …</b> Each number is 3 more than the one before. Rule: <b>add 3</b>. Next number: 11 + 3 = <b>14</b>.</div>' +
+      '<div data-item="n1"></div><div data-item="n2"></div><div data-item="n3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Pattern Pro</span></div><h2>In and Out Tables</h2>' +
+      '<p>An <b>in-and-out table</b> uses one rule to turn each <b>in</b> number into an <b>out</b> number.</p>' +
+      table(['In', 'Out'], [['1', '3'], ['2', '6'], ['3', '9']]) +
+      '<div class="callout blue">Rule: <b>multiply by 3</b>. So 4 goes in and <b>12</b> comes out.</div>' +
+      '<div data-item="t1"></div><div data-item="t2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Pattern Pro</span></div><h2>Equations with Unknowns</h2>' +
+      '<p>An <b>equation</b> says two things are equal. A letter like <b>n</b> stands for an unknown number. Use the opposite operation to find it: subtraction undoes addition, and division undoes multiplication.</p>' +
+      '<div class="callout"><b>n + 12 = 30</b> → 30 − 12 = <b>18</b>. <b>5 × n = 35</b> → 35 ÷ 5 = <b>7</b>. Always check by putting your answer back in.</div>' +
+      '<div data-item="e1"></div><div data-item="e2"></div><div data-item="e3"></div><div data-item="e4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Recap Writer</span></div><h2>Parts of a Recap</h2>' +
+      '<p>A <b>game recap</b> is a news story that tells what happened in a game. It has a <b>headline</b>, a <b>lead</b> (who, what, when, where), the <b>key plays in order</b>, a <b>quote</b> and an <b>ending</b>.</p>' +
+      RECAP + '<div data-item="r1"></div><div data-item="r2"></div><div data-item="r3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Recap Writer</span></div><h2>Write Like a Reporter</h2>' +
+      '<p>Good reporters keep only the <b>important</b> details, use <b>transition words</b> (first, then, next, finally) and add a <b>quote</b> from someone who was there.</p>' +
+      '<div class="callout blue"><b>Your turn, out loud:</b> Tell a recap of your last practice in 4 sentences: a lead, two key moments in order, and an ending.</div>' +
+      RECAP + '<div data-item="r4"></div><div data-item="r5"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Pay Ways</span></div><h2>Cash, Debit and Credit</h2>' +
+      '<div class="callout"><b>Cash:</b> paper bills and coins.<br><b>Debit card:</b> pays with money you already have in your bank account. The money comes out right away.<br><b>Credit card:</b> borrows money to pay now. You get a bill later. If you don’t pay the whole bill on time, you pay <b>interest</b>.</div>' +
+      '<div data-item="c1"></div><div data-item="c2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Pay Ways</span></div><h2>Use Cards Wisely</h2>' +
+      '<p>Cards are fast and safe to carry, but it is easy to lose track of spending, because you don’t see the money leave. Smart GMs <b>keep track</b> and pay credit card bills <b>in full</b>.</p>' +
+      '<div data-item="c3"></div><div data-item="c4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 19 in the Books</h2>' +
+      '<ul><li>A pattern follows a rule. Check the rule works for every step.</li>' +
+      '<li>An in-and-out table uses one rule for every row.</li>' +
+      '<li>Find an unknown with the opposite operation, then check. The equal sign means both sides have the same value.</li>' +
+      '<li>A game recap has a headline, a lead (who, what, when, where), key plays in order, a quote and an ending.</li>' +
+      '<li>Debit uses your own bank money right away. Credit borrows money, and unpaid bills can cost interest.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice19.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L19', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

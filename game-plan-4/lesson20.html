@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 20: The Big Game · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var PAIR = '<div class="passage"><h4>Passage 1: Why Do Teams Have Mascots?</h4><div class="by">An article</div>' +
+    '<p><span class="pn">1</span>Many sports teams have a mascot, a character that stands for the team. Some mascots are animals, like eagles or bulldogs. Others are made-up creatures.</p>' +
+    '<p><span class="pn">2</span>Mascots have important jobs. They lead cheers, dance during breaks and get the crowd excited. Many mascots also visit schools and hospitals to cheer people up.</p>' +
+    '<p><span class="pn">3</span>Being a mascot is hard work. The costumes can be heavy and very hot, so the people inside need to drink plenty of water.</p></div>' +
+    '<div class="passage"><h4>Passage 2: The Day I Wore the Eagle Suit</h4><div class="by">A story</div>' +
+    '<p><span class="pn">1</span>When Coach asked me to be Eddie the Eagle for the big game, I said yes before she finished the question.</p>' +
+    '<p><span class="pn">2</span>The costume was heavy, and after ten minutes I was sweating like I had run a mile. But when I flapped my wings, the whole crowd flapped back. A little boy in the front row laughed so hard he dropped his popcorn.</p>' +
+    '<p><span class="pn">3</span>By the end of the game, my legs were tired, but I could not stop smiling. Making a whole stadium cheer was the best feeling ever.</p></div>';
+
+  var items = {
+    m1: { t: 'num', a: 22, unit: 'bottles', q: 'The team buys <b>3 cases</b> of water. Each case has <b>24 bottles</b>. The players drink <b>50 bottles</b> at practice. How many bottles are <b>left</b>?', ph: 'Type the number', hint: 'Step 1: find how many bottles in all (3 × 24). Step 2: subtract the 50 they drank.', why: 'Step 1: 3 × 24 = 72 bottles. Step 2: 72 − 50 = 22 bottles left. If you got 122, you added the 50 instead of subtracting it.' },
+    m2: { t: 'num', a: 57, show: '$57', unit: 'dollars', q: 'A family buys <b>4 tickets</b> for <b>$12 each</b> and pays <b>$9</b> to park. How much do they spend in all?', ph: 'Type the amount', hint: 'Step 1: 4 × $12. Step 2: add the $9 parking.', why: 'Step 1: 4 × $12 = $48. Step 2: $48 + $9 = $57.' },
+
+    q1: { t: 'num', a: 8, unit: 'vans', q: '<b>58 players</b> are riding to the big game in vans. Each van holds <b>8 players</b>. How many vans are needed so <b>every</b> player gets a ride?', ph: 'Type the number', hint: 'Divide 58 by 8. What do you do with the players left over?', why: '58 ÷ 8 = 7 with 2 left over. Those 2 players still need a ride, so you need one more van: 8 vans. If you said 7, you left 2 players behind!' },
+    q2: { t: 'mc', o: ['8 each, with 3 left over', '9 each, with 0 left over', '8 each, with 0 left over', '7 each, with 12 left over'], a: 0, q: 'Coach shares <b>75 orange slices</b> equally among <b>9 players</b>. How many does each player get, and how many are left over?', hint: '9 × 8 = 72. How many are left after 72?', why: '9 × 8 = 72, and 75 − 72 = 3. Each player gets 8 slices, and 3 are left over. 9 × 9 = 81, which is more than 75, so 9 each is too many.' },
+
+    s1: { t: 'mc', o: ['About 700', 'About 600', 'About 70', 'About 7,000'], a: 0, q: 'Before solving, <b>estimate</b>. About how much is <b>298 + 412</b>?', hint: 'Round each number to the nearest hundred: 298 is about 300, and 412 is about 400.', why: '300 + 400 = 700, so the answer should be about 700. The exact answer is 710, which is close to 700. Estimating first helps you catch big mistakes.' },
+    s2: { t: 'num', a: 339, unit: 'fans', q: '<b>4,215</b> fans came to the first playoff game. <b>3,876</b> fans came to the second. How many <b>more</b> fans came to the first game?', ph: 'Type the number', hint: 'How many more means subtract: 4,215 − 3,876.', why: '4,215 − 3,876 = 339. Check with addition: 3,876 + 339 = 4,215.' },
+    s3: { t: 'num', a: 126, show: '$126', unit: 'dollars', q: 'The team sells <b>18 T-shirts</b> for <b>$9 each</b>. Shirts cost the team <b>$36</b> to make. How much money does the team have <b>after</b> paying for the shirts?', ph: 'Type the amount', hint: 'Step 1: 18 × $9. Step 2: subtract the $36.', why: 'Step 1: 18 × $9 = $162. Step 2: $162 − $36 = $126.', badge: 'multistep' },
+
+    p1: { t: 'mc', o: ['Sports mascots', 'How to play football', 'Animals that live in forests', 'Buying popcorn at a game'], a: 0, q: 'What <b>topic</b> do both passages share?', hint: 'What is each passage mostly about?', why: 'Both passages are about sports mascots. Passage 1 explains what mascots do, and Passage 2 tells a story about being one.' },
+    p2: { t: 'mc', o: ['Passage 1 gives facts about mascots. Passage 2 tells one person’s story about being a mascot.', 'Both passages are made-up stories.', 'Both passages give only facts.', 'Passage 1 is a story. Passage 2 gives facts.'], a: 0, q: 'How are the passages <b>different</b>?', hint: 'Which one teaches, and which one tells a story with an “I” narrator?', why: 'Passage 1 is an article that informs with facts. Passage 2 is a story told by one person, using “I,” about being Eddie the Eagle.' },
+    p3: { t: 'mc', o: ['Mascots visit schools and hospitals.', 'The costume can be heavy and hot.', 'Mascots get the crowd excited.', 'A boy dropped his popcorn.'], a: 0, q: 'Which detail is in <b>Passage 1 only</b>?', hint: 'Check each detail. Does Passage 2 talk about it too?', why: 'Only Passage 1 says mascots visit schools and hospitals. Both passages say the costume is heavy and hot and that mascots get the crowd excited, and the popcorn is only in Passage 2.' },
+    p4: { t: 'multi', o: ['The costume is heavy and hot.', 'Mascots get the crowd excited.', 'A boy dropped his popcorn.', 'Mascots are always eagles.'], a: [0, 1], q: 'Which <b>two</b> ideas are in <b>both</b> passages?', hint: 'Find ideas that Passage 1 states and Passage 2 shows.', why: 'Passage 1 says costumes are heavy and hot, and the narrator in Passage 2 is sweating. Passage 1 says mascots get the crowd excited, and in Passage 2 the crowd flaps back. The popcorn is only in Passage 2, and Passage 1 says mascots can be many animals.', badge: 'pairedpro' },
+
+    c1: { t: 'sort', bins: ['Red flag (could be a scam)', 'Seems safe'], items: [['“You won a free phone! Just pay $10 for shipping.”', 0], ['“Act now! This deal ends in 5 minutes!”', 0], ['“Send us your password to claim your prize.”', 0], ['“Pay with a gift card only.”', 0], ['Your coach hands out the practice schedule.', 1], ['A store shows the price on the tag.', 1]], q: 'A <b>scam</b> is a trick to steal your money or information. Sort each one.', hint: 'Watch for prizes you didn’t enter, rushing, secrets, passwords and gift cards.', why: 'Free prizes that cost money, rushing you, asking for passwords and asking for gift cards are all red flags. A schedule from your coach and a price tag at a store are normal.' },
+    c2: { t: 'mc', o: ['Stop, don’t reply or click, and tell a trusted adult.', 'Click the link quickly before the prize is gone.', 'Send your address and birthday.', 'Forward it to all your friends.'], a: 0, q: 'A message says, “<b>You won $500! Click here and type your parent’s card number.</b>” What should you do?', hint: 'Did you enter a contest? Would a real prize need a card number?', why: 'You did not enter a contest, and real prizes do not ask for card numbers. Stop, don’t click, and tell a trusted adult.' },
+    c3: { t: 'mc', o: ['If it sounds too good to be true, it probably is.', 'Anything online is true.', 'A deal that rushes you is always the best deal.', 'Strangers who ask for money are always honest.'], a: 0, q: 'Which rule helps you <b>spot a scam</b>?', hint: 'Think about free prizes and huge deals.', why: 'If something sounds too good to be true, like a free phone or $500 for nothing, it is probably a trick.', badge: 'scamspotter' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 20 · The Big Game</div><h2>The Big Game</h2>' +
+      '<p>This is it: the big game! A champion GM solves problems one step at a time, compares stories from two sources and keeps the team’s money safe from tricksters.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Multi-Step Pro.</b> Solve word problems that take more than one step.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Paired Passages Pro.</b> Compare two texts about the same topic.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Scam Spotter.</b> Spot tricks and keep your money safe.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Multi-Step Pro</span></div><h2>One Step at a Time</h2>' +
+      '<p>A <b>multi-step</b> problem needs more than one operation. Read carefully, decide what to find <b>first</b>, then use that answer in the next step.</p>' +
+      '<div class="callout"><b>2 boxes of 12 footballs. 5 are flat. How many good balls?</b> Step 1: 2 × 12 = 24. Step 2: 24 − 5 = <b>19</b>.</div>' +
+      '<div data-item="m1"></div><div data-item="m2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Multi-Step Pro</span></div><h2>What About the Remainder?</h2>' +
+      '<p>When you divide, think about what the <b>remainder</b> means in the story. Sometimes you need one more group. Sometimes the extras are just left over.</p>' +
+      '<div class="callout blue"><b>30 players, 4 per car:</b> 30 ÷ 4 = 7 R2. Two players still need a ride, so you need <b>8 cars</b>.</div>' +
+      '<div data-item="q1"></div><div data-item="q2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Multi-Step Pro</span></div><h2>Estimate, Solve, Check</h2>' +
+      '<p><b>Estimate</b> first by rounding, so you know about what the answer should be. Then <b>solve</b>. Then <b>check</b>: is your answer close to your estimate? Does it make sense in the story?</p>' +
+      '<div data-item="s1"></div><div data-item="s2"></div><div data-item="s3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Paired Passages Pro</span></div><h2>Two Texts, One Topic</h2>' +
+      '<p><b>Paired passages</b> are two texts about the same topic. One might give facts, and the other might tell a story. Read both, then ask: <b>What do they share? How are they different?</b></p>' +
+      PAIR + '<div data-item="p1"></div><div data-item="p2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Paired Passages Pro</span></div><h2>Same and Different Details</h2>' +
+      '<p>Look for details that are in <b>one</b> passage only and ideas that show up in <b>both</b>. A story often <b>shows</b> what an article <b>tells</b>.</p>' +
+      '<div class="callout">Passage 1 <b>tells</b>: costumes are hot. Passage 2 <b>shows</b> it: “I was sweating like I had run a mile.”</div>' +
+      PAIR + '<div data-item="p3"></div><div data-item="p4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Scam Spotter</span></div><h2>Spot the Scam</h2>' +
+      '<p>A <b>scam</b> is a trick to steal money or private information. Scammers can call, text, email or message you online.</p>' +
+      '<div class="callout"><b>Red flags:</b> a prize you never entered to win · “Act now!” rushing · asking for passwords, card numbers or gift cards · asking you to keep a secret</div>' +
+      '<div data-item="c1"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Scam Spotter</span></div><h2>Stop, Don’t Click, Tell</h2>' +
+      '<p>If something seems like a scam: <b>stop</b>, don’t reply or click any links, and <b>tell a trusted adult</b>. Never share passwords or card numbers.</p>' +
+      '<div data-item="c2"></div><div data-item="c3"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 20 in the Books</h2>' +
+      '<ul><li>Multi-step problems: find what you need first, then use it in the next step.</li>' +
+      '<li>Think about what the remainder means: sometimes you need one more group.</li>' +
+      '<li>Estimate, solve, then check that your answer makes sense.</li>' +
+      '<li>Paired passages share a topic. Compare what they share and how they differ.</li>' +
+      '<li>Scam red flags: prizes you didn’t enter, rushing, secrets, passwords and gift cards. Stop, don’t click, tell an adult.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice20.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L20', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>

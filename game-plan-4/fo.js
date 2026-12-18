@@ -115,7 +115,35 @@
     annualmath:{ n: 'Annual Report: Numbers', d: 'Finished the GM Annual Report math', c: '#1E6B3A', i: 'ball' },
     annualread:{ n: 'Annual Report: Words', d: 'Finished the GM Annual Report reading', c: '#DB2F30', i: 'doc' },
     moneyplan: { n: 'Money Plan', d: 'Finished your personal money plan', c: '#0047BA', i: 'cash' },
-    w24win:    { n: 'Week 24 W', d: 'Won Practice Here, Week 24', c: '#0A1F3D', i: 'trophy' }
+    w24win:    { n: 'Week 24 W', d: 'Won Practice Here, Week 24', c: '#0A1F3D', i: 'trophy' },
+    convertpro:{ n: 'Conversion Pro', d: 'Finished Conversion Pro (measurement conversions)', c: '#1E6B3A', i: 'ball' },
+    opinionpro:{ n: 'Opinion Writer', d: 'Finished Opinion Writer', c: '#DB2F30', i: 'doc' },
+    payback:   { n: 'Pay It Back', d: 'Finished Pay It Back (borrowing and paying back)', c: '#0047BA', i: 'cash' },
+    w15win:    { n: 'Week 15 W', d: 'Won Practice Here, Week 15', c: '#0A1F3D', i: 'trophy' },
+    anglepro:  { n: 'Angle Pro', d: 'Finished Angle Pro (angles and protractors)', c: '#1E6B3A', i: 'ball' },
+    stagepro:  { n: 'Stage Pro', d: 'Finished Stage Pro (drama and scenes)', c: '#DB2F30', i: 'doc' },
+    giver:     { n: 'Team Giver', d: 'Finished Team Giver (giving and donating)', c: '#0047BA', i: 'cash' },
+    w16win:    { n: 'Week 16 W', d: 'Won Practice Here, Week 16', c: '#0A1F3D', i: 'trophy' },
+    shapescout:{ n: 'Shape Scout', d: 'Finished Shape Scout (lines, symmetry and shapes)', c: '#1E6B3A', i: 'ball' },
+    biopro:    { n: 'Biography Pro', d: 'Finished Biography Pro', c: '#DB2F30', i: 'doc' },
+    careerpath:{ n: 'Career Path', d: 'Finished Career Path (jobs and careers)', c: '#0047BA', i: 'cash' },
+    w17win:    { n: 'Week 17 W', d: 'Won Practice Here, Week 17', c: '#0A1F3D', i: 'trophy' },
+    datapro:   { n: 'Data Pro', d: 'Finished Data Pro (line plots, mode, median and range)', c: '#1E6B3A', i: 'ball' },
+    purposepro:{ n: 'Purpose Pro', d: 'Finished Purpose Pro (author’s purpose)', c: '#DB2F30', i: 'doc' },
+    bizowner:  { n: 'Business Owner', d: 'Finished Business Owner (starting a small business)', c: '#0047BA', i: 'cash' },
+    w18win:    { n: 'Week 18 W', d: 'Won Practice Here, Week 18', c: '#0A1F3D', i: 'trophy' },
+    patternpro:{ n: 'Pattern Pro', d: 'Finished Pattern Pro (patterns and equations)', c: '#1E6B3A', i: 'ball' },
+    recapwriter:{ n: 'Recap Writer', d: 'Finished Recap Writer (writing a game recap)', c: '#DB2F30', i: 'doc' },
+    payways:   { n: 'Pay Ways', d: 'Finished Pay Ways (cash, debit and credit)', c: '#0047BA', i: 'cash' },
+    w19win:    { n: 'Week 19 W', d: 'Won Practice Here, Week 19', c: '#0A1F3D', i: 'trophy' },
+    multistep: { n: 'Multi-Step Pro', d: 'Finished Multi-Step Pro (multi-step word problems)', c: '#1E6B3A', i: 'ball' },
+    pairedpro: { n: 'Paired Passages Pro', d: 'Finished Paired Passages Pro', c: '#DB2F30', i: 'doc' },
+    scamspotter:{ n: 'Scam Spotter', d: 'Finished Scam Spotter (spotting scams)', c: '#0047BA', i: 'cash' },
+    w20win:    { n: 'Week 20 W', d: 'Won Practice Here, Week 20', c: '#0A1F3D', i: 'trophy' },
+    parademath:{ n: 'Parade Math', d: 'Finished the Weeks 15–20 math review', c: '#1E6B3A', i: 'ball' },
+    paradeela: { n: 'Parade Reading', d: 'Finished the Weeks 15–20 reading review', c: '#DB2F30', i: 'doc' },
+    parademoney:{ n: 'Parade Money', d: 'Finished the Weeks 15–20 money review', c: '#0047BA', i: 'cash' },
+    w21win:    { n: 'Week 21 W', d: 'Won Practice Here, Week 21', c: '#0A1F3D', i: 'trophy' }
   };
   FO.addBadges = function (o) { for (var k in o) FO.BADGES[k] = o[k]; };
 
@@ -148,6 +176,48 @@
     for (var i = 0; i <= total; i++) { var x = pad + L * i / total, whole = i % den === 0; s += '<line x1="' + x + '" y1="' + (whole ? 20 : 26) + '" x2="' + x + '" y2="' + (whole ? 48 : 42) + '" stroke="#0A1F3D" stroke-width="' + (whole ? 3 : 2) + '"/>'; if (whole) s += '<text x="' + x + '" y="68" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#0A1F3D">' + (i / den) + '</text>'; }
     (marks || []).forEach(function (m) { var x = pad + L * m.n / total; s += (m.dot === false ? '' : '<circle cx="' + x + '" cy="34" r="7" fill="#DB2F30"/>') + (m.label ? '<text x="' + x + '" y="13" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#DB2F30">' + m.label + '</text>' : ''); });
     return '<div class="frbar" style="max-width:' + W + 'px"><svg viewBox="0 0 ' + W + ' 76" width="100%" role="img" aria-label="Number line from 0 to ' + max + '">' + s + '</svg></div>';
+  };
+  /* ---------- angles, line plots and shapes (Weeks 15+) ---------- */
+  // Angle with its vertex at the bottom center. One ray points right (0 degrees); the other opens counterclockwise by `deg`.
+  // opts: {proto: true to draw a protractor with one scale (0 on the right), label: text under, arc: false to hide the arc, w: max width}
+  FO.angle = function (deg, opts) {
+    opts = opts || {}; var W = 340, H = opts.proto ? 178 : 150, cx = 170, cy = H - 18, R = opts.proto ? 140 : 120, s = '', rad = Math.PI / 180;
+    function pt(r, d) { return [(cx + r * Math.cos(d * rad)).toFixed(1), (cy - r * Math.sin(d * rad)).toFixed(1)]; }
+    if (opts.proto) {
+      s += '<path d="M' + (cx - R) + ' ' + cy + ' A' + R + ' ' + R + ' 0 0 1 ' + (cx + R) + ' ' + cy + ' Z" fill="#F4F1EA" stroke="#0A1F3D" stroke-width="2"/>';
+      var labs = '';
+      for (var d = 0; d <= 180; d += 5) { var a = pt(R, d), b = pt(R - (d % 10 === 0 ? 14 : 7), d); s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#0A1F3D" stroke-width="' + (d % 10 === 0 ? 1.6 : 1) + '"/>'; if (d % 10 === 0) { var t = pt(R - 26, d), ty = (d === 0 || d === 180) ? +t[1] - 4 : +t[1] + 4; labs += '<text x="' + t[0] + '" y="' + ty + '" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#0A1F3D" stroke="#F4F1EA" stroke-width="3" paint-order="stroke">' + d + '</text>'; } }
+    }
+    var L = opts.proto ? R + 12 : R, e0 = pt(L, 0), e1 = pt(L, deg);
+    if (opts.arc !== false && deg > 0) { var ar = opts.proto ? 26 : 34, p0 = pt(ar, 0), p1 = pt(ar, deg); s += '<path d="M' + p0[0] + ' ' + p0[1] + ' A' + ar + ' ' + ar + ' 0 ' + (deg > 180 ? 1 : 0) + ' 0 ' + p1[0] + ' ' + p1[1] + '" fill="none" stroke="#C9A84C" stroke-width="3"/>'; }
+    if (deg === 90 && opts.arc !== false && !opts.proto) s += '<path d="M' + (cx + 16) + ' ' + cy + ' V' + (cy - 16) + ' H' + cx + '" fill="none" stroke="#0A1F3D" stroke-width="2"/>';
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e0[0] + '" y2="' + e0[1] + '" stroke="#0A1F3D" stroke-width="3"/>';
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e1[0] + '" y2="' + e1[1] + '" stroke="#DB2F30" stroke-width="3"/>';
+    if (opts.proto) s += labs + '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#0A1F3D"/>';
+    var minX = opts.proto ? cx - R - 4 : Math.min(cx - 10, +e1[0] - 10), vb = minX + ' 0 ' + (cx + L + 8 - minX) + ' ' + H;
+    return '<div class="frbar" style="max-width:' + (opts.w || 340) + 'px"><svg viewBox="' + vb + '" width="100%" role="img" aria-label="' + (opts.proto ? 'A protractor measuring an angle' : 'An angle') + '">' + s + '</svg>' + (opts.label ? '<div class="frbar-l">' + opts.label + '</div>' : '') + '</div>';
+  };
+  // Line plot: labels along the number line, counts = how many X marks above each label. opts: {title, unit}
+  FO.lineplot = function (labels, counts, opts) {
+    opts = opts || {}; var n = labels.length, step = 56, W = n * step + 40, top = Math.max.apply(null, counts), H = 60 + top * 22, y = H - 34, s = '';
+    s += '<line x1="12" y1="' + y + '" x2="' + (W - 12) + '" y2="' + y + '" stroke="#0A1F3D" stroke-width="3"/>';
+    labels.forEach(function (lab, i) {
+      var x = 20 + step / 2 + i * step;
+      s += '<line x1="' + x + '" y1="' + (y - 7) + '" x2="' + x + '" y2="' + (y + 7) + '" stroke="#0A1F3D" stroke-width="2"/><text x="' + x + '" y="' + (y + 24) + '" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0A1F3D">' + lab + '</text>';
+      for (var k = 0; k < counts[i]; k++) s += '<text x="' + x + '" y="' + (y - 12 - k * 22) + '" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#DB2F30">×</text>';
+    });
+    return '<div class="frbar" style="max-width:' + Math.max(W, 260) + 'px">' + (opts.title ? '<div class="frbar-l" style="margin:0 0 4px;font-weight:bold">' + opts.title + '</div>' : '') + '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Line plot' + (opts.title ? ': ' + opts.title : '') + '">' + s + '</svg>' + (opts.unit ? '<div class="frbar-l">' + opts.unit + '</div>' : '') + '</div>';
+  };
+  // Simple drawing: a list of shapes in a 200 by 140 box. parts: [{poly:[[x,y],...]}, {line:[x1,y1,x2,y2], arrows:true, dash:true}, {text:[x,y,'A']}]
+  FO.draw = function (parts, opts) {
+    opts = opts || {}; var s = '', mk = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#0A1F3D"/></marker></defs>';
+    parts.forEach(function (p) {
+      if (p.poly) s += '<polygon points="' + p.poly.map(function (q) { return q.join(','); }).join(' ') + '" fill="' + (p.fill || '#E8F0FB') + '" stroke="#0A1F3D" stroke-width="2.5"/>';
+      if (p.line) s += '<line x1="' + p.line[0] + '" y1="' + p.line[1] + '" x2="' + p.line[2] + '" y2="' + p.line[3] + '" stroke="' + (p.color || (p.dash ? '#DB2F30' : '#0A1F3D')) + '" stroke-width="' + (p.dash ? 2.5 : 3) + '"' + (p.dash ? ' stroke-dasharray="7 5"' : '') + (p.arrows ? ' marker-start="url(#ah)" marker-end="url(#ah)"' : '') + '/>';
+      if (p.text) s += '<text x="' + p.text[0] + '" y="' + p.text[1] + '" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0A1F3D">' + p.text[2] + '</text>';
+      if (p.box) s += '<path d="M' + p.box[0] + ' ' + p.box[1] + ' h' + p.box[2] + ' v' + p.box[3] + ' h' + (-p.box[2]) + '" fill="none" stroke="#0A1F3D" stroke-width="1.6"/>';
+    });
+    return '<div class="frbar" style="max-width:' + (opts.w || 220) + 'px;display:inline-block;vertical-align:top;margin-right:10px"><svg viewBox="0 0 200 140" width="100%" role="img" aria-label="' + (opts.alt || 'A drawing') + '">' + mk + s + '</svg>' + (opts.label ? '<div class="frbar-l">' + opts.label + '</div>' : '') + '</div>';
   };
   function icon(kind, c) {
     if (kind === 'ball') return '<ellipse cx="50" cy="50" rx="20" ry="12" fill="#fff"/><path d="M40 50 H60 M45 47 V53 M50 47 V53 M55 47 V53" stroke="' + c + '" stroke-width="2"/>';

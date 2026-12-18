@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Week 18: Conference Championship · Game Plan Grade 4 · KCE</title>
+<link rel="stylesheet" href="fo.css?v=12">
+</head>
+<body>
+<div id="fo-bar" class="fo-bar" data-home="index.html"></div>
+<main id="deck" class="deck" aria-live="polite"></main>
+<div class="tmode" id="tmode"></div>
+<div class="legal">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div>
+
+<script src="fo.js?v=19"></script>
+<script>
+(function () {
+  var TEXTS = '<div class="passage"><h4>Three Texts About the Big Game</h4><div class="by">Three short texts</div>' +
+    '<p><span class="pn">A</span><b>Text A:</b> A football field is 100 yards long between the goal lines. Each end zone adds 10 more yards, so the whole field is 120 yards long.</p>' +
+    '<p><span class="pn">B</span><b>Text B:</b> Come to the Conference Championship this Sunday! It will be the most exciting game of the year. Buy your tickets today before they sell out!</p>' +
+    '<p><span class="pn">C</span><b>Text C:</b> Benny the bulldog had one job: guard the team’s lucky football. But when a squirrel ran onto the field, Benny forgot all about the ball and chased the squirrel right into the end zone. The crowd went wild.</p></div>';
+
+  var items = {
+    p1: { t: 'mc', o: ['1 ½ hours', '1 hour', '2 hours', '3 hours'], a: 0, pre: FO.lineplot(['1', '1 ½', '2', '2 ½', '3'], [2, 4, 3, 2, 1], { title: 'Hours Each Kicker Practiced This Week', unit: 'hours' }), q: 'The <b>mode</b> is the value that shows up <b>most often</b>. What is the mode of this data?', hint: 'Find the tallest stack of X marks.', why: '1 ½ hours has 4 X marks, more than any other value, so the mode is 1 ½ hours.' },
+    p2: { t: 'num', a: 12, unit: 'kickers', pre: FO.lineplot(['1', '1 ½', '2', '2 ½', '3'], [2, 4, 3, 2, 1], { title: 'Hours Each Kicker Practiced This Week', unit: 'hours' }), q: 'Each X stands for one kicker. How many kickers are shown in all?', ph: 'Type the number', hint: 'Add up all the X marks: 2 + 4 + 3 + 2 + 1.', why: '2 + 4 + 3 + 2 + 1 = 12 kickers.' },
+    p3: { t: 'num', a: 3, unit: 'kickers', pre: FO.lineplot(['1', '1 ½', '2', '2 ½', '3'], [2, 4, 3, 2, 1], { title: 'Hours Each Kicker Practiced This Week', unit: 'hours' }), q: 'How many kickers practiced <b>more than 2 hours</b>?', ph: 'Type the number', hint: 'More than 2 means 2 ½ and 3. The kickers at exactly 2 do not count.', why: '2 ½ has 2 kickers and 3 has 1 kicker. 2 + 1 = 3 kickers. The 3 kickers at exactly 2 hours did not practice more than 2 hours.' },
+
+    r1: { t: 'num', a: 32, unit: 'yards', q: 'A running back gained these yards in 7 games: <b>45, 62, 38, 70, 55, 62, 49</b>. The <b>range</b> is the greatest value minus the least value. What is the range?', ph: 'Type the number', hint: 'Find the greatest number and the least number. Subtract.', why: 'The greatest is 70 and the least is 38. 70 − 38 = 32, so the range is 32 yards.' },
+    r2: { t: 'num', a: 55, unit: 'yards', q: 'Use the same data: <b>45, 62, 38, 70, 55, 62, 49</b>. The <b>median</b> is the middle value when the numbers are in order. What is the median?', ph: 'Type the number', hint: 'Put them in order first: 38, 45, 49, … Then find the number in the middle.', why: 'In order: 38, 45, 49, 55, 62, 62, 70. There are 7 numbers, so the middle one is the 4th: 55. If you got 70, you took the middle without putting the numbers in order.' },
+    r3: { t: 'num', a: 62, unit: 'yards', q: 'Use the same data: <b>45, 62, 38, 70, 55, 62, 49</b>. What is the <b>mode</b>?', ph: 'Type the number', hint: 'Which number shows up more than once?', why: '62 shows up twice, and every other number shows up once, so the mode is 62.' },
+
+    f1: { t: 'mc', o: ['¾ liter', '¼ liter', '½ liter', '1 liter'], a: 0, pre: FO.lineplot(['¼', '½', '¾', '1'], [2, 3, 4, 1], { title: 'Water Each Player Drank at Practice', unit: 'liters' }), q: 'What is the <b>mode</b> of this data?', hint: 'Which value has the most X marks?', why: '¾ liter has 4 X marks, the most, so the mode is ¾ liter.' },
+    f2: { t: 'mc', o: ['¾ liter', '1 liter', '½ liter', '1 ¼ liters'], a: 0, pre: FO.lineplot(['¼', '½', '¾', '1'], [2, 3, 4, 1], { title: 'Water Each Player Drank at Practice', unit: 'liters' }), q: 'What is the <b>range</b> of this data?', hint: 'Greatest value minus least value: 1 − ¼.', why: 'The greatest value is 1 (that is 4/4) and the least is ¼. 4/4 − 1/4 = 3/4, so the range is ¾ liter. 1 ¼ adds instead of subtracting.', badge: 'datapro' },
+
+    a1: { t: 'sort', bins: ['Inform', 'Persuade', 'Entertain'], items: [['Text A', 0], ['Text B', 1], ['Text C', 2]], q: 'Sort each text by the author’s <b>purpose</b>.', hint: 'Does it teach facts, try to get you to do something, or tell a fun story?', why: 'Text A gives facts about the field, so it informs. Text B tries to get you to buy tickets, so it persuades. Text C tells a funny story about Benny, so it entertains.' },
+    a2: { t: 'mc', o: ['“Buy your tickets today before they sell out!”', '“This Sunday”', '“Conference Championship”', '“Game”'], a: 0, q: 'Which words in Text B are the <b>biggest clue</b> that the author wants to persuade you?', hint: 'Which words tell the reader to do something?', why: '“Buy your tickets today before they sell out!” tells the reader to act, and it adds a rush. Words that tell you to do or buy something are clues the author is persuading.' },
+    a3: { t: 'mc', o: ['To inform: teach readers facts about the size of the field', 'To persuade: get readers to play football', 'To entertain: tell a funny story', 'To persuade: sell tickets'], a: 0, q: 'What is the author’s purpose in <b>Text A</b>, and why?', hint: 'Does Text A have numbers and facts, or feelings and a story?', why: 'Text A gives measurements you can check, like 100 yards and 120 yards. It teaches facts, so its purpose is to inform.' },
+    a4: { t: 'mc', o: ['A news article about the final score', 'A poster that says “Vote for Max for team captain!”', 'A comic about a talking football', 'A joke book'], a: 0, q: 'Which of these was most likely written to <b>inform</b>?', hint: 'Which one gives facts about something that really happened?', why: 'A news article about the final score gives facts about a real game, so it informs. The poster persuades, and the comic and joke book entertain.', badge: 'purposepro' },
+
+    s1: { t: 'num', a: 30, show: '$30', unit: 'dollars', q: 'You open a lemonade stand at the game. You sell <b>30 cups</b> for <b>$1 each</b>. How much money comes in? This is called <b>revenue</b>.', ph: 'Type the amount', hint: 'Multiply the number of cups by the price: 30 × $1.', why: '30 × $1 = $30. All the money that comes in from selling is your revenue.' },
+    s2: { t: 'num', a: 18, show: '$18', unit: 'dollars', q: 'Your supplies (lemons, sugar and cups) cost <b>$12</b>. Your revenue is <b>$30</b>. How much <b>profit</b> did you make?', ph: 'Type the amount', hint: 'Profit = money in − costs. Subtract: $30 − $12.', why: '$30 − $12 = $18 profit. Profit is what is left after you pay for everything it cost to run the business.' },
+    s3: { t: 'mc', o: ['Lower your costs or sell more cups', 'Give away every cup for free', 'Buy more supplies than you can sell', 'Raise the price to $50 a cup'], a: 0, q: 'You want to make <b>more profit</b> next week. Which plan makes the most sense?', hint: 'Profit = money in − costs. How can you make the money in bigger or the costs smaller?', why: 'Lowering costs or selling more cups makes the profit bigger. A $50 cup is so pricey that almost no one would buy it, and giving cups away brings in no money.' },
+    s4: { t: 'sort', bins: ['Cost (money going out)', 'Revenue (money coming in)'], items: [['Buying a cooler', 0], ['Buying cups', 0], ['Paying for a stand space', 0], ['Selling lemonade', 1], ['Selling popcorn', 1]], q: 'Sort each one. Is it a <b>cost</b> or <b>revenue</b> for your stand?', hint: 'Is money leaving your pocket or coming in?', why: 'Buying a cooler, cups and space all cost money, so they are costs. Selling lemonade and popcorn brings money in, so that is revenue.', badge: 'bizowner' }
+  };
+
+  var slides = [
+    { html: '<div class="eyebrow">Week 18 · Conference Championship</div><h2>Conference Championship</h2>' +
+      '<p>One win from the big game! A smart GM studies the numbers, reads every message carefully and even runs a stand at the stadium.</p>' +
+      '<div class="plan"><div><b class="m">1 · Math</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Data Pro.</b> Read line plots and find the mode, median and range.</span></div>' +
+      '<div><b class="e">2 · ELA</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Purpose Pro.</b> Figure out why an author wrote a text.</span></div>' +
+      '<div><b class="f">3 · Money</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Business Owner.</b> Costs, revenue and profit for a small business.</span></div>' +
+      '<div><b class="g">4 · Game Day</b><span><b style="text-transform:none;letter-spacing:0;font-size:16px;color:var(--navy)">Practice Here.</b> Score 80 or more to put a W on your record.</span></div></div>' +
+      '<p>Every first-try answer earns <b>+10 XP</b>. Badges are worth <b>+50</b>.</p>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Data Pro</span></div><h2>Line Plots</h2>' +
+      '<p>A <b>line plot</b> shows data on a number line. Each <b>X</b> stands for one piece of data. Taller stacks mean that value showed up more often.</p>' +
+      FO.lineplot(['3', '4', '5', '6'], [1, 3, 2, 1], { title: 'Touchdowns Scored in Each Game', unit: 'touchdowns' }) +
+      '<div class="callout">This team played 1 + 3 + 2 + 1 = <b>7 games</b>. They scored 4 touchdowns in <b>3</b> of those games.</div>' +
+      '<div data-item="p1"></div><div data-item="p2"></div><div data-item="p3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Data Pro</span></div><h2>Mode, Median and Range</h2>' +
+      '<div class="callout blue"><b>Mode:</b> the value that shows up <b>most often</b>.<br><b>Median:</b> the <b>middle</b> value when the data is in order from least to greatest.<br><b>Range:</b> the <b>greatest</b> value minus the <b>least</b> value.</div>' +
+      '<div class="callout"><b>Data: 7, 3, 9, 3, 5.</b> In order: 3, 3, 5, 7, 9. Mode = <b>3</b>. Median = <b>5</b> (the middle). Range = 9 − 3 = <b>6</b>.</div>' +
+      '<div data-item="r1"></div><div data-item="r2"></div><div data-item="r3"></div>' },
+
+    { html: '<div class="q-head"><span class="pill m">Q1 · Math</span><span class="qtr">Data Pro</span></div><h2>Line Plots with Fractions</h2>' +
+      '<p>Line plots can show <b>fractions</b> too. Find the mode and range the same way. To find the range, subtract fractions with the same denominator.</p>' +
+      '<div class="callout blue">On a line plot from 1/8 to 7/8, the range is 7/8 − 1/8 = <b>6/8</b>.</div>' +
+      '<div data-item="f1"></div><div data-item="f2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Purpose Pro</span></div><h2>Why Did the Author Write It?</h2>' +
+      '<p>An author’s <b>purpose</b> is the reason they wrote. Remember <b>PIE</b>:</p>' +
+      '<div class="callout blue"><b>P</b>ersuade: get you to think or do something (clues: “buy,” “you should,” “best”).<br><b>I</b>nform: teach facts (clues: numbers, dates, real information).<br><b>E</b>ntertain: tell a story or make you laugh (clues: characters, a plot, jokes).</div>' +
+      TEXTS + '<div data-item="a1"></div><div data-item="a2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill e">Q2 · ELA</span><span class="qtr">Purpose Pro</span></div><h2>Find the Clues</h2>' +
+      '<p>To find the purpose, ask: <b>What does the author want me to do, know or feel?</b> Look for clue words and the kind of details the author uses.</p>' +
+      TEXTS + '<div data-item="a3"></div><div data-item="a4"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Business Owner</span></div><h2>Run a Stand</h2>' +
+      '<p>A <b>business</b> sells goods or services. The money that comes in from selling is <b>revenue</b>. The money you spend to run the business is <b>costs</b>. What is left over is <b>profit</b>.</p>' +
+      '<div class="callout"><b>Profit = Revenue − Costs.</b> Sell 20 bags of popcorn at $2 each: revenue = $40. Costs = $15. Profit = $40 − $15 = <b>$25</b>.</div>' +
+      '<div data-item="s1"></div><div data-item="s2"></div>' },
+
+    { html: '<div class="q-head"><span class="pill f">Q3 · Money</span><span class="qtr">Business Owner</span></div><h2>Grow Your Profit</h2>' +
+      '<p>To make more profit, a business can <b>sell more</b>, <b>lower its costs</b> or set a <b>fair price</b> people are willing to pay. If costs are bigger than revenue, the business <b>loses</b> money.</p>' +
+      '<div data-item="s3"></div><div data-item="s4"></div>' },
+
+    { html: '<div class="eyebrow">Postgame</div><h2>Week 18 in the Books</h2>' +
+      '<ul><li>On a line plot, each X is one piece of data.</li>' +
+      '<li>Mode = most often. Median = middle value after you put the data in order. Range = greatest − least.</li>' +
+      '<li>Line plots can show fractions. Subtract like fractions to find the range.</li>' +
+      '<li>Author’s purpose: persuade, inform or entertain (PIE). Look for clue words.</li>' +
+      '<li>Profit = revenue − costs. Sell more or lower costs to grow your profit.</li></ul>' +
+      '<div class="callout blue"><b>Your play this week:</b> win Practice Here. Score 80 or more to put a W on your record. You can run it back with a new set of questions.</div>' +
+      '<div class="inrow"><a class="btn gold" href="practice18.html">Practice Here ▶</a><a class="btn ghost" href="index.html">Home</a></div>' }
+  ];
+
+  if (!FO.hasTeam()) slides.splice(1, 0, { html: '<div class="eyebrow">Pregame</div><h2>Build Your Team</h2><p>Type your name or a nickname, name your team, and choose your colors and a logo shape. You only do this once. You can change it later from Home.</p><div id="builder"></div>',
+    init: function (sec) { FO.builder(sec.querySelector('#builder')); } });
+
+  document.addEventListener('DOMContentLoaded', function () { FO.teacherToggle(document.getElementById('tmode')); FO.deck({ id: 'L18', slides: slides, items: items, home: 'index.html' }); });
+})();
+</script>
+</body>
+</html>
