@@ -420,7 +420,7 @@
       var payload = {
         _subject: 'Game Plan: ' + cfg.name + ' Week ' + cfg.week + ' practice ' + score + ' (' + wl + ')',
         program: 'KCE Game Plan', student: cfg.name, team: FO.teamName(), module: 'game-plan-week' + cfg.week + '-practice',
-        lesson: 'Week ' + cfg.week + ': ' + cfg.title, set: setKey, attempt: attempts + 1, score: score, mastered: wl === 'W' ? 'yes' : 'no',
+        lesson: 'Week ' + cfg.week + ': ' + cfg.title, part: 'Practice', correct: firsts, total: items.length, set: setKey, attempt: attempts + 1, score: score, mastered: wl === 'W' ? 'yes' : 'no',
         correct_first_try: firsts + ' of ' + items.length, by_subject: subTxt, season_record: FO.wl(),
         missed: log.length ? log.map(function (l) { return 'Play ' + l.n + ' (' + l.s + '): ' + l.q + ' | first try: ' + l.given + ' | answer: ' + l.answer; }).join('\n') : 'none',
         minutes: Math.max(1, Math.round((Date.now() - start) / 60000)), timestamp: new Date().toISOString()
