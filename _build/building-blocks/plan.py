@@ -376,7 +376,7 @@ TOPICS["bristol"].update({
  12: ("Pet Care Guide: Fact Families", "Multiplication and division fact families + her guide, page 2", "#16A085", []),
  13: ("Pet Care Guide: Two-Step Supply Problems", "Two-step word problems + her guide, page 3", "#D35400", []),
  14: ("Pet Care Guide: Write the Guide", "Writing a how-to paragraph + finishing her guide", "#8E44AD", []),
- 15: ("Showcase", "She presents her Pet Care Guide, then the Spring Field Guide", "#C9A84C", []),
+ 15: ("Showcase", "She presents her Pet Care Guide, then a first look at main idea", "#C9A84C", []),
  16: ("Main Idea and Key Details", "Nonfiction: main idea and details", "#DB2F30", []),
  17: ("Show What You Know: January to March", "Review of everything since January", "#C9A84C", []),
 })
@@ -385,13 +385,13 @@ TOPICS["bailey"].update({
  12: ("Grandparents' Visit: Estimate and Check", "Estimating products and checking answers + her plan, page 2", "#16A085", []),
  13: ("Grandparents' Visit: Multi-Step Budget Problems", "Multi-step word problems with money + her plan, page 3", "#D35400", []),
  14: ("Grandparents' Visit: Write the Plan", "Writing to inform from more than one source + finishing her plan", "#8E44AD", []),
- 15: ("Showcase", "She presents her plan for the visit, then the Spring Field Guide", "#C9A84C", []),
+ 15: ("Showcase", "She presents her plan for the visit, then a first look at summarizing", "#C9A84C", []),
  16: ("Summarizing", "Summarize what she read", "#DB2F30", []),
  17: ("Show What You Know: January to March", "Review of everything since January", "#C9A84C", []),
 })
 # Day names for these weeks (build.py reads DAYNAMES first, then falls back to Learn it / Practice it / Prove it).
 DAYNAMES = {11: ["Learn it","Practice it","Make it"], 12: ["Learn it","Practice it","Make it"], 13: ["Learn it","Practice it","Make it"],
-            14: ["Learn it","Practice it","Make it"], 15: ["Showcase","Showcase"], 16: ["Learn it","Practice it","Prove it"], 17: ["Review"]}
+            14: ["Learn it","Practice it","Make it"], 15: ["Showcase","Review"], 16: ["Learn it","Practice it","Prove it"], 17: ["Review"]}
 WEEKS = list(WEEKS) + [(100 + w, ns) for w, ns in _F_WEEKS]   # day_in_week() finds a lesson's place by its lesson list; week numbers here are not shown
 
 # ── Spring break project (Mar 13–21, 2027): the card follows Lesson 43 inside Week 15; shown at Lesson 44.
@@ -531,3 +531,14 @@ PROJECTS["bristol"] = PROJECTS["bailey"] = [
              "An optional family project for the break. Mom, Dad, Bristol, Bailey, River and Cam are all in it. "
              "If you made any pages, you can show one at Lesson 10 · Mon, Jan 4 (Zoom).") + p[6:]
     if p[1] == "holiday.html" else p for p in PROJECTS["bailey"]]
+
+# ── Dec 29, 2026 (later): Lessons 17-48 brought in line with their real dates (bb_dec29_simon_jan_feb_dates.py: MLK Day
+# in Lesson 17, Presidents' Day in Lesson 29; bb_dec29_simon_spring_break.py: the Spring Field Guide launches in Lesson 40,
+# Thu Mar 11, and is shown in Lesson 41, Mon Mar 22). All holds released.
+PROJECTS["bristol"] = PROJECTS["bailey"] = [
+    p[:4] + ("Lesson 41 · Mon, Mar 22 (Zoom)",
+             "A project for spring break. Bristol is the Reporter and Bailey is the Editor; Mom, Dad, River and Cam are all in it. "
+             "Follow the day-by-day plan. Show it at Lesson 41 · Mon, Mar 22 (Zoom).") + p[6:]
+    if p[1] == "spring.html" else p for p in PROJECTS["bailey"]]
+for _w in ("bristol", "bailey"):
+    PENDING[_w] = set()
