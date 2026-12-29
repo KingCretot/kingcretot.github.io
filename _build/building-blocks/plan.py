@@ -518,3 +518,16 @@ for _w in ("bristol", "bailey"):
 # in person. Their holds are released. Lessons 14-48 stay held until rewritten.
 for _w in ("bristol", "bailey"):
     PENDING[_w] = set(range(14, 49))
+
+# ── Dec 29, 2026: Bristol and Bailey. Mon Dec 21 and Tue Dec 22 were not held; no break work expected (Jonathan, Dec 29).
+# Lesson 10 (Mon Jan 4) is the welcome back, picking up from Dec 17 (bb_dec29_simon_restart.py). Lessons 14-16 (week of
+# Jan 11) rewritten (bb_dec29_simon_jan11.py): no Gazette or break references; Bailey's Lesson 15 reteaches character
+# actions and resolution; Lesson 16 (Thu Jan 14) opens with each girl's Form B skill check. Holds on 14-16 released.
+for _w in ("bristol", "bailey"):
+    PENDING[_w] = set(range(17, 49))
+# Dec 29 (review fix): the Holiday Gazette card reads as optional; no break work is expected.
+PROJECTS["bristol"] = PROJECTS["bailey"] = [
+    p[:4] + ("Lesson 10 · Mon, Jan 4 (Zoom), optional",
+             "An optional family project for the break. Mom, Dad, Bristol, Bailey, River and Cam are all in it. "
+             "If you made any pages, you can show one at Lesson 10 · Mon, Jan 4 (Zoom).") + p[6:]
+    if p[1] == "holiday.html" else p for p in PROJECTS["bailey"]]
