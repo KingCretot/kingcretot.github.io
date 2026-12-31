@@ -542,3 +542,60 @@ PROJECTS["bristol"] = PROJECTS["bailey"] = [
     if p[1] == "spring.html" else p for p in PROJECTS["bailey"]]
 for _w in ("bristol", "bailey"):
     PENDING[_w] = set()
+
+# ── Dec 31, 2026: April–May build (plan approved by Jonathan Dec 31: "Approved, build it"; stop at the calendar's last
+# regular lessons, Thu May 20 for Bristol and Bailey and Wed May 19 for Ethan).
+# Bristol and Bailey, Lessons 49–67: L49 Thu Apr 8 (in person) launches the spring unit; then Mon (Zoom) / Tue / Thu weeks.
+# Weeks 22–23 are project weeks (Bristol: The Simon Family Garden; Bailey: The Peace River Camping Trip):
+# Mon Learn it / Tue Practice it / Thu Make it. Week 24: Mon May 17 (Zoom) get ready, Tue May 18 Showcase,
+# Thu May 20 Show What You Know: April to May (last lesson of the school year).
+_J_SLOTS = ["2027-04-08", "2027-04-12", "2027-04-13", "2027-04-15", "2027-04-19", "2027-04-20", "2027-04-22",
+            "2027-04-26", "2027-04-27", "2027-04-29", "2027-05-03", "2027-05-04", "2027-05-06",
+            "2027-05-10", "2027-05-11", "2027-05-13", "2027-05-17", "2027-05-18", "2027-05-20"]
+assert len(_J_SLOTS) == 19
+_J_WEEKS = [(18, [49]), (19, [50, 51, 52]), (20, [53, 54, 55]), (21, [56, 57, 58]), (22, [59, 60, 61]),
+            (23, [62, 63, 64]), (24, [65, 66, 67])]
+for _w in ("bristol", "bailey"):
+    STU_DATES[_w] = list(STU_DATES[_w]) + [(n, *_slot(s)) for n, s in zip(range(49, 68), _J_SLOTS)]
+    STU_WEEKS[_w] = list(weeks_for(_w)) + _J_WEEKS
+MF23 = MF + "world{w}/lesson{n}.html"                                     # Grades 2–3 Worlds 5–8 (Fraction Forest … Word Problem Wilds)
+MF45 = {5: "World%205%20-%20Decimal%20Docks/MathFoundations_DecimalDocks_Lesson{n}.html",
+        6: "World%206%20-%20Measurement%20Mesa/MathFoundations_MeasurementMesa_Lesson{n}.html",
+        7: "World%207%20-%20Geometry%20Grove/MathFoundations_GeometryGrove_Lesson{n}.html",
+        8: "World%208%20-%20Coordinate%20Cove/MathFoundations_CoordinateCove_Lesson{n}.html"}
+TOPICS["bristol"].update({
+ 18: ("Our Garden: Fractions Are Equal Parts", "Fractions name equal parts + the Simon Family Garden begins", "#27AE60", []),
+ 19: ("Fractions on a Number Line", "Unit fractions, fractions on a number line, fractions equal to 1", "#0047BA", []),
+ 20: ("Compare and Match Fractions", "Comparing fractions and equivalent fractions", "#16A085", []),
+ 21: ("Poems and Picture Words", "Reading poems: rhyme, rhythm, describing and figurative words", "#8E44AD", []),
+ 22: ("Garden Project: Fence and Soil", "Perimeter and area + her garden plan, page 1", "#D35400", []),
+ 23: ("Garden Project: Time, Measuring and Our Plant Plot", "Time, elapsed time, measuring and a line plot + her garden plan, page 2 and an opinion paragraph", "#DB2F30", []),
+ 24: ("Showcase and Show What You Know: April to May", "She presents her garden plan; review of April and May", "#C9A84C", []),
+})
+TOPICS["bailey"].update({
+ 18: ("Camping Trip: Decimals to Thousandths", "Decimal place value, reading, comparing and rounding decimals + the Peace River Camping Trip begins", "#27AE60", []),
+ 19: ("Adding and Subtracting Decimals", "Adding and subtracting decimals, money and measurements", "#0047BA", []),
+ 20: ("Adding and Subtracting Fractions", "Equivalent fractions; adding and subtracting fractions and mixed numbers with unlike denominators", "#16A085", []),
+ 21: ("Figurative Language and Theme", "Similes, metaphors, personification; theme in poems and stories", "#8E44AD", []),
+ 22: ("Camping Project: Scaling the Recipes", "Multiplying fractions and decimals + her trip plan, page 1", "#D35400", []),
+ 23: ("Camping Project: Cooler, Map and My Argument", "Volume, the coordinate plane and an argument paragraph + her trip plan, page 2", "#DB2F30", []),
+ 24: ("Showcase and Show What You Know: April to May", "She presents her trip plan; review of April and May", "#C9A84C", []),
+})
+DAYNAMES.update({18: ["Learn it"], 19: ["Learn it", "Practice it", "Prove it"], 20: ["Learn it", "Practice it", "Prove it"],
+                 21: ["Learn it", "Practice it", "Prove it"], 22: ["Learn it", "Practice it", "Make it"],
+                 23: ["Learn it", "Practice it", "Make it"], 24: ["Get ready", "Showcase", "Review"]})
+WEEKS = list(WEEKS) + [(100 + w, ns) for w, ns in _J_WEEKS]
+
+# Ethan, Lessons 17–22 (Wednesdays, in person), Pathways Grades 4–5 Weeks 22–27. Lesson 22 (May 19) is the last lesson of the year.
+STU_DATES["ethan"] = list(STU_DATES["ethan"]) + [(17, "2027-04-14", "Wed", "In person"), (18, "2027-04-21", "Wed", "In person"),
+    (19, "2027-04-28", "Wed", "In person"), (20, "2027-05-05", "Wed", "In person"), (21, "2027-05-12", "Wed", "In person"),
+    (22, "2027-05-19", "Wed", "In person")]
+STU_WEEKS["ethan"] = list(STU_WEEKS["ethan"]) + [(22, [17]), (23, [18]), (24, [19]), (25, [20]), (26, [21]), (27, [22])]
+TOPICS["ethan"].update({
+ 22: ("Ship Day in Duluth Harbor", "Measurement conversions and multistep problems + firsthand and secondhand accounts (Pathways Week 22)", "#2E86DE", []),
+ 23: ("The Tide Pool Survey", "Line plots with fractions + figurative language and word choice (Pathways Week 23)", "#10AC84", []),
+ 24: ("The Bridge Design Studio", "Classifying two-dimensional figures + character change and inference (Pathways Week 24)", "#8E44AD", []),
+ 25: ("Unit 5 Checkpoint", "Review of Weeks 21–24", "#C9A84C", []),
+ 26: ("The Motor City Robot Rally", "Numerical expressions and order of operations + myths and allusions (Pathways Week 26)", "#E67E22", []),
+ 27: ("The Planetarium Number Hunt", "Powers of 10 and exponents + mystery stories (Pathways Week 27)", "#16A085", []),
+})
