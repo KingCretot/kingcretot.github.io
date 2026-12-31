@@ -6,7 +6,7 @@ import json, glob, os, re, sys, io
 from pypdf import PdfReader, PdfWriter
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = "/home/claude/kgh/building-blocks"
+OUT = os.environ.get("BB_OUT", "/home/claude/kgh/building-blocks")
 PW = os.environ.get("PW_DIR", "/home/claude/sec/KCE_Pathways_Curriculum")
 BASE = "https://kingcretot.github.io/KCE_Pathways_Curriculum/"
 
@@ -28,6 +28,7 @@ with sync_playwright() as p:
     for who in who_list:
         for f in sorted(glob.glob(f"{HERE}/data/{who}_L*.json")):
             L = json.load(open(f)); n = L["n"]
+            if n < int(os.environ.get("BB_FROM_%s" % who.upper(), "0")): continue
             packet = f"{OUT}/{who}/packet-{n:02d}.html"
             if not os.path.exists(packet): continue
             w = PdfWriter(); contents = []
